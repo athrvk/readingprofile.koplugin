@@ -1,0 +1,3900 @@
+# Reading profile, a plugin for KOReader. Licence: AGPL-3.0-or-later.
+# How to translate: docs/translating.md. The lines with #. are for you, the translator.
+msgid ""
+msgstr ""
+"Project-Id-Version: readingprofile.koplugin\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. Small text over the headline.
+#: label.week
+msgid "Your week"
+msgstr "この1週間"
+
+#. Small text over the headline.
+#. On the left in a list, or the title of one: short.
+#: label.today, details.today
+msgid "Today"
+msgstr "今日"
+
+#. Small text under a picture.
+#: cap.sitting
+msgid "Each mark is a sitting."
+msgstr "印1つが1回の読書です。"
+
+#. Small text under a picture.
+#: cap.today
+msgid "Each mark is a sitting. Today is counted once it is over."
+msgstr "印1つが1回の読書です。今日の分は、今日が終わると加わります。"
+
+#. Headline: large letters, better short.
+#: day0.big
+msgid "It starts with a page"
+msgstr "1ページから始まります"
+
+#. Sentence under the headline “It starts with a page”.
+#: day0.s1
+msgid "Read as you always do. Your first sitting will be here when you come back."
+msgstr "いつもどおりに読んでください。次に開くと、最初の読書がここに表示されます。"
+
+#. Sentence under the headline “It starts with a page”.
+#. Shown when: recording is off.
+#: day0.s1
+msgid "Recording is off. Switch it on, and your first sitting will be here."
+msgstr "記録はオフです。オンにすると、最初の読書がここに表示されます。"
+
+#. Sentence under a headline.
+#. {sittings}: a number of sittings.
+#. Example: Your first day here, in 3 sittings.
+#. Some languages use the first form for 21, 31 and so on, too: keep the number there, as in the second.
+#: first.s1
+msgid "Your first day here, in one sitting."
+msgid_plural "Your first day here, in {sittings} sittings."
+msgstr[0] "記録の最初の日、読書は{sittings}回です。"
+
+#. Sentence under a headline.
+#. Shown when: one book, 1 page or more.
+#. {pages}: a number of pages. {title}: the title of a book.
+#. Example: Your first day here: 49 pages of “Made-up Book 1”.
+#: first.s1
+msgid "Your first day here: {pages} page of {title:of}."
+msgid_plural "Your first day here: {pages} pages of {title:of}."
+msgstr[0] "記録の最初の日、{title:of}を{pages}ページ読みました。"
+
+#. Sentence under a headline.
+#: first.s2
+msgid "This page fills up as you read."
+msgstr "読むにつれて、このページは埋まっていきます。"
+
+#. Sentence under a headline.
+#. {day_no}: the days since the start.
+#. Example: So far, over your first 13 days.
+#: sofar.s1
+msgid "So far, over your first {day_no} day."
+msgid_plural "So far, over your first {day_no} days."
+msgstr[0] "記録を始めて{day_no}日、ここまでの読書です。"
+
+#. Sentence under a headline.
+#. Shown when: one book.
+#. {title}: the title of a book. {day_no}: the days since the start.
+#. Example: With “Made-up Book 1” so far, over your first 13 days.
+#: sofar.s1
+msgid "With {title:with} so far, over your first {day_no} day."
+msgid_plural "With {title:with} so far, over your first {day_no} days."
+msgstr[0] "記録を始めて{day_no}日、ここまで{title:with}を読んだ時間です。"
+
+#. Sentence under a headline.
+#. Shown when: read on 2 days.
+#. {best_day}: the day with the most reading. {best_s}: how long that was.
+#. Example: So far. Sunday had the most, 1 hour 48 minutes.
+#: sofar.s1
+msgid "So far. {best_day:weekday_start} had the most, {best_s:length}."
+msgstr "ここまでの読書です。いちばん多かったのは{best_day:weekday_start}の{best_s:length}です。"
+
+#. Sentence under a headline.
+#. Shown when: 2 books or more.
+#. {books}: a number of books.
+#. Example: So far, in 2 books.
+#: sofar.s1
+msgid "So far, in {books} book."
+msgid_plural "So far, in {books} books."
+msgstr[0] "ここまで{books}冊の本を読んだ時間です。"
+
+#. Headline: large letters, better short.
+#: firstweek.big
+msgid "Your first week"
+msgstr "最初の1週間"
+
+#. Sentence under the headline “Your first week”.
+#. {read_s}: a length of time read. {days}: a number of days.
+#. Example: 1 hour 48 minutes, on 4 days.
+#. Some languages use the first form for 21, 31 and so on, too: keep the number there, as in the second.
+#: firstweek.s1
+msgid "{read_s:length}, on one day."
+msgid_plural "{read_s:length}, on {days} days."
+msgstr[0] "読んだ日は{days}日、時間は{read_s:length}です。"
+
+#. Sentence under the headline “Your first week”.
+#. Shown when: read on 2 days.
+#. {read_s}: a length of time read. {days}: a number of days. {best_day}: the day with the most reading.
+#. Example: 1 hour 48 minutes, on 4 days. Sunday was the longest.
+#: firstweek.s1
+msgid "{read_s:length}, on {days} day. {best_day:weekday_start} was the longest."
+msgid_plural "{read_s:length}, on {days} days. {best_day:weekday_start} was the longest."
+msgstr[0] "読んだ日は{days}日、時間は{read_s:length}です。いちばん長かったのは{best_day:weekday_start}です。"
+
+#. Sentence under the headline “Your first week”.
+#. Shown when: one book.
+#. {read_s}: a length of time read. {title}: the title of a book. {days}: a number of days.
+#. Example: 1 hour 48 minutes with “Made-up Book 1”, on 4 days.
+#. Some languages use the first form for 21, 31 and so on, too: keep the number there, as in the second.
+#: firstweek.s1
+msgid "{read_s:length} with {title:with}, on one day."
+msgid_plural "{read_s:length} with {title:with}, on {days} days."
+msgstr[0] "{title:with}を{days}日で合わせて{read_s:length}読みました。"
+
+#. Sentence under a headline.
+#: form.much
+msgid "A much fuller week than usual. 50 is your normal."
+msgstr "ふだんよりずっとたくさん読んだ週です。50がふだんの値です。"
+
+#. Sentence under a headline.
+#: form.much
+msgid "Well above your usual week, which is 50."
+msgstr "ふだんの週の50を大きく上回っています。"
+
+#. Sentence under a headline.
+#. Shown when: read on 2 days.
+#. {best_day}: the day with the most reading.
+#. Example: A much fuller week than usual, fullest on Sunday. 50 is your normal.
+#: form.much
+msgid "A much fuller week than usual, fullest {best_day:on_weekday}. 50 is your normal."
+msgstr "ふだんよりずっとたくさん、特に{best_day:weekday}によく読んだ週です。50がふだんの値です。"
+
+#. Sentence under a headline.
+#: form.full
+msgid "A fuller week than usual. 50 is your normal."
+msgstr "ふだんより多く読んだ週です。50がふだんの値です。"
+
+#. Sentence under a headline.
+#: form.full
+msgid "Fuller than your usual week, which is 50."
+msgstr "ふだんの週の50を上回っています。"
+
+#. Sentence under a headline.
+#. Shown when: read on 2 days.
+#. {best_day}: the day with the most reading.
+#. Example: A fuller week than usual, fullest on Sunday. 50 is your normal.
+#: form.full
+msgid "A fuller week than usual, fullest {best_day:on_weekday}. 50 is your normal."
+msgstr "ふだんより多く、特に{best_day:weekday}によく読んだ週です。50がふだんの値です。"
+
+#. Sentence under a headline.
+#: form.normal
+msgid "A normal week for you. 50 is your normal."
+msgstr "ふだんどおりの週です。50がふだんの値です。"
+
+#. Sentence under a headline.
+#: form.normal
+msgid "Close to your usual week, which is 50."
+msgstr "ふだんの週の50に近い値です。"
+
+#. Sentence under a headline.
+#: form.normal
+msgid "A week much like your others. 50 is your normal."
+msgstr "ほかの週とあまり変わらない週です。50がふだんの値です。"
+
+#. Sentence under a headline.
+#. Shown when: read on 2 days.
+#. {best_day}: the day with the most reading.
+#. Example: A normal week for you, fullest on Sunday. 50 is your normal.
+#: form.normal
+msgid "A normal week for you, fullest {best_day:on_weekday}. 50 is your normal."
+msgstr "ふだんどおりの週で、いちばん読んだのは{best_day:weekday}です。50がふだんの値です。"
+
+#. Sentence under a headline.
+#: form.light
+msgid "A lighter week than usual. 50 is your normal."
+msgstr "ふだんより読書が少なめの週です。50がふだんの値です。"
+
+#. Sentence under a headline.
+#: form.light
+msgid "Lighter than your usual week, which is 50."
+msgstr "ふだんの週の50より少なめです。"
+
+#. Sentence under a headline.
+#. Shown when: read on 2 days.
+#. {best_day}: the day with the most reading.
+#. Example: A lighter week than usual, fullest on Sunday. 50 is your normal.
+#: form.light
+msgid "A lighter week than usual, fullest {best_day:on_weekday}. 50 is your normal."
+msgstr "ふだんより少なめの週で、いちばん読んだのは{best_day:weekday}です。50がふだんの値です。"
+
+#. Sentence under a headline.
+#. The number is the big one on the screen, from 0 to 100.
+#: form.young
+msgid "This number is still getting to know you."
+msgstr "この数字は、まだ読み方を学んでいる途中です。"
+
+#. Sentence under a headline.
+#: form.young
+msgid "It settles over the next few weeks."
+msgstr "これから数週間で落ち着いてきます。"
+
+#. Sentence under a headline.
+#: form.young
+msgid "It has only a few weeks to compare with so far."
+msgstr "まだ、比べられる週が数週間分しかありません。"
+
+#. Sentence under a headline.
+#. Shown when: the two look different.
+#. {this_s}: the reading time of this week. {usual_s}: a usual length of time.
+#. Example: You read for about 5 hours. Usually it’s about 35 minutes.
+#: form.T
+msgid "You read for about {this_s:rough}. Usually it’s about {usual_s:rough}."
+msgstr "約{this_s:rough}読みました。ふだんは約{usual_s:rough}です。"
+
+#. Sentence under a headline.
+#. Shown when: the two look different.
+#. {this_s}: the reading time of this week. {usual_s}: a usual length of time.
+#. Example: About 5 hours of reading, against about 35 minutes in a usual week.
+#: form.T
+msgid "About {this_s:rough} of reading, against about {usual_s:rough} in a usual week."
+msgstr "約{this_s:rough}の読書です。ふだんの週は約{usual_s:rough}です。"
+
+#. Sentence under a headline.
+#. Shown when: the two look different, read on 1 day.
+#. {this_s}: the reading time of this week. {days}: a number of days. {usual_s}: a usual length of time.
+#. Example: About 5 hours over 4 days. A usual week has about 35 minutes.
+#. Some languages use the first form for 21, 31 and so on, too: keep the number there, as in the second.
+#: form.T
+msgid "About {this_s:rough} on one day. A usual week has about {usual_s:rough}."
+msgid_plural "About {this_s:rough} over {days} days. A usual week has about {usual_s:rough}."
+msgstr[0] "{days}日で約{this_s:rough}です。ふだんの週は約{usual_s:rough}です。"
+
+#. Sentence under a headline.
+#. Shown when: the two look different, one book.
+#. {this_s}: the reading time of this week. {title}: the title of a book. {usual_s}: a usual length of time.
+#. Example: About 5 hours with “Made-up Book 1”. Usually you read for about 35 minutes.
+#: form.T
+msgid "About {this_s:rough} with {title:with}. Usually you read for about {usual_s:rough}."
+msgstr "{title:with}を約{this_s:rough}読みました。ふだんの読書は約{usual_s:rough}です。"
+
+#. Sentence under a headline.
+#. {days}: a number of days. {usual_days}: a number of days.
+#. Example: You read on 4 of the last 7 days. Usually it’s 5.
+#. The second number counts days, too. If your language needs the word, write {name:days} for it: that gives “4 days”.
+#: form.D
+msgid "You read on {days} of the last 7 days. Usually it’s {usual_days}."
+msgstr "この7日間のうち{days}日読みました。ふだんは{usual_days:days}です。"
+
+#. Sentence under a headline.
+#. {days}: a number of days. {usual_days}: a number of days.
+#. Example: 4 of the last 7 days had reading in them. Your usual is 5.
+#. The second number counts days, too. If your language needs the word, write {name:days} for it: that gives “4 days”.
+#: form.D
+msgid "{days} of the last 7 days had reading in them. Your usual is {usual_days}."
+msgstr "この7日間で、読書をした日は{days}日です。ふだんは{usual_days:days}です。"
+
+#. Sentence under a headline.
+#. {days}: a number of days. {usual_days}: a number of days.
+#. Example: You read on 4 days. In a usual week it’s 5.
+#. The second number counts days, too. If your language needs the word, write {name:days} for it: that gives “4 days”. Some languages use the first form for 21, 31 and so on, too: keep the number there, as in the second.
+#: form.D
+msgid "You read on one day. In a usual week it’s {usual_days}."
+msgid_plural "You read on {days} days. In a usual week it’s {usual_days}."
+msgstr[0] "読んだ日は{days}日です。ふだんの週は{usual_days:days}です。"
+
+#. Sentence under a headline.
+#. {sitting_s}: the length of a sitting. {usual_sitting_s}: the usual length of a sitting.
+#. Example: A typical sitting this week lasted 15 minutes. Usually it’s 34 minutes.
+#: form.S
+msgid "A typical sitting this week lasted {sitting_s:length_for}. Usually it’s {usual_sitting_s:length_for}."
+msgstr "この1週間の読書は、1回{sitting_s:length_for}ほどでした。ふだんは{usual_sitting_s:length_for}です。"
+
+#. Sentence under a headline.
+#. {sitting_s}: the length of a sitting. {usual_sitting_s}: the usual length of a sitting.
+#. Example: Half of your sittings lasted 15 minutes or more. Usually it’s 34 minutes.
+#: form.S
+msgid "Half of your sittings lasted {sitting_s:length_for} or more. Usually it’s {usual_sitting_s:length_for}."
+msgstr "読書の半分は、1回{sitting_s:length_for}以上でした。ふだんは{usual_sitting_s:length_for}です。"
+
+#. Sentence under a headline.
+#. {sitting_s}: the length of a sitting. {usual_sitting_s}: the usual length of a sitting.
+#. Example: Sittings of about 15 minutes this week, against 34 minutes in a usual one.
+#: form.S
+msgid "Sittings of about {sitting_s:length_about} this week, against {usual_sitting_s:length_about} in a usual one."
+msgstr "この1週間の読書は1回約{sitting_s:length_about}、ふだんの週は約{usual_sitting_s:length_about}です。"
+
+#. Sentence under a headline.
+#. {this_s}: the reading time of this week.
+#. Example: You read for about 5 hours.
+#: form.none
+msgid "You read for about {this_s:rough}."
+msgstr "約{this_s:rough}読みました。"
+
+#. Sentence under a headline.
+#. {this_s}: the reading time of this week. {days}: a number of days.
+#. Example: About 5 hours of reading, on 4 days.
+#. Some languages use the first form for 21, 31 and so on, too: keep the number there, as in the second.
+#: form.none
+msgid "About {this_s:rough} of reading, on one day."
+msgid_plural "About {this_s:rough} of reading, on {days} days."
+msgstr[0] "読んだ日は{days}日、時間は約{this_s:rough}です。"
+
+#. Headline: large letters, better short.
+#: quiet.big
+msgid "A quiet week"
+msgstr "静かな1週間"
+
+#. Sentence under the headline “A quiet week”.
+#. Shown when: none, all 7 recorded.
+#: quiet.s1
+msgid "No sitting in the 7 days before today."
+msgstr "昨日までの7日間、読書はありませんでした。"
+
+#. Sentence under the headline “A quiet week”.
+#. Shown when: read on 1 day.
+#. {read_s}: a length of time read. {days}: a number of days.
+#. Example: You read for 1 hour 48 minutes, on 4 days.
+#. Some languages use the first form for 21, 31 and so on, too: keep the number there, as in the second.
+#: quiet.s1
+msgid "You read for {read_s:length_for}, on one day."
+msgid_plural "You read for {read_s:length_for}, on {days} days."
+msgstr[0] "読んだ日は{days}日、時間は{read_s:length_for}です。"
+
+#. Sentence under the headline “A quiet week”.
+#. Shown when: read on 1 day.
+#. {read_s}: a length of time read.
+#. Example: 1 hour 48 minutes in the 7 days before today.
+#: quiet.s1
+msgid "{read_s:length} in the 7 days before today."
+msgstr "昨日までの7日間の読書は{read_s:length}です。"
+
+#. Sentence under the headline “A quiet week”.
+#. Shown when: none, some not recorded.
+#: quiet.s1
+msgid "Not every day of this week was recorded."
+msgstr "この1週間には、記録されていない日があります。"
+
+#. Sentence under the headline “A quiet week”.
+#: quiet.s2
+msgid "Your book is where you left it."
+msgstr "本は、前に閉じたところのままです。"
+
+#. Sentence under the headline “A quiet week”.
+#. Shown when: a title.
+#. {title}: the title of a book.
+#. Example: “Made-up Book 1” is where you left it.
+#: quiet.s2
+msgid "{title:start} is where you left it."
+msgstr "{title:start}は、前に閉じたところのままです。"
+
+#. Sentence under the headline “A quiet week”.
+#. {title}: the title of a book. {last_day}: the last day.
+#. Example: You last read “Made-up Book 1” on 6 December.
+#: quiet.s2
+msgid "You last read {title:object} on {last_day:date}."
+msgstr "最後に{title:object}を読んだのは{last_day:date}です。"
+
+#. Sentence under a headline.
+#. {days}: a number of days.
+#. Example: In the last 7 days, on 4 days.
+#. Some languages use the first form for 21, 31 and so on, too: keep the number there, as in the second.
+#: seven.s1
+msgid "In the last 7 days, all on one day."
+msgid_plural "In the last 7 days, on {days} days."
+msgstr[0] "この7日間で、読んだ日は{days}日です。"
+
+#. Sentence under a headline.
+#. Shown when: read on 2 days.
+#. {best_day}: the day with the most reading.
+#. Example: In the last 7 days. Sunday had the most.
+#: seven.s1
+msgid "In the last 7 days. {best_day:weekday_start} had the most."
+msgstr "この7日間の読書です。いちばん多かったのは{best_day:weekday_start}です。"
+
+#. Sentence under a headline.
+#. Shown when: one book.
+#. {title}: the title of a book.
+#. Example: With “Made-up Book 1”, in the last 7 days.
+#: seven.s1
+msgid "With {title:with}, in the last 7 days."
+msgstr "この7日間に{title:with}を読んだ時間です。"
+
+#. Small text under a picture.
+#: cap.chapter
+msgid "Each mark is a chapter."
+msgstr "印1つが1章です。"
+
+#. Small text under a picture.
+#. {n}: the number.
+#. Example: Each mark is up to 21 chapters.
+#: cap.chapters
+msgid "Each mark is up to {n} chapter."
+msgid_plural "Each mark is up to {n} chapters."
+msgstr[0] "印1つが最大{n}章分です。"
+
+#. Small text under a picture.
+#. Part: the largest division, such as Part One.
+#: cap.part
+msgid "Each mark is a part of the book."
+msgstr "印1つが本の「部」1つ分です。"
+
+#. Small text under a picture.
+#: cap.twentieth
+msgid "Each mark is a twentieth of the book."
+msgstr "印1つが本の20分の1です。"
+
+#. Headline: large letters, better short.
+#. Shown when: later than tomorrow.
+#. {day}: a day.
+#. Example: Done around 6 December
+#. Headline of a strip shown when a book is opened.
+#. Shown when: later than tomorrow.
+#. {day}: a day.
+#. Example: Done around 6 December
+#: book.big, open.around
+msgid "Done around {day:date}"
+msgstr "{day:date}ごろ読了"
+
+#. Headline: large letters, better short.
+#. Shown when: today or tomorrow.
+#. Headline of a strip shown when a book is opened.
+#. Shown when: today or tomorrow.
+#: book.big, open.around
+msgid "Done in a day or two"
+msgstr "あと1～2日で読了"
+
+#. Sentence under a headline.
+#. {left_s}: the time left.
+#. Example: About 11 hours left
+#. Headline of a strip shown when a book is opened.
+#. {left_s}: the time left.
+#. Example: About 11 hours left
+#: book.left, open.left
+msgid "About {left_s:rough} left"
+msgstr "残り約{left_s:rough}"
+
+#. Sentence under the headline “Done around 6 December”.
+#. {title}: the title of a book. {left_s}: the time left.
+#. Example: Made-up Book 1. About 11 hours to go.
+#: book.s1
+msgid "{title:start}. About {left_s:rough} to go."
+msgstr "{title:start}は、残り約{left_s:rough}です。"
+
+#. Sentence under the headline “Done around 6 December”.
+#. Shown when: 1 chapter behind.
+#. {title}: the title of a book. {done}: the chapters read. {todo}: the chapters still to read. {left_s}: the time left.
+#. Example: Made-up Book 1. 21 chapters behind you, 17 to go: about 11 hours.
+#. The second number counts chapters, too. If your language needs the word, write {name:chapters} for it: that gives “4 chapters”.
+#: book.s1
+msgid "{title:start}. {done} chapter behind you, {todo} to go: about {left_s:rough}."
+msgid_plural "{title:start}. {done} chapters behind you, {todo} to go: about {left_s:rough}."
+msgstr[0] "{title:start}は{done}章を読み終え、残り{todo:chapters}、約{left_s:rough}です。"
+
+#. Sentence under the headline “Done around 6 December”.
+#. Shown when: in the last chapter.
+#. {title}: the title of a book. {left_s}: the time left.
+#. Example: Made-up Book 1. You are in the last chapter, with about 11 hours to go.
+#: book.s1
+msgid "{title:start}. You are in the last chapter, with about {left_s:rough} to go."
+msgstr "{title:start}は最後の章に入り、残り約{left_s:rough}です。"
+
+#. Sentence under the headline “Done around 6 December”.
+#. Shown when: 1 to 99%.
+#. {title}: the title of a book. {percent}: 0 to 100. {left_s}: the time left.
+#. Example: Made-up Book 1. 55% is behind you, about 11 hours to go.
+#: book.s1
+msgid "{title:start}. {percent}% is behind you, about {left_s:rough} to go."
+msgstr "{title:start}は{percent}%まで読み、残り約{left_s:rough}です。"
+
+#. Sentence under the headline “Done around 6 December”.
+#. Shown when: 2 to 40 sittings.
+#. {title}: the title of a book. {left_s}: the time left. {sittings}: a number of sittings.
+#. Example: Made-up Book 1. About 11 hours to go, or 3 of your usual sittings.
+#: book.s1
+msgid "{title:start}. About {left_s:rough} to go, or {sittings} of your usual sittings."
+msgid_plural "{title:start}. About {left_s:rough} to go, or {sittings} of your usual sittings."
+msgstr[0] "{title:start}は残り約{left_s:rough}、ふだんの読書で{sittings}回分です。"
+
+#. Sentence under a headline.
+#. {title}: the title of a book.
+#. Example: “Made-up Book 1”, from here to the last page.
+#: book.where
+msgid "{title:start}, from here to the last page."
+msgstr "{title:start}の、ここから最後のページまでです。"
+
+#. Sentence under a headline.
+#. Shown when: 1 chapter behind.
+#. {title}: the title of a book. {done}: the chapters read. {todo}: the chapters still to read.
+#. Example: Made-up Book 1. 21 chapters behind you, 17 to go.
+#. The second number counts chapters, too. If your language needs the word, write {name:chapters} for it: that gives “4 chapters”.
+#: book.where
+msgid "{title:start}. {done} chapter behind you, {todo} to go."
+msgid_plural "{title:start}. {done} chapters behind you, {todo} to go."
+msgstr[0] "{title:start}は{done}章を読み終え、残り{todo:chapters}です。"
+
+#. Sentence under a headline.
+#. Shown when: in the last chapter.
+#. {title}: the title of a book.
+#. Example: Made-up Book 1. You are in the last chapter.
+#: book.where
+msgid "{title:start}. You are in the last chapter."
+msgstr "{title:start}は最後の章に入っています。"
+
+#. Sentence under a headline.
+#. Shown when: 1 to 99%.
+#. {title}: the title of a book. {percent}: 0 to 100.
+#. Example: Made-up Book 1. 55% is behind you.
+#: book.where
+msgid "{title:start}. {percent}% is behind you."
+msgstr "{title:start}を{percent}%まで読みました。"
+
+#. Sentence under a headline.
+#: book.guess
+msgid "A first guess, from your first days here."
+msgstr "最初の数日間の読書をもとにした、おおまかな予想です。"
+
+#. Sentence under a headline.
+#: book.wait
+msgid "The finish date comes after a week, once you have read on 3 days."
+msgstr "読み終わる日の予想は、1週間たって、3日以上読むと表示されます。"
+
+#. Sentence under a headline.
+#. Shown when: under 1.5 weeks.
+#: book.weeks
+msgid "That is about a week of your usual reading."
+msgstr "ふだんのペースで約1週間です。"
+
+#. Sentence under a headline.
+#. Shown when: from 1.5 weeks.
+#. {weeks}: a number of weeks.
+#. Example: That is about 4 weeks of your usual reading.
+#: book.weeks
+msgid "That is about {weeks:weeks} of your usual reading."
+msgstr "ふだんのペースで約{weeks:weeks}です。"
+
+#. Sentence under a headline.
+#. Shown when: from 1.5 weeks.
+#. {weeks}: a number of weeks.
+#. Example: 4 more weeks like your usual ones would finish it.
+#: book.weeks
+msgid "{weeks:more_weeks} like your usual ones would finish it."
+msgstr "ふだんのペースなら、{weeks:more_weeks}で読み終わります。"
+
+#. Headline: large letters, better short.
+#. {title}: the title of a book.
+#. Example: You finished “Made-up Book 1”
+#: done.big
+msgid "You finished {title:object}"
+msgstr "{title:object}を読み終えました"
+
+#. Sentence under the headline “You finished “Made-up Book 1””.
+#. Shown when: seen from the start.
+#. {read_s}: a length of time read. {days}: a number of days.
+#. Example: 1 hour 48 minutes, on 4 days.
+#. Some languages use the first form for 21, 31 and so on, too: keep the number there, as in the second.
+#: done.s1
+msgid "{read_s:length}, all on one day."
+msgid_plural "{read_s:length}, on {days} days."
+msgstr[0] "読んだ日は{days}日、時間は{read_s:length}です。"
+
+#. Sentence under the headline “You finished “Made-up Book 1””.
+#. Shown when: seen from the start, over 2 days.
+#. {read_s}: a length of time read. {first_day}: the first day. {last_day}: the last day.
+#. Example: 1 hour 48 minutes, from 24 November to 6 December.
+#: done.s1
+msgid "{read_s:length}, from {first_day:date} to {last_day:date}."
+msgstr "{first_day:date}から{last_day:date}まで、{read_s:length}の読書です。"
+
+#. Sentence under the headline “You finished “Made-up Book 1””.
+#. Shown when: seen from the start, 1 page or more.
+#. {read_s}: a length of time read. {pages}: a number of pages.
+#. Example: 1 hour 48 minutes and 49 pages.
+#: done.s1
+msgid "{read_s:length} and {pages} page."
+msgid_plural "{read_s:length} and {pages} pages."
+msgstr[0] "{read_s:length}、{pages}ページの読書です。"
+
+#. Sentence under the headline “You finished “Made-up Book 1””.
+#. Shown when: not seen from the start, read on 2 days.
+#. {read_s}: a length of time read. {first_day}: the first day. {days}: a number of days.
+#. Example: 1 hour 48 minutes here since 24 November, on 4 days.
+#: done.s1
+msgid "{read_s:length} here since {first_day:date}, on {days} day."
+msgid_plural "{read_s:length} here since {first_day:date}, on {days} days."
+msgstr[0] "{first_day:date}からの記録で、読んだ日は{days}日、時間は{read_s:length}です。"
+
+#. Sentence under the headline “You finished “Made-up Book 1””.
+#. Shown when: not seen from the start, read on 1 day.
+#. {read_s}: a length of time read. {first_day}: the first day.
+#. Example: 1 hour 48 minutes here on 24 November.
+#: done.s1
+msgid "{read_s:length} here on {first_day:date}."
+msgstr "{first_day:date}に、ここで{read_s:length}読みました。"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.steady_weekend
+msgid "The Steady Weekend Wanderer"
+msgstr "週末のまめな旅人"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.steady_bird
+msgid "The Steady Early Bird"
+msgstr "まめな早起き鳥"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.steady_tea
+msgid "The Steady Teatime Reader"
+msgstr "ティータイムのまめな読書家"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.steady_evening
+msgid "The Steady Evening Reader"
+msgstr "宵のまめな読書家"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.steady_owl
+msgid "The Steady Night Owl"
+msgstr "まめな夜のふくろう"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.steady_reader
+msgid "The Steady Reader"
+msgstr "まめな読書家"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.patient_weekend
+msgid "The Patient Weekend Wanderer"
+msgstr "週末の気長な旅人"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.patient_bird
+msgid "The Patient Early Bird"
+msgstr "気長な早起き鳥"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.patient_tea
+msgid "The Patient Teatime Reader"
+msgstr "ティータイムの気長な読書家"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.patient_evening
+msgid "The Patient Evening Reader"
+msgstr "宵の気長な読書家"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.patient_owl
+msgid "The Patient Night Owl"
+msgstr "気長な夜のふくろう"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.patient_reader
+msgid "The Patient Reader"
+msgstr "気長な読書家"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.nimble_weekend
+msgid "The Nimble Weekend Wanderer"
+msgstr "週末の身軽な旅人"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.nimble_bird
+msgid "The Nimble Early Bird"
+msgstr "身軽な早起き鳥"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.nimble_tea
+msgid "The Nimble Teatime Reader"
+msgstr "ティータイムの身軽な読書家"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.nimble_evening
+msgid "The Nimble Evening Reader"
+msgstr "宵の身軽な読書家"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.nimble_owl
+msgid "The Nimble Night Owl"
+msgstr "身軽な夜のふくろう"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.nimble_reader
+msgid "The Nimble Reader"
+msgstr "身軽な読書家"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.hungry_weekend
+msgid "The Hungry Weekend Wanderer"
+msgstr "週末の読みざかりの旅人"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.hungry_bird
+msgid "The Hungry Early Bird"
+msgstr "読みざかりの早起き鳥"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.hungry_tea
+msgid "The Hungry Teatime Reader"
+msgstr "ティータイムの読みざかりの読書家"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.hungry_evening
+msgid "The Hungry Evening Reader"
+msgstr "宵の読みざかりの読書家"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.hungry_owl
+msgid "The Hungry Night Owl"
+msgstr "読みざかりの夜のふくろう"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.hungry_reader
+msgid "The Hungry Reader"
+msgstr "読みざかりの読書家"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.loyal_weekend
+msgid "The Loyal Weekend Wanderer"
+msgstr "週末の一途な旅人"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.loyal_bird
+msgid "The Loyal Early Bird"
+msgstr "一途な早起き鳥"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.loyal_tea
+msgid "The Loyal Teatime Reader"
+msgstr "ティータイムの一途な読書家"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.loyal_evening
+msgid "The Loyal Evening Reader"
+msgstr "宵の一途な読書家"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.loyal_owl
+msgid "The Loyal Night Owl"
+msgstr "一途な夜のふくろう"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.loyal_reader
+msgid "The Loyal Reader"
+msgstr "一途な読書家"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.curious_weekend
+msgid "The Curious Weekend Wanderer"
+msgstr "週末の好奇心旺盛な旅人"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.curious_bird
+msgid "The Curious Early Bird"
+msgstr "好奇心旺盛な早起き鳥"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.curious_tea
+msgid "The Curious Teatime Reader"
+msgstr "ティータイムの好奇心旺盛な読書家"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.curious_evening
+msgid "The Curious Evening Reader"
+msgstr "宵の好奇心旺盛な読書家"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.curious_owl
+msgid "The Curious Night Owl"
+msgstr "好奇心旺盛な夜のふくろう"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.curious_reader
+msgid "The Curious Reader"
+msgstr "好奇心旺盛な読書家"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.weekend
+msgid "The Weekend Wanderer"
+msgstr "週末の旅人"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.bird
+msgid "The Early Bird"
+msgstr "早起き鳥"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.tea
+msgid "The Teatime Reader"
+msgstr "ティータイムの読書家"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.evening
+msgid "The Evening Reader"
+msgstr "宵の読書家"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.owl
+msgid "The Night Owl"
+msgstr "夜のふくろう"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.reader
+msgid "The Reader"
+msgstr "読書家"
+
+#. Beside a chart: one short word, a part of the day.
+#: band.m
+msgid "Morning"
+msgstr "朝"
+
+#. Beside a chart: one short word, a part of the day.
+#: band.d
+msgid "Midday"
+msgstr "昼"
+
+#. Beside a chart: one short word, a part of the day.
+#: band.e
+msgid "Evening"
+msgstr "夕"
+
+#. Beside a chart: one short word, a part of the day.
+#: band.n
+msgid "Night"
+msgstr "夜"
+
+#. Small text under a picture.
+#. {days}: a number of days.
+#. Example: Where your reading time fell in the last 4 days.
+#: cap.band
+msgid "Where your reading time fell in the last {days} day."
+msgid_plural "Where your reading time fell in the last {days} days."
+msgstr[0] "この{days}日間に読んだ時間帯です。"
+
+#. Sentence under a headline.
+#. {percent}: 0 to 100. {from}: a time of the day.
+#. Example: 55% of your reading happens after 9 pm.
+#: noun.owl
+msgid "{percent}% of your reading happens after {from:hour}."
+msgstr "読書の{percent}%は{from:hour}以降です。"
+
+#. Sentence under a headline.
+#. {from}: a time of the day. {percent}: 0 to 100.
+#. Example: After 9 pm: that is when 55% of your reading happens.
+#: noun.owl
+msgid "After {from:hour}: that is when {percent}% of your reading happens."
+msgstr "{from:hour}以降に、読書の{percent}%が集まっています。"
+
+#. Sentence under a headline.
+#. Shown when: 2 to 9 tenths.
+#. {tenths}: a number of hours, 2 to 9. {from}: a time of the day.
+#. Example: Of every 10 hours you read, about 7 come after 9 pm.
+#. The second number counts hours, too. If your language needs the word, write {name:hours} for it: that gives “4 hours”.
+#: noun.owl
+msgid "Of every 10 hours you read, about {tenths} come after {from:hour}."
+msgstr "読書10時間のうち、約{tenths:hours}が{from:hour}以降です。"
+
+#. Sentence under a headline.
+#. {percent}: 0 to 100. {from}: a time of the day. {to}: a time of the day.
+#. Example: 55% of your reading happens between 9 pm and 11 pm.
+#: noun.band
+msgid "{percent}% of your reading happens between {from:hour} and {to:hour}."
+msgstr "読書の{percent}%は{from:hour}から{to:hour}の間です。"
+
+#. Sentence under a headline.
+#. {from}: a time of the day. {to}: a time of the day. {percent}: 0 to 100.
+#. Example: Between 9 pm and 11 pm: that is when 55% of your reading happens.
+#: noun.band
+msgid "Between {from:hour} and {to:hour}: that is when {percent}% of your reading happens."
+msgstr "{from:hour}から{to:hour}の間に、読書の{percent}%が集まっています。"
+
+#. Sentence under a headline.
+#. Shown when: 2 to 9 tenths.
+#. {tenths}: a number of hours, 2 to 9. {from}: a time of the day. {to}: a time of the day.
+#. Example: Of every 10 hours you read, about 7 fall between 9 pm and 11 pm.
+#. The second number counts hours, too. If your language needs the word, write {name:hours} for it: that gives “4 hours”.
+#: noun.band
+msgid "Of every 10 hours you read, about {tenths} fall between {from:hour} and {to:hour}."
+msgstr "読書10時間のうち、約{tenths:hours}が{from:hour}から{to:hour}の間です。"
+
+#. Sentence under a headline.
+#. {percent}: 0 to 100.
+#. Example: 55% of your reading happens on Saturdays and Sundays.
+#: noun.sat_sun
+msgid "{percent}% of your reading happens on Saturdays and Sundays."
+msgstr "読書の{percent}%は土曜日と日曜日です。"
+
+#. Sentence under a headline.
+#. {percent}: 0 to 100.
+#. Example: Saturdays and Sundays hold 55% of your reading.
+#: noun.sat_sun
+msgid "Saturdays and Sundays hold {percent}% of your reading."
+msgstr "土曜日と日曜日が、読書の{percent}%を占めています。"
+
+#. Sentence under a headline.
+#. Shown when: 2 to 9 tenths.
+#. {tenths}: a number of hours, 2 to 9.
+#. Example: Of every 10 hours you read, about 7 fall on a Saturday or Sunday.
+#. The second number counts hours, too. If your language needs the word, write {name:hours} for it: that gives “4 hours”.
+#: noun.sat_sun
+msgid "Of every 10 hours you read, about {tenths} fall on a Saturday or Sunday."
+msgstr "読書10時間のうち、約{tenths:hours}が土曜日か日曜日です。"
+
+#. Sentence under a headline.
+#. {percent}: 0 to 100.
+#. Example: 55% of your reading happens on Fridays and Saturdays.
+#: noun.fri_sat
+msgid "{percent}% of your reading happens on Fridays and Saturdays."
+msgstr "読書の{percent}%は金曜日と土曜日です。"
+
+#. Sentence under a headline.
+#. {percent}: 0 to 100.
+#. Example: Fridays and Saturdays hold 55% of your reading.
+#: noun.fri_sat
+msgid "Fridays and Saturdays hold {percent}% of your reading."
+msgstr "金曜日と土曜日が、読書の{percent}%を占めています。"
+
+#. Sentence under a headline.
+#. Shown when: 2 to 9 tenths.
+#. {tenths}: a number of hours, 2 to 9.
+#. Example: Of every 10 hours you read, about 7 fall on a Friday or Saturday.
+#. The second number counts hours, too. If your language needs the word, write {name:hours} for it: that gives “4 hours”.
+#: noun.fri_sat
+msgid "Of every 10 hours you read, about {tenths} fall on a Friday or Saturday."
+msgstr "読書10時間のうち、約{tenths:hours}が金曜日か土曜日です。"
+
+#. Sentence under a headline.
+#. {percent}: 0 to 100. {from}: a time of the day. {to}: a time of the day.
+#. Example: 55% of your reading happens between 9 pm and 11 pm, more than at any other time.
+#: noun.reader
+msgid "{percent}% of your reading happens between {from:hour} and {to:hour}, more than at any other time."
+msgstr "読書の{percent}%は{from:hour}から{to:hour}の間で、ほかのどの時間帯よりも多くなっています。"
+
+#. Sentence under a headline.
+#. {percent}: 0 to 100. {from}: a time of the day. {to}: a time of the day.
+#. Example: The largest part of your reading, 55%, falls between 9 pm and 11 pm.
+#: noun.reader
+msgid "The largest part of your reading, {percent}%, falls between {from:hour} and {to:hour}."
+msgstr "読書がいちばん多いのは{from:hour}から{to:hour}の間で、全体の{percent}%です。"
+
+#. Sentence under a headline.
+#. Shown when: under 50%.
+#. {percent}: 0 to 100. {from}: a time of the day. {to}: a time of the day.
+#. Example: Your reading is spread over the day. The most, 38%, falls between 9 pm and 11 pm.
+#: noun.reader
+msgid "Your reading is spread over the day. The most, {percent}%, falls between {from:hour} and {to:hour}."
+msgstr "読書の時間は1日の中に広がっています。いちばん多いのは{from:hour}から{to:hour}の間で、{percent}%です。"
+
+#. Sentence under a headline.
+#. {days}: a number of days. {recorded}: the days on which reading was recorded.
+#. Example: You read on 4 of 28 days.
+#: adjective.steady
+msgid "You read on {days} of {recorded} day."
+msgid_plural "You read on {days} of {recorded} days."
+msgstr[0] "{recorded}日のうち{days}日読みました。"
+
+#. Sentence under a headline.
+#. Shown when: recorded without a gap.
+#. {days}: a number of days. {recorded}: the days on which reading was recorded.
+#. Example: 4 of the last 28 days had reading in them.
+#: adjective.steady
+msgid "{days} of the last {recorded} day had reading in them."
+msgid_plural "{days} of the last {recorded} days had reading in them."
+msgstr[0] "この{recorded}日間で、読書をした日は{days}日です。"
+
+#. Sentence under a headline.
+#. {per_week}: a number of days.
+#. Example: On average you read on about 5 days a week.
+#. Some languages use the first form for 21, 31 and so on, too: keep the number there, as in the second.
+#: adjective.steady
+msgid "On average you read on about one day a week."
+msgid_plural "On average you read on about {per_week} days a week."
+msgstr[0] "平均すると、週に{per_week}日ほど読んでいます。"
+
+#. Sentence under a headline.
+#. {sitting_s}: the length of a sitting.
+#. Example: Your usual sitting lasts 15 minutes.
+#: adjective.patient
+msgid "Your usual sitting lasts {sitting_s:length_for}."
+msgstr "ふだんの読書は、1回{sitting_s:length_for}です。"
+
+#. Sentence under a headline.
+#. {sitting_s}: the length of a sitting.
+#. Example: Half of your sittings last 15 minutes or longer.
+#: adjective.patient
+msgid "Half of your sittings last {sitting_s:length_for} or longer."
+msgstr "読書の半分は、1回{sitting_s:length_for}以上です。"
+
+#. Sentence under a headline.
+#. {sitting_s}: the length of a sitting.
+#. Example: Once you sit down to read, it is usually for 15 minutes.
+#: adjective.patient
+msgid "Once you sit down to read, it is usually for {sitting_s:length_for}."
+msgstr "読み始めると、たいてい{sitting_s:length_for}続きます。"
+
+#. Sentence under a headline.
+#. Shown when: 20 minutes or less.
+#. {sitting_s}: the length of a sitting.
+#. Example: Your sittings are short: usually 15 minutes.
+#: adjective.nimble
+msgid "Your sittings are short: usually {sitting_s:length_for}."
+msgstr "1回の読書は短めで、たいてい{sitting_s:length_for}です。"
+
+#. Sentence under a headline.
+#. {sitting_s}: the length of a sitting.
+#. Example: Half of your sittings last 15 minutes or less.
+#: adjective.nimble
+msgid "Half of your sittings last {sitting_s:length_for} or less."
+msgstr "読書の半分は、1回{sitting_s:length_for}以下です。"
+
+#. Sentence under a headline.
+#. Shown when: 3 times or more.
+#. {times}: a number.
+#. Example: On a day with reading, you sit down to it about 3 times.
+#: adjective.nimble
+msgid "On a day with reading, you sit down to it about {times} time."
+msgid_plural "On a day with reading, you sit down to it about {times} times."
+msgstr[0] "読書をする日は、1日に{times}回ほど読んでいます。"
+
+#. Sentence under a headline.
+#. Shown when: 2 times.
+#: adjective.nimble
+msgid "On a day with reading, you sit down to it about twice."
+msgstr "読書をする日は、1日に2回ほど読んでいます。"
+
+#. Sentence under a headline.
+#. Shown when: 2 times or more.
+#. {times}: a number. {sitting_s}: the length of a sitting.
+#. Example: About 3 sittings on a day with reading, usually of 15 minutes.
+#: adjective.nimble
+msgid "About {times} sitting on a day with reading, usually of {sitting_s:length_for}."
+msgid_plural "About {times} sittings on a day with reading, usually of {sitting_s:length_for}."
+msgstr[0] "読書をする日は1日に{times}回ほど、1回はたいてい{sitting_s:length_for}です。"
+
+#. Sentence under a headline.
+#. {days}: a number of days.
+#. Example: Half of the books you read from start to finish took you 4 days or less.
+#: adjective.hungry
+msgid "Half of the books you read from start to finish took you {days} day or less."
+msgid_plural "Half of the books you read from start to finish took you {days} days or less."
+msgstr[0] "最初から最後まで読んだ本の半分は、{days}日以内に読み終えています。"
+
+#. Sentence under a headline.
+#. {days}: a number of days.
+#. Example: From the first page to the last, your usual book takes 4 days.
+#. Some languages use the first form for 21, 31 and so on, too: keep the number there, as in the second.
+#: adjective.hungry
+msgid "From the first page to the last, your usual book takes one day."
+msgid_plural "From the first page to the last, your usual book takes {days} days."
+msgstr[0] "最初のページから最後のページまで、ふだんは1冊に{days}日かかります。"
+
+#. Sentence under a headline.
+#. Shown when: 2 days or more.
+#. {days}: a number of days.
+#. Example: Your finished books usually took 4 days, counting the day you began and the day you finished.
+#: adjective.hungry
+msgid "Your finished books usually took {days} day, counting the day you began and the day you finished."
+msgid_plural "Your finished books usually took {days} days, counting the day you began and the day you finished."
+msgstr[0] "読み終えた本は、始めた日と終えた日を含めて、たいてい{days}日かかっています。"
+
+#. Sentence under a headline.
+#. {percent}: 0 to 100.
+#. Example: 55% of your sittings went on with the same book as the one before.
+#: adjective.loyal
+msgid "{percent}% of your sittings went on with the same book as the one before."
+msgstr "読書の{percent}%は、前の回と同じ本の続きです。"
+
+#. Sentence under a headline.
+#. Shown when: 80% or more.
+#. {percent}: 0 to 100.
+#. Example: You rarely switch: 85% of the time you pick up the book you read last.
+#: adjective.loyal
+msgid "You rarely switch: {percent}% of the time you pick up the book you read last."
+msgstr "本を替えることは少なく、{percent}%は前回と同じ本を開いています。"
+
+#. Sentence under a headline.
+#. {percent}: 0 to 100.
+#. Example: When you sit down again, it is the same book 55% of the time.
+#: adjective.loyal
+msgid "When you sit down again, it is the same book {percent}% of the time."
+msgstr "次に読むときも、{percent}%は同じ本です。"
+
+#. Sentence under a headline.
+#. {books}: a number of books.
+#. Example: In a week with reading, you read about one book.
+#. Some languages use the first form for 21, 31 and so on, too: keep the number there, as in the second.
+#: adjective.curious
+msgid "In a week with reading, you read about one book."
+msgid_plural "In a week with reading, you read about {books} different books."
+msgstr[0] "読書をした週には、{books}冊ほどの本を読んでいます。"
+
+#. Sentence under a headline.
+#. Shown when: 2 books or more.
+#. {books}: a number of books.
+#. Example: About 3 books share a week of your reading.
+#: adjective.curious
+msgid "About {books} book share a week of your reading."
+msgid_plural "About {books} books share a week of your reading."
+msgstr[0] "1週間の読書を、{books}冊ほどの本で分け合っています。"
+
+#. Sentence under a headline.
+#. {books}: a number of books.
+#. Example: Week by week, you have about one book on the go.
+#. Some languages use the first form for 21, 31 and so on, too: keep the number there, as in the second.
+#: adjective.curious
+msgid "Week by week, you have about one book on the go."
+msgid_plural "Week by week, you have about {books} books on the go."
+msgstr[0] "どの週も、{books}冊ほどの本を読み進めています。"
+
+#. Sentence under a headline.
+#. Shown when: to day 90.
+#. {day}: a day.
+#. Example: Your longest sitting so far: Sunday, 6 December.
+#: best.s1
+msgid "Your longest sitting so far: {day:weekday}, {day:date}."
+msgstr "これまででいちばん長い読書は、{day:date}（{day:weekday_short}）です。"
+
+#. Sentence under a headline.
+#. Shown when: to day 90, twice the usual or more.
+#. {day}: a day. {usual_s}: a usual length of time.
+#. Example: Your longest sitting so far, on 6 December. A usual one lasts 34 minutes.
+#: best.s1
+msgid "Your longest sitting so far, on {day:date}. A usual one lasts {usual_s:length_for}."
+msgstr "これまででいちばん長い読書は{day:date}です。ふだんは1回{usual_s:length_for}です。"
+
+#. Sentence under a headline.
+#. Shown when: to day 90.
+#. {day}: a day.
+#. Example: No sitting so far has been longer than this one: Sunday, 6 December.
+#: best.s1
+msgid "No sitting so far has been longer than this one: {day:weekday}, {day:date}."
+msgstr "これまでに、{day:date}（{day:weekday_short}）のこの読書より長いものはありません。"
+
+#. Sentence under a headline.
+#. Shown when: after day 90.
+#. {day}: a day.
+#. Example: Your longest sitting in the last 90 days: Sunday, 6 December.
+#: best.s1
+msgid "Your longest sitting in the last 90 days: {day:weekday}, {day:date}."
+msgstr "この90日間でいちばん長い読書は、{day:date}（{day:weekday_short}）です。"
+
+#. Sentence under a headline.
+#. Shown when: after day 90, twice the usual or more.
+#. {day}: a day. {usual_s}: a usual length of time.
+#. Example: Your longest sitting in 90 days, on 6 December. A usual one lasts 34 minutes.
+#: best.s1
+msgid "Your longest sitting in 90 days, on {day:date}. A usual one lasts {usual_s:length_for}."
+msgstr "この90日間でいちばん長い読書は{day:date}です。ふだんは1回{usual_s:length_for}です。"
+
+#. Sentence under a headline.
+#. Shown when: after day 90.
+#. {day}: a day.
+#. Example: No sitting in the last 90 days has been longer than this one: Sunday, 6 December.
+#: best.s1
+msgid "No sitting in the last 90 days has been longer than this one: {day:weekday}, {day:date}."
+msgstr "この90日間に、{day:date}（{day:weekday_short}）のこの読書より長いものはありません。"
+
+#. Sentence under a headline.
+#. Shown when: one book.
+#. {pages}: a number of pages. {title}: the title of a book.
+#. Example: 49 pages of “Made-up Book 1”.
+#: best.s2
+msgid "{pages} page of {title:of}."
+msgid_plural "{pages} pages of {title:of}."
+msgstr[0] "{title:of}を{pages}ページ読みました。"
+
+#. Sentence under a headline.
+#. Shown when: 2 books or more.
+#. {pages}: a number of pages.
+#. Example: 49 pages, in more than one book.
+#: best.s2
+msgid "{pages} page, in more than one book."
+msgid_plural "{pages} pages, in more than one book."
+msgstr[0] "複数の本を合わせて{pages}ページです。"
+
+#. Headline: large letters, better short.
+#. {minutes}: a number of minutes.
+#. Example: Within 41 minutes
+#: close.big
+msgid "Within {minutes} minute"
+msgid_plural "Within {minutes} minutes"
+msgstr[0] "誤差{minutes}分以内"
+
+#. Sentence under the headline “Within 41 minutes”.
+#. {k}: how many of them. {n}: the number.
+#. Example: For 14 of the last 21 chapters that could be checked, the first estimate was that close.
+#. A chapter can be checked if it was read to its end in the same sitting.
+#: close.s1
+msgid "For {k} of the last {n} chapter that could be checked, the first estimate was that close."
+msgid_plural "For {k} of the last {n} chapters that could be checked, the first estimate was that close."
+msgstr[0] "確認できた直近{n}章のうち{k}章で、最初の予想がこの誤差に収まりました。"
+
+#. Sentence under the headline “Within 41 minutes”.
+#. {k}: how many of them. {n}: the number.
+#. Example: That close, 14 times out of the last 21: the first estimate for a chapter, against when you reached its end.
+#. {n} counts chapters.
+#: close.s1
+msgid "That close, {k} time out of the last {n}: the first estimate for a chapter, against when you reached its end."
+msgid_plural "That close, {k} times out of the last {n}: the first estimate for a chapter, against when you reached its end."
+msgstr[0] "直近{n}章のうち{k}章がこの誤差でした。章の最初の予想と、実際に読み終えた時間との差です。"
+
+#. Sentence under the headline “Within 41 minutes”.
+#. {n}: the number. {k}: how many of them.
+#. Example: Of the last 21 chapters that could be checked, 14 ended that close to the time first given.
+#: close.s1
+msgid "Of the last {n} chapter that could be checked, {k} ended that close to the time first given."
+msgid_plural "Of the last {n} chapters that could be checked, {k} ended that close to the time first given."
+msgstr[0] "確認できた直近{n}章のうち{k}章は、最初に示した時間との差がこの範囲でした。"
+
+#. Headline: large letters, better short.
+#: tell.half.big
+msgid "Past the middle"
+msgstr "半分を通過"
+
+#. Sentence under the headline “Past the middle”.
+#. {title}: the title of a book. {day}: a day.
+#. Example: You passed the middle of “Made-up Book 1” on Sunday.
+#: tell.half.s1
+msgid "You passed the middle of {title:of} {day:on_weekday}."
+msgstr "{day:on_weekday}{title:of}の半分を過ぎました。"
+
+#. Sentence under the headline “Past the middle”.
+#. {title}: the title of a book. {day}: a day.
+#. Example: “Made-up Book 1”: on Sunday you left the first half behind.
+#: tell.half.s1
+msgid "{title:start}: {day:on_weekday} you left the first half behind."
+msgstr "{title:start}は、{day:on_weekday}前半を読み終えました。"
+
+#. Headline: large letters, better short.
+#: tell.tenth.big
+msgid "The last tenth"
+msgstr "残り1割"
+
+#. Sentence under the headline “The last tenth”.
+#. {title}: the title of a book. {day}: a day.
+#. Example: You reached it in “Made-up Book 1” on Sunday.
+#: tell.tenth.s1
+msgid "You reached it in {title:in} {day:on_weekday}."
+msgstr "{day:on_weekday}{title:in}の残り1割に入りました。"
+
+#. Headline: large letters, better short.
+#: tell.firstbook.big
+msgid "The first book finished here"
+msgstr "ここで最初に読み終えた本"
+
+#. Sentence under the headline “The first book finished here”.
+#. {title}: the title of a book. {day}: a day.
+#. Example: “Made-up Book 1”, on Sunday, 6 December.
+#: tell.firstbook.s1
+msgid "{title:start}, {day:on_weekday}, {day:date}."
+msgstr "{title:start}を、{day:date}（{day:weekday_short}）に読み終えました。"
+
+#. Headline: large letters, better short.
+#. {days}: a number of days.
+#. Example: Back after 4 days
+#. Headline of a strip shown when a book is opened.
+#. {days}: a number of days.
+#. Example: Back after 4 days
+#: tell.back.big, open.back
+msgid "Back after {days} day"
+msgid_plural "Back after {days} days"
+msgstr[0] "{days}日ぶりの読書"
+
+#. Sentence under the headline “Back after 4 days”.
+#. {day}: a day.
+#. Example: Before that, you last read on Sunday, 6 December.
+#: tell.back.s1
+msgid "Before that, you last read {day:on_weekday}, {day:date}."
+msgstr "その前に読んだのは、{day:date}（{day:weekday_short}）です。"
+
+#. Headline: large letters, better short.
+#: tell.month.big
+msgid "A month ago today"
+msgstr "1か月前の今日"
+
+#. Sentence under the headline “A month ago today”.
+#. {read_s}: a length of time read.
+#. Example: You read for 1 hour 48 minutes that day.
+#. Sentence under the headline “A year ago today”.
+#. {read_s}: a length of time read.
+#. Example: You read for 1 hour 48 minutes that day.
+#. Sentence under the headline “A week ago today”.
+#. {read_s}: a length of time read.
+#. Example: You read for 1 hour 48 minutes that day.
+#: tell.month.s1, tell.year.s1, tell.weekago.s1
+msgid "You read for {read_s:length_for} that day."
+msgstr "この日は{read_s:length_for}読みました。"
+
+#. Sentence under the headline “A month ago today”.
+#. Shown when: one book.
+#. {title}: the title of a book. {read_s}: a length of time read.
+#. Example: You were reading “Made-up Book 1”, for 1 hour 48 minutes.
+#. Sentence under the headline “A week ago today”.
+#. Shown when: one book.
+#. {title}: the title of a book. {read_s}: a length of time read.
+#. Example: You were reading “Made-up Book 1”, for 1 hour 48 minutes.
+#: tell.month.s1, tell.weekago.s1
+msgid "You were reading {title:object}, for {read_s:length_for}."
+msgstr "{title:object}を{read_s:length_for}読んでいました。"
+
+#. Headline: large letters, better short.
+#: tell.year.big
+msgid "A year ago today"
+msgstr "1年前の今日"
+
+#. Headline: large letters, better short.
+#. Shown when: under 95%.
+#. {percent}: 0 to 100.
+#. Example: 55% in one day
+#: tell.share.big
+msgid "{percent}% in one day"
+msgstr "1日で{percent}%"
+
+#. Headline: large letters, better short.
+#. Shown when: 95% or more.
+#: tell.share.big
+msgid "A whole book in one day"
+msgstr "1日で1冊"
+
+#. Sentence under the headline “55% in one day”.
+#. Shown when: under 95%.
+#. {title}: the title of a book. {day}: a day.
+#. Example: That much of “Made-up Book 1”, on Sunday, 6 December.
+#: tell.share.s1
+msgid "That much of {title:of}, {day:on_weekday}, {day:date}."
+msgstr "{day:date}（{day:weekday_short}）に、{title:of}をこれだけ読みました。"
+
+#. Sentence under the headline “55% in one day”.
+#. {day}: a day. {title}: the title of a book.
+#. Example: On Sunday, 6 December, with “Made-up Book 1”.
+#: tell.share.s1
+msgid "{day:start_weekday}, {day:date}, with {title:with}."
+msgstr "{day:date}（{day:weekday_short}）、{title:with}での記録です。"
+
+#. Sentence under the headline “55% in one day”.
+#. Shown when: 95% or more.
+#. {title}: the title of a book. {day}: a day.
+#. Example: “Made-up Book 1”, read on Sunday, 6 December.
+#: tell.share.s1
+msgid "{title:start}, read {day:on_weekday}, {day:date}."
+msgstr "{title:start}を{day:date}（{day:weekday_short}）に読みました。"
+
+#. Headline: large letters, better short.
+#. {read_s}: a length of time read.
+#. Example: 1 hour 48 minutes in one day
+#: tell.longday.big
+msgid "{read_s:length} in one day"
+msgstr "1日で{read_s:length}"
+
+#. Sentence under the headline “1 hour 48 minutes in one day”.
+#. Shown when: to day 90.
+#. {day}: a day.
+#. Example: Your longest day so far: Sunday, 6 December.
+#: tell.longday.s1
+msgid "Your longest day so far: {day:weekday}, {day:date}."
+msgstr "これまででいちばん長く読んだ日は、{day:date}（{day:weekday_short}）です。"
+
+#. Sentence under the headline “1 hour 48 minutes in one day”.
+#. Shown when: after day 90.
+#. {day}: a day.
+#. Example: Your longest day in the last 90: Sunday, 6 December.
+#: tell.longday.s1
+msgid "Your longest day in the last 90: {day:weekday}, {day:date}."
+msgstr "この90日間でいちばん長く読んだ日は、{day:date}（{day:weekday_short}）です。"
+
+#. Headline: large letters, better short.
+#. Shown when: 2 books, in turn.
+#: tell.two.big
+msgid "Two books at once"
+msgstr "2冊を並行読み"
+
+#. Headline: large letters, better short.
+#. Shown when: 3 books or more, in turn.
+#. {n}: the number.
+#. Example: 3 books at once
+#: tell.two.big
+msgid "{n} book at once"
+msgid_plural "{n} books at once"
+msgstr[0] "{n}冊を並行読み"
+
+#. Headline: large letters, better short.
+#. Shown when: 2 books, one after the other.
+#: tell.two.big
+msgid "Two books this week"
+msgstr "1週間に2冊"
+
+#. Headline: large letters, better short.
+#. Shown when: 3 books or more, not in turn.
+#. {n}: the number.
+#. Example: 3 books this week
+#: tell.two.big
+msgid "{n} book this week"
+msgid_plural "{n} books this week"
+msgstr[0] "1週間に{n}冊"
+
+#. Sentence under the headline “Two books at once”.
+#. Shown when: 2 books.
+#. {title}: the title of a book. {title2}: the title of another book.
+#. Example: “Made-up Book 1” and “Made-up Book 2”, both in the last 7 days.
+#: tell.two.s1
+msgid "{title:start} and {title2:other}, both in the last 7 days."
+msgstr "{title:start}と{title2:other}、どちらもこの7日間に読みました。"
+
+#. Sentence under the headline “Two books at once”.
+#. Shown when: 3 books or more.
+#. {title}: the title of a book.
+#. Example: All of them read in the last 7 days, the latest “Made-up Book 1”.
+#: tell.two.s1
+msgid "All of them read in the last 7 days, the latest {title}."
+msgstr "すべてこの7日間に読んだ本です。最後に読んだのは{title}です。"
+
+#. Headline: large letters, better short.
+#. {n}: the number.
+#. Example: The screen slept 21 times mid-page
+#: tell.slept.big
+msgid "The screen slept {n} time mid-page"
+msgid_plural "The screen slept {n} times mid-page"
+msgstr[0] "ページの途中でスリープ{n}回"
+
+#. Sentence under the headline “The screen slept 21 times mid-page”.
+#: tell.slept.s1
+msgid "In the last 7 days. Each time you woke it within half a minute."
+msgstr "この7日間の回数です。どの回も30秒以内に再開しています。"
+
+#. Headline: large letters, better short.
+#: tell.stop.big
+msgid "Chapter by chapter"
+msgstr "章ごとに一区切り"
+
+#. Sentence under the headline “Chapter by chapter”.
+#. {k}: how many of them. {n}: the number.
+#. Example: In books with chapters, 14 of your last 21 sittings ended at the end of one.
+#: tell.stop.s1
+msgid "In books with chapters, {k} of your last {n} sitting ended at the end of one."
+msgid_plural "In books with chapters, {k} of your last {n} sittings ended at the end of one."
+msgstr[0] "章のある本では、直近{n}回の読書のうち{k}回が章の終わりで終わっています。"
+
+#. Headline: large letters, better short.
+#. {one_in}: a number of pages: one in 20.
+#. Example: One page in 20, read again
+#: tell.again.big
+msgid "One page in {one_in}, read again"
+msgstr "{one_in}ページに1回は再読"
+
+#. Sentence under the headline “One page in 20, read again”.
+#. {k}: how many of them. {n}: the number.
+#. Example: 14 of the last 21 pages you read were ones you had read before.
+#: tell.again.s1
+msgid "{k} of the last {n} page you read were ones you had read before."
+msgid_plural "{k} of the last {n} pages you read were ones you had read before."
+msgstr[0] "直近{n}ページのうち{k}ページは、前にも読んだページです。"
+
+#. Headline: large letters, better short.
+#. {day}: a day.
+#. Example: Sunday comes first
+#: tell.weekday.big
+msgid "{day:weekday_start} comes first"
+msgstr "{day:weekday_start}がいちばん"
+
+#. Sentence under the headline “Sunday comes first”.
+#. {percent}: 0 to 100. {weeks}: a number of weeks.
+#. Example: 55% of your reading in the last 4 weeks fell on that day.
+#: tell.weekday.s1
+msgid "{percent}% of your reading in the last {weeks} week fell on that day."
+msgid_plural "{percent}% of your reading in the last {weeks} weeks fell on that day."
+msgstr[0] "この{weeks}週間の読書の{percent}%が、この曜日でした。"
+
+#. Headline: large letters, better short.
+#: tell.begin.big
+msgid "Often at much the same time"
+msgstr "読み始めるのは同じころが多い"
+
+#. Sentence under the headline “Often at much the same time”.
+#. {k}: how many of them. {n}: the number. {from}: a time of the day. {to}: a time of the day.
+#. Example: 14 of your last 21 sittings began between 9 pm and 11 pm.
+#: tell.begin.s1
+msgid "{k} of your last {n} sitting began between {from:hour} and {to:hour}."
+msgid_plural "{k} of your last {n} sittings began between {from:hour} and {to:hour}."
+msgstr[0] "直近{n}回の読書のうち{k}回は、{from:hour}から{to:hour}の間に始まりました。"
+
+#. Sentence under the headline “Often at much the same time”.
+#. {from}: a time of the day. {to}: a time of the day. {k}: how many of them. {n}: the number.
+#. Example: Between 9 pm and 11 pm: that is when 14 of your last 21 sittings began.
+#: tell.begin.s1
+msgid "Between {from:hour} and {to:hour}: that is when {k} of your last {n} sitting began."
+msgid_plural "Between {from:hour} and {to:hour}: that is when {k} of your last {n} sittings began."
+msgstr[0] "{from:hour}から{to:hour}の間に、直近{n}回の読書のうち{k}回が始まりました。"
+
+#. Headline: large letters, better short.
+#. Shown when: those have more.
+#: tell.weekend.big
+msgid "More on Saturday and Sunday"
+msgstr "土曜と日曜は多めの読書"
+
+#. Headline: large letters, better short.
+#. Shown when: those have more.
+#: tell.weekend.big
+msgid "More from Monday to Friday"
+msgstr "月曜～金曜は多めの読書"
+
+#. Sentence under the headline “More on Saturday and Sunday”.
+#. {more_s}: a length of time. {less_s}: a length of time.
+#. Example: About 1 and a half hours a day then, against about 30 minutes on the other days.
+#: tell.weekend.s1
+msgid "About {more_s:rough} a day then, against about {less_s:rough} on the other days."
+msgstr "これらの日は1日に約{more_s:rough}、ほかの日は約{less_s:rough}です。"
+
+#. Headline: large letters, better short.
+#: tell.pace.big
+msgid "Two languages, two paces"
+msgstr "2つの言語、2つのペース"
+
+#. Sentence under the headline “Two languages, two paces”.
+#. {wpm}: words a minute. {lang}: a language. {wpm2}: words a minute. {lang2}: another language.
+#. Example: About 230 words a minute in English, about 120 in Hindi.
+#: tell.pace.s1
+msgid "About {wpm} word a minute {lang:in_lang}, about {wpm2} {lang2:in_lang}."
+msgid_plural "About {wpm} words a minute {lang:in_lang}, about {wpm2} {lang2:in_lang}."
+msgstr[0] "{lang:in_lang}は1分に約{wpm}語、{lang2:in_lang}は約{wpm2}語です。"
+
+#. Headline: large letters, better short.
+#. {words}: a number of words.
+#. Example: About 98,000 words so far
+#: tell.words.big
+msgid "About {words:number} word so far"
+msgid_plural "About {words:number} words so far"
+msgstr[0] "これまでに約{words:number}語"
+
+#. Sentence under the headline “About 98,000 words so far”.
+#. {day}: a day.
+#. Example: That is how many words were on the pages you have read here since 6 December.
+#: tell.words.s1
+msgid "That is how many words were on the pages you have read here since {day:date}."
+msgstr "{day:date}から今日まで、ここで読んだページの語数です。"
+
+#. Sentence under the headline “About 98,000 words so far”.
+#. {day}: a day.
+#. Example: Counted on the pages you have read here, from 6 December on.
+#: tell.words.s1
+msgid "Counted on the pages you have read here, from {day:date} on."
+msgstr "{day:date}以降にここで読んだページの語数です。"
+
+#. Headline: large letters, better short.
+#. Shown when: half as many again.
+#: tell.lookups.big
+msgid "More looked up than usual"
+msgstr "言葉調べは多め"
+
+#. Headline: large letters, better short.
+#. Shown when: two thirds or fewer.
+#: tell.lookups.big
+msgid "Less looked up than usual"
+msgstr "言葉調べは少なめ"
+
+#. Sentence under the headline “More looked up than usual”.
+#. {title}: the title of a book. {here}: lookups in this book. {usual}: lookups in the other books.
+#. Example: “Made-up Book 1”: about 12 lookups for every 10,000 words. In your other books, about 6.
+#: tell.lookups.s1
+msgid "{title:start}: about {here} lookup for every 10,000 words. In your other books, about {usual}."
+msgid_plural "{title:start}: about {here} lookups for every 10,000 words. In your other books, about {usual}."
+msgstr[0] "{title:start}では1万語あたり約{here}回調べています。ほかの本では約{usual}回です。"
+
+#. Headline: large letters, better short.
+#. {n}: the number.
+#. Example: 21 chapters in 7 days
+#: tell.chapters.big
+msgid "{n} chapter in 7 days"
+msgid_plural "{n} chapters in 7 days"
+msgstr[0] "7日間で{n}章"
+
+#. Sentence under the headline “21 chapters in 7 days”.
+#: tell.chapters.s1
+msgid "That is how many times you turned the last page of a chapter."
+msgstr "章の最後のページをめくった回数です。"
+
+#. Sentence under the headline “21 chapters in 7 days”.
+#: tell.chapters.s1
+msgid "Each counted when you turned its last page."
+msgstr "最後のページをめくると、1章と数えます。"
+
+#. Headline: large letters, better short.
+#: tell.long.big
+msgid "Most long sittings begin at much the same time"
+msgstr "長い読書はたいてい同じころに始まる"
+
+#. Sentence under the headline “Most long sittings begin at much the same time”.
+#. {k}: how many of them. {from}: a time of the day. {to}: a time of the day.
+#. Example: 14 of your 10 longest in the last 90 days began between 9 pm and 11 pm.
+#. The 10 longest sittings.
+#: tell.long.s1
+msgid "{k} of your 10 longest in the last 90 days began between {from:hour} and {to:hour}."
+msgstr "この90日間で長かった10回の読書のうち、{k}回は{from:hour}から{to:hour}の間に始まりました。"
+
+#. Headline: large letters, better short.
+#. {n}: the number.
+#. Example: 21 books finished
+#: tell.finished.big
+msgid "{n} book finished"
+msgid_plural "{n} books finished"
+msgstr[0] "{n}冊を読了"
+
+#. Sentence under the headline “21 books finished”.
+#. {day}: a day. {title}: the title of a book.
+#. Example: Since 6 December. The last one was “Made-up Book 1”.
+#: tell.finished.s1
+msgid "Since {day:date}. The last one was {title}."
+msgstr "{day:date}からの冊数です。最後に読み終えたのは{title}です。"
+
+#. Headline: large letters, better short.
+#. Shown when: no long gap.
+#. {days}: a number of days.
+#. Example: With you for 4 days
+#: tell.companion.big
+msgid "With you for {days} day"
+msgid_plural "With you for {days} days"
+msgstr[0] "{days}日のおつきあい"
+
+#. Headline: large letters, better short.
+#. Shown when: it lay for 2 weeks or more.
+#: tell.companion.big
+msgid "A long companion"
+msgstr "長いおつきあい"
+
+#. Sentence under the headline “With you for 4 days”.
+#. Shown when: no long gap.
+#. {title}: the title of a book. {day}: a day.
+#. Example: “Made-up Book 1”, since 6 December.
+#: tell.companion.s1
+msgid "{title:start}, since {day:date}."
+msgstr "{day:date}から{title:start}を読んでいます。"
+
+#. Sentence under the headline “With you for 4 days”.
+#. Shown when: no long gap.
+#. {title}: the title of a book. {day}: a day.
+#. Example: You began “Made-up Book 1” on 6 December.
+#: tell.companion.s1
+msgid "You began {title:object} on {day:date}."
+msgstr "{title:object}を読み始めたのは{day:date}です。"
+
+#. Sentence under the headline “With you for 4 days”.
+#. Shown when: it lay for 2 weeks or more.
+#. {title}: the title of a book. {day}: a day. {gap}: a number of days.
+#. Example: “Made-up Book 1”, since 6 December. It lay for 23 days, and you came back to it.
+#: tell.companion.s1
+msgid "{title:start}, since {day:date}. It lay for {gap} day, and you came back to it."
+msgid_plural "{title:start}, since {day:date}. It lay for {gap} days, and you came back to it."
+msgstr[0] "{day:date}から{title:start}を読んでいます。{gap}日あいだをおいて、また読み始めました。"
+
+#. Sentence under the headline “With you for 4 days”.
+#. Shown when: it lay for 2 weeks or more.
+#. {title}: the title of a book. {day}: a day. {gap}: a number of days.
+#. Example: You began “Made-up Book 1” on 6 December, put it down for 23 days, and picked it up again.
+#: tell.companion.s1
+msgid "You began {title:object} on {day:date}, put it down for {gap} day, and picked it up again."
+msgid_plural "You began {title:object} on {day:date}, put it down for {gap} days, and picked it up again."
+msgstr[0] "{day:date}に{title:object}を読み始め、{gap}日あいだをおいて、また手に取りました。"
+
+#. Headline: large letters, better short.
+#. {n}: the number.
+#. Example: 21 passages marked
+#: tell.marks.big
+msgid "{n} passage marked"
+msgid_plural "{n} passages marked"
+msgstr[0] "{n}か所にハイライト"
+
+#. Sentence under the headline “21 passages marked”.
+#. {title}: the title of a book.
+#. Example: In “Made-up Book 1”. What they say is never recorded.
+#: tell.marks.s1
+msgid "In {title:in}. What they say is never recorded."
+msgstr "{title:in}での数です。ハイライトした内容は記録しません。"
+
+#. Headline: large letters, better short.
+#. {read_s}: a length of time read.
+#. Example: 1 hour 48 minutes on a usual day
+#: tell.usual.big
+msgid "{read_s:length} on a usual day"
+msgstr "ふだんの日は{read_s:length}"
+
+#. Sentence under the headline “1 hour 48 minutes on a usual day”.
+#: tell.usual.s1
+msgid "In the last 4 weeks, half of the days you read on had that much or more."
+msgstr "この4週間、読書をした日の半分は、これ以上読んでいます。"
+
+#. Sentence under the headline “1 hour 48 minutes on a usual day”.
+#: tell.usual.s1
+msgid "What a day with reading usually holds, going by the last 4 weeks."
+msgstr "この4週間をもとにした、読書をする日のふだんの時間です。"
+
+#. Headline: large letters, better short.
+#. {n}: the number.
+#. Example: 21 hours of reading
+#: tell.hours.big
+msgid "{n:number} hour of reading"
+msgid_plural "{n:number} hours of reading"
+msgstr[0] "読書{n:number}時間"
+
+#. Sentence under the headline “21 hours of reading”.
+#. {day}: a day. {first_day}: the first day.
+#. Example: You passed that on Sunday. The first of them began on 24 November.
+#: tell.hours.s1
+msgid "You passed that {day:on_weekday}. The first of them began on {first_day:date}."
+msgstr "{day:on_weekday}到達しました。最初の1時間が始まったのは{first_day:date}です。"
+
+#. Sentence under the headline “21 hours of reading”.
+#. {first_day}: the first day. {day}: a day.
+#. Example: Counted from 24 November, and passed on Sunday.
+#. Sentence under the headline “21 pages read”.
+#. {first_day}: the first day. {day}: a day.
+#. Example: Counted from 24 November, and passed on Sunday.
+#: tell.hours.s1, tell.pages.s1
+msgid "Counted from {first_day:date}, and passed {day:on_weekday}."
+msgstr "{first_day:date}から数えて、{day:on_weekday}到達しました。"
+
+#. Headline: large letters, better short.
+#. {n}: the number.
+#. Example: 21 pages read
+#: tell.pages.big
+msgid "{n:number} page read"
+msgid_plural "{n:number} pages read"
+msgstr[0] "{n:number}ページ読了"
+
+#. Sentence under the headline “21 pages read”.
+#. {day}: a day. {first_day}: the first day.
+#. Example: You passed that on Sunday. The first was on 24 November.
+#: tell.pages.s1
+msgid "You passed that {day:on_weekday}. The first was on {first_day:date}."
+msgstr "{day:on_weekday}到達しました。最初の1ページは{first_day:date}です。"
+
+#. Headline: large letters, better short.
+#. {n}: the number.
+#. Example: Sitting number 21
+#: tell.nth.big
+msgid "Sitting number {n:number}"
+msgstr "{n:number}回目の読書"
+
+#. Sentence under the headline “Sitting number 21”.
+#. {day}: a day. {read_s}: a length of time read.
+#. Example: It was on Sunday, 6 December, and lasted 1 hour 48 minutes.
+#: tell.nth.s1
+msgid "It was {day:on_weekday}, {day:date}, and lasted {read_s:length_for}."
+msgstr "{day:date}（{day:weekday_short}）に、{read_s:length_for}読みました。"
+
+#. Sentence under the headline “Sitting number 21”.
+#. Shown when: one book.
+#. {title}: the title of a book. {day}: a day. {read_s}: a length of time read.
+#. Example: With “Made-up Book 1”, on Sunday, for 1 hour 48 minutes.
+#: tell.nth.s1
+msgid "With {title:with}, {day:on_weekday}, for {read_s:length_for}."
+msgstr "{day:on_weekday}{title:with}を{read_s:length_for}読みました。"
+
+#. Headline: large letters, better short.
+#. {known}: the title of a well-known book.
+#. Example: As many words as “Treasure Island”
+#: tell.classic.big
+msgid "As many words as {known:known}"
+msgstr "{known:known}と同じくらいの語数"
+
+#. Sentence under the headline “As many words as “Treasure Island””.
+#. {day}: a day. {words}: a number of words.
+#. Example: On Sunday, the words on the pages you have read here passed its count, about 98,000.
+#: tell.classic.s1
+msgid "{day:start_weekday}, the words on the pages you have read here passed its count, about {words:number}."
+msgstr "{day:start_weekday}、ここで読んだページの語数が、この本の約{words:number}語を超えました。"
+
+#. Headline: large letters, better short.
+#. Shown when: less than twice as many.
+#. {known}: the title of a well-known book.
+#. Example: More words than “Treasure Island”
+#: tell.asmany.big
+msgid "More words than {known:known}"
+msgstr "{known:known}より多い語数"
+
+#. Headline: large letters, better short.
+#. Shown when: twice as many or more.
+#. {times}: a number. {known}: the title of a well-known book.
+#. Example: More words than 3 copies of “Treasure Island”
+#: tell.asmany.big
+msgid "More words than {times} copy of {known:known}"
+msgid_plural "More words than {times} copies of {known:known}"
+msgstr[0] "{known:known}{times}冊分より多い語数"
+
+#. Sentence under the headline “More words than “Treasure Island””.
+#. {book_words}: the words of the well-known book. {words}: a number of words.
+#. Example: The book has about 68,000. The pages you have read here have about 98,000.
+#: tell.asmany.s1
+msgid "The book has about {book_words:number}. The pages you have read here have about {words:number}."
+msgstr "この本は約{book_words:number}語、ここで読んだページは約{words:number}語です。"
+
+#. Sentence under the headline “More words than “Treasure Island””.
+#. {words}: a number of words. {book_words}: the words of the well-known book.
+#. Example: About 98,000 on the pages you have read here, and about 68,000 in that book.
+#: tell.asmany.s1
+msgid "About {words:number} on the pages you have read here, and about {book_words:number} in that book."
+msgstr "ここで読んだページは約{words:number}語、この本は約{book_words:number}語です。"
+
+#. Headline: large letters, better short.
+#. {at}: a time of the day.
+#. Example: Still reading at 1:12 am
+#: tell.late.big
+msgid "Still reading at {at:clock}"
+msgstr "{at:clock}も読書中"
+
+#. Sentence under the headline “Still reading at 1:12 am”.
+#. {day}: a day.
+#. Example: On Sunday, 6 December: the latest end of a sitting in the last 4 weeks.
+#: tell.late.s1
+msgid "{day:start_weekday}, {day:date}: the latest end of a sitting in the last 4 weeks."
+msgstr "{day:date}（{day:weekday_short}）、この4週間でいちばん遅く終わった読書です。"
+
+#. Sentence under the headline “Still reading at 1:12 am”.
+#. {day}: a day.
+#. Example: No sitting in the last 4 weeks ended later at night. The date was 6 December.
+#: tell.late.s1
+msgid "No sitting in the last 4 weeks ended later at night. The date was {day:date}."
+msgstr "この4週間に、これより夜遅く終わった読書はありません。{day:date}のことです。"
+
+#. Headline: large letters, better short.
+#. {at}: a time of the day.
+#. Example: Reading by 1:12 am
+#: tell.early.big
+msgid "Reading by {at:clock}"
+msgstr "{at:clock}から読書"
+
+#. Sentence under the headline “Reading by 1:12 am”.
+#. {day}: a day.
+#. Example: Your earliest start in the last 4 weeks: Sunday, 6 December.
+#: tell.early.s1
+msgid "Your earliest start in the last 4 weeks: {day:weekday}, {day:date}."
+msgstr "この4週間でいちばん早い読み始めは、{day:date}（{day:weekday_short}）です。"
+
+#. Sentence under the headline “Reading by 1:12 am”.
+#. {day}: a day.
+#. Example: On Sunday, 6 December. No sitting in the last 4 weeks began earlier in the morning.
+#: tell.early.s1
+msgid "{day:start_weekday}, {day:date}. No sitting in the last 4 weeks began earlier in the morning."
+msgstr "{day:date}（{day:weekday_short}）です。この4週間に、これより朝早く始まった読書はありません。"
+
+#. Headline: large letters, better short.
+#. {n}: the number.
+#. Example: 21 of the last 30 days
+#: tell.days30.big
+msgid "{n} of the last 30 days"
+msgstr "30日中{n}日"
+
+#. Sentence under the headline “21 of the last 30 days”.
+#: tell.days30.s1
+msgid "That is how many had reading in them."
+msgstr "読書をした日の数です。"
+
+#. Sentence under the headline “21 of the last 30 days”.
+#. Shown when: 60 days recorded, some read.
+#. {before}: a number of days.
+#. Example: Those had reading in them. In the 30 days before that, 14 did.
+#. The second number counts days, too. If your language needs the word, write {name:days} for it: that gives “4 days”.
+#: tell.days30.s1
+msgid "Those had reading in them. In the 30 days before that, {before} did."
+msgstr "読書をした日の数です。その前の30日間は{before:days}でした。"
+
+#. Headline: large letters, better short.
+#: tell.quickest.big
+msgid "The shortest read so far"
+msgstr "いちばん早く読み終えた本"
+
+#. Sentence under the headline “The shortest read so far”.
+#. {title}: the title of a book. {read_s}: a length of time read. {n}: the number.
+#. Example: Made-up Book 1. 1 hour 48 minutes. Of the 21 books finished here, it took the least time.
+#: tell.quickest.s1
+msgid "{title:start}. {read_s:length}. Of the {n} book finished here, it took the least time."
+msgid_plural "{title:start}. {read_s:length}. Of the {n} books finished here, it took the least time."
+msgstr[0] "{title:start}は{read_s:length}でした。ここで読み終えた{n}冊のうち、いちばん短い時間です。"
+
+#. Headline: large letters, better short.
+#. Shown when: up to 15,000 words.
+#: tell.slowstart.big
+msgid "A slow start"
+msgstr "ゆるやかなはじまり"
+
+#. Headline: large letters, better short.
+#. Shown when: after 15,000 words.
+#: tell.slowstart.big
+msgid "Taking your time"
+msgstr "ゆっくり読書中"
+
+#. Sentence under the headline “A slow start”.
+#. Shown when: the first chapter, usually 2 days or more.
+#. {title}: the title of a book. {days}: a number of days. {usual_days}: a number of days.
+#. Example: The first chapter of “Made-up Book 1” took you 4 days. Usually you read that much in 5.
+#. The second number counts days, too. If your language needs the word, write {name:days} for it: that gives “4 days”.
+#: tell.slowstart.s1
+msgid "The first chapter of {title:of} took you {days} day. Usually you read that much in {usual_days}."
+msgid_plural "The first chapter of {title:of} took you {days} days. Usually you read that much in {usual_days}."
+msgstr[0] "{title:of}の最初の章に{days}日かかりました。ふだん、同じ量なら{usual_days:days}です。"
+
+#. Sentence under the headline “A slow start”.
+#. Shown when: the first chapter, usually one day.
+#. {title}: the title of a book. {days}: a number of days.
+#. Example: The first chapter of “Made-up Book 1” took you 4 days. Usually you read that much in one.
+#: tell.slowstart.s1
+msgid "The first chapter of {title:of} took you {days} day. Usually you read that much in one."
+msgid_plural "The first chapter of {title:of} took you {days} days. Usually you read that much in one."
+msgstr[0] "{title:of}の最初の章に{days}日かかりました。ふだん、同じ量なら1日です。"
+
+#. Sentence under the headline “A slow start”.
+#. Shown when: usually 2 days or more.
+#. {title}: the title of a book. {days}: a number of days. {usual_days}: a number of days.
+#. Example: Getting this far in “Made-up Book 1” took you 4 days. Usually it’s 5.
+#. The second number counts days, too. If your language needs the word, write {name:days} for it: that gives “4 days”.
+#: tell.slowstart.s1
+msgid "Getting this far in {title:in} took you {days} day. Usually it’s {usual_days}."
+msgid_plural "Getting this far in {title:in} took you {days} days. Usually it’s {usual_days}."
+msgstr[0] "{title:in}をここまで読むのに{days}日かかりました。ふだんは{usual_days:days}です。"
+
+#. Sentence under the headline “A slow start”.
+#. Shown when: usually one day.
+#. {title}: the title of a book. {days}: a number of days.
+#. Example: Getting this far in “Made-up Book 1” took you 4 days. Usually it’s one.
+#: tell.slowstart.s1
+msgid "Getting this far in {title:in} took you {days} day. Usually it’s one."
+msgid_plural "Getting this far in {title:in} took you {days} days. Usually it’s one."
+msgstr[0] "{title:in}をここまで読むのに{days}日かかりました。ふだんは1日です。"
+
+#. Headline: large letters, better short.
+#: tell.longest.big
+msgid "The longest book finished here"
+msgstr "ここで読み終えたいちばん長い本"
+
+#. Sentence under the headline “The longest book finished here”.
+#. {title}: the title of a book. {words}: a number of words. {n}: the number.
+#. Example: Made-up Book 1. About 98,000 words. Of the 21 books finished here, it has the most.
+#: tell.longest.s1
+msgid "{title:start}. About {words:number} words. Of the {n} book finished here, it has the most."
+msgid_plural "{title:start}. About {words:number} words. Of the {n} books finished here, it has the most."
+msgstr[0] "{title:start}は約{words:number}語です。ここで読み終えた{n}冊のうち、いちばん長い本です。"
+
+#. Headline: large letters, better short.
+#. {pages}: a number of pages.
+#. Example: 49 pages in a usual sitting
+#: tell.sitpages.big
+msgid "{pages} page in a usual sitting"
+msgid_plural "{pages} pages in a usual sitting"
+msgstr[0] "1回{pages}ページ"
+
+#. Sentence under the headline “49 pages in a usual sitting”.
+#: tell.sitpages.s1
+msgid "In the last 4 weeks, half of your sittings had that many or more."
+msgstr "この4週間、読書の半分はこのページ数以上でした。"
+
+#. Sentence under the headline “49 pages in a usual sitting”.
+#: tell.sitpages.s1
+msgid "About how far you get when you sit down, going by the last 4 weeks."
+msgstr "この4週間をもとにした、1回に読むページ数の目安です。"
+
+#. Headline: large letters, better short.
+#. {read_s}: a length of time read.
+#. Example: 1 hour 48 minutes in one book
+#: tell.bookhours.big
+msgid "{read_s:length} in one book"
+msgstr "1冊に{read_s:length}"
+
+#. Sentence under the headline “1 hour 48 minutes in one book”.
+#. {title}: the title of a book. {days}: a number of days.
+#. Example: “Made-up Book 1” so far, on 4 days.
+#. Some languages use the first form for 21, 31 and so on, too: keep the number there, as in the second.
+#: tell.bookhours.s1
+msgid "{title:start} so far, on one day."
+msgid_plural "{title:start} so far, on {days} days."
+msgstr[0] "{title:start}をこれまでに読んだ日は{days}日です。"
+
+#. Sentence under the headline “1 hour 48 minutes in one book”.
+#. {title}: the title of a book.
+#. Example: That much of your reading went into “Made-up Book 1”.
+#: tell.bookhours.s1
+msgid "That much of your reading went into {title:object}."
+msgstr "{title:object}を読んだ時間です。"
+
+#. Sentence under the headline “1 hour 48 minutes in one book”.
+#. Shown when: 4 weeks to compare.
+#. {title}: the title of a book. {week_s}: the reading time of a usual week.
+#. Example: “Made-up Book 1” so far. A usual week of yours has about 2 and a half hours.
+#: tell.bookhours.s1
+msgid "{title:start} so far. A usual week of yours has about {week_s:rough}."
+msgstr "{title:start}をここまで読んだ時間です。ふだんの週の読書は約{week_s:rough}です。"
+
+#. Headline: large letters, better short.
+#: tell.weekago.big
+msgid "A week ago today"
+msgstr "1週間前の今日"
+
+#. Sentence under the headline “A week ago today”.
+#. Shown when: 2 pages or more.
+#. {read_s}: a length of time read. {pages}: a number of pages.
+#. Example: 1 hour 48 minutes, and 49 pages.
+#: tell.weekago.s1
+msgid "{read_s:length}, and {pages:number} page."
+msgid_plural "{read_s:length}, and {pages:number} pages."
+msgstr[0] "{read_s:length}、{pages:number}ページです。"
+
+#. Headline: large letters, better short.
+#. {n}: the number.
+#. Example: About 21 pages an hour
+#: tell.rate.big
+msgid "About {n} page an hour"
+msgid_plural "About {n} pages an hour"
+msgstr[0] "1時間に約{n}ページ"
+
+#. Sentence under the headline “About 21 pages an hour”.
+#. {title}: the title of a book.
+#. Example: That is “Made-up Book 1”, as its pages look on your screen.
+#: tell.rate.s1
+msgid "That is {title}, as its pages look on your screen."
+msgstr "この画面の表示で{title}を読んだときの速さです。"
+
+#. Sentence under the headline “About 21 pages an hour”.
+#. {title}: the title of a book. {pages}: a number of pages.
+#. Example: In “Made-up Book 1”, over 49 pages so far.
+#: tell.rate.s1
+msgid "In {title:in}, over {pages:number} page so far."
+msgid_plural "In {title:in}, over {pages:number} pages so far."
+msgstr[0] "{title:in}をこれまで{pages:number}ページ読んだときの速さです。"
+
+#. Headline.
+#: more.big
+msgid "More to come"
+msgstr "これからのお楽しみ"
+
+#. Left column of a table: when. Short.
+#: more.week1
+msgid "After a week"
+msgstr "1週間後"
+
+#. Left column of a table: when. Short.
+#. {weeks}: a number of weeks.
+#. Example: After 4 weeks
+#: more.week2, more.week4
+msgid "After {weeks} week"
+msgid_plural "After {weeks} weeks"
+msgstr[0] "{weeks}週間後"
+
+#. Left column of a table: when. Short.
+#. Stands where the lines above stand: the time is up, but there was little reading.
+#: more.reading
+msgid "With more reading"
+msgstr "もう少し読むと"
+
+#. Right column of a table: what there will be then.
+#: more.book
+msgid "When you’ll finish, once it’s close"
+msgstr "読了日（近づいたら）"
+
+#. Right column of a table: what there will be then.
+#: more.form
+msgid "How your week compares"
+msgstr "この1週間とふだんの比較"
+
+#. Right column of a table: what there will be then.
+#: more.type
+msgid "What kind of reader you are"
+msgstr "どんな読み手か"
+
+#. Headline.
+#: last.big
+msgid "That’s you, for now."
+msgstr "いまはこんな読み手です。"
+
+#. A line to tap.
+#. On the left in a list, or the title of one: short.
+#: last.details, details.title
+msgid "All details"
+msgstr "すべての詳細"
+
+#. A line to tap.
+#: last.pictures
+msgid "Save these pages as pictures"
+msgstr "これらのページを画像で保存"
+
+#. A line to tap.
+#. Entry of a menu: short.
+#: last.copy, menu.copy
+msgid "Copy my history to a file"
+msgstr "履歴をファイルにコピー"
+
+#. Small text.
+#: last.foot
+msgid "Everything stays on this device."
+msgstr "すべてこのデバイスの中だけに残ります。"
+
+#. Sentence under a headline.
+#: page.busy
+msgid "One moment. Your history is being read again."
+msgstr "お待ちください。履歴を読み直しています。"
+
+#. Headline of a strip shown when a book is opened.
+#: open.today
+msgid "You could finish today"
+msgstr "今日読み終わりそうです"
+
+#. Headline of a strip shown when a book is opened.
+#: open.tonight
+msgid "You could finish tonight"
+msgstr "今夜読み終わりそうです"
+
+#. Small text in a strip shown when a book is opened.
+#. {left_s}: the time left.
+#. Example: About 11 hours left.
+#: open.s1
+msgid "About {left_s:rough} left."
+msgstr "残り約{left_s:rough}です。"
+
+#. Small text in a strip shown when a book is opened.
+#. Shown when: 2 chapters or more.
+#. {todo}: the chapters still to read. {left_s}: the time left.
+#. Example: 17 chapters and about 11 hours left.
+#: open.s1
+msgid "{todo} chapter and about {left_s:rough} left."
+msgid_plural "{todo} chapters and about {left_s:rough} left."
+msgstr[0] "残り{todo}章、約{left_s:rough}です。"
+
+#. Small text in a strip shown when a book is opened.
+#. Shown when: 1 to 99%.
+#. {percent}: 0 to 100. {left_s}: the time left.
+#. Example: You are at 55%, with about 11 hours left.
+#: open.s1
+msgid "You are at {percent}%, with about {left_s:rough} left."
+msgstr "{percent}%まで読み、残り約{left_s:rough}です。"
+
+#. Small text in a strip shown when a book is opened.
+#. Shown when: a usual sitting.
+#. {left_s}: the time left. {usual_s}: a usual length of time.
+#. Example: About 11 hours left. A usual sitting of yours lasts 34 minutes.
+#: open.s1
+msgid "About {left_s:rough} left. A usual sitting of yours lasts {usual_s:length_for}."
+msgstr "残り約{left_s:rough}です。ふだんの読書は1回{usual_s:length_for}です。"
+
+#. Small text in a strip shown when a book is opened.
+#. Shown when: in the last chapter.
+#. {left_s}: the time left.
+#. Example: The last chapter, and about 11 hours left.
+#: open.s1
+msgid "The last chapter, and about {left_s:rough} left."
+msgstr "最後の章で、残り約{left_s:rough}です。"
+
+#. Small text in a strip shown when a book is opened.
+#. {title}: the title of a book.
+#. Example: To the last page of “Made-up Book 1”.
+#: open.where
+msgid "To the last page of {title:of}."
+msgstr "{title:of}の最後のページまでです。"
+
+#. Small text in a strip shown when a book is opened.
+#. Shown when: 2 chapters or more.
+#. {todo}: the chapters still to read.
+#. Example: 17 chapters to go.
+#: open.where
+msgid "{todo} chapter to go."
+msgid_plural "{todo} chapters to go."
+msgstr[0] "残り{todo}章です。"
+
+#. Small text in a strip shown when a book is opened.
+#. Shown when: 1 to 99%.
+#. {percent}: 0 to 100.
+#. Example: You are at 55%.
+#: open.where
+msgid "You are at {percent}%."
+msgstr "{percent}%まで読みました。"
+
+#. Small text in a strip shown when a book is opened.
+#. Shown when: in the last chapter.
+#: open.where
+msgid "This is the last chapter."
+msgstr "最後の章です。"
+
+#. On the left in a list, or the title of one: short.
+#. In place of a book's title.
+#. At the start of a sentence, in place of a title.
+#: details.book, title.start
+msgid "This book"
+msgstr "この本"
+
+#. On the left in a list, or the title of one: short.
+#: details.books
+msgid "Every book"
+msgstr "すべての本"
+
+#. On the left in a list, or the title of one: short.
+#: details.months
+msgid "Month by month"
+msgstr "月別"
+
+#. On the left in a list, or the title of one: short.
+#: details.days
+msgid "Day by day"
+msgstr "日別"
+
+#. On the left in a list, or the title of one: short.
+#: details.total
+msgid "In total"
+msgstr "合計"
+
+#. On the left in a list, or the title of one: short.
+#: details.sitting
+msgid "This sitting"
+msgstr "今回の読書"
+
+#. The value on the right in a list.
+#. {read_s}: a length of time read. {pages}: a number of pages.
+#. Example: 1 h 48 min, 49 pages
+#: details.time_pages
+msgid "{read_s:short}, {pages} page"
+msgid_plural "{read_s:short}, {pages} pages"
+msgstr[0] "{read_s:short}、{pages}ページ"
+
+#. On the left in a list, or the title of one: short.
+#: details.days_read
+msgid "Days read"
+msgstr "読んだ日数"
+
+#. On the left in a list, or the title of one: short.
+#. Average time on a day with reading.
+#: details.a_day
+msgid "A day"
+msgstr "1日あたり"
+
+#. On the left in a list, or the title of one: short.
+#. Average time for a page.
+#: details.a_page
+msgid "A page"
+msgstr "1ページあたり"
+
+#. On the left in a list, or the title of one: short.
+#: details.pages
+msgid "Pages"
+msgstr "ページ数"
+
+#. On the left in a list, or the title of one: short.
+#: details.started
+msgid "Started"
+msgstr "読み始め"
+
+#. On the left in a list, or the title of one: short.
+#: details.last_read
+msgid "Last read"
+msgstr "最後に読んだ日"
+
+#. On the left in a list, or the title of one: short.
+#. {day}: a day.
+#. Example: Sun, 6 December
+#: details.weekday_date
+msgid "{day:weekday_short}, {day:date}"
+msgstr "{day:date}（{day:weekday_short}）"
+
+#. On the left in a list, or the title of one: short.
+#. {month}: the name of the month. {year}: the year.
+#. Example: December 2026
+#. The name of a month, over its calendar.
+#: details.month
+msgid "{month:month} {year}"
+msgstr "{year}年{month:month}"
+
+#. The value on the right in a list.
+#. All the time spent reading.
+#: details.time_read
+msgid "Time"
+msgstr "読書時間"
+
+#. The value on the right in a list.
+#: details.time_left
+msgid "Time left"
+msgstr "残り時間"
+
+#. The value on the right in a list.
+#. {left_s}: the time left.
+#. Example: about 11 hours
+#: details.about
+msgid "about {left_s:rough}"
+msgstr "約{left_s:rough}"
+
+#. On the left in a list, or the title of one: short.
+#. The value beside it is a date.
+#: details.done
+msgctxt "when the book will be finished"
+msgid "Done"
+msgstr "読了予定"
+
+#. The value on the right in a list.
+#. {day}: a day.
+#. Example: around 6 December
+#: details.around
+msgid "around {day:date}"
+msgstr "{day:date}ごろ"
+
+#. On the left in a list, or the title of one: short.
+#: details.finished
+msgid "Finished"
+msgstr "読了"
+
+#. On the left in a list, or the title of one: short.
+#: details.marks
+msgid "Highlights and notes"
+msgstr "ハイライトとメモ"
+
+#. On the left in a list, or the title of one: short.
+#: details.lookups
+msgid "Words looked up"
+msgstr "調べた言葉"
+
+#. On the left in a list, or the title of one: short.
+#: details.books_read
+msgid "Books"
+msgstr "読んだ本"
+
+#. On the left in a list, or the title of one: short.
+#: details.books_finished
+msgid "Books finished"
+msgstr "読み終えた本"
+
+#. Small text at the end of a page.
+#. {day}: a day. {minutes}: a number of minutes.
+#. Example: Counted since 6 December. A page counts for at most 41 minutes, so KOReader’s own statistics can differ.
+#: details.foot
+msgid "Counted since {day:date}. A page counts for at most {minutes} minute, so KOReader’s own statistics can differ."
+msgid_plural "Counted since {day:date}. A page counts for at most {minutes} minutes, so KOReader’s own statistics can differ."
+msgstr[0] "{day:date}から数えています。1ページは最長{minutes}分として数えるため、KOReaderの読書統計とは異なることがあります。"
+
+#. Small text at the end of a page.
+#: details.foot_books
+msgid "Tap a book for its details."
+msgstr "本をタップすると、詳細を表示します。"
+
+#. Small text at the end of a page.
+#: details.foot_month
+msgid "Tap a day to see its sittings."
+msgstr "日付をタップすると、その日の読書を表示します。"
+
+#. Entry of a menu: short.
+#. Message or help text.
+#: menu.title, _meta.lua
+msgid "Reading profile"
+msgstr "読書プロフィール"
+
+#. Entry of a menu: short.
+#: menu.open
+msgid "Open my profile"
+msgstr "プロフィールを開く"
+
+#. Entry of a menu: short.
+#: menu.left_in_book
+msgid "Time left in this book"
+msgstr "この本の残り時間"
+
+#. Entry of a menu: short.
+#: menu.line_left
+msgid "Time left in the chapter: left"
+msgstr "章の残り時間：左"
+
+#. Entry of a menu: short.
+#: menu.line_center
+msgid "Time left in the chapter: center"
+msgstr "章の残り時間：中央"
+
+#. Entry of a menu: short.
+#: menu.line_right
+msgid "Time left in the chapter: right"
+msgstr "章の残り時間：右"
+
+#. Entry of a menu: short.
+#: menu.line_bar
+msgid "Time left in the chapter: status bar"
+msgstr "章の残り時間：ステータスバー"
+
+#. Entry of a menu: short.
+#: menu.line_off
+msgid "Time left in the chapter: off"
+msgstr "章の残り時間：オフ"
+
+#. Entry of a menu: short.
+#: menu.line_no_room
+msgid "Time left in the chapter: no room in this book"
+msgstr "章の残り時間：この本には場所がありません"
+
+#. Entry of a menu: short.
+#: menu.left
+msgid "Under the text, left"
+msgstr "本文の下、左"
+
+#. Entry of a menu: short.
+#: menu.center
+msgid "Under the text, center"
+msgstr "本文の下、中央"
+
+#. Entry of a menu: short.
+#: menu.right
+msgid "Under the text, right"
+msgstr "本文の下、右"
+
+#. Entry of a menu: short.
+#: menu.status_bar
+msgid "In KOReader’s status bar"
+msgstr "KOReaderのステータスバー"
+
+#. Entry of a menu: short.
+#: menu.off
+msgid "Off"
+msgstr "オフ"
+
+#. Entry of a menu: short.
+#: menu.opening
+msgid "Show when I’ll finish, when I open a book"
+msgstr "本を開いたときに読了予定を表示"
+
+#. Entry of a menu: short.
+#: menu.history
+msgid "My reading history"
+msgstr "読書履歴"
+
+#. Entry of a menu: short.
+#: menu.record
+msgid "Record my reading"
+msgstr "読書を記録"
+
+#. Entry of a menu: short.
+#: menu.what
+msgid "What is recorded"
+msgstr "記録される内容"
+
+#. Entry of a menu: short.
+#: menu.models_back
+msgid "Use the built-in models"
+msgstr "内蔵のモデルを使う"
+
+#. Entry of a menu: short.
+#: menu.copy_all
+msgid "Copy for backup"
+msgstr "バックアップ用コピー"
+
+#. Entry of a menu: short.
+#: menu.copy_safe
+msgid "Copy to share, without titles"
+msgstr "共有用コピー（題名なし）"
+
+#. Entry of a menu: short.
+#: menu.csv
+msgid "Save as a spreadsheet"
+msgstr "表計算用ファイルとして保存"
+
+#. Entry of a menu: short.
+#: menu.import
+msgid "Bring back a saved copy…"
+msgstr "保存したコピーを復元…"
+
+#. Entry of a menu: short.
+#: menu.delete
+msgid "Delete a book’s history"
+msgstr "本の履歴を削除"
+
+#. Entry of a menu: short.
+#: menu.this_book
+msgid "Delete this book’s history…"
+msgstr "この本の履歴を削除…"
+
+#. Entry of a menu: short.
+#: menu.other_book
+msgid "Delete another book’s history…"
+msgstr "ほかの本の履歴を削除…"
+
+#. Entry of a menu: short.
+#: menu.everything
+msgid "Delete all history…"
+msgstr "すべての履歴を削除…"
+
+#. Name of an action, in KOReader's list for gestures.
+#: action.open
+msgid "Reading profile: open my profile"
+msgstr "読書プロフィール：プロフィールを開く"
+
+#. Name of an action, in KOReader's list for gestures.
+#: action.left
+msgid "Reading profile: time left in this book"
+msgstr "読書プロフィール：この本の残り時間"
+
+#. Name of an action, in KOReader's list for gestures.
+#: action.bar
+msgid "Reading profile: time left in the chapter, on/off"
+msgstr "読書プロフィール：章の残り時間のオン/オフ"
+
+#. Short message.
+#: bar.on
+msgid "Time left in the chapter: shown"
+msgstr "章の残り時間：表示"
+
+#. Short message.
+#: bar.off
+msgid "Time left in the chapter: hidden"
+msgstr "章の残り時間：非表示"
+
+#. Message.
+#: left.early
+msgid "It’s too early to say how long this book will take. Read on for a few days."
+msgstr "この本の残り時間を予想するには、まだ早すぎます。あと数日、読み続けてください。"
+
+#. Message.
+#: left.not_recorded
+msgid "Your reading isn’t being recorded, so the time left isn’t known."
+msgstr "読書が記録されていないため、残り時間は分かりません。"
+
+#. Small text in a strip shown when a book is opened.
+#: open.early
+msgid "Getting to know you"
+msgstr "読み方を学習中"
+
+#. Small text in a strip shown when a book is opened.
+#: open.early_s
+msgid "After a few days of reading, you’ll see here when you’ll finish."
+msgstr "数日読むと、読み終わる時期がここに表示されます。"
+
+#. On a home screen.
+#: home.learning
+msgid "Learning how you read"
+msgstr "読み方を学習中"
+
+#. On a home screen.
+#: home.learning_s
+msgid "Your first line will be here once you have read a little."
+msgstr "少し読むと、最初の一文がここに表示されます。"
+
+#. On a home screen.
+#. Stands there after KOReader has started, until the history is loaded.
+#: home.open
+msgid "How do you read?"
+msgstr "どんなふうに読んでいますか？"
+
+#. On a home screen.
+#: home.open_s
+msgid "Tap to open your profile."
+msgstr "タップしてプロフィールを開きます。"
+
+#. On a home screen.
+#. {score}: the number of the week, 0 to 100.
+#. Example: Your week: 71. 50 is your normal.
+#: home.week
+msgid "Your week: {score}. 50 is your normal."
+msgstr "この1週間：{score}。50がふだんの値です。"
+
+#. On a home screen.
+#: home.show_week
+msgid "Show the number of your week"
+msgstr "この1週間の数字を表示"
+
+#. On a home screen.
+#: home.headline
+msgid "Headline"
+msgstr "見出し"
+
+#. On a home screen.
+#: home.sentence
+msgid "Sentence"
+msgstr "文"
+
+#. Button: one or two words.
+#: ask.cancel, import.cancel
+msgid "Cancel"
+msgstr "キャンセル"
+
+#. Button: one or two words.
+#. Copy the history to a file before deleting it.
+#: ask.copy_first
+msgid "Copy first"
+msgstr "先にコピー"
+
+#. Button: one or two words.
+#: ask.delete
+msgid "Delete"
+msgstr "削除"
+
+#. Button: one or two words.
+#: ask.stop
+msgid "Stop"
+msgstr "停止"
+
+#. Button: one or two words.
+#: ask.ok
+msgid "OK"
+msgstr "OK"
+
+#. Button: one or two words.
+#: ask.not_now
+msgid "Not now"
+msgstr "今はしない"
+
+#. Button: one or two words.
+#: ask.show
+msgid "Show"
+msgstr "表示"
+
+#. Question before deleting.
+#: ask.delete_all
+msgid "Delete your whole reading history, and what was learned about your speed? Your profile starts again. This can’t be undone."
+msgstr "読書履歴と、読む速さについて学んだ内容をすべて削除しますか？ プロフィールは最初からになります。元に戻すことはできません。"
+
+#. Question before deleting.
+#. Shown when: read on 1 day.
+#. {title}: the title of a book. {read_s}: a length of time read. {days}: a number of days.
+#. Example: Delete what was recorded about “Made-up Book 1”? 1 hour 48 minutes on 4 days. This can’t be undone.
+#. Some languages use the first form for 21, 31 and so on, too: keep the number there, as in the second.
+#: ask.delete_book
+msgid "Delete what was recorded about {title:in}? {read_s:length} on one day. This can’t be undone."
+msgid_plural "Delete what was recorded about {title:in}? {read_s:length} on {days} days. This can’t be undone."
+msgstr[0] "{title:in}の記録を削除しますか？ {days}日、合わせて{read_s:length}の記録です。元に戻すことはできません。"
+
+#. Question before deleting.
+#. Shown when: no reading day.
+#. {title}: the title of a book.
+#. Example: Delete what was recorded about “Made-up Book 1”? This can’t be undone.
+#: ask.delete_book
+msgid "Delete what was recorded about {title:in}? This can’t be undone."
+msgstr "{title:in}の記録を削除しますか？ 元に戻すことはできません。"
+
+#. Question.
+#: ask.stop_recording
+msgid "Stop recording? The chapter time and your profile stop too. What was recorded so far is kept."
+msgstr "記録を停止しますか？ 章の残り時間とプロフィールも止まります。これまでの記録は残ります。"
+
+#. Message.
+#: ask.installed
+msgid "Reading profile is on. It notes when you read, which pages, and for how long. Never the text, the words you look up, or your notes. Everything stays on this device."
+msgstr "読書プロフィールがオンになりました。いつ、どのページを、どのくらい読んだかを記録します。本文、調べた言葉、メモの内容は記録しません。すべてこのデバイスの中だけに残ります。"
+
+#. Message.
+#: ask.no_room
+msgid "No room under the text for your chapter time. Make the bottom margin a little larger, or show it in the status bar."
+msgstr "本文の下に、章の残り時間を表示する場所がありません。下余白を少し広げるか、ステータスバーに表示してください。"
+
+#. Message.
+#: ask.no_margin
+msgid "This kind of book has no margin for your chapter time. Show it in the status bar?"
+msgstr "この種類の本には、章の残り時間を表示する余白がありません。ステータスバーに表示しますか？"
+
+#. Message.
+#: ask.no_page
+msgid "In continuous view there is no margin for your chapter time. Show it in the status bar?"
+msgstr "連続表示では、章の残り時間を表示する余白がありません。ステータスバーに表示しますか？"
+
+#. Question or its button.
+#: ask.use_bar
+msgid "Status bar"
+msgstr "ステータスバー"
+
+#. Question or its button.
+#: ask.bar_is_off
+msgid "The status bar is off, so your chapter time can’t show. Turn it on?"
+msgstr "ステータスバーがオフのため、章の残り時間を表示できません。オンにしますか？"
+
+#. Button: one or two words.
+#: ask.turn_on
+msgid "Turn on"
+msgstr "オンにする"
+
+#. Question or its button.
+#: ask.hidden_bar
+msgid "Your chapter time is ready, but the status bar is showing something else. Show it now?"
+msgstr "章の残り時間は準備できていますが、ステータスバーには別の項目が表示されています。今すぐ表示しますか？"
+
+#. Message while a saved copy is brought back.
+#. {percent}: 0 to 100.
+#. Example: Looking at the copy: 55%
+#: import.looking
+msgid "Looking at the copy: {percent}%"
+msgstr "コピーを確認中：{percent}%"
+
+#. Message while a saved copy is brought back.
+#: import.starting
+msgid "Bringing back your history. A long one takes some minutes."
+msgstr "履歴を復元しています。長い履歴では数分かかります。"
+
+#. Message while a saved copy is brought back.
+#. {percent}: 0 to 100.
+#. Example: Bringing back your history: 55%. A long one takes some minutes.
+#: import.writing
+msgid "Bringing back your history: {percent}%. A long one takes some minutes."
+msgstr "履歴を復元中：{percent}%。長い履歴では数分かかります。"
+
+#. Message while a saved copy is brought back.
+#: import.saving
+msgid "Almost there."
+msgstr "もうすぐ終わります。"
+
+#. Message while a saved copy is brought back.
+#: import.ask
+msgid "Bring this copy back?"
+msgstr "このコピーを復元しますか？"
+
+#. Message while a saved copy is brought back.
+#: import.replace
+msgid "Replace the history on this device with this copy?"
+msgstr "このデバイスの履歴を、このコピーで置き換えますか？"
+
+#. Button: one word.
+#: import.replace_ok
+msgid "Replace"
+msgstr "置き換え"
+
+#. Message while a saved copy is brought back.
+#. {read_s}: a length of time read. {days}: a number of days.
+#. Example: What was recorded here goes away: 1 hour 48 minutes, on 4 days. It is saved as a file first.
+#: import.gone
+msgid "What was recorded here goes away: {read_s:length}, on {days} day. It is saved as a file first."
+msgid_plural "What was recorded here goes away: {read_s:length}, on {days} days. It is saved as a file first."
+msgstr[0] "ここの記録（{days}日、{read_s:length}）は消えます。先にファイルに保存されます。"
+
+#. Message while a saved copy is brought back.
+#. Shown when: no reading day.
+#. {read_s}: a length of time read.
+#. Example: What was recorded here goes away: 2 minutes of reading. It is saved as a file first.
+#: import.gone
+msgid "What was recorded here goes away: {read_s:length} of reading. It is saved as a file first."
+msgstr "ここの記録（{read_s:length}の読書）は消えます。先にファイルに保存されます。"
+
+#. Message while a saved copy is brought back.
+#. Shown when: under a minute.
+#: import.gone
+msgid "What was recorded here goes away: less than a minute of reading. It is saved as a file first."
+msgstr "ここの記録（1分未満の読書）は消えます。先にファイルに保存されます。"
+
+#. Message while a saved copy is brought back.
+#: import.back
+msgid "Your history is back."
+msgstr "履歴を復元しました。"
+
+#. Message while a saved copy is brought back.
+#: import.kept
+msgid "What was here before is kept in this file:"
+msgstr "以前ここにあった記録は、このファイルに残っています："
+
+#. Message while a saved copy is brought back.
+#. {books}: a number of books.
+#. Example: 1 book
+#: import.books
+msgid "{books} book"
+msgid_plural "{books} books"
+msgstr[0] "{books}冊"
+
+#. Message while a saved copy is brought back.
+#. {days}: a number of days.
+#. Example: 4 days with reading
+#: import.days
+msgid "{days} day with reading"
+msgid_plural "{days} days with reading"
+msgstr[0] "読んだ日は{days}日"
+
+#. Message while a saved copy is brought back.
+#. {first_day}: the first day. {last_day}: the last day.
+#. Example: From 24 November to 6 December
+#: import.dates
+msgid "From {first_day:date} to {last_day:date}"
+msgstr "{first_day:date}から{last_day:date}まで"
+
+#. Message while a saved copy is brought back.
+#. Shown when: only one day.
+#. {first_day}: the first day.
+#. Example: On 24 November
+#: import.dates
+msgid "On {first_day:date}"
+msgstr "{first_day:date}"
+
+#. Message while a saved copy is brought back.
+#: import.unsure
+msgid "An older version made this copy. If its last part is missing, that can’t be seen."
+msgstr "このコピーは以前のバージョンで作られました。末尾が欠けていても、見分けることができません。"
+
+#. Button: one or two words.
+#: import.ok
+msgid "Bring it back"
+msgstr "復元"
+
+#. Message while a saved copy is brought back.
+#. {days}: a number of days.
+#. Example: Your history is back, with 4 days of reading. Your profile catches up over the next minutes.
+#: import.done
+msgid "Your history is back, with {days} day of reading. Your profile catches up over the next minutes."
+msgid_plural "Your history is back, with {days} days of reading. Your profile catches up over the next minutes."
+msgstr[0] "{days}日分の読書履歴を復元しました。プロフィールは数分のうちに追いつきます。"
+
+#. Message while a saved copy is brought back.
+#: import.cancelled
+msgid "Cancelled. Nothing was brought back."
+msgstr "キャンセルしました。何も復元していません。"
+
+#. Message while a saved copy is brought back.
+#: import.error.nothing
+msgid "There is no reading in this copy, so nothing was brought back."
+msgstr "このコピーには読書の記録がないため、何も復元していません。"
+
+#. Message while a saved copy is brought back.
+#: import.error.share_safe
+msgid "This copy was made to share, without titles. Only a copy for backup can be brought back."
+msgstr "これは題名のない共有用コピーです。復元できるのはバックアップ用コピーだけです。"
+
+#. Message while a saved copy is brought back.
+#: import.error.not_a_backup
+msgid "This isn’t a saved copy of a reading history."
+msgstr "これは読書履歴のコピーではありません。"
+
+#. Message while a saved copy is brought back.
+#: import.error.newer_version
+msgid "This copy was made by a newer version of the plugin. Please update the plugin here first."
+msgstr "このコピーは、プラグインの新しいバージョンで作られています。先にここのプラグインを更新してください。"
+
+#. Message while a saved copy is brought back.
+#: import.error.broken
+msgid "This copy is damaged. Nothing was brought back."
+msgstr "このコピーは壊れています。何も復元していません。"
+
+#. Message while a saved copy is brought back.
+#: import.error.cut_off
+msgid "The last part of this copy is missing. Nothing was brought back."
+msgstr "このコピーは末尾が欠けています。何も復元していません。"
+
+#. Message while a saved copy is brought back.
+#: import.error.cannot_read
+msgid "This copy can’t be read. Nothing was brought back."
+msgstr "このコピーを読み取れません。何も復元していません。"
+
+#. Message while a saved copy is brought back.
+#: import.error.changed
+msgid "This copy changed while it was read. Nothing was brought back."
+msgstr "読み取り中にこのコピーが変更されました。何も復元していません。"
+
+#. Message while a saved copy is brought back.
+#: import.error.not_kept
+msgid "What was recorded here couldn’t be saved as a file, so nothing was replaced. Is there enough free space?"
+msgstr "ここの記録をファイルに保存できなかったため、何も置き換えていません。空き容量は足りていますか？"
+
+#. Message while a saved copy is brought back.
+#: import.error.too_much
+msgid "There is too much reading here by now for a copy to take its place. To bring one back, delete all history first."
+msgstr "ここの記録がすでに多いため、コピーで置き換えることはできません。復元するには、先にすべての履歴を削除してください。"
+
+#. Message while a saved copy is brought back.
+#: import.error.meanwhile
+msgid "Something was recorded here in the meantime. Nothing was brought back. Please try again."
+msgstr "途中でここに新しい記録が加わりました。何も復元していません。もう一度お試しください。"
+
+#. Message while a saved copy is brought back.
+#: import.error.full
+msgid "There isn’t enough free space on this device. Nothing was brought back."
+msgstr "このデバイスの空き容量が足りません。何も復元していません。"
+
+#. Message while a saved copy is brought back.
+#. Message or help text.
+#: import.error.busy, main.lua
+msgid "The reading history is in use right now. Please try again in a moment."
+msgstr "読書履歴は現在使用中です。少し待ってから、もう一度お試しください。"
+
+#. Message while a saved copy is brought back.
+#: import.error.other
+msgid "That didn’t work. Nothing was brought back."
+msgstr "うまくいきませんでした。何も復元していません。"
+
+#. Heading.
+#: what.kept
+msgid "Kept, on this device only"
+msgstr "このデバイスだけに保存するもの"
+
+#. Small text: what is recorded, exactly.
+#: what.kept1
+msgid "When you read, by this device’s clock and time zone, and how long each page was open."
+msgstr "いつ読んだか（このデバイスの時計とタイムゾーンによる）と、各ページを開いていた時間。"
+
+#. Small text: what is recorded, exactly.
+#: what.kept2
+msgid "What a book says about itself: title, author, series, tags and list of chapters. Your rating, too."
+msgstr "本に付いている情報：題名、作者、シリーズ、タグ、章の一覧。自分で付けた評価も含みます。"
+
+#. Small text: what is recorded, exactly.
+#: what.kept3
+msgid "Which page it was, and how many words, sentences and pictures are on it. Never the words."
+msgstr "どのページか、そのページにある単語、文、画像の数。言葉そのものは保存しません。"
+
+#. Small text: what is recorded, exactly.
+#: what.kept4
+msgid "That you looked something up, highlighted or wrote a note. Never the word or the note."
+msgstr "言葉を調べたこと、ハイライトやメモを付けたこと。調べた言葉やメモの内容は保存しません。"
+
+#. Small text: what is recorded, exactly.
+#: what.kept5
+msgid "Light, battery, Wi-Fi on or off, font and screen settings, and the model of the device."
+msgstr "ライト、バッテリー、Wi-Fiのオン/オフ、フォントと画面の設定、デバイスの機種。"
+
+#. Heading.
+#: what.never
+msgid "Never kept"
+msgstr "保存しないもの"
+
+#. Small text: what is recorded, exactly.
+#: what.never1
+msgid "The book’s text. Pictures of pages. Where in the world you are."
+msgstr "本の本文。ページの画像。現在地。"
+
+#. Heading.
+#: what.sent
+msgid "Never sent"
+msgstr "何も送信しません"
+
+#. Small text: what is recorded, exactly.
+#: what.sent1
+msgid "The plugin does not use the network."
+msgstr "このプラグインはネットワークを使いません。"
+
+#. In place of a book's title.
+#. As the subject of a sentence, in place of the title of the open book.
+#: title.none
+msgid "this book"
+msgstr "この本"
+
+#. In place of a book's title.
+#. After words such as “you finished”, “you began”, in place of the title of the open book.
+#: title.none_object
+msgctxt "what you read"
+msgid "this book"
+msgstr "この本"
+
+#. In place of a book's title.
+#. After “of”, in place of the title of the open book.
+#: title.none_of
+msgctxt "of"
+msgid "this book"
+msgstr "この本"
+
+#. In place of a book's title.
+#. After “with”, in place of the title of the open book.
+#: title.none_with
+msgctxt "with"
+msgid "this book"
+msgstr "この本"
+
+#. In place of a book's title.
+#. After “in” and “about”, in place of the title of the open book.
+#: title.none_in
+msgctxt "in"
+msgid "this book"
+msgstr "この本"
+
+#. In place of a book's title.
+#. As the subject of a sentence, for a book that isn’t open.
+#: title.unnamed
+msgid "a book without a title"
+msgstr "題名のない本"
+
+#. In place of a book's title.
+#. After words such as “you finished”, “you began”, for a book that isn’t open.
+#: title.unnamed_object
+msgctxt "what you read"
+msgid "a book without a title"
+msgstr "題名のない本"
+
+#. In place of a book's title.
+#. After “of”, for a book that isn’t open.
+#: title.unnamed_of
+msgctxt "of"
+msgid "a book without a title"
+msgstr "題名のない本"
+
+#. In place of a book's title.
+#. After “with”, for a book that isn’t open.
+#: title.unnamed_with
+msgctxt "with"
+msgid "a book without a title"
+msgstr "題名のない本"
+
+#. In place of a book's title.
+#. After “in” and “about”, for a book that isn’t open.
+#: title.unnamed_in
+msgctxt "in"
+msgid "a book without a title"
+msgstr "題名のない本"
+
+#. In place of a book's title.
+#. At the start of a sentence, for a book that isn’t open.
+#: title.unnamed_start
+msgid "A book without a title"
+msgstr "題名のない本"
+
+#. In place of a book's title.
+#. In place of the second title of a sentence, and alone in a list.
+#: title.other
+msgid "another book"
+msgstr "別の本"
+
+#. Alone: “2 hours, on 4 days”.
+#. {n}: the number.
+#: words inside the sentences
+msgid "{n} minute"
+msgid_plural "{n} minutes"
+msgstr[0] "{n}分"
+
+#. Alone: “2 hours, on 4 days”.
+#. {n}: the number.
+#: words inside the sentences
+msgid "{n} hour"
+msgid_plural "{n} hours"
+msgstr[0] "{n}時間"
+
+#. After “for” or “lasts”: “You read for 2 hours”.
+#. {n}: the number.
+#: words inside the sentences
+msgctxt "for how long"
+msgid "{n} minute"
+msgid_plural "{n} minutes"
+msgstr[0] "{n}分"
+
+#. After “for” or “lasts”: “You read for 2 hours”.
+#. {n}: the number.
+#: words inside the sentences
+msgctxt "for how long"
+msgid "{n} hour"
+msgid_plural "{n} hours"
+msgstr[0] "{n}時間"
+
+#. After “about”: “About 2 hours left”.
+#. {n}: the number.
+#: words inside the sentences
+msgctxt "about"
+msgid "{n} minute"
+msgid_plural "{n} minutes"
+msgstr[0] "{n}分"
+
+#. After “about”: “About 2 hours left”.
+#. {n}: the number.
+#: words inside the sentences
+msgctxt "about"
+msgid "{n} hour"
+msgid_plural "{n} hours"
+msgstr[0] "{n}時間"
+
+#. After “about”. {n} is the whole number before “and a half”, and the plural form is chosen by it.
+#. {n}: the number.
+#: words inside the sentences
+msgctxt "about"
+msgid "{n} and a half hours"
+msgid_plural "{n} and a half hours"
+msgstr[0] "{n}時間半"
+
+#. “1 hour 48 minutes”. Both parts come with their words.
+#. {hours}: “1 hour”, with its word. {minutes}: a number of minutes.
+#: words inside the sentences
+msgid "{hours} {minutes}"
+msgstr "{hours}{minutes}"
+
+#. After “about”.
+#. {n}: the number.
+#: words inside the sentences
+msgctxt "about"
+msgid "{n} week"
+msgid_plural "{n} weeks"
+msgstr[0] "{n}週間"
+
+#. After “about”. {n} is the whole number before “and a half”, and the plural form is chosen by it.
+#. {n}: the number.
+#: words inside the sentences
+msgctxt "about"
+msgid "{n} and a half weeks"
+msgid_plural "{n} and a half weeks"
+msgstr[0] "{n}週間半"
+
+#. At the start of “3 more weeks like your usual ones would finish it”.
+#. {n}: the number.
+#: words inside the sentences
+msgid "{n} more week"
+msgid_plural "{n} more weeks"
+msgstr[0] "あと{n}週間"
+
+#. {n} is the whole number before “and a half”, and the plural form is chosen by it.
+#. {n}: the number.
+#: words inside the sentences
+msgid "{n} and a half more weeks"
+msgid_plural "{n} and a half more weeks"
+msgstr[0] "あと{n}週間半"
+
+#. Only used where a translation has {name:days}.
+#. {n}: the number.
+#: words inside the sentences
+msgid "{n} day"
+msgid_plural "{n} days"
+msgstr[0] "{n}日"
+
+#. Only used where a translation has {name:chapters}.
+#. {n}: the number.
+#: words inside the sentences
+msgid "{n} chapter"
+msgid_plural "{n} chapters"
+msgstr[0] "{n}章"
+
+#. Seconds. Beside a word in a list: short.
+#. {s}: seconds.
+#: words inside the sentences
+msgid "{s} s"
+msgstr "{s}秒"
+
+#. Minutes. Beside a word in a list: short.
+#. {m}: minutes.
+#: words inside the sentences
+msgid "{m} min"
+msgstr "{m}分"
+
+#. Minutes and seconds. Beside a word in a list: short.
+#. {m}: minutes. {s}: seconds.
+#: words inside the sentences
+msgid "{m} min {s} s"
+msgstr "{m}分{s}秒"
+
+#. Hours. Beside a word in a list: short.
+#. {h}: hours.
+#: words inside the sentences
+msgid "{h} h"
+msgstr "{h}時間"
+
+#. Hours and minutes. Beside a word in a list: short.
+#. {h}: hours. {m}: minutes.
+#: words inside the sentences
+msgid "{h} h {m} min"
+msgstr "{h}時間{m}分"
+
+#. A date inside a sentence or alone, {d} is the day of the month, {month} its name.
+#. {d}: the day of the month, as a number. {month}: the name of the month.
+#: words inside the sentences
+msgid "{d} {month}"
+msgstr "{month}{d}日"
+
+#. The same for the 1st of a month: “1er janvier” in French. Most languages write what they write for the other days.
+#. {d}: the day of the month, as a number. {month}: the name of the month.
+#: words inside the sentences
+msgctxt "first of the month"
+msgid "{d} {month}"
+msgstr "{month}{d}日"
+
+#. A date inside a sentence or alone, {d} is the day of the month, {month} its name.
+#. {d}: the day of the month, as a number. {month}: the name of the month. {year}: the year.
+#: words inside the sentences
+msgid "{d} {month} {year}"
+msgstr "{year}年{month}{d}日"
+
+#. The same for the 1st of a month: “1er janvier” in French. Most languages write what they write for the other days.
+#. {d}: the day of the month, as a number. {month}: the name of the month. {year}: the year.
+#: words inside the sentences
+msgctxt "first of the month"
+msgid "{d} {month} {year}"
+msgstr "{year}年{month}{d}日"
+
+#. A time of the day in a sentence, with 24 hours. {m} always has two digits. Add a word if one belongs there: “{h}:{m} Uhr” in German.
+#. {h}: hours. {m}: minutes.
+#: words inside the sentences
+msgid "{h}:{m}"
+msgstr "{h}:{m}"
+
+#. A time before noon, with 12 hours: “9 am”, “9:40 am”.
+#. {time}: a time of the day, in digits.
+#: words inside the sentences
+msgid "{time} am"
+msgstr "AM {time}"
+
+#. A time after noon, with 12 hours: “9 pm”, “9:40 pm”.
+#. {time}: a time of the day, in digits.
+#: words inside the sentences
+msgid "{time} pm"
+msgstr "PM {time}"
+
+#. Change only the sign between the two.
+#. {thousands}: the digits before them. {rest}: the last three digits.
+#: words inside the sentences
+msgid "{thousands},{rest}"
+msgstr "{thousands},{rest}"
+
+#. The quotation marks of your language, round the title of a book.
+#. {title}: the title of a book.
+#: words inside the sentences
+msgid "“{title}”"
+msgstr "『{title}』"
+
+#. A month in a date: “6 December”.
+#: words inside the sentences
+msgid "January"
+msgstr "1月"
+
+#. A month in a date: “6 December”.
+#: words inside the sentences
+msgid "February"
+msgstr "2月"
+
+#. A month in a date: “6 December”.
+#: words inside the sentences
+msgid "March"
+msgstr "3月"
+
+#. A month in a date: “6 December”.
+#: words inside the sentences
+msgid "April"
+msgstr "4月"
+
+#. A month in a date: “6 December”.
+#: words inside the sentences
+msgid "May"
+msgstr "5月"
+
+#. A month in a date: “6 December”.
+#: words inside the sentences
+msgid "June"
+msgstr "6月"
+
+#. A month in a date: “6 December”.
+#: words inside the sentences
+msgid "July"
+msgstr "7月"
+
+#. A month in a date: “6 December”.
+#: words inside the sentences
+msgid "August"
+msgstr "8月"
+
+#. A month in a date: “6 December”.
+#: words inside the sentences
+msgid "September"
+msgstr "9月"
+
+#. A month in a date: “6 December”.
+#: words inside the sentences
+msgid "October"
+msgstr "10月"
+
+#. A month in a date: “6 December”.
+#: words inside the sentences
+msgid "November"
+msgstr "11月"
+
+#. A month in a date: “6 December”.
+#: words inside the sentences
+msgid "December"
+msgstr "12月"
+
+#. A month over its calendar: “December 2026”.
+#: words inside the sentences
+msgctxt "alone"
+msgid "January"
+msgstr "1月"
+
+#. A month over its calendar: “December 2026”.
+#: words inside the sentences
+msgctxt "alone"
+msgid "February"
+msgstr "2月"
+
+#. A month over its calendar: “December 2026”.
+#: words inside the sentences
+msgctxt "alone"
+msgid "March"
+msgstr "3月"
+
+#. A month over its calendar: “December 2026”.
+#: words inside the sentences
+msgctxt "alone"
+msgid "April"
+msgstr "4月"
+
+#. A month over its calendar: “December 2026”.
+#: words inside the sentences
+msgctxt "alone"
+msgid "May"
+msgstr "5月"
+
+#. A month over its calendar: “December 2026”.
+#: words inside the sentences
+msgctxt "alone"
+msgid "June"
+msgstr "6月"
+
+#. A month over its calendar: “December 2026”.
+#: words inside the sentences
+msgctxt "alone"
+msgid "July"
+msgstr "7月"
+
+#. A month over its calendar: “December 2026”.
+#: words inside the sentences
+msgctxt "alone"
+msgid "August"
+msgstr "8月"
+
+#. A month over its calendar: “December 2026”.
+#: words inside the sentences
+msgctxt "alone"
+msgid "September"
+msgstr "9月"
+
+#. A month over its calendar: “December 2026”.
+#: words inside the sentences
+msgctxt "alone"
+msgid "October"
+msgstr "10月"
+
+#. A month over its calendar: “December 2026”.
+#: words inside the sentences
+msgctxt "alone"
+msgid "November"
+msgstr "11月"
+
+#. A month over its calendar: “December 2026”.
+#: words inside the sentences
+msgctxt "alone"
+msgid "December"
+msgstr "12月"
+
+#. In the middle of a sentence, or with a date: “Sunday, 6 December”.
+#: words inside the sentences
+msgid "Monday"
+msgstr "月曜日"
+
+#. “Sunday had the most.”
+#: words inside the sentences
+msgctxt "start of a sentence"
+msgid "Monday"
+msgstr "月曜日"
+
+#. In the middle or at the end of a sentence.
+#: words inside the sentences
+msgid "on Monday"
+msgstr "月曜日に"
+
+#. At the start of a sentence.
+#: words inside the sentences
+msgid "On Monday"
+msgstr "月曜日に"
+
+#. In the middle of a sentence, or with a date: “Sunday, 6 December”.
+#: words inside the sentences
+msgid "Tuesday"
+msgstr "火曜日"
+
+#. “Sunday had the most.”
+#: words inside the sentences
+msgctxt "start of a sentence"
+msgid "Tuesday"
+msgstr "火曜日"
+
+#. In the middle or at the end of a sentence.
+#: words inside the sentences
+msgid "on Tuesday"
+msgstr "火曜日に"
+
+#. At the start of a sentence.
+#: words inside the sentences
+msgid "On Tuesday"
+msgstr "火曜日に"
+
+#. In the middle of a sentence, or with a date: “Sunday, 6 December”.
+#: words inside the sentences
+msgid "Wednesday"
+msgstr "水曜日"
+
+#. “Sunday had the most.”
+#: words inside the sentences
+msgctxt "start of a sentence"
+msgid "Wednesday"
+msgstr "水曜日"
+
+#. In the middle or at the end of a sentence.
+#: words inside the sentences
+msgid "on Wednesday"
+msgstr "水曜日に"
+
+#. At the start of a sentence.
+#: words inside the sentences
+msgid "On Wednesday"
+msgstr "水曜日に"
+
+#. In the middle of a sentence, or with a date: “Sunday, 6 December”.
+#: words inside the sentences
+msgid "Thursday"
+msgstr "木曜日"
+
+#. “Sunday had the most.”
+#: words inside the sentences
+msgctxt "start of a sentence"
+msgid "Thursday"
+msgstr "木曜日"
+
+#. In the middle or at the end of a sentence.
+#: words inside the sentences
+msgid "on Thursday"
+msgstr "木曜日に"
+
+#. At the start of a sentence.
+#: words inside the sentences
+msgid "On Thursday"
+msgstr "木曜日に"
+
+#. In the middle of a sentence, or with a date: “Sunday, 6 December”.
+#: words inside the sentences
+msgid "Friday"
+msgstr "金曜日"
+
+#. “Sunday had the most.”
+#: words inside the sentences
+msgctxt "start of a sentence"
+msgid "Friday"
+msgstr "金曜日"
+
+#. In the middle or at the end of a sentence.
+#: words inside the sentences
+msgid "on Friday"
+msgstr "金曜日に"
+
+#. At the start of a sentence.
+#: words inside the sentences
+msgid "On Friday"
+msgstr "金曜日に"
+
+#. In the middle of a sentence, or with a date: “Sunday, 6 December”.
+#: words inside the sentences
+msgid "Saturday"
+msgstr "土曜日"
+
+#. “Sunday had the most.”
+#: words inside the sentences
+msgctxt "start of a sentence"
+msgid "Saturday"
+msgstr "土曜日"
+
+#. In the middle or at the end of a sentence.
+#: words inside the sentences
+msgid "on Saturday"
+msgstr "土曜日に"
+
+#. At the start of a sentence.
+#: words inside the sentences
+msgid "On Saturday"
+msgstr "土曜日に"
+
+#. In the middle of a sentence, or with a date: “Sunday, 6 December”.
+#: words inside the sentences
+msgid "Sunday"
+msgstr "日曜日"
+
+#. “Sunday had the most.”
+#: words inside the sentences
+msgctxt "start of a sentence"
+msgid "Sunday"
+msgstr "日曜日"
+
+#. In the middle or at the end of a sentence.
+#: words inside the sentences
+msgid "on Sunday"
+msgstr "日曜日に"
+
+#. At the start of a sentence.
+#: words inside the sentences
+msgid "On Sunday"
+msgstr "日曜日に"
+
+#. Over a calendar and beside a chart: 2 or 3 letters, 4 at most.
+#: words inside the sentences
+msgid "Mon"
+msgstr "月"
+
+#. Over a calendar and beside a chart: 2 or 3 letters, 4 at most.
+#: words inside the sentences
+msgid "Tue"
+msgstr "火"
+
+#. Over a calendar and beside a chart: 2 or 3 letters, 4 at most.
+#: words inside the sentences
+msgid "Wed"
+msgstr "水"
+
+#. Over a calendar and beside a chart: 2 or 3 letters, 4 at most.
+#: words inside the sentences
+msgid "Thu"
+msgstr "木"
+
+#. Over a calendar and beside a chart: 2 or 3 letters, 4 at most.
+#: words inside the sentences
+msgid "Fri"
+msgstr "金"
+
+#. Over a calendar and beside a chart: 2 or 3 letters, 4 at most.
+#: words inside the sentences
+msgid "Sat"
+msgstr "土"
+
+#. Over a calendar and beside a chart: 2 or 3 letters, 4 at most.
+#: words inside the sentences
+msgid "Sun"
+msgstr "日"
+
+#. The language of a book: “230 words a minute in Arabic”.
+#: words inside the sentences
+msgid "in Arabic"
+msgstr "アラビア語"
+
+#. The language of a book: “230 words a minute in Czech”.
+#: words inside the sentences
+msgid "in Czech"
+msgstr "チェコ語"
+
+#. The language of a book: “230 words a minute in Danish”.
+#: words inside the sentences
+msgid "in Danish"
+msgstr "デンマーク語"
+
+#. The language of a book: “230 words a minute in Dutch”.
+#: words inside the sentences
+msgid "in Dutch"
+msgstr "オランダ語"
+
+#. The language of a book: “230 words a minute in English”.
+#: words inside the sentences
+msgid "in English"
+msgstr "英語"
+
+#. The language of a book: “230 words a minute in Finnish”.
+#: words inside the sentences
+msgid "in Finnish"
+msgstr "フィンランド語"
+
+#. The language of a book: “230 words a minute in French”.
+#: words inside the sentences
+msgid "in French"
+msgstr "フランス語"
+
+#. The language of a book: “230 words a minute in German”.
+#: words inside the sentences
+msgid "in German"
+msgstr "ドイツ語"
+
+#. The language of a book: “230 words a minute in Greek”.
+#: words inside the sentences
+msgid "in Greek"
+msgstr "ギリシャ語"
+
+#. The language of a book: “230 words a minute in Hebrew”.
+#: words inside the sentences
+msgid "in Hebrew"
+msgstr "ヘブライ語"
+
+#. The language of a book: “230 words a minute in Hindi”.
+#: words inside the sentences
+msgid "in Hindi"
+msgstr "ヒンディー語"
+
+#. The language of a book: “230 words a minute in Hungarian”.
+#: words inside the sentences
+msgid "in Hungarian"
+msgstr "ハンガリー語"
+
+#. The language of a book: “230 words a minute in Italian”.
+#: words inside the sentences
+msgid "in Italian"
+msgstr "イタリア語"
+
+#. The language of a book: “230 words a minute in Korean”.
+#: words inside the sentences
+msgid "in Korean"
+msgstr "韓国語"
+
+#. The language of a book: “230 words a minute in Norwegian”.
+#: words inside the sentences
+msgid "in Norwegian"
+msgstr "ノルウェー語"
+
+#. The language of a book: “230 words a minute in Polish”.
+#: words inside the sentences
+msgid "in Polish"
+msgstr "ポーランド語"
+
+#. The language of a book: “230 words a minute in Portuguese”.
+#: words inside the sentences
+msgid "in Portuguese"
+msgstr "ポルトガル語"
+
+#. The language of a book: “230 words a minute in Russian”.
+#: words inside the sentences
+msgid "in Russian"
+msgstr "ロシア語"
+
+#. The language of a book: “230 words a minute in Spanish”.
+#: words inside the sentences
+msgid "in Spanish"
+msgstr "スペイン語"
+
+#. The language of a book: “230 words a minute in Swedish”.
+#: words inside the sentences
+msgid "in Swedish"
+msgstr "スウェーデン語"
+
+#. The language of a book: “230 words a minute in Turkish”.
+#: words inside the sentences
+msgid "in Turkish"
+msgstr "トルコ語"
+
+#. The language of a book: “230 words a minute in Ukrainian”.
+#: words inside the sentences
+msgid "in Ukrainian"
+msgstr "ウクライナ語"
+
+#. A well-known book, by the title it is known by in your language. Without quotation marks.
+#: words inside the sentences
+msgid "Alice’s Adventures in Wonderland"
+msgstr "不思議の国のアリス"
+
+#. A well-known book, by the title it is known by in your language. Without quotation marks.
+#: words inside the sentences
+msgid "The Time Machine"
+msgstr "タイム・マシン"
+
+#. A well-known book, by the title it is known by in your language. Without quotation marks.
+#: words inside the sentences
+msgid "The Wonderful Wizard of Oz"
+msgstr "オズの魔法使い"
+
+#. A well-known book, by the title it is known by in your language. Without quotation marks.
+#: words inside the sentences
+msgid "Peter Pan"
+msgstr "ピーター・パン"
+
+#. A well-known book, by the title it is known by in your language. Without quotation marks.
+#: words inside the sentences
+msgid "The War of the Worlds"
+msgstr "宇宙戦争"
+
+#. A well-known book, by the title it is known by in your language. Without quotation marks.
+#: words inside the sentences
+msgid "Treasure Island"
+msgstr "宝島"
+
+#. A well-known book, by the title it is known by in your language. Without quotation marks.
+#: words inside the sentences
+msgid "The Picture of Dorian Gray"
+msgstr "ドリアン・グレイの肖像"
+
+#. A well-known book, by the title it is known by in your language. Without quotation marks.
+#: words inside the sentences
+msgid "Adventures of Huckleberry Finn"
+msgstr "ハックルベリー・フィンの冒険"
+
+#. A well-known book, by the title it is known by in your language. Without quotation marks.
+#: words inside the sentences
+msgid "Pride and Prejudice"
+msgstr "高慢と偏見"
+
+#. A well-known book, by the title it is known by in your language. Without quotation marks.
+#: words inside the sentences
+msgid "A Tale of Two Cities"
+msgstr "二都物語"
+
+#. A well-known book, by the title it is known by in your language. Without quotation marks.
+#: words inside the sentences
+msgid "Dracula"
+msgstr "吸血鬼ドラキュラ"
+
+#. A well-known book, by the title it is known by in your language. Without quotation marks.
+#: words inside the sentences
+msgid "Great Expectations"
+msgstr "大いなる遺産"
+
+#. Message or help text.
+#: _meta.lua
+msgid "Learns how you read, and quietly tells you when you'll finish. Your history stays on this device."
+msgstr "読み方を学び、読み終わる時期をそっと知らせます。履歴はこのデバイスの中だけに残ります。"
+
+#. Message or help text.
+#: main.lua
+msgid "This reading history was made by a newer version of the plugin. Please update the plugin."
+msgstr "この読書履歴は、プラグインの新しいバージョンで作られています。プラグインを更新してください。"
+
+#. Message or help text.
+#: main.lua
+msgid "The reading history file on this device isn't one this plugin can read. It was left as it is."
+msgstr "このデバイスの読書履歴ファイルは、このプラグインでは読み取れません。ファイルはそのまま残してあります。"
+
+#. Message or help text.
+#: main.lua
+msgid "Can't save your reading right now. It is tried again while you read."
+msgstr "今は読書を保存できません。読んでいる間に、もう一度試します。"
+
+#. Message or help text.
+#: main.lua
+msgid "The file couldn't be saved. Is there enough free space?"
+msgstr "ファイルを保存できませんでした。空き容量は足りていますか？"
+
+#. Message or help text.
+#: main.lua
+msgid "There isn't enough free space on this device. Nothing was changed."
+msgstr "このデバイスの空き容量が足りません。何も変更していません。"
+
+#. Message or help text.
+#: main.lua
+msgid "Your reading history can't be opened right now. Please try again in a moment."
+msgstr "今は読書履歴を開けません。少し待ってから、もう一度お試しください。"
+
+#. Message or help text.
+#: main.lua
+msgid "Saving your reading history…"
+msgstr "読書履歴を保存しています…"
+
+#. Message or help text.
+#: main.lua
+msgid "Your reading history was saved as:\n\n%1"
+msgstr "読書履歴を保存しました：\n\n%1"
+
+#. Message or help text.
+#: main.lua
+msgid "Your reading history couldn't be saved."
+msgstr "読書履歴を保存できませんでした。"
+
+#. Message or help text.
+#: main.lua
+msgid "Nothing has been recorded yet."
+msgstr "まだ何も記録されていません。"
+
+#. Message or help text.
+#: main.lua
+msgid "Your reading was saved as two files, one with your days and one with your books:\n\n%1\n\n%2"
+msgstr "読書の記録を、日ごとと本ごとの2つのファイルに保存しました：\n\n%1\n\n%2"
+
+#. Message or help text.
+#: main.lua
+msgid "Deleting…"
+msgstr "削除しています…"
+
+#. Message or help text.
+#: main.lua
+msgid "It couldn't be deleted. Nothing was changed. Please try again in a moment."
+msgstr "削除できませんでした。何も変更していません。少し待ってから、もう一度お試しください。"
+
+#. Message or help text.
+#: main.lua
+msgid "It was deleted, but an old file couldn't be cleaned up. Please delete once more after restarting KOReader."
+msgstr "削除しましたが、古いファイルを片付けられませんでした。KOReaderを再起動してから、もう一度削除してください。"
+
+#. Message or help text.
+#: main.lua
+msgid "Your reading history was deleted. Copies you saved yourself are still there."
+msgstr "読書履歴を削除しました。自分で保存したコピーは残っています。"
+
+#. Message or help text.
+#: main.lua
+msgid "What was recorded about this book was deleted."
+msgstr "この本の記録を削除しました。"
+
+#. Message or help text.
+#: main.lua
+msgid "Nothing has been recorded about this book."
+msgstr "この本の記録はありません。"
+
+#. Message or help text.
+#: main.lua
+msgid "Record my reading: can't save right now"
+msgstr "読書を記録：今は保存できません"
+
+#. Message or help text.
+#: main.lua
+msgid "A file with your full reading history: books, pages and times. Keep it private."
+msgstr "本、ページ、時刻を含む、読書履歴全体のファイルです。人に見せないでください。"
+
+#. Message or help text.
+#: main.lua
+msgid "The same file without titles, authors, chapter names and word counts, and with days instead of exact times."
+msgstr "同じファイルから、題名、作者、章の名前、語数を除いたものです。正確な時刻の代わりに日付だけが入ります。"
+
+#. Message or help text.
+#: main.lua
+msgid "One file with your last %1 days, one line for each, and one with your books and their titles. Keep them private. To move your history to another device, use the copy for backup."
+msgstr "直近%1日を1日1行にしたファイルと、本とその題名のファイルです。人に見せないでください。履歴を別のデバイスに移すには、バックアップ用コピーを使ってください。"
+
+#. Message or help text.
+#: main.lua
+msgid "Puts a copy for backup, from this or another device, in the place of the history here. Only while there are fewer than 3 days of reading here."
+msgstr "このデバイスまたは別のデバイスのバックアップ用コピーで、ここの履歴を置き換えます。ここでの読書が3日未満の間だけ使えます。"
+
+#. Message or help text.
+#: main.lua
+msgid "You put a model file of your own into the plugin's folder. This goes back to what came with the plugin. Your history stays."
+msgstr "プラグインのフォルダーに、自分で用意したモデルファイルが入っています。これをプラグイン付属のものに戻します。履歴は残ります。"
+
+#. Message or help text.
+#: main.lua
+msgid "In the bottom margin of the page. Only books such as EPUB have one, not PDF files."
+msgstr "ページの下余白に表示します。下余白があるのはEPUBなどの本だけで、PDFファイルにはありません。"
+
+#. Message or help text.
+#: main.lua
+msgid "Shows how long the rest of the chapter will probably take you, from the speed you read at."
+msgstr "読む速さをもとに、章の残りを読むのにかかりそうな時間を表示します。"
+
+#. Message or help text.
+#: main.lua
+msgid "In KOReader's own status bar, in its font. The bar has to be visible, and to show this item. KOReader's Status bar menu has more settings for it: “External content” switches it on and off, and “Arrange items in status bar” moves it."
+msgstr "KOReaderのステータスバーに、そのフォントで表示します。ステータスバーが表示されていて、この項目がオンになっている必要があります。KOReaderのステータスバーのメニューには、ほかにも設定があります。「External content」でオンとオフを切り替え、「Arrange items in status bar」で位置を変えられます。"
+
+#. Message or help text.
+#: readingprofile_display.lua
+msgid "%1 min"
+msgstr "%1分"
+
+#. Message or help text.
+#: readingprofile_display.lua
+msgid "%1 h"
+msgstr "%1時間"
+
+#. Message or help text.
+#: readingprofile_display.lua
+msgid "%1 h %2 min"
+msgstr "%1時間%2分"
+
+#. Message or help text.
+#: readingprofile_display.lua
+msgid "Learning your reading speed"
+msgstr "読む速さを学習中"
+
+#. Message or help text.
+#: readingprofile_display.lua
+msgid "Last page of the chapter"
+msgstr "章の最後のページ"
+
+#. A rough time. %1 is one such as "45 min" or "1 h 30 min".
+#: readingprofile_display.lua
+msgid "About %1 left in book"
+msgstr "この本は残り約%1"
+
+#. A rough time. %1 is one such as "45 min" or "1 h 30 min".
+#: readingprofile_display.lua
+msgid "About %1 left in chapter"
+msgstr "この章は残り約%1"
+
+#. %1 is a time such as "13 min" or "1 h 25 min".
+#: readingprofile_display.lua
+msgid "%1 left in book"
+msgstr "この本は残り%1"
+
+#. %1 is a time such as "13 min" or "1 h 25 min".
+#: readingprofile_display.lua
+msgid "%1 left in chapter"
+msgstr "この章は残り%1"
+
+#. Message or help text.
+#: readingprofile_display.lua
+msgid "The status bar is too full for your chapter time. Take an item out in the Status bar menu."
+msgstr "ステータスバーがいっぱいで、章の残り時間を表示できません。ステータスバーのメニューで項目を1つ外してください。"
+
+#. Message or help text.
+#: readingprofile_display.lua
+msgid "The status bar is off, so your chapter time can't show. Turn the bar on, or choose “Under the text” in Reading profile > Time left in the chapter."
+msgstr "ステータスバーがオフのため、章の残り時間を表示できません。オンにするか、読書プロフィール > 章の残り時間で「本文の下」を選んでください。"
+
+#. Message or help text.
+#: readingprofile_profile.lua
+msgid "Opening your profile…"
+msgstr "プロフィールを開いています…"
+
+#. Message or help text.
+#: readingprofile_profile.lua
+msgid "Saving the pictures…"
+msgstr "画像を保存しています…"
+
+#. Message or help text.
+#: readingprofile_profile.lua
+msgid "The picture was saved in:\n\n%2"
+msgid_plural "%1 pictures were saved in:\n\n%2"
+msgstr[0] "画像を%1枚保存しました：\n\n%2"
+
+#. Message or help text.
+#: readingprofile_profile.lua
+msgid "The pictures couldn't be saved. Is there enough free space?"
+msgstr "画像を保存できませんでした。空き容量は足りていますか？"
+
+#. Message or help text.
+#: readingprofile_screen.lua
+msgid "%1 of %2"
+msgstr "%1/%2"
