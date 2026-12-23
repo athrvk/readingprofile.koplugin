@@ -8,7 +8,7 @@ A glance under the text says how much of this chapter is left. Open a book and o
 |---|---|---|---|
 | ![The time left, under the text](https://raw.githubusercontent.com/athrvk/readingprofile.koplugin/main/docs/screenshots/page.png) | ![Your week](https://raw.githubusercontent.com/athrvk/readingprofile.koplugin/main/docs/screenshots/profile-form.png) | ![Your book](https://raw.githubusercontent.com/athrvk/readingprofile.koplugin/main/docs/screenshots/profile-book.png) | ![Your type](https://raw.githubusercontent.com/athrvk/readingprofile.koplugin/main/docs/screenshots/profile-type.png) |
 
-> **This is the first release.** It is new, so the times and the look may still change. If something is wrong, please [open an issue](https://github.com/athrvk/readingprofile.koplugin/issues).
+> **This plugin is new,** so the times and the look may still change. If something is wrong, please [open an issue](https://github.com/athrvk/readingprofile.koplugin/issues).
 
 ## What it does
 
@@ -32,6 +32,8 @@ It needs some reading before it can say something true.
 | 1 week | When you'll finish a book, once that is at most a week away. Dates further off are mostly wrong, so it shows the hours left instead |
 | 2 weeks | The number of your week. 50 is your normal |
 | 4 weeks | What kind of reader you are |
+
+And now and then, once your own reading has proven it: the first pages of a sitting take longer, uncommon words take their time, or how long a tenth of the battery lasts.
 
 When you read a chapter to its end in one sitting, the first time it gave you is checked against what really happened. The profile shows how close it was.
 
@@ -66,6 +68,10 @@ The history is the file `readingprofile.sqlite3` in KOReader's settings folder. 
 - Books with real text (EPUB and the like) work best. Pages without text, such as scans and comics, and all DjVu files go by the time that this book's last pages took. For those you get the time left in the chapter, but not the time left in the book or a finish day.
 - The times are estimates. In scans and comics they are rougher, most of all if a book has many blank pages.
 - It has its own typeface. Scripts that the typeface lacks, such as Hindi or Chinese, use KOReader's fonts.
+
+## Languages
+
+Reading profile speaks KOReader's language if there is a translation, otherwise English. So far: Chinese (simplified), Dutch, French, German, Hindi, Italian, Japanese, Korean, Polish, Portuguese (Brazil), Russian, Spanish and Turkish. They were made with a machine and nobody who grew up with the language has read them yet, so corrections are very welcome. To correct or add one, see [docs/translating.md](https://github.com/athrvk/readingprofile.koplugin/blob/main/docs/translating.md). You don't need to program.
 
 ## Tested devices
 

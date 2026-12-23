@@ -4,7 +4,7 @@
 local is_found, _ = pcall(require, "readingprofile_l10n")
 if not is_found then _ = require("gettext") end
 return {
-    version = "0.1.1",
+    version = "0.2.0",
     fullname = _("Reading profile"),
     description = _([[Learns how you read, and quietly tells you when you'll finish. Your history stays on this device.]]),
 }
