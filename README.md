@@ -71,7 +71,7 @@ The history is the file `readingprofile.sqlite3` in KOReader's settings folder. 
 
 ## Languages
 
-Reading profile speaks KOReader's language if there is a translation, otherwise English. So far: Chinese (simplified), Dutch, French, German, Hindi, Italian, Japanese, Korean, Polish, Portuguese (Brazil), Russian, Spanish and Turkish. They were made with a machine and nobody who grew up with the language has read them yet, so corrections are very welcome. To correct or add one, see [docs/translating.md](https://github.com/athrvk/readingprofile.koplugin/blob/main/docs/translating.md). You don't need to program.
+Reading profile speaks KOReader's language if there is a translation, otherwise English. So far: Chinese (simplified), Dutch, French, German, Hindi, Italian, Japanese, Korean, Polish, Portuguese (Brazil), Russian, Spanish and Turkish. They were made with a machine. Apart from a few pages in Hindi, no speaker of the language has read them yet, so corrections are very welcome. To correct or add one, see [docs/translating.md](https://github.com/athrvk/readingprofile.koplugin/blob/main/docs/translating.md). You don't need to program.
 
 ## Tested devices
 
