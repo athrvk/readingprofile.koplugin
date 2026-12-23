@@ -1,0 +1,168 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+--[[
+What other plugins may show of the profile. Read-only. The description for them:
+docs/api.md.
+
+    api.VERSION
+    api.facts(callback) -> facts | nil, "not_ready"
+        callback() is called once, when there are facts. Only if there are none now.
+    api.clear()    forgets what it knows: something was deleted
+    api.on_clear   set by readingprofile_simpleui.lua
+
+It says what the page would say, with the page's own calculation, and never saves
+what was said: only the page itself uses up its tellings.
+
+Asking costs nothing. The calculation runs later, in a moment of its own, and only
+once the saved sums are loaded. Its result stays until the day changes, a book was
+opened, or a page is turned.
+]]
+
+local UIManager = require("ui/uimanager")
+local util = require("util")
+local constants = require("readingprofile_constants")
+local recorder = require("readingprofile_recorder")
+
+local C = constants.defaults
+local DAY_S, DAY_START_S = 86400, 4 * 3600
+-- Between the last question and the calculation. Someone who flips through pages
+-- never gets that far.
+local REST_S = 0.3
+-- While the history is being caught up with.
+local RETRY_S, MOST_RETRIES = 2, 30
+
+local api = { VERSION = 1 }
+
+--[[
+    known      { key, facts } of the last calculation; facts nil if it failed: it
+               isn't tried again for that key
+    waiting    [callback] = true
+    retries    how often the history was busy
+]]
+local known
+local waiting, retries = {}, 0
+
+local function reader()
+    local class = package.loaded["apps/reader/readerui"]
+    local ui = class and class.instance
+    return ui and ui.document and ui or nil
+end
+
+-- What the facts depend on. KOReader's list of books knows when one was opened, also
+-- if nobody asked us meanwhile.
+local function key_now(ui)
+    local ts, offset = recorder.wall()
+    local last = require("readhistory").hist[1] or {}
+    return table.concat({ math.floor((ts + 60 * offset - DAY_START_S) / DAY_S), ui and ui:getCurrentPage() or "",
+        ui and ui.document.file or "", last.time or "", last.file or "" }, "\n")
+end
+
+-- The calculation --------------------------------------------------------------------
+
+-- The page's screens, the most interesting first. A new type isn't first here: until
+-- the page is opened it would be new every day.
+local ORDER = { "done", "tell", "type", "best", "week" }
+
+local function gather(data)
+    local profile = require("readingprofile_profile")
+    local story = require("readingprofile_story")
+    local env, snap, parts = data.env, data.snap, data.parts
+    local function words(item)
+        return item and { big = profile.text(item.big, env), say = profile.text(item.says[1], env) } or nil
+    end
+
+    local facts = {}
+    if snap.totals.sittings == 0 then return facts end
+    local by_id = {}
+    -- What it wants to remember is dropped: nobody has seen the page.
+    local screens = story.screens(snap, parts, data.live, data.kept, C)
+    for _i, item in ipairs(screens) do by_id[item.id] = item end
+    for _i, id in ipairs(ORDER) do facts.line = facts.line or words(by_id[id]) end
+    facts.telling = words(by_id.tell)
+
+    if by_id.week and by_id.week.big[1] == "form.big" then
+        facts.week = { score = parts.form.score, band = parts.form.band }
+    end
+    if parts.type then
+        local type_ = parts.type
+        local name = type_.adjective and type_.adjective .. "_" .. type_.noun or type_.noun
+        facts.type = profile.text({ "type." .. name, {}, 1 }, env)
+    end
+    if by_id.book then
+        local title = snap.books[data.book_id].title
+        facts.book = { left_s = parts.left.left_s, around_day = parts.day and parts.day.around_day,
+            title = title ~= "" and title or nil }
+    end
+    local function read_s(day) return snap.days[day] and snap.days[day].read_s or 0 end
+    facts.today_s, facts.last_7_days_s = read_s(snap.today), 0
+    for day = snap.today - 7, snap.today - 1 do facts.last_7_days_s = facts.last_7_days_s + read_s(day) end
+    return facts
+end
+
+local function calculate(ui)
+    local data, why = require("readingprofile_profile").load(ui or {})
+    if not data then return nil, why end
+    return gather(data)
+end
+
+local function work()
+    local ui = reader()
+    local key = key_now(ui)
+    if known and known.key == key then return end
+    local ok, facts, why = pcall(calculate, ui)
+    if ok and why == "busy" and retries < MOST_RETRIES then
+        retries = retries + 1
+        UIManager:scheduleIn(RETRY_S, work)
+        return
+    end
+    if not ok then require("readingprofile_profile").report("the facts for others", facts) end
+    retries = 0
+    known = { key = key, facts = ok and facts or nil }
+    if not known.facts then return end
+    local callbacks = waiting
+    waiting = {}
+    for callback in pairs(callbacks) do
+        local is_fine, err = pcall(callback)
+        if not is_fine then require("readingprofile_profile").report("another plugin", err) end
+    end
+end
+
+local function work_soon()
+    UIManager:unschedule(work)
+    UIManager:scheduleIn(REST_S, work)
+end
+
+-- The question -------------------------------------------------------------------------
+
+-- What the line says about the end of the chapter.
+local function chapter(ui)
+    local display = ui and ui.readingprofile and ui.readingprofile.display
+    local line = display and display.text and not display.is_book and display.line
+    if not line then return nil end
+    return line.minutes and { left_s = 60 * line.minutes } or nil
+end
+
+function api.facts(callback)
+    local ok, facts = pcall(function()
+        if not recorder.is_running() then return { is_recording = false } end
+        local ui = reader()
+        if known and known.key == key_now(ui) then
+            -- A copy: what others do with it is their business.
+            local copy = known.facts and util.tableDeepCopy(known.facts)
+            if copy then copy.is_recording, copy.chapter = true, chapter(ui) end
+            return copy
+        end
+        if type(callback) == "function" then waiting[callback] = true end
+        recorder.when_ready(work_soon)
+        return nil
+    end)
+    if ok and facts then return facts end
+    if not ok then require("readingprofile_profile").report("the facts for others", facts) end
+    return nil, "not_ready"
+end
+
+function api.clear()
+    known = nil
+    if api.on_clear then api.on_clear() end
+end
+
+return api

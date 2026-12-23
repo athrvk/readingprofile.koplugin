@@ -1,0 +1,97 @@
+# Reading profile for KOReader
+
+**It learns how you read, and tells you when you'll finish.**
+
+A glance under the text says how much of this chapter is left. Open a book and one line says how much is left. And when you're curious, your reading profile tells you what kind of reader you are.
+
+| | | | |
+|---|---|---|---|
+| ![The time left, under the text](https://raw.githubusercontent.com/athrvk/readingprofile.koplugin/main/docs/screenshots/page.png) | ![Your week](https://raw.githubusercontent.com/athrvk/readingprofile.koplugin/main/docs/screenshots/profile-form.png) | ![Your book](https://raw.githubusercontent.com/athrvk/readingprofile.koplugin/main/docs/screenshots/profile-book.png) | ![Your type](https://raw.githubusercontent.com/athrvk/readingprofile.koplugin/main/docs/screenshots/profile-type.png) |
+
+> **This is the first release.** It is new, so the times and the look may still change. If something is wrong, please [open an issue](https://github.com/athrvk/readingprofile.koplugin/issues).
+
+## What it does
+
+- **The time left in the chapter:** `13 min left in chapter`, from your own pace, in the bottom margin of the page, on the left, in the center or on the right. KOReader's status bar stays as it is. With a very small bottom margin, in a PDF, in a comic or in continuous view there is no room for it; there it can stand in the status bar instead.
+- **One line when you open a book:** `About 4 hours left`, or `You could finish tonight`.
+- **Your reading profile:** a few calm pages about you, such as *The Patient Night Owl*, with the proof under every line. The small facts change from day to day.
+- **All details:** every book, month by month, day by day.
+- **Pictures** of your pages to share, without book titles.
+- **A copy of your history** in one file: complete, for backup, or without titles, to share. Also as a spreadsheet.
+
+No goals, no streaks, no reminders. It only says what it can show.
+
+## When you see what
+
+It needs some reading before it can say something true.
+
+| From | |
+|---|---|
+| The first pages | `Learning your reading speed`, then the time left in the chapter |
+| Day 1 | Your day, your first days |
+| 1 week | When you'll finish a book, once that is at most a week away. Dates further off are mostly wrong, so it shows the hours left instead |
+| 2 weeks | The number of your week. 50 is your normal |
+| 4 weeks | What kind of reader you are |
+
+When you read a chapter to its end in one sitting, the first time it gave you is checked against what really happened. The profile shows how close it was.
+
+## Install
+
+1. Download `readingprofile.koplugin.zip` from the [latest release](https://github.com/athrvk/readingprofile.koplugin/releases/latest) and unzip it.
+2. Copy the folder `readingprofile.koplugin` to `koreader/plugins/` on your device.
+3. Restart KOReader. The plugin tells you once what it records.
+
+Open it from **Tools**, **Reading profile**, right below Reading statistics.
+
+There are three actions for gestures, hotkeys, KOReader's profiles and buttons: open my profile, time left in this book, and time left in the chapter, on or off.
+
+With [SimpleUI](https://github.com/doctorhetfield-cmd/simpleui.koplugin) you can also put it on your home screen: add **Reading profile** when you arrange the modules. Other plugins can show it too, see [docs/api.md](https://github.com/athrvk/readingprofile.koplugin/blob/main/docs/api.md).
+
+## Privacy
+
+**Your history stays on your device. The plugin doesn't use the network.** It has no account.
+
+It keeps when you read, which pages, and for how long, together with what a book says about itself: title, author, chapters. It never keeps the text of your books, the words you look up, or your notes. The menu has a short list under **What is recorded**, and [docs/privacy.md](https://github.com/athrvk/readingprofile.koplugin/blob/main/docs/privacy.md) has the full one.
+
+- **Stop recording:** untick **Record my reading** in **My reading history**.
+- **Delete** one book or everything, at the end of **My reading history**. It asks first, and it can't be undone. Copies and pictures you saved are files of your own: delete those yourself.
+- **A complete copy is personal:** it holds titles and exact times. **Copy to share, without titles** has no titles, authors or chapter names, and days instead of times of day. It isn't anonymous: it still says how long each page was open.
+- **A new device:** make a **Copy for backup** on the old one, put the file on the new one, and choose **Bring back a saved copy…** in **My reading history** there. The entry is there while the new device has fewer than 3 days of reading. The copy replaces them, and they are saved as a file first. After that, delete all history to bring a copy back.
+
+The history is the file `readingprofile.sqlite3` in KOReader's settings folder. If you back it up by hand while KOReader runs, take the files ending in `-wal` and `-shm` along. **Copy for backup** is the easier way.
+
+## Good to know
+
+- Times can differ from KOReader's own reading statistics, because a page counts for at most 5 minutes here. The two don't touch each other.
+- Books with real text (EPUB and the like) work best. Pages without text, such as scans and comics, go by the time that this book's last pages took. For those you get the time left in the chapter, but not the time left in the book or a finish day.
+- The times are estimates. In scans and comics they are rougher, most of all if a book has many blank pages.
+- It has its own typeface. Scripts that the typeface lacks, such as Hindi or Chinese, use KOReader's fonts.
+
+## Tested devices
+
+Kindle Paperwhite Signature Edition (11th generation) with KOReader v2026.07.2, so far only for short sittings. It is meant for any device that runs KOReader. If you use it on another one, please say in an issue whether it works.
+
+## Development
+
+Why it works the way it does: [docs/design.md](https://github.com/athrvk/readingprofile.koplugin/blob/main/docs/design.md). What the parts promise each other: [docs/contracts.md](https://github.com/athrvk/readingprofile.koplugin/blob/main/docs/contracts.md) and [docs/contracts-profile.md](https://github.com/athrvk/readingprofile.koplugin/blob/main/docs/contracts-profile.md).
+
+```sh
+sh tests/check_all.sh                                     # without KOReader
+KOREADER_DIR=/path/to/koreader sh tests/check_all.sh      # everything
+sh tools/make_release.sh                                  # the zip, in dist/
+```
+
+How tests are written here, and why there are few: [tests/README.md](https://github.com/athrvk/readingprofile.koplugin/blob/main/tests/README.md).
+
+It was tuned and tested on about a hundred [made-up readers](https://github.com/athrvk/readingprofile.koplugin/blob/main/docs/people.md). They show that the rules hold together. How close the times are for you, only your own reading can tell.
+
+## Credits
+
+- Typical reading speeds per language: [MECO](https://osf.io/3527a/), the Multilingual Eye-movement Corpus (CC BY 4.0).
+- Lists of common words: public-domain books of Project Gutenberg and sentences of [Tatoeba](https://tatoeba.org) (CC BY 2.0); [sources](https://github.com/athrvk/readingprofile.koplugin/blob/main/docs/wordlist.md).
+- The page in the first picture is from *Great Expectations* by Charles Dickens, in the public domain.
+- Typefaces: [Fraunces](https://github.com/undercasetype/Fraunces) (1.000) and [Figtree](https://github.com/erikdkennedy/figtree) (2.002), both under the SIL Open Font License 1.1, which lies beside each font.
+
+## Licence
+
+[GNU AGPL](https://github.com/athrvk/readingprofile.koplugin/blob/main/LICENSE), version 3 or (at your option) any later version. KOReader uses the AGPL version 3 too. The fonts have their own licence, see above.

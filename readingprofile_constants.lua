@@ -1,0 +1,163 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+--[[
+Every number that testing may change, in one place. Pure: no KOReader imports.
+
+    local constants = require("readingprofile_constants")
+    constants.defaults                          the values below
+    constants.with({ SITTING_GAP_S = 900 })     a full copy with some changed
+
+Modules take the table as their last, optional argument, named C, and fall
+back to constants.defaults. How and where: docs/contracts.md, "Constants".
+
+Names end in their unit: _S seconds, _MS milliseconds, _WPM units a minute,
+_WORDS reading units. A "unit" is a word, or a character in scripts written
+without spaces (docs/contracts.md, "Reading unit").
+]]
+
+local defaults = {
+    -- Sorting pages -----------------------------------------------------------
+
+    -- Time away that ends a sitting.
+    SITTING_GAP_S = 600,
+    -- Pause cap: min(PAUSE_CAP_MAX_S, PAUSE_CAP_FACTOR x expected time), but at
+    -- least PAUSE_CAP_FLOOR_FACTOR x expected time.
+    PAUSE_CAP_MAX_S = 300,
+    PAUSE_CAP_FACTOR = 4,
+    PAUSE_CAP_FLOOR_FACTOR = 2,
+    -- While learning, the cap allows for a reader as slow as this.
+    LEARNING_SLOW_WPM = 80,
+    -- Uncertain page: untouched before sleep for more than
+    -- max(UNCERTAIN_MIN_S, UNCERTAIN_FACTOR x time still expected on the page).
+    UNCERTAIN_MIN_S = 60,
+    UNCERTAIN_FACTOR = 3,
+    -- How much an uncertain page teaches, against 1 for a read page.
+    UNCERTAIN_WEIGHT = 0.1,
+    -- Faster than this is flipping, not reading.
+    MAX_READING_WPM = 900,
+    MAX_READING_CPM = 2500,
+    -- Fixed cost of one page turn.
+    TURN_COST_S = 1,
+    -- Input this shortly before a sleep belongs to the sleep itself: KOReader
+    -- reports the button or cover as input just before it sends Suspend.
+    SLEEP_INPUT_GUARD_S = 2,
+
+    -- Speed model -------------------------------------------------------------
+
+    -- The first book ever starts here.
+    FIRST_SPEED_WPM = 240,
+    -- A new book starts from the reader's usual speed; that start is worth
+    -- this many words of evidence.
+    NEW_BOOK_PRIOR_WORDS = 2000,
+    -- "Learning your reading speed" until both are reached, once per install.
+    LEARNING_WORDS = 1000,
+    LEARNING_TURNS = 5,
+    -- Spread (standard deviation of log seconds per unit) of one page of
+    -- SPEED_NOISE_WORDS; it shrinks with the square root of the units.
+    SPEED_NOISE_SD = 0.35,
+    SPEED_NOISE_WORDS = 250,
+    -- How unsure FIRST_SPEED_WPM is, on the same log scale.
+    FIRST_SPEED_SD = 0.4,
+    -- How far the reader's level drifts per 1,000 units, on the log scale.
+    SPEED_DRIFT_SD = 0.02,
+    -- Observations further off than this many deviations are down-weighted.
+    SPEED_OUTLIER_SD = 2.5,
+    -- A page further off than this many deviations of the reader's own scatter is odd: left
+    -- open or skimmed. It teaches nothing until this many units of slow ones, or of fast
+    -- ones, came in a row; at twice as many a page counts in full.
+    ODD_PAGE_SD = 2.25,
+    ODD_SLOW_WORDS = 1000,
+    ODD_FAST_WORDS = 10000,
+    -- Half-width of low_s..high_s in standard deviations, set to hold about 80% of the simulated readings.
+    RANGE_SD = 1.55,
+    -- Share of each new error that goes into the learned lateness.
+    LATENESS_RATE = 0.03,
+
+    -- The line -----------------------------------------------------------------
+
+    -- Beyond both of these the time is said roughly: high_s against low_s, and the
+    -- seconds between them.
+    ROUGH_RATIO = 1.5,
+    ROUGH_S = 900,
+    -- high_s against low_s from which there is no time at all, only "learning".
+    UNKNOWN_RATIO = 3,
+
+    -- Recorder and store ------------------------------------------------------
+
+    -- Page views between two flushes.
+    FLUSH_EVERY_VIEWS = 20,
+    -- Page views summed up in one perf row of each kind.
+    PERF_EVERY_VIEWS = 20,
+    -- Rows kept in memory while the database can't be written.
+    BUFFER_MAX_ROWS = 1000,
+    -- Wall clock against boot clock: a larger difference is a clock_jump.
+    CLOCK_JUMP_S = 60,
+    -- Counting one page may take this long before it is deferred.
+    COUNT_BUDGET_MS = 50,
+    -- Longest slice of background work after a page turn.
+    SLICE_MS = 50,
+    -- The recorder switches itself off after this many errors in a row.
+    MAX_ERRORS = 5,
+
+    -- Profile page (docs/contracts-profile.md) ---------------------------------
+
+    -- A sitting, and a day, count from this much reading time.
+    PROFILE_MIN_SITTING_S = 120,
+    PROFILE_MIN_DAY_S = 120,
+    -- Settled speed: this many units read, and a range no wider than this share.
+    PROFILE_SPEED_MIN_UNITS = 10000,
+    PROFILE_SPEED_SPREAD = 0.35,
+    -- Chapter times that must have been checked before the page speaks of them.
+    PROFILE_MIN_PROMISES = 5,
+    -- What the running sums keep: days one by one, sittings one by one, chapter times.
+    PROFILE_KEEP_DAYS = 400,
+    PROFILE_KEEP_SITTINGS_DAYS = 100,
+    PROFILE_KEEP_PROMISES = 30,
+    -- Local hours at which the parts of the day begin.
+    BAND_MORNING_H = 4,
+    BAND_MIDDAY_H = 11,
+    BAND_EVENING_H = 18,
+    BAND_NIGHT_H = 21,
+    -- The number of the week, and until how many baseline days it is young.
+    FORM_MIN_DAYS = 14,
+    FORM_MIN_READING_DAYS = 5,
+    FORM_YOUNG_DAYS = 21,
+    -- A finish date is shown only this many days ahead: further off it is mostly wrong.
+    FINISH_SHOW_DAYS = 7,
+    -- Reader type: history needed, least score, lead, days until it may change.
+    TYPE_MIN_DAYS = 28,
+    TYPE_MIN_READING_DAYS = 10,
+    TYPE_MIN = 0.3,
+    TYPE_LEAD = 0.15,
+    TYPE_HOLD_DAYS = 30,
+    -- Days before a telling may come again.
+    TELL_REPEAT_DAYS = 14,
+    -- A full line of sittings: the longest day in this many days, at least this.
+    SCALE_DAYS = 63,
+    SCALE_MIN_S = 1800,
+}
+
+local function unknown(_, name)
+    error("unknown constant: " .. tostring(name), 2)
+end
+
+local guard = { __index = unknown, __newindex = unknown }
+setmetatable(defaults, guard)
+
+local constants = { defaults = defaults }
+
+-- A full copy of the defaults with `overrides` (name = number) applied.
+-- Raises an error for an unknown name or a value that isn't a finite number.
+function constants.with(overrides)
+    local copy = {}
+    for name, value in pairs(defaults) do copy[name] = value end
+    for name, value in pairs(overrides or {}) do
+        if rawget(defaults, name) == nil then unknown(nil, name) end
+        if type(value) ~= "number" or value ~= value or math.abs(value) == math.huge then
+            error("constant " .. name .. " must be a finite number", 2)
+        end
+        copy[name] = value
+    end
+    return setmetatable(copy, guard)
+end
+
+return constants

@@ -1,0 +1,40 @@
+[← Design](design.md) · [Contracts](contracts.md) · [Contracts, profile page](contracts-profile.md)
+
+# For other plugins
+
+Your plugin can show what the reading profile says today. It is read-only, and it costs nothing to ask while drawing: the answer is ready or there is none yet.
+
+```lua
+local ok, api = pcall(require, "readingprofile_api")
+if not ok or api.VERSION ~= 1 then return end
+
+local function show()
+    local facts = api.facts(show) -- calls show() once, when there is an answer
+    if facts and facts.line then
+        print(facts.line.big, facts.line.say)
+    end
+end
+show()
+```
+
+Ask in your plugin's `init` or later, not while its `main.lua` is loaded: KOReader makes the plugins find each other only after that.
+
+`api.facts(callback)` returns a table, or `nil, "not_ready"`. `callback` is optional. Pass the same function each time, not a new one per call. It isn't called if there was an answer at once, and it may never come.
+
+| Field | |
+|---|---|
+| `is_recording` | `false`: the reader has switched recording off, and there is nothing else in the table |
+| `line` | `{ big, say }`: the most interesting line of the day and its sentence. `nil` before anything was read |
+| `telling` | `{ big, say }`: today's telling, if there is one |
+| `type` | The kind of reader, as text: "The Steady Night Owl" |
+| `week` | `{ score, band }`: 50 is the reader's own normal. `band` is `light`, `normal`, `full` or `much`. `nil` in a quiet week, and in the first weeks |
+| `today_s`, `last_7_days_s` | Seconds read today, and in the seven days before today |
+| `book` | With a book open: `{ left_s, around_day, title }`. `around_day` is the day it may be finished, in days since 1970-01-01, `nil` if that is too uncertain or more than a week ahead. No `book` for scans and comics, whose pages have no text |
+| `chapter` | With a book open that has chapters: `{ left_s }`, the time left in the chapter, rounded like the line and given in seconds, from when the page was turned, or when it came to rest after scrolling. Only while the reader has that line switched on |
+
+Every field but `is_recording` may be missing. Then the profile page doesn't say it either: too little is known. Please show nothing in its place, not a zero. Texts are in KOReader's language and complete. A day begins at 4 am.
+
+- **Titles are private.** `book.title` is one, and the texts in `line` and `telling` may contain one. Show them on the device, but don't log them, save them or send them anywhere.
+- Right after KOReader has started there is no answer yet. The history is loaded for you once nobody has touched the device for two seconds. If you asked in a book and it was closed before the answer came, ask again.
+- The answer is worked out again when the page turns, and in scroll mode when another page is on top; only `chapter` is new after every step. So don't ask at every page turn unless you show it there.
+- New fields may come. A field that changes its meaning changes `VERSION`.
