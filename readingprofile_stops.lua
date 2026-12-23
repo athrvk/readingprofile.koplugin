@@ -236,11 +236,13 @@ end
 
 -- Signs that stand between two scenes. A lone one of the plain kind may be anything, such as
 -- an empty cell of a table.
-local ORNAMENTS = { "%*", "\u{2042}", "\u{2217}", "\u{2731}", "\u{2726}", "\u{2766}", "\u{2767}", "\u{25C6}",
+local ORNAMENTS = { "%*", "\u{FF0A}", "\u{203B}", "\u{2042}", "\u{2217}", "\u{2731}", "\u{2726}", "\u{2766}", "\u{2767}", "\u{25C6}",
     "\u{25C7}", "\u{2605}", "\u{2606}", "\u{2E3B}" }
 local PLAIN_SIGNS = { "[#~=%-_%+]", "\u{25CF}", "\u{25CB}", "\u{25A0}", "\u{25A1}", "\u{2022}", "\u{2014}", "\u{2013}",
     "\u{2015}", "\u{223C}", "\u{00A7}", "\u{00B7}" }
 local LONGEST_BREAK, FEWEST_PLAIN = 60, 3
+-- Bytes of text before a break: one under a title or a motto ends nothing.
+local BEGUN = 300
 
 local function is_break(text)
     if #text > LONGEST_BREAK then return false end
@@ -402,6 +404,7 @@ end
              then also: words, words_before, ids, starts_at, names, counts, has_speech, first_word
     segment  where the segment that is being read begins in prose
     before   the last paragraph that a printed break could end; has_break: one was printed since
+    told     bytes of text since the last certain heading
     sure_at  how many words of its segment were before the last place the net was sure of
     read, known, scored   how far the three steps have come
 ]]
@@ -410,7 +413,7 @@ Stretch.__index = Stretch
 
 function Model:stretch(texts)
     return setmetatable({ model = self, texts = texts, prose = {}, breaks = {}, scores = {}, names = {},
-        seen_names = {}, read = 0, known = 0, scored = 1, segment = 1 }, Stretch)
+        seen_names = {}, read = 0, known = 0, told = 0, scored = 1, segment = 1 }, Stretch)
 end
 
 local SPACES = { "\u{00A0}", "\u{202F}", "\u{2009}", "\u{200A}", "\u{3000}" }
@@ -428,15 +431,15 @@ function Stretch:sort()
     if text == "" then return end
     local kind = kind_of(text)
     if kind == "break" then
-        self.has_break = self.before ~= nil
+        self.has_break = self.before ~= nil and self.told >= BEGUN
         return
     end
     if not kind then return end
     if kind == "heading" and is_certain_heading(text) then
-        self.has_break, self.before = false, nil
+        self.has_break, self.before, self.told = false, nil, 0
     elseif self.before or kind == "prose" or is_sentence(text) then
         if self.has_break then self.breaks[self.read], self.has_break = self.before, false end
-        self.before = self.read
+        self.before, self.told = self.read, self.told + #text
     end
     if kind == "heading" then
         self.segment = #self.prose + 1

@@ -346,9 +346,9 @@ end
 -- Nothing is read ahead where even the shortest of these lines doesn't fit, as with two
 -- pages side by side. Asked once for each page: the status bar may come and go.
 function Display:has_room_for_stops(now)
-    local at = now.page .. " " .. tostring(now.signature)
+    local text = self.text or words_for({ key = "left", minutes = 9 })
+    local at = now.page .. " " .. tostring(now.signature) .. " " .. text
     if self.room_at ~= at then
-        local text = words_for({ key = "left", minutes = 9 })
         self.room_at = at
         self.has_room = self.page_line ~= nil
             and self.page_line:has_room(text, words_with_stop(text, { minutes = 1 }))

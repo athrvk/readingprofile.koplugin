@@ -134,7 +134,7 @@ end
 
 function Ahead:use_layout(signature)
     if self.signature ~= signature then
-        self.signature = signature
+        self.signature, self.broken = signature, {}
         self:forget()
     end
 end

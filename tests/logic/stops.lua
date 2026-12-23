@@ -24,6 +24,9 @@ local function story()
     return texts
 end
 
+-- Long enough for a scene to have begun.
+local BEGUN = ("The rain fell on the river. "):rep(12)
+
 local function finish(stretch, last)
     local steps = 0
     while stretch:step(last or #stretch.texts) do
@@ -60,7 +63,7 @@ return {
 
     ["breaks that are printed, and what only looks like one"] = function()
         each_case({
-            { "stars", "* * *", true }, { "one star", "*", true }, { "an empty cell", "\u{2014}", false }, { "an asterism", "\u{2042}", true },
+            { "stars", "* * *", true }, { "one star", "*", true }, { "wide stars", "\u{FF0A}\u{FF0A}", true }, { "an empty cell", "\u{2014}", false }, { "an asterism", "\u{2042}", true },
             { "a line", "\u{2014}\u{2014}\u{2014}", true }, { "with firm spaces", "*\u{00A0}*\u{00A0}*", true },
             { "hashes", "###", true }, { "an ornament", "\u{2766}", true },
             { "nothing", " ", false }, { "somebody is silent", "\u{201C}. . .\u{201D}", false },
@@ -68,7 +71,7 @@ return {
             { "Greek", "\u{039D}\u{03B1}\u{03AF}", false }, { "a long row of dots", ("."):rep(90), false },
         }, function(row)
             -- Without a net, as in a book in any other language.
-            local s = finish(stops.new():stretch({ "It was late.", row[2], "He slept." }))
+            local s = finish(stops.new():stretch({ BEGUN, row[2], "He slept." }))
             assert_eq(s.breaks[3], row[3] and 1 or nil)
             assert_eq(next(s.scores), nil)
         end)
@@ -77,15 +80,15 @@ return {
     ["a printed break is found after any end of a scene, in any script"] = function()
         each_case({
             { "German talk", "\u{201E}Komm mit!\u{201C}" }, { "French talk", "\u{00AB} Viens ! \u{00BB}" },
-            { "trailing off", "She waited\u{2026}" }, { "no full stop", "He slept", "It was late." },
-            { "a letter's date", "London, 12 May 1920", "It was late." }, { "like a title", "Part of him knew." },
+            { "trailing off", "She waited\u{2026}" }, { "no full stop", "He slept" },
+            { "a letter's date", "London, 12 May 1920" }, { "like a title", "Part of him knew." },
             { "Russian", "\u{041E}\u{043D} \u{0443}\u{0448}\u{0451}\u{043B}." },
             { "Hindi", "\u{0935}\u{0939} \u{0938}\u{094B} \u{0917}\u{092F}\u{093E}\u{0964}" },
             { "Chinese", "\u{4ED6}\u{7761}\u{4E86}\u{3002}" },
-            { "a title", "CHAPTER II", nil, true }, { "a number", "IV.", "It was late.", true },
+            { "a motto", "\u{2014}Shakespeare", "To be, or not to be.", true }, { "a title", "CHAPTER II", nil, true }, { "a number", "IV.", nil, true },
         }, function(row)
-            local s = finish(stops.new():stretch({ row[3] or "1905.", row[2], "* * *", "He was gone." }))
-            assert_eq(s.breaks[4], not row[4] and 2 or nil)
+            local s = finish(stops.new():stretch({ "1905.", row[3] or BEGUN, row[2], "* * *", "He was gone." }))
+            assert_eq(s.breaks[5], not row[4] and 3 or nil)
         end)
     end,
 
