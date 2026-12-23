@@ -213,7 +213,7 @@ spec["what is left is counted in parts of pages"] = function()
             local top = require("readingprofile_scroll").screen(ui).top
             local live = require("readingprofile_profile").live(ui, 1)
             assert_near(live.screens_left, last - top, 1e-6)
-            assert_eq({ live.is_scrolling, live.ahead }, { true, nil })
+            assert_eq(live.is_scrolling, true)
             -- The time: from where the new part begins, and from the lower edge.
             local now = ui.readingprofile.recorder:now()
             local left = display(ui).predictor:left(now.page, now.new_from, now.new_to)

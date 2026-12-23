@@ -124,8 +124,7 @@ function profile.live(ui, book_id)
     local in_view = live.is_scrolling and scroll.screen(ui)
     local back = backmatter.page(toc and toc.toc)
     local has_end = backmatter.share(back, page_count) < 1
-    local is_behind = has_end and back <= (in_view and in_view.top + 1 or page)
-    if is_behind or not has_end then back = nil end
+    if not has_end or back <= (in_view and in_view.top + 1 or page) then back = nil end
     if back then live.pages_left = live.pages_left - doc:getTotalPagesLeft(back) - 1 end
     if not in_view then live.pages_left = math.max(1, live.pages_left) end
     -- Two pages side by side mostly have one number.
@@ -136,10 +135,10 @@ function profile.live(ui, book_id)
         live.pages_left = live.pages_left + page - 1 - in_view.top
         live.screens_left = live.pages_left
     end
-    -- Notes and lists of pictures aren't like the pages of the story: by what is known of them.
-    local display = is_behind and ui.readingprofile and ui.readingprofile.display
+    -- What is known of the pages to come, up to the end of the story.
+    local display = ui.readingprofile and ui.readingprofile.display
     if display and display.predictor then
-        local units, pages = display.predictor:ahead(page, page_count + 1)
+        local units, pages = display.predictor:ahead(page, back or page_count + 1)
         live.ahead = { units = units, screens = math.min(live.screens_left, pages / at_once) }
     end
     local starts = {}
