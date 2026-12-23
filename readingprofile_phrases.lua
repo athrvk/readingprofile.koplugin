@@ -629,6 +629,54 @@ add("tell.rate.s1", 3,
     { "That is {title}, as its pages look on your screen." },
     { "In {title:in}, over {pages:number} pages so far.", one = "In {title:in}, over {pages:number} page so far.", count = "pages" })
 
+local function is_slower(v) return v.is_slower == true end
+local function is_faster(v) return v.is_slower == false end
+add("tell.firstpages.big", 15,
+    { "The first pages take longer", when = "they are slower", test = is_slower },
+    { "The later pages take longer", when = "the later ones are slower", test = is_faster })
+add("tell.firstpages.s1", 15,
+    { "Word for word, about {percent}% longer than the pages after them, in {n} sittings.",
+        one = "Word for word, about {percent}% longer than the pages after them, in {n} sitting.", count = "n",
+        when = "they are slower", test = is_slower },
+    { "The first {words:number} words of a sitting took you about {percent}% longer than the next, over {n} sittings.",
+        one = "The first {words:number} words of a sitting took you about {percent}% longer than the next, over {n} sitting.",
+        count = "n", when = "they are slower, in languages written with words", test = is_slower },
+    { "Word for word, the pages after them took about {percent}% longer, in {n} sittings.",
+        one = "Word for word, the pages after them took about {percent}% longer, in {n} sitting.", count = "n",
+        when = "the later ones are slower", test = is_faster })
+add("tell.uncommon.big", 15, { "Uncommon words take their time" })
+add("tell.uncommon.s1", 15,
+    { "Pages with more of them took you about {percent}% longer, word for word, over {n} sittings.",
+        one = "Pages with more of them took you about {percent}% longer, word for word, over {n} sitting.", count = "n" },
+    { "For as many words, the pages with more of them took about {percent}% longer. That is from {n} sittings.",
+        one = "For as many words, the pages with more of them took about {percent}% longer. That is from {n} sitting.",
+        count = "n" })
+add("tell.firstdays.big", 29, { "Books begin with a long read" })
+add("tell.firstdays.s1", 29,
+    { "On your first two days with a book you read about {percent}% more of it than on other days. That is from {n} books.",
+        one = "On your first two days with a book you read about {percent}% more of it than on other days. That is from {n} book.",
+        count = "n" },
+    { "In {n} books, the first two days had about {percent}% more words than the days with them after that.",
+        one = "In {n} book, the first two days had about {percent}% more words than the days with it after that.", count = "n" })
+add("tell.letters.big", 8, { "Larger letters in one book" })
+add("tell.letters.s1", 8,
+    { "{title:start}: font size {size}. In {n} other books in the same language it was {most} at most.",
+        one = "{title:start}: font size {size}. In {n} other book in the same language it was {most} at most.", count = "n" })
+add("tell.nightletters.big", 8, { "Larger letters in the evening" })
+add("tell.nightletters.s1", 8,
+    { "On {n} days you read in one book before and after {from:hour}. On {k} of them, the letters were larger after.",
+        one = "On {n} day you read in one book before and after {from:hour}. On {k} of them, the letters were larger after.",
+        count = "n" })
+local function takes_much(v) return v.percent ~= nil and v.percent >= 2 end
+add("tell.battery.big", 15, { "A tenth of the battery, about {read_s:rough}" })
+add("tell.battery.s1", 15,
+    { "That is with a book open, worked out from about {used_h} hours of it. Sleep and charging are left out.",
+        one = "That is with a book open, worked out from about {used_h} hour of it. Sleep and charging are left out.",
+        count = "used_h" },
+    { "An hour with a book open takes about {percent}% of it. Worked out from about {used_h} hours, without sleep and charging.",
+        one = "An hour with a book open takes about {percent}% of it. Worked out from about {used_h} hour, without sleep and charging.",
+        count = "used_h", when = "2% an hour or more", test = takes_much })
+
 -- More to come, the last page -----------------------------------------------------------
 
 add("more.big", 0, { "More to come" })
@@ -705,6 +753,8 @@ add("details.marks", 0, { "Highlights and notes" })
 add("details.lookups", 0, { "Words looked up" })
 add("details.books_read", 0, { "Books" })
 add("details.books_finished", 0, { "Books finished" })
+add("details.font_size", 0, { "Font size" })
+add("details.battery", 0, { "A tenth of the battery", note = "The value is how long it lasts with a book open." })
 add("details.foot", 0, {
     "Counted since {day:date}. A page counts for at most {minutes} minutes, so KOReader’s own statistics can differ.",
     one = "Counted since {day:date}. A page counts for at most {minutes} minute, so KOReader’s own statistics can differ.",

@@ -22,6 +22,7 @@ Every figure is one of the snapshot, or a sum or average of those.
 
 local constants = require("readingprofile_constants")
 local phrases = require("readingprofile_phrases")
+local tells = require("readingprofile_tells")
 
 local C = constants.defaults
 
@@ -105,6 +106,8 @@ function details.book(data, book_id)
         row(3, "done", data.parts.day and say("details.around", { day = data.parts.day.around_day }))
     end
 
+    -- The one of most pages.
+    row(4, "font_size", book.sizes and book.sizes[1] and tostring(book.sizes[1].size))
     row(4, "marks", tostring((book.highlights or 0) + (book.notes or 0)))
     row(4, "lookups", tostring(book.lookups or 0))
     return { spec = { title = title_of(data, book), rows = grouped(groups), foot = foot(data) } }
@@ -247,12 +250,14 @@ end
 
 local function total(data)
     local sums, say = data.snap.totals, data.say
+    local battery = tells.battery(data.snap)
     local rows = grouped({
         { { say("details.time_read"), value = time(data, sums.read_s) }, { say("details.pages"), value = phrases.number(sums.pages, data.env) },
             { say("details.days_read"), value = tostring(sums.reading_days) } },
         { { say("details.books_read"), value = tostring(sums.books) },
             { say("details.books_finished"), value = tostring(sums.finished) } },
         { data.snap.first_day and { say("details.started"), value = date(data, data.snap.first_day) } or nil },
+        { battery and { say("details.battery"), value = say("details.about", { left_s = battery.read_s }) } or nil },
     })
     return { spec = { title = say("details.total"), rows = rows, foot = foot(data) } }
 end

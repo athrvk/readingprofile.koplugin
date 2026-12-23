@@ -37,7 +37,7 @@ find . -name .git -prune -o -name private -prune -o -name '*.sh' -print | sort >
 
 # 1. Syntax, licence line, globals ------------------------------------------
 
-pure="schema constants textstats pageview classify speedmodel eta jsonl language phrases tally form types habits finish labels csv tells story panel trial nn sessionend ranges pagetime backmatter"
+pure="schema constants textstats pageview classify speedmodel eta jsonl language phrases tally form types habits finish labels csv tells story panel trial nn sessionend ranges pagetime backmatter compare"
 
 # Names a file may read as globals. Nothing may be written as a global.
 base="assert error getmetatable ipairs math next pairs pcall rawequal rawget rawset

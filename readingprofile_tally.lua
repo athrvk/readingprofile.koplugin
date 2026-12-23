@@ -26,9 +26,12 @@ and `snapshot` works out the rest: languages, parts of the day, months.
     books     BOOK_SUMS, facts from the other tables, pages by layout
     sitting   the one that is still going on; it joins its day when it ends
     last      what the next view has to know about the one before it
+    power     the battery since it was last looked at, from the events alone: catching
+              up feeds them all before the first page view
 
 Order: `book`, `coverage` and `toc_snapshot` rows come before the page views that follow them. The
-events of books and readers may come at any time.
+events of books and readers may come at any time. `layout` rows, too; until theirs has
+come, pages have no letter size.
 
 Times are whole milliseconds here, so that a sum doesn't depend on the order.
 
@@ -42,9 +45,10 @@ than the page can show. A clock that was wrong once can't fold the real days.
 
 local backmatter = require("readingprofile_backmatter")
 local classify = require("readingprofile_classify")
+local compare = require("readingprofile_compare")
 local constants = require("readingprofile_constants")
 
-local tally = { NAME = "profile", VERSION = "profile-4" }
+local tally = { NAME = "profile", VERSION = "profile-5" }
 
 local Tally = {}
 Tally.__index = Tally
@@ -85,6 +89,16 @@ end
 
 -- Title page, dedication and contents may be "chapters" too: the first one ends after so many units.
 local FRONT_UNITS = 500
+
+-- The start of a book is slow by itself.
+local OPENING_UNITS = 3000
+-- Letters are larger or smaller from this difference in size on.
+local SIZE_STEP = 0.5
+-- Books whose pace is kept. One that comes back later is learned again.
+local MOST_AT_HAND = 8
+-- After waking, the battery is looked at once the page is drawn: not sooner than this, nor
+-- later than that. Awake for longer than half a day without a sleep: the clock was set.
+local PAINT_S, LOOK_S, LONGEST_AWAKE_S = 5, 60, 12 * 3600
 
 local LOOKUPS = { dictionary = true, wikipedia = true, translate = true }
 -- Books that don't say their language.
@@ -170,8 +184,16 @@ local PROMISE = { view = "number?", book = "text", target = "text", end_ts = "nu
 local SITTING = { list = "number", least = 11 }
 
 local SHAPE = {
+    at_hand = { whole = true, map = { view = "number", pace = { optional = true, list = "number", least = 4 } } },
+    size_day = { optional = true, day = "number", books = { whole = true, map = { list = "number", least = 4 } } },
+    layout_sizes = { whole = true, map = "number" }, size_days = { list = "number", least = 3 },
+    first_pages = { optional = true, list = "number", least = 3 },
+    uncommon = { optional = true, list = "number", least = 3 },
+    looks = { optional = true, list = "number", least = 8 },
+    power = { optional = true, level = "number?", since = "number", looked = "number?", awake_s = "number",
+        asleep_s = "number", has_woken = "yes?", is_whole = "yes?", is_charging = "yes?" },
     upto = { page_view = "number", book_event = "number", reader_event = "number", prediction = "number",
-        coverage = "number", toc_snapshot = "number" },
+        coverage = "number", toc_snapshot = "number", layout = "number" },
     first_day = "number?", is_early = "yes?", latest_day = "number?",
     days = { whole = true, map = sums_shape(DAY_SUMS, { hours = { map = "number", whole = true },
         books = { whole = true, map = { list = "number", least = 3 } }, ended = { list = SITTING } }) },
@@ -186,7 +208,7 @@ local SHAPE = {
         tenth_day = "number?", near_end_ts = "number?", whole_ts = "number?", complete_day = "number?",
         was_complete = "yes?",
         chapter_ends = "number?", first_chapter = { optional = true, list = "number", least = 2 },
-        story_end = "number?",
+        story_end = "number?", sizes = { optional = true, map = "number" },
         contents = { optional = true, list = { ts = "number", page = "number", count = "number?" } },
         ends = { list = { list = "number", least = 2 } }, ranges = { list = { list = "number", least = 2 } },
         first_seen_ts = "number?", first_seen_day = "number?", first_seen_progress = "number?",
@@ -194,7 +216,8 @@ local SHAPE = {
     sitting = { optional = true, view = "number", start_ts = "number", offset = "number", day = "number",
         ms = "number", pages = "number", units = "number", books = { whole = true, map = { list = "number",
             least = 3 } },
-        end_ts = "number", at_end = "number?", knows_end = "yes?", targets = { map = "yes" } },
+        end_ts = "number", at_end = "number?", knows_end = "yes?", targets = { map = "yes" },
+        book = "text", course = sums_shape(compare.COURSE, {}), is_opening = "yes?" },
     last = { optional = true, id = "number", book = "text", is_fine = "yes?", read_end = "yes?", start_ts = "number",
         total_s = "number", longest_sleep_s = "number", covered_s = "number" },
     run = { optional = true, book = "text", day = "number?" },
@@ -251,8 +274,8 @@ end
 
 local function empty()
     local s = { upto = zeros({ "page_view", "book_event", "reader_event", "prediction", "coverage",
-            "toc_snapshot" }),
-        days = {}, old = { reading_days = 0, early_days = 0, months = {}, langs = {}, longest = {} },
+            "toc_snapshot", "layout" }),
+        at_hand = {}, layout_sizes = {}, size_days = { 0, 0, 0 }, days = {}, old = { reading_days = 0, early_days = 0, months = {}, langs = {}, longest = {} },
         totals = zeros({ "ms", "pages", "units", "sittings" }), weekdays = {}, hours = {}, books = {},
         pending = {}, promises = {}, scored = {}, off = {} }
     for i = 1, 7 do s.weekdays[i] = 0 end
@@ -416,11 +439,81 @@ function Tally:end_sitting()
     local sitting = s.sitting
     s.sitting = nil
     if not self:counts(sitting) then return end
+    local first, uncommon = compare.first_pages(sitting.course), compare.uncommon(sitting.course)
+    if first then s.first_pages = compare.add(s.first_pages, first) end
+    if uncommon then s.uncommon = compare.add(s.uncommon, uncommon) end
     local entry = self:day(sitting.day)
     plus(entry, "sittings", 1)
     plus(s.totals, "sittings", 1)
     entry.ended[#entry.ended + 1] = sitting_list(sitting)
     self:first_sittings(sitting, function(key) s.books[key].first_sitting_day = sitting.day end)
+end
+
+-- How it was read -----------------------------------------------------------------------
+
+-- What is only kept for the books being read. The one not read for longest goes first.
+function Tally:hand(key, id)
+    local at_hand = self.s.at_hand
+    local own = at_hand[key]
+    if not own then
+        local count, oldest = 0, nil
+        for other, entry in pairs(at_hand) do
+            count = count + 1
+            if not oldest or entry.view < at_hand[oldest].view then oldest = other end
+        end
+        if count >= MOST_AT_HAND then at_hand[oldest] = nil end
+        own = {}
+        at_hand[key] = own
+    end
+    own.view = id
+    return own
+end
+
+-- For the pace within a sitting. Pages with a menu, a word looked up or a sleep on them
+-- are left out, and those read before: compare them, and it is not the text that is slow.
+function Tally:note_pace(row, own, key, page_s, units, is_first, is_new)
+    local sitting = self.s.sitting
+    local seconds = page_s - self.C.TURN_COST_S
+    if seconds <= 0 or seconds > self.C.PAUSE_CAP_MAX_S then
+        sitting.course.at = sitting.course.at + units
+        return
+    end
+    own.pace = compare.page(sitting.course, own.pace, { s = seconds, units = units,
+        uncommon = amount(row.uncommon_words),
+        is_clean = is_new and not is_first and not sitting.is_opening and sitting.book == key
+            and (amount(row.covered_s) or 0) == 0 and (amount(row.sleep_count) or 0) == 0
+            and row.touched ~= 0 and row.layout_changed ~= 1 })
+end
+
+-- Days on which a book was read before the evening and in it: all, those with larger
+-- letters in the evening, those with smaller ones.
+local function end_size_day(s)
+    local larger, smaller, both = false, false, false
+    for _, sums in pairs(s.size_day.books) do
+        if sums[1] > 0 and sums[3] > 0 then
+            local more = sums[4] / sums[3] - sums[2] / sums[1]
+            both, larger, smaller = true, larger or more >= SIZE_STEP, smaller or more <= -SIZE_STEP
+        end
+    end
+    s.size_day = nil
+    if not both then return end
+    s.size_days[1] = s.size_days[1] + 1
+    if larger and not smaller then s.size_days[2] = s.size_days[2] + 1 end
+    if smaller then s.size_days[3] = s.size_days[3] + 1 end
+end
+
+function Tally:note_size(row, book, key, day, hour)
+    local s = self.s
+    local size = s.layout_sizes[tostring(id_of(row.layout_id) or 0)]
+    if not size then return end
+    book.sizes = book.sizes or {}
+    plus(book.sizes, tostring(size), 1)
+    if s.size_day and s.size_day.day ~= day then end_size_day(s) end
+    s.size_day = s.size_day or { day = day, books = {} }
+    local sums = s.size_day.books[key] or { 0, 0, 0, 0 }
+    s.size_day.books[key] = sums
+    local at = (hour >= self.C.BAND_EVENING_H or hour < self.C.BAND_MORNING_H) and 3 or 1
+    sums[at], sums[at + 1] = sums[at] + 1, sums[at + 1] + size
 end
 
 -- What was read of a book ---------------------------------------------------------------
@@ -648,7 +741,8 @@ function rows.page_view(self, row, id)
         s.promises = {}
         s.last = nil
         s.sitting = { view = id, start_ts = start_ts, offset = offset, day = day, ms = 0, pages = 0, units = 0,
-            books = {}, targets = {}, end_ts = start_ts }
+            books = {}, targets = {}, end_ts = start_ts, book = key, course = compare.course(),
+            is_opening = book.units < OPENING_UNITS or nil }
     end
     local sitting = s.sitting
     local in_sitting = sitting.books[key] or { 0, id, 0 }
@@ -702,7 +796,10 @@ function rows.page_view(self, row, id)
         in_day[2], in_day[3] = in_day[2] + pages, in_day[3] + units
         local layout = book.layouts[book.layout] or { 0, 0 }
         book.layouts[book.layout] = { layout[1] + units, layout[2] + (share or 1) }
-        if progress and progress > (book.furthest or -1) then book.furthest = progress end
+        local is_new = progress ~= nil and progress > (book.furthest or -1)
+        self:note_pace(row, self:hand(key, id), key, page_s, units, sitting.view == id, is_new)
+        self:note_size(row, book, key, day, hour)
+        if is_new then book.furthest = progress end
         if progress and page then
             in_sitting[3] = in_sitting[3]
                 + add_range(book.ranges, place(progress), place(progress + page),
@@ -818,8 +915,59 @@ function rows.toc_snapshot(self, row)
     if #book.contents > MOST_CONTENTS then table.remove(book.contents, 1) end
 end
 
+--[[
+The recorder looks at the battery and the charger when a book opens, and writes both, and
+soon after the device woke, and writes what has changed. So a wake with nothing after it
+says that the level is the same.
+]]
+local function looked(s, level, is_open)
+    local power = s.power
+    if not is_open and power.is_whole and power.level then
+        s.looks = compare.look(s.looks, power.level - level, power.awake_s / 3600, power.asleep_s / 3600)
+    end
+    power.level, power.awake_s, power.asleep_s, power.has_woken = level, 0, 0, nil
+    power.is_whole = not power.is_charging or nil
+end
+
+local function note_power(s, row, ts)
+    local kind = row.kind
+    if kind ~= "battery" and kind ~= "charging" and kind ~= "sleep" and kind ~= "wake" then return end
+    local power = s.power or { since = ts, awake_s = 0, asleep_s = 0 }
+    s.power = power
+    local awake_s = ts - power.since
+    -- Too short to have looked: the next wake will tell.
+    if power.has_woken and power.level and (awake_s > LOOK_S or kind == "sleep" and awake_s >= PAINT_S) then
+        looked(s, power.level)
+    end
+    if kind == "battery" then
+        local level = number(row.value, 0, 100)
+        local is_open = not power.has_woken
+        if level then looked(s, level, is_open) else power.level = nil end
+        if is_open then power.since = ts end
+        power.looked = ts
+    elseif kind == "charging" then
+        power.is_charging = row.value == 1 or nil
+        -- Without a look at the same moment nobody knows how full it is by now.
+        power.is_whole = not power.is_charging and power.looked and ts - power.looked < PAINT_S or nil
+        if power.is_charging then power.has_woken = nil end
+    elseif kind == "sleep" then
+        if awake_s < 0 or awake_s > LONGEST_AWAKE_S then power.is_whole = nil end
+        power.awake_s = power.awake_s + math.max(0, awake_s)
+    else
+        local asleep_s = amount(row.duration_s)
+        if not asleep_s then power.is_whole = nil end
+        power.asleep_s, power.since, power.has_woken = power.asleep_s + (asleep_s or 0), ts, true
+    end
+end
+
 function rows.reader_event(self, row)
     if id_of(row.book_id) and LOOKUPS[row.kind] then plus(self:book(row.book_id), "lookups", 1) end
+    local ts = number(row.ts, 0, LAST_TS)
+    if ts then note_power(self.s, row, ts) end
+end
+
+function rows.layout(self, row, id)
+    self.s.layout_sizes[tostring(id)] = number(row.font_size, 1, 1000)
 end
 
 -- Whole days without the plugin: { first, last, moment it began, moment it ended }.
@@ -924,6 +1072,17 @@ function Tally:sittings_out(today, is_open)
     return out
 end
 
+-- { { size, pages }, ... }, the size of most pages first.
+local function sizes_out(sizes)
+    local list = {}
+    for size, pages in pairs(sizes) do list[#list + 1] = { size = tonumber(size), pages = pages } end
+    table.sort(list, function(a, b)
+        if a.pages ~= b.pages then return a.pages > b.pages end
+        return a.size < b.size
+    end)
+    return list
+end
+
 function Tally:books_out(days_read)
     local out, langs, count, finished = {}, {}, 0, 0
     for key, book in pairs(self.s.books) do
@@ -943,6 +1102,7 @@ function Tally:books_out(days_read)
                 first_chapter = chapter and chapter[1] > 0 and { units = chapter[1], day = chapter[2] } or nil,
                 first_seen_ts = book.first_seen_ts, first_seen_day = book.first_seen_day,
                 first_seen_progress = book.first_seen_progress, file_mtime = book.file_mtime,
+                sizes = book.sizes and sizes_out(book.sizes),
                 units_per_page = layout[2] > 0 and layout[1] / layout[2] or nil, layout_pages = layout[2] }
             count = count + 1
             if finished_on then finished = finished + 1 end
@@ -1016,7 +1176,11 @@ function Tally:snapshot(now_ts, utc_offset_min)
             reading_days = reading_days, sittings = s.totals.sittings + (counts and 1 or 0), books = book_count,
             finished = finished, recorded_days = self:recorded_days(first_day, today) },
         weekday_s = {}, hour_s = {}, promises = {},
+        first_pages = s.first_pages and { unpack(s.first_pages) }, uncommon = s.uncommon and { unpack(s.uncommon) },
+        size_days = s.size_days[1] > 0 and { unpack(s.size_days) } or nil,
         longest_day = longest[1] and { day = longest[1], read_s = longest[2] / 1000, pages = longest[3] } or nil }
+    local rate, hours = compare.battery(s.looks)
+    snap.battery = rate and { percent = rate, hours = hours } or nil
     for i, ms in ipairs(s.weekdays) do snap.weekday_s[i] = ms / 1000 end
     for i, ms in ipairs(s.hours) do snap.hour_s[i - 1] = ms / 1000 end
     for i, promise in ipairs(s.scored) do snap.promises[i] = { day = promise[1], err_s = promise[2] } end

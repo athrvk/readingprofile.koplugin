@@ -803,7 +803,7 @@ end
 
 -- The order readingprofile_tally asks for. Each table goes on where the tally
 -- left it, but books have to be read as a whole.
-local STAGES = { "book", "coverage", "toc_snapshot", "book_event", "reader_event", "page_view" }
+local STAGES = { "book", "layout", "coverage", "toc_snapshot", "book_event", "reader_event", "page_view" }
 
 -- The predictions made on views up to `last`: they come before the view. False if
 -- they can't be read.
@@ -1119,7 +1119,7 @@ function Recorder:attach()
     self.view.id = s:new_id("page_view")
     self:add_book(s)
     if not self.book_id then return false end
-    self.layout_id = s:layout(self:layout_props())
+    self.layout_id = self:note_layout(s)
     self.view.layout_id = self.layout_id
     for _, window in pairs(self.windows) do window.page_view_id = self.view.id end
     protect("toc", self.add_toc, self)
@@ -1243,6 +1243,14 @@ function Recorder:toc_slice(at_once)
         end
     end
     self.toc_job = nil
+end
+
+-- The id of the present layout. The tally wants to know the size of the letters.
+function Recorder:note_layout(store)
+    local props = self:layout_props()
+    local id = store:layout(props)
+    if id then history:put_aside("layout", { font_size = props.font_size }, id) end
+    return id
 end
 
 function Recorder:layout_props()
@@ -1428,7 +1436,7 @@ function Recorder:arrive(page, pos)
     if entered_by == "rerender" then
         self.signature = signature
         self.pv:layout_changed(t)
-        self.layout_id = history.store and history.store:layout(self:layout_props()) or self.layout_id
+        self.layout_id = history.store and self:note_layout(history.store) or self.layout_id
     end
     if not history.store then
         -- Lost and not back yet: this view can't be kept.

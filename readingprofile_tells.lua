@@ -18,6 +18,7 @@ The words are in readingprofile_phrases.lua under tell.<key>. The rules, and wha
 each value means: docs/contracts-profile.md, "Tellings".
 ]]
 
+local compare = require("readingprofile_compare")
 local constants = require("readingprofile_constants")
 local finish = require("readingprofile_finish")
 local labels = require("readingprofile_labels")
@@ -718,6 +719,102 @@ add("rate", 3, "rate", 3, { read_s = 2 * 3600, pages = 50, read_in = 7 }, functi
     return { n = round(3600 * book.pages / book.read_s), title = tells.title(snap, id, extra.book_id),
         pages = book.pages }, id
 end)
+
+-- How it goes. The figures are differences that readingprofile_compare has proven.
+
+local function percent_of(d)
+    return round(100 * (math.exp(math.abs(d)) - 1))
+end
+
+-- Whether all that was read is written with words.
+local function has_words_only(snap)
+    for lang, sums in pairs(snap.langs) do
+        if not phrases.languages[lang] and sums.units > 0 then return false end
+    end
+    return true
+end
+
+add("firstpages", 3, "firstpages", 15, { sittings = 20, least = 0.04, weight = 30 }, function(snap, min)
+    local d = compare.proven(snap.first_pages, min.sittings, min.least, min.weight)
+    return d and { is_slower = d > 0, percent = percent_of(d), n = snap.first_pages[1],
+        words = has_words_only(snap) and 1000 or nil }
+end)
+
+-- Only where they take longer. The other way round would be chance, or a list of names.
+add("uncommon", 3, "uncommon", 15, { sittings = 20, least = 0.03, weight = 30 }, function(snap, min)
+    local d = compare.proven(snap.uncommon, min.sittings, min.least, min.weight)
+    return d and d > 0 and { percent = percent_of(d), n = snap.uncommon[1] } or nil
+end)
+
+--[[
+The first two days with a book against its other days, days without it left aside. Only
+if they have more: a book is often begun late in the evening, so less says little.
+]]
+add("firstdays", 3, "firstdays", 29, { books = 8, days = 5, least = 0.22, weight = 8, day_s = 120, most = 1.5 },
+    function(snap, min)
+        local books, listed = {}, {}
+        for day in pairs(snap.days) do listed[#listed + 1] = day end
+        table.sort(listed)
+        for _, day in ipairs(listed) do
+            for id, part in pairs(snap.days[day].books or {}) do
+                local book = snap.books[id]
+                if book and (book.first_seen_progress or 1) < FROM_START and snap.days[book.first_day]
+                    and (part.read_s or 0) >= min.day_s and part.units > 0 then
+                    books[id] = books[id] or {}
+                    table.insert(books[id], math.log(part.units))
+                end
+            end
+        end
+        local sums
+        for _, logs in pairs(books) do
+            -- The last day ends where the book does, or isn't over yet.
+            local n = #logs - 1
+            if n >= min.days then
+                local others = 0
+                for i = 3, n do others = others + logs[i] end
+                sums = compare.add(sums, (logs[1] + logs[2]) / 2 - others / (n - 2), min.most)
+            end
+        end
+        local d = compare.proven(sums, min.books, min.least, min.weight)
+        return d and d > 0 and { percent = 5 * round(percent_of(d) / 5), n = sums[1] } or nil
+    end)
+
+-- The size of nearly all pages of a book, or nil.
+local function letters_of(book, min)
+    local main, pages = book.sizes and book.sizes[1], 0
+    for _, one in ipairs(book.sizes or {}) do pages = pages + one.pages end
+    return main and pages >= min.pages and main.pages >= min.share * pages and main.size or nil
+end
+
+add("letters", 3, "letters", 8, { pages = 50, share = 0.8, books = 3, times = 1.1 }, function(snap, min, extra)
+    local book, id = the_book(snap, extra.book_id)
+    local size = book and letters_of(book, min)
+    if not size then return nil end
+    local most, n, is_back = 0, 0, false
+    for other_id, other in pairs(snap.books) do
+        local theirs = other_id ~= id and other.lang == book.lang and letters_of(other, min)
+        if theirs then
+            most, n = math.max(most, theirs), n + 1
+            -- Begun later, and in between: else it may be a change for good.
+            is_back = is_back or other.first_day > book.first_day and other.first_day < book.last_day
+        end
+    end
+    if n < min.books or not is_back or size < min.times * most then return nil end
+    return { title = tells.title(snap, id, extra.book_id), size = size, most = most, n = n }, id
+end)
+
+add("nightletters", 3, "letters", 8, { days = 8, share = 0.6, against = 0.1 }, function(snap, min, _, C)
+    local n, k, smaller = unpack(snap.size_days or { 0, 0, 0 })
+    if n < min.days or k < min.share * n or smaller > min.against * n then return nil end
+    return { k = k, n = n, from = C.BAND_EVENING_H }
+end)
+
+-- About the device: how long a tenth of the battery lasts with a book open.
+function tells.battery(snap)
+    return snap.battery and { read_s = 36000 / snap.battery.percent, used_h = round(snap.battery.hours),
+        percent = round(snap.battery.percent) }
+end
+add("battery", 3, "battery", 15, {}, tells.battery)
 
 function tells.of(snap, extra, C)
     local list = {}

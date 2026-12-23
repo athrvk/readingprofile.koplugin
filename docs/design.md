@@ -84,7 +84,9 @@ About 40 small tellings. Each has its minimum of data and shows its proof; it ap
 | Now and then | 14% of a book in one day · 40 days until page one · Two books at once · The screen slept 9 times mid-page |
 | How you read | Chapter by chapter · Sunday comes first · Often at much the same time · One page in 20, read again · Two languages, two paces |
 
-Later, if the history can prove them: settling in, dense pages, font size, book shape, the first two days of a book, battery.
+Only once the history has proven them, which it never does for many: the first pages of a sitting take longer · uncommon words take their time · books begin with a long read · larger letters in one book, or in the evening · how long a tenth of the battery lasts.
+
+Looked into, and left out, because a year of reading can't prove them: pages with many words, pace by font size, long or short chapters, whether books that begin fast get finished.
 
 **Never shown:** focus, attention or comprehension scores; vocabulary size or reading level; getting faster as progress; you against other readers; the chance you'll drop this book; mood, tiredness or eye strain; time "lost" in menus; books-per-year forecasts; taste guessed from titles; the sleep cause as a fact. They would be unprovable, wrong or unkind.
 

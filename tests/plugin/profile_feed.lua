@@ -55,7 +55,7 @@ end
 -- The whole history, from its rows, in the plainest way.
 local function sums_of(rows)
     local t = require("readingprofile_tally").new(nil, require("readingprofile_constants").defaults)
-    for _, name in ipairs({ "book", "coverage", "toc_snapshot", "book_event", "reader_event" }) do
+    for _, name in ipairs({ "book", "layout", "coverage", "toc_snapshot", "book_event", "reader_event" }) do
         for _, row in ipairs(rows[name]) do t:add(name, row) end
     end
     local at = 1

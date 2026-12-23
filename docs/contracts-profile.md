@@ -62,11 +62,11 @@ Nothing in the profile may rely on `book.total_words`, `page_view.word_offset` o
 The screens never read the history. A pure module, `readingprofile_tally.lua`, keeps running sums, fed one row at a time.
 
 ```lua
-tally.NAME = "profile"   tally.VERSION = "profile-4"
+tally.NAME = "profile"   tally.VERSION = "profile-5"
 t, discarded = tally.new(state, C)
-t:add(table_name, row)        -- page_view, book, book_event, reader_event, prediction, coverage, toc_snapshot. Others are ignored
+t:add(table_name, row)        -- page_view, book, book_event, reader_event, prediction, coverage, toc_snapshot, layout. Others are ignored
 t:forget_book(book_id)        -- nothing of it stays
-t:upto() -> { page_view = id, book_event = id, reader_event = id, prediction = id, coverage = id, toc_snapshot = id }
+t:upto() -> { page_view = id, book_event = id, reader_event = id, prediction = id, coverage = id, toc_snapshot = id, layout = id }
 t:state() -> table            -- JSON-safe, keys are strings or 1..n
 t:snapshot(now_ts, utc_offset_min) -> snap
 ```
@@ -91,16 +91,25 @@ t:snapshot(now_ts, utc_offset_min) -> snap
                      first_seen_progress, file_mtime, units_per_page,
                      half_day, tenth_day, first_seen_day,                  -- new: these three
                      first_chapter = { units, day }|nil,                   -- new
-                     layout_pages } },                -- new: pages read in the latest layout
+                     layout_pages,                    -- new: pages read in the latest layout
+                     sizes = { { size, pages } ... } } }, -- font sizes, the one of most pages first
   langs = { [lang] = { units, pages, reading_days } },
   totals = { read_s, pages, units, reading_days, sittings, books, finished,
              recorded_days },                     -- new. Complete days only: today isn't in it
-  promises = { { day, err_s } ... } }             -- the last 30, oldest first
+  promises = { { day, err_s } ... },              -- the last 30, oldest first
+  first_pages, uncommon = { n, sum, squares },    -- one difference per sitting, see below
+  size_days = { both, larger, smaller },          -- days with one book read before and in the evening
+  battery = { percent, hours } }                  -- of an hour awake; nil until it is known well
 ```
 
 - `end_pages` counts pages read with `chapter_pages_left = 0`, `text_pages` those where it isn't NULL. A view with `page_share` counts as so many pages; `pages` goes up when one is complete. `units_per_page` is the mean over pages read in the book's latest layout; the layout before it is remembered too, older ones aren't. `book_id` of a sitting is the book with most reading time in it, `books` how many had a page view.
 - `sittings`, `langs` and `totals` count from the first page view on; only `snap.sittings` is cut at 100 days. `totals.sittings` counts the counting ones.
 - `lookups` counts `dictionary`, `wikipedia` and `translate` events.
+- `layout` rows come before the page views that use them; `id` and `font_size` are enough. A page without its row has no size.
+- **How it goes** (`readingprofile_compare.lua`). A difference is the mean log of the seconds per unit on some pages of a sitting, minus that on others of the same sitting and book, weighted by units, a second taken off each page for its turn. So language, book, layout and time of day aren't in it. Pages count if they are new ground, not the sitting's first view, within 3 times the book's pace either way, and without a menu, a sleep or a new layout on them. A book gives its pace after 2,000 units; the pace of the 8 books read last is kept.
+  - `first_pages`: units 1 to 1,000 of the sitting (400 or more of them) against 1,500 to 5,000 (1,000 or more). Not in the first 3,000 units of a book.
+  - `uncommon`: pages with a larger share of uncommon words than the book had so far, against those with a smaller one; 4 or more of each, of 60 units or more, after 3,000 units of the book.
+- **`battery`.** The level is known when a book opens and after a wake, so a drop always has a sleep in it. `drop = a × hours awake + b × hours asleep` by least squares, both through zero, older looks fading with a half-life of 60 hours awake. Left out: anything on the charger or over an open, a rise, sleeps of more than 14 hours. nil under 20 hours or 15 looks, or with a standard error above 7%.
 
 | New field | Meaning | Costs |
 |---|---|---|
@@ -316,6 +325,12 @@ tells.second(list, told, today, used, C) -> tell|nil, told                   -- 
 | `bookhours` | 3 | 2 books or more in `totals.books`. The book: 3 hours or more, not finished, read in the last 7 days | `bookhours` | 5 |
 | `weekago` | 3 | The day 7 days ago is a reading day | `weekago` | 8 |
 | `rate` | 3 | The book: 2 hours and 50 pages or more, read in the last 7 days | `rate` | 3 |
+| `firstpages` | 3 | `first_pages`: 20 sittings, 4% or more, and more than chance (below) | `firstpages` | 15 |
+| `uncommon` | 3 | `uncommon`: 20 sittings, 3% or more, more than chance. Only if they take longer | `uncommon` | 15 |
+| `firstdays` | 3 | 8 books begun in their first 2%, each with 5 days of 2 minutes or more besides the last. Units on the first two against the others, as logs, each at most 1.5: 25% more, and more than chance. Fewer isn't told | `firstdays` | 29 |
+| `letters` | 3 | The book: 50 pages, 80% in one size, 10% larger than that of every other book in its language; 3 others like that or more, one of them begun later, while this one was read: else it may be a change for good | `letters` | 8 |
+| `nightletters` | 3 | 8 days on which one book was read both before the evening and in it; the mean size half a point larger in the evening on 60% of them, smaller on a tenth at most | `letters` | 8 |
+| `battery` | 3 | `snap.battery` is there | `battery` | 15 |
 
 **Values.** Days are day numbers as in `snap`; `title` is the book's, from `tells.title(snap, id, open_id)`: without a title nil for the open book, false for another.
 
@@ -354,6 +369,12 @@ tells.second(list, told, today, used, C) -> tell|nil, told                   -- 
 | `bookhours` | `read_s`, `title`, `days` = reading days of the book, `week_s` = median of the last whole weeks (4 to 12), nil under half an hour |
 | `weekago` | `read_s`, `pages`, `books`, `title` only if `books` is 1 |
 | `rate` | `n` = pages for every hour of the book's reading time, `title`, `pages` |
+| `firstpages` | `is_slower` = the first ones, `percent`, `n` = sittings, `words` = 1000, nil if anything was read in a language not written with words |
+| `uncommon` | `percent`, `n` = sittings |
+| `firstdays` | `percent`, to the next 5, `n` = books |
+| `letters` | `title`, `size`, `most` = the largest of the others, `n` = others |
+| `nightletters` | `k` of `n` days, `from` = `BAND_EVENING_H` |
+| `battery` | `read_s` = how long a tenth lasts, `percent` an hour, `used_h` = hours it was worked out from |
 
 - Languages written with words: those in `phrases.languages`. A language that isn't there has no name to show either.
 - Nothing here needs a sum besides `snap`; `days[day].books` is used by `classic`. The minimums are *(tune)*.
@@ -362,7 +383,8 @@ tells.second(list, told, today, used, C) -> tell|nil, told                   -- 
 - **A slow start** (`readingprofile_labels`): this many units took at least twice the median days of the other books, and a day more. The others are books in the same language, begun at their beginning, that got as far; at least 5, dropped ones too, and at most a fifth of them as slow. Not under 2,000 units, nor if the book lay for 14 days, nor with a day in it that wasn't recorded, nor under 24 hours by the clock. Up to 15,000 units it is told of the first chapter, as it was at its end, if that has 2,000 units and was slow. "Usually" is always for as many units, never for other first chapters.
 - **A long companion** (`labels.book`): 14 days or more in a row without it, 45 days or more from the first page to the last, a third of the way in, 10,000 units, all days recorded, and 5 others to compare with. The other three labels are written but off: they came up as often by chance.
 - **No goals.** A round number is told after it was passed, never before. Nothing counts days without a gap.
-- **Left out**, because the snapshot can't prove them cheaply, or because they are weak: settling in, dense pages, font size, shape of a book, the first two days, the busiest hour, the battery.
+- **Left out**, because the snapshot can't prove them cheaply, or because they are weak: pages with many words, pace by font size, the shape of a book, how much of a book the first two days are and whether such books get finished, the busiest hour.
+- **More than chance.** The page asks every day, and a usual test would say yes to everyone sooner or later. `compare.proven` uses a limit that holds for all days together (Robbins' normal mixture, 5%).
 
 **Choosing,** `tells.pick`:
 
@@ -784,6 +806,24 @@ Made by `luajit tools/phrase_table.lua` from the module; the tests compare the t
 | `tell.rate.big` |  | About {n} pages an hour / *n = 1:* About {n} page an hour |  | 3 |
 | `tell.rate.s1` | 1 | That is {title}, as its pages look on your screen. |  | 3 |
 |  | 2 | In {title:in}, over {pages:number} pages so far. / *pages = 1:* In {title:in}, over {pages:number} page so far. |  | 3 |
+| `tell.firstpages.big` | 1 | The first pages take longer | they are slower | 15 |
+|  | 2 | The later pages take longer | the later ones are slower | 15 |
+| `tell.firstpages.s1` | 1 | Word for word, about {percent}% longer than the pages after them, in {n} sittings. / *n = 1:* Word for word, about {percent}% longer than the pages after them, in {n} sitting. | they are slower | 15 |
+|  | 2 | The first {words:number} words of a sitting took you about {percent}% longer than the next, over {n} sittings. / *n = 1:* The first {words:number} words of a sitting took you about {percent}% longer than the next, over {n} sitting. | they are slower, in languages written with words | 15 |
+|  | 3 | Word for word, the pages after them took about {percent}% longer, in {n} sittings. / *n = 1:* Word for word, the pages after them took about {percent}% longer, in {n} sitting. | the later ones are slower | 15 |
+| `tell.uncommon.big` |  | Uncommon words take their time |  | 15 |
+| `tell.uncommon.s1` | 1 | Pages with more of them took you about {percent}% longer, word for word, over {n} sittings. / *n = 1:* Pages with more of them took you about {percent}% longer, word for word, over {n} sitting. |  | 15 |
+|  | 2 | For as many words, the pages with more of them took about {percent}% longer. That is from {n} sittings. / *n = 1:* For as many words, the pages with more of them took about {percent}% longer. That is from {n} sitting. |  | 15 |
+| `tell.firstdays.big` |  | Books begin with a long read |  | 29 |
+| `tell.firstdays.s1` | 1 | On your first two days with a book you read about {percent}% more of it than on other days. That is from {n} books. / *n = 1:* On your first two days with a book you read about {percent}% more of it than on other days. That is from {n} book. |  | 29 |
+|  | 2 | In {n} books, the first two days had about {percent}% more words than the days with them after that. / *n = 1:* In {n} book, the first two days had about {percent}% more words than the days with it after that. |  | 29 |
+| `tell.letters.big` |  | Larger letters in one book |  | 8 |
+| `tell.letters.s1` |  | {title:start}: font size {size}. In {n} other books in the same language it was {most} at most. / *n = 1:* {title:start}: font size {size}. In {n} other book in the same language it was {most} at most. |  | 8 |
+| `tell.nightletters.big` |  | Larger letters in the evening |  | 8 |
+| `tell.nightletters.s1` |  | On {n} days you read in one book before and after {from:hour}. On {k} of them, the letters were larger after. / *n = 1:* On {n} day you read in one book before and after {from:hour}. On {k} of them, the letters were larger after. |  | 8 |
+| `tell.battery.big` |  | A tenth of the battery, about {read_s:rough} |  | 15 |
+| `tell.battery.s1` | 1 | That is with a book open, worked out from about {used_h} hours of it. Sleep and charging are left out. / *used_h = 1:* That is with a book open, worked out from about {used_h} hour of it. Sleep and charging are left out. |  | 15 |
+|  | 2 | An hour with a book open takes about {percent}% of it. Worked out from about {used_h} hours, without sleep and charging. / *used_h = 1:* An hour with a book open takes about {percent}% of it. Worked out from about {used_h} hour, without sleep and charging. | 2% an hour or more | 15 |
 | `more.big` |  | More to come |  | 0 |
 | `more.week1` |  | After a week |  | 0 |
 | `more.week2` |  | After {weeks} weeks / *weeks = 1:* After {weeks} week |  | 0 |
@@ -842,6 +882,8 @@ Made by `luajit tools/phrase_table.lua` from the module; the tests compare the t
 | `details.lookups` |  | Words looked up |  | 0 |
 | `details.books_read` |  | Books |  | 0 |
 | `details.books_finished` |  | Books finished |  | 0 |
+| `details.font_size` |  | Font size |  | 0 |
+| `details.battery` |  | A tenth of the battery |  | 0 |
 | `details.foot` |  | Counted since {day:date}. A page counts for at most {minutes} minutes, so KOReader’s own statistics can differ. / *minutes = 1:* Counted since {day:date}. A page counts for at most {minutes} minute, so KOReader’s own statistics can differ. |  | 0 |
 | `details.foot_books` |  | Tap a book for its details. |  | 0 |
 | `details.foot_month` |  | Tap a day to see its sittings. |  | 0 |

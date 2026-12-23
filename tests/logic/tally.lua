@@ -94,7 +94,7 @@ spec["nothing recorded yet"] = function()
     assert_eq(snap.totals, { read_s = 0, pages = 0, units = 0, reading_days = 0, sittings = 0, books = 0,
         finished = 0, recorded_days = 0 })
     assert_eq(t:upto(), { page_view = 0, book_event = 0, reader_event = 0, prediction = 0, coverage = 0,
-        toc_snapshot = 0 })
+        toc_snapshot = 0, layout = 0 })
 end
 
 spec["one evening, every figure"] = function()

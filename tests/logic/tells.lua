@@ -715,6 +715,79 @@ spec["on the page: words, looking up, pages again, a sleeping screen, chapter en
     end
 end
 
+-- { n, sum, sum of squares } of n differences, half of them `spread` above the mean, half below.
+local function sums(n, mean, spread) return { n, n * mean, n * (mean * mean + spread * spread) } end
+
+spec["how it goes: first pages, uncommon words, first days, letters, the battery"] = function()
+    -- What a telling says, or false; the snapshot of a reader of English with these fields.
+    local function check(row)
+        local key, fields, want, extra = row[2], row[3], row[4], row[5]
+        local snap = snapshot(40)
+        snap.langs.en = { units = 90000 }
+        for name, value in pairs(fields) do snap[name] = value end
+        local tell = find(snap, key, extra)
+        assert_eq(tell and tell.values or false, want)
+    end
+    -- Books of 9 days each, `more` times as much on the first two.
+    local function begun(count, more, progress)
+        local snap = snapshot(count * 9 + 20)
+        for id = 1, count do
+            add_book(snap, id, { first_seen_progress = progress or 0, first_day = FIRST + 9 * id })
+            for i = 0, 6 do
+                snap.days[FIRST + 9 * id + i].books = { [id] = { read_s = 900, units = i < 2 and 1000 * more or 1000 } }
+            end
+        end
+        return { books = snap.books, days = snap.days }
+    end
+    -- The first book is the open one: its size, and those of the others.
+    local function letters(...)
+        local books = {}
+        for id, sizes in ipairs({ ... }) do books[id] = { title = "Book " .. id, lang = "en", units = 9, pages = 9, read_s = 9,
+            last_day = FIRST + 38, first_day = FIRST, sizes = sizes } end
+        books[9] = { title = "Foreign", lang = "de", units = 9, pages = 9, read_s = 9, last_day = FIRST, first_day = FIRST,
+            sizes = { { size = 40, pages = 90 } } }
+        -- Begun later than it, while it was read.
+        for id = 2, #books do books[id].first_day = FIRST + 5 end
+        return { books = books }
+    end
+    local function for_good(fields)
+        fields.books[1].first_day = FIRST + 9
+        return fields
+    end
+    local function at(size, pages, other) return { { size = size, pages = pages or 90 }, other } end
+    local open = { book_id = 1 }
+    each_case({
+        { "slower", "firstpages", { first_pages = sums(40, 0.1, 0.1) },
+            { is_slower = true, percent = 11, n = 40, words = 1000 } },
+        { "the later ones", "firstpages", { first_pages = sums(40, -0.1, 0.1) },
+            { is_slower = false, percent = 11, n = 40, words = 1000 } },
+        { "characters aren't words", "firstpages", { first_pages = sums(40, 0.1, 0.1), langs = { zh = { units = 9 } } },
+            { is_slower = true, percent = 11, n = 40 } },
+        { "too few", "firstpages", { first_pages = sums(19, 0.1, 0.01) }, false },
+        { "too little", "firstpages", { first_pages = sums(400, 0.039, 0.01) }, false },
+        { "maybe chance", "firstpages", { first_pages = sums(40, 0.1, 0.3) }, false },
+        { "slower", "uncommon", { uncommon = sums(40, 0.05, 0.05) }, { percent = 5, n = 40 } },
+        { "never faster", "uncommon", { uncommon = sums(40, -0.05, 0.05) }, false },
+        { "more", "firstdays", begun(8, 2), { percent = 100, n = 8 } },
+        { "too few books", "firstdays", begun(7, 2), false },
+        { "less isn't told", "firstdays", begun(12, 0.5), false },
+        { "begun elsewhere", "firstdays", begun(12, 2, 0.1), false },
+        { "larger", "letters", letters(at(26), at(22), at(20), at(22)),
+            { title = "Book 1", size = 26, most = 22, n = 3 }, open },
+        { "a change for good", "letters", for_good(letters(at(26), at(22), at(20), at(22))), false, open },
+        { "hardly larger", "letters", letters(at(24), at(22), at(20), at(22)), false, open },
+        { "as another", "letters", letters(at(26), at(22), at(26), at(22)), false, open },
+        { "two others", "letters", letters(at(26), at(22), at(20), at(22, 49)), false, open },
+        { "no one size", "letters", letters(at(26, 79, { size = 22, pages = 21 }), at(22), at(20), at(22)), false, open },
+        { "larger", "nightletters", { size_days = { 10, 6, 1 } }, { n = 10, k = 6, from = 18 } },
+        { "too few days", "nightletters", { size_days = { 7, 7, 0 } }, false },
+        { "not often", "nightletters", { size_days = { 10, 5, 0 } }, false },
+        { "smaller too", "nightletters", { size_days = { 10, 8, 2 } }, false },
+        { "2.5% an hour", "battery", { battery = { percent = 2.5, hours = 30.4 } },
+            { read_s = 14400, used_h = 30, percent = 3 } },
+    }, check)
+end
+
 spec["every telling has its phrases, and appears on its first day at the earliest"] = function()
     local entries = {}
     for _, entry in ipairs(phrases.list) do entries[entry.key] = entry end
