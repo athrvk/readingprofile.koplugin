@@ -7,6 +7,9 @@ margin, right under the text. Drawn with every page as a view module of KOReader
                                page has been drawn: "drawn". before() is called each time
                                before it is: it may set the text
     l:set(text, align)         text nil: nothing. Draws nothing by itself
+    l:set_more(text, more, align)
+                               text with more words after it, if they fit in letters as
+                               large as without them; else only text
     l:where() -> place | nil, why
                                where it goes on the page in view, worked out anew:
                                { dimen, cut, ... }. why: "room", "kind" (a PDF),
@@ -94,6 +97,15 @@ end
 function Line:set(text, align)
     if text ~= self.text then self.family = nil end
     self.text, self.align = not self.has_failed and text or nil, align
+end
+
+function Line:set_more(text, more, align)
+    self:set(text, align)
+    local plain = self:where()
+    if not plain or plain.cut then return end
+    self:set(more, align)
+    local place = self:where()
+    if not place or place.cut or place.px ~= plain.px then self:set(text, align) end
 end
 
 function Line:widget(px, width)

@@ -4084,3 +4084,23 @@ msgstr "그림을 저장하지 못했습니다. 남은 공간이 충분한가요
 #: readingprofile_screen.lua
 msgid "%1 of %2"
 msgstr "%1/%2"
+
+#. %1 is the time left in the chapter, such as "32 min left in chapter".
+#: readingprofile_display.lua
+msgid "%1, good place to stop on this page"
+msgstr "%1, 이 페이지에 멈추기 좋은 곳"
+
+#. %1 is the time left in the chapter, such as "32 min left in chapter", %2 a time such as "6 min".
+#: readingprofile_display.lua
+msgid "%1, good place to stop in %2"
+msgstr "%1, %2 뒤 멈추기 좋은 곳"
+
+#. Entry of a menu: short.
+#: menu.stops
+msgid "Also show good places to stop"
+msgstr "멈추기 좋은 곳도 표시"
+
+#. Message or help text.
+#: main.lua
+msgid "Only under the text, and only in a long chapter: a break that is printed in the book, or in English books the end of a scene. To find it, the plugin reads ahead in the chapter. Nothing of the text is kept."
+msgstr "본문 아래에, 긴 장에서만 표시됩니다. 책에 인쇄된 구분 표시이거나, 영어 책에서는 장면이 끝나는 곳입니다. 이를 찾기 위해 플러그인이 장의 뒷부분을 미리 읽습니다. 본문은 전혀 저장되지 않습니다."

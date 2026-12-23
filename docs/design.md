@@ -29,6 +29,7 @@ How the plugin works, and why. Numbers marked *(tune)* are starting guesses that
 - **No room, no line.** With a very small bottom margin, in a PDF or in continuous view (KOReader's scroll mode) nothing is drawn. That is said once, with the status bar as the other place. There the same words are one of KOReader's items, in KOReader's font.
 - Whole minutes up to an hour, steps of 5 minutes up to three hours, half hours above. It updates on page turns and on wake, and once on the page a book opens on, as soon as there is something to say. Drawn with the page, it costs no refresh of its own.
 - If it isn't certain that a page is the last one, the time is shown.
+- **A good place to stop,** in a long chapter: `32 min left in chapter, good place to stop in 6 min`, then `… good place to stop on this page`. Only under the text, not in the status bar, and only if the chapter goes on for 10 minutes or more after it: else its end is the better place. If it doesn't fit beside the time in letters of the same size, it isn't said. On by default, one tick in the menu. See *Good places to stop*.
 
 ### When you open a book
 
@@ -183,6 +184,7 @@ The history is one SQLite file in KOReader's settings folder, written in batches
   - Under the text, left / center / right
   - In KOReader's status bar
   - Off
+  - Also show good places to stop
 - Show when I'll finish, when I open a book
 - My reading history
   - Record my reading
@@ -229,11 +231,12 @@ In use:
 | Page time | Pages without text: scans, PDFs of pictures, comics. The pages left times this book's own time per page, odd pages held back. Says "Learning" for five pages | Median error of the time left after five pages, on simulated readers: 13 % in scans and 11 % in comics; seconds per page as KOReader counts them 21 and 11 %. So it helps in scans, not in comics. **Weak:** many blank pages, several pages left open for minutes, uneven books, and text with only a few scanned pages in it, where counting seconds per page was a little better |
 | Adaptive ranges | Makes "80% sure" mean 80%, separately for 5, 15, 30 and 60 minutes ahead | 79, 79, 79 and 81 % over all made-up readers. The aim, 80 % ± 5 for every kind of reader, was **missed**, see below |
 | Session end (survival model) | Will you stop before the chapter ends? Written down, not shown | Brier score 0.173 at chapter starts, a reader's own average 0.211 |
+| Good places to stop (a small net that reads the text) | Where a scene ends in the chapter ahead | See below |
 | Habits | Which days you read, and how much | Finish day off by 4 days instead of 6 (median, dates up to 60 days ahead). Of those near enough to be shown, by 2 instead of 3 |
 
 **Where the ranges don't hold.** Meant to hold the truth in 80 of 100 cases, they held it for students in 70 at 15 minutes and 64 at 30, and for the one young reader in 73 at 15 minutes and 58 at 60. They are used all the same, because nearly every kind of reader came nearer to 80. In scans the range held only 57 to 72 of 100 on books it wasn't tuned on. You never see the range itself; it decides whether a time is said with "About", or not at all.
 
-All these numbers come from made-up readers.
+All these numbers come from made-up readers, but for the good places to stop.
 
 Tried and left out, nearly always because something simpler was as good:
 
@@ -259,15 +262,40 @@ Trained weights and starting values are **data files, separate from the plugin's
 
 - **Each file says what it is:** model name, weights version, file format version, the feature version it was trained on, the languages it covers, training data credits, licence and a checksum.
 - **Compatibility is by format and features, never by plugin version.** A file the plugin can't use is ignored, and the one before it stays.
-- **Two places:** files shipped with the plugin (none so far), and a `readingprofile/models` folder in KOReader's data folder, which plugin updates don't touch. The newest compatible file wins.
+- **Two places:** files shipped with the plugin (one: the net for good places to stop), and a `readingprofile/models` folder in KOReader's data folder, which plugin updates don't touch. The newest compatible file wins.
 - **Data only, never code.** Files are parsed, size-limited and checked (checksum, shapes, no broken numbers) before use. Nothing in them is ever run.
 - **A new file has to earn its place.** It is tried on this reader's own history, bit by bit, and isn't used if it does clearly worse than the one before or than what everyone starts with. One tap goes back to what came with the plugin.
 - **What the plugin learned about you survives.** The personal layer is kept apart from the weights and tied to their version. After an update it is learned again from the saved history.
-- **Getting an update:** put the file in the folder. The plugin downloads nothing. No model file has been released so far.
+- **Getting an update:** put the file in the folder. The plugin downloads nothing.
+- **The net for good places to stop** knows nothing about the reader, so it isn't tried on the history: the newest file that fits is used. Its files lie in a folder of their own, `text`, inside both places.
 
-### No net is shipped
+### Good places to stop
 
-Small nets were trained on a PC. They lost to plain rules, or won on one kind of book only and did harm on others (above), so the plugin comes without weights. What is missing for comics and manga are modern books by many artists under a free licence, and real page times. The loader for model files is there. The code that runs small nets is in the repository, not in the package, should a net win one day. `page_view.ink_summary`, meant for the page image, stays empty.
+The end of a chapter is one, and KOReader knows it. In a long chapter there are others:
+
+1. **A break that is printed in the book,** such as a row of stars. Found in any language. In a book that has them the net isn't asked.
+2. **The end of a scene, in English books without printed breaks.** A net with 272,000 weights looks at the gaps between paragraphs, 40 words before and 56 after, together with 23 plain facts: is there talk on both sides, does the next paragraph begin with a time, are there new names. It speaks up only when it is sure.
+
+**How it was made.** 1,299 novels in English from Project Gutenberg, split by author: 65 % to train, 12 % to choose, 23 % for one last look. The authors' own breaks were hidden, and the net had to find them. Before that it learned its words from the same books, and to tell a real next paragraph from one of elsewhere in the book.
+
+**How good it is,** on books it had never seen, looked at once, against the best plain rule from the same 23 facts:
+
+| | Net | Plain rule | Any gap |
+|---|---|---|---|
+| Finds the one hidden break in 2,500 words, exactly (496 places, 54 books) | 28 % | 16 % | 3 % |
+| In books without breaks (28): places that a blind judge called poor, two judges | 1 and 2 of 30 | 13 and 12 of 30 | 18 and 16 of 20 |
+
+- **Missed:** at first it was asked to find the exact break in 70 % of the cases where it is sure. It finds about 40 %. The author's break is not the only good place, so the blind judging took its place, before the last look.
+- **The judges were language models,** not people, and they saw 30 places for each method, half of what was planned.
+- **Most of the time it is silent:** it was sure in a quarter of the stretches of 2,500 words.
+- **Not known:** how it does on recent novels and on non-fiction. Nearly all the books were written before about 1965.
+- The test took the best place of a stretch. The plugin names the next one that is good enough, so that it doesn't change its mind on the way. On the books for choosing both were as good.
+
+**On the device** the text of the chapter is read ahead and looked at in small steps after a page turn, once the chapter's time is known. Nothing of it is kept. In the Lua of KOReader on a PC it takes a tenth of a second for the first page of a book and a hundredth for each page after it, in steps of 3 ms at most; a slow e-reader may need twenty times as long, in the same steps. In a book in which counting pages takes long it stays off.
+
+### Nets that were left out
+
+Other small nets lost to plain rules, or won on one kind of book only and did harm on others (above). They guessed times; what a net is good for here is the text itself. What is missing for comics and manga are modern books by many artists under a free licence, and real page times. The code that ran them is in the repository, not in the package. `page_view.ink_summary`, meant for the page image, stays empty.
 
 The data below was used to check and to try models. No texts and no measurements of single people are in the plugin. Its table of typical speeds holds rounded medians from MECO, one for each language.
 
@@ -279,7 +307,7 @@ The data below was used to check and to try models. No texts and no measurements
 | [CopCo](https://osf.io/ud8s5/) | Danish speeches, also read by people with dyslexia | CC BY 4.0 | Check of text difficulty |
 | [EMTeC](https://osf.io/ajqze/) | English texts written by language models | CC BY 4.0 | Check of text difficulty, looked at once |
 | [Internet Archive](https://archive.org) | Pages of 18 scanned books and comics | Public domain | Page image, page time |
-| [Project Gutenberg](https://www.gutenberg.org) | Books in many languages | Public domain | Drawn pages, long books |
+| [Project Gutenberg](https://www.gutenberg.org) | Books in many languages | Public domain | Drawn pages, long books, good places to stop |
 
 Not used: Natural Stories (non-commercial terms), CELER (restricted texts), GECO (no licence stated). A model file trained with features of OneStop's texts would have to be released under CC BY-SA 4.0 and name all sources.
 

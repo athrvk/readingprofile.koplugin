@@ -2637,6 +2637,11 @@ msgid "Off"
 msgstr ""
 
 #. Entry of a menu: short.
+#: menu.stops
+msgid "Also show good places to stop"
+msgstr ""
+
+#. Entry of a menu: short.
 #: menu.opening
 msgid "Show when I’ll finish, when I open a book"
 msgstr ""
@@ -4108,6 +4113,11 @@ msgid "In KOReader's own status bar, in its font. The bar has to be visible, and
 msgstr ""
 
 #. Message or help text.
+#: main.lua
+msgid "Only under the text, and only in a long chapter: a break that is printed in the book, or in English books the end of a scene. To find it, the plugin reads ahead in the chapter. Nothing of the text is kept."
+msgstr ""
+
+#. Message or help text.
 #: readingprofile_display.lua
 msgid "%1 min"
 msgstr ""
@@ -4150,6 +4160,16 @@ msgstr ""
 #. %1 is a time such as "13 min" or "1 h 25 min".
 #: readingprofile_display.lua
 msgid "%1 left in chapter"
+msgstr ""
+
+#. %1 is the time left in the chapter, such as "32 min left in chapter".
+#: readingprofile_display.lua
+msgid "%1, good place to stop on this page"
+msgstr ""
+
+#. %1 is the time left in the chapter, such as "32 min left in chapter", %2 a time such as "6 min".
+#: readingprofile_display.lua
+msgid "%1, good place to stop in %2"
 msgstr ""
 
 #. Message or help text.

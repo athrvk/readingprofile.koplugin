@@ -440,13 +440,22 @@ function ReadingProfile:setPlace(place)
     end
 end
 
+function ReadingProfile:setStops(is_on)
+    if self.recorder and self.recorder.listener then
+        self.recorder:tell("set_stops", is_on)
+    else
+        save("stops", is_on)
+    end
+end
+
 -- One choice: where the line with the time left in the chapter stands, and on the
 -- page at which edge.
-function ReadingProfile:lineItem(key, place, align, help_text)
+function ReadingProfile:lineItem(key, place, align, help_text, separator)
     return {
         text = say(key),
         help_text = help_text,
         radio = true,
+        separator = separator,
         checked_func = function()
             return display.place() == place and (not align or display.align() == align)
         end,
@@ -597,7 +606,14 @@ function ReadingProfile:addToMainMenu(menu_items)
                 self:lineItem("menu.right", "page", "right", on_page),
                 self:lineItem("menu.status_bar", "bar", nil,
                     _("In KOReader's own status bar, in its font. The bar has to be visible, and to show this item. KOReader's Status bar menu has more settings for it: “External content” switches it on and off, and “Arrange items in status bar” moves it.")),
-                self:lineItem("menu.off", "off"),
+                self:lineItem("menu.off", "off", nil, nil, true),
+                {
+                    text = say("menu.stops"),
+                    help_text = _("Only under the text, and only in a long chapter: a break that is printed in the book, or in English books the end of a scene. To find it, the plugin reads ahead in the chapter. Nothing of the text is kept."),
+                    enabled_func = function() return display.place() == "page" end,
+                    checked_func = display.wants_stops,
+                    callback = function() self:setStops(not display.wants_stops()) end,
+                },
             },
         },
         {

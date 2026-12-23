@@ -4188,3 +4188,23 @@ msgstr "De afbeeldingen konden niet worden opgeslagen. Is er genoeg vrije ruimte
 #: readingprofile_screen.lua
 msgid "%1 of %2"
 msgstr "%1 van %2"
+
+#. %1 is the time left in the chapter, such as "32 min left in chapter".
+#: readingprofile_display.lua
+msgid "%1, good place to stop on this page"
+msgstr "%1, goede plek om te stoppen op deze pagina"
+
+#. %1 is the time left in the chapter, such as "32 min left in chapter", %2 a time such as "6 min".
+#: readingprofile_display.lua
+msgid "%1, good place to stop in %2"
+msgstr "%1, goede plek om te stoppen over %2"
+
+#. Entry of a menu: short.
+#: menu.stops
+msgid "Also show good places to stop"
+msgstr "Ook goede plekken om te stoppen tonen"
+
+#. Message or help text.
+#: main.lua
+msgid "Only under the text, and only in a long chapter: a break that is printed in the book, or in English books the end of a scene. To find it, the plugin reads ahead in the chapter. Nothing of the text is kept."
+msgstr "Alleen onder de tekst, en alleen in een lang hoofdstuk: een onderbreking die in het boek gedrukt staat, of in Engelse boeken het einde van een scène. Om die te vinden leest de plug-in vooruit in het hoofdstuk. Van de tekst wordt niets bewaard."

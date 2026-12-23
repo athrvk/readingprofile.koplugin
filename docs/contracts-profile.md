@@ -496,7 +496,7 @@ recorder.resume(is_other)                     -- is_other: another history has t
 - `speeds`: one per language with a speed. `predict` is for the open book's language, nil without a settled speed or an open book.
 - `kept` is a copy. `recorder.keep` doesn't flush by itself: it is saved with the next flush.
 
-**Menu,** in this order: `menu.open` · in a book `menu.left_in_book`, which does what the action `readingprofile_left` does · the line, by what is set (`menu.line_left`, `.line_center`, `.line_right`, `.line_bar`, `.line_off`, `.line_no_room`), with one list to choose from: `menu.left`, `.center`, `.right`, `.status_bar`, `.off` · `menu.opening`, ticked · `menu.history` with `menu.record`, ticked, `.what`, only while a model file of the reader's own is in use `.models_back`, `.copy_all`, `.copy_safe`, `.csv`, only while the history is empty and recording is on `.import`, `.this_book`, `.other_book`, `.everything`. The entry stands in Tools, below KOReader's reading statistics. Actions for gestures and buttons: `readingprofile_open` (`action.open`), and in a book `readingprofile_left` (`action.left`: the opening line when asked for, else `left.early`, `left.not_recorded` or `page.busy`) and `readingprofile_bar` (`action.bar`, answered with `bar.on` or `bar.off`; it comes back where it was).
+**Menu,** in this order: `menu.open` · in a book `menu.left_in_book`, which does what the action `readingprofile_left` does · the line, by what is set (`menu.line_left`, `.line_center`, `.line_right`, `.line_bar`, `.line_off`, `.line_no_room`), with one list to choose from: `menu.left`, `.center`, `.right`, `.status_bar`, `.off`, and `menu.stops`, ticked · `menu.opening`, ticked · `menu.history` with `menu.record`, ticked, `.what`, only while a model file of the reader's own is in use `.models_back`, `.copy_all`, `.copy_safe`, `.csv`, only while the history is empty and recording is on `.import`, `.this_book`, `.other_book`, `.everything`. The entry stands in Tools, below KOReader's reading statistics. Actions for gestures and buttons: `readingprofile_open` (`action.open`), and in a book `readingprofile_left` (`action.left`: the opening line when asked for, else `left.early`, `left.not_recorded` or `page.busy`) and `readingprofile_bar` (`action.bar`, answered with `bar.on` or `bar.off`; it comes back where it was).
 
 | Box | Text | Buttons |
 |---|---|---|
@@ -899,6 +899,7 @@ Made by `luajit tools/phrase_table.lua` from the module; the tests compare the t
 | `menu.right` |  | Under the text, right |  | 0 |
 | `menu.status_bar` |  | In KOReader’s status bar |  | 0 |
 | `menu.off` |  | Off |  | 0 |
+| `menu.stops` |  | Also show good places to stop |  | 0 |
 | `menu.opening` |  | Show when I’ll finish, when I open a book |  | 0 |
 | `menu.history` |  | My reading history |  | 0 |
 | `menu.record` |  | Record my reading |  | 0 |

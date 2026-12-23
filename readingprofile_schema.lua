@@ -265,9 +265,9 @@ schema.enums = {
     },
     ["coverage.kind"] = { "app_start", "app_stop", "plugin_on", "plugin_off", "recorder_error",
         "clock_jump" },
-    ["prediction.kind"] = { "chapter_eta", "koreader_chapter" },
+    ["prediction.kind"] = { "chapter_eta", "koreader_chapter", "stop" },
     ["prediction.shown_key"] = { "learning", "ends_at", "left", "none", "last_page", "short",
-        "long_ends_at", "long_left" },
+        "long_ends_at", "long_left", "here" },
     ["perf.kind"] = { "count_page", "count_chapter", "model_update", "flush", "flush_durable",
         "db_bytes", "versions" },
 }

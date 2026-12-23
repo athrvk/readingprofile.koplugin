@@ -95,6 +95,8 @@ local defaults = {
     COUNT_BUDGET_MS = 50,
     -- Longest slice of background work after a page turn.
     SLICE_MS = 50,
+    -- A good place to stop is only worth a word if the chapter goes on for so long after it.
+    STOP_REST_S = 600,
     -- The recorder switches itself off after this many errors in a row.
     MAX_ERRORS = 5,
 

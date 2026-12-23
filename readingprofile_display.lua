@@ -6,7 +6,8 @@ what it said.
     d = display.new(ui, recorder)        one per open document
     display.place()                      "page", "bar" or "off"
     display.align()                      "left", "center" or "right", on the page
-    d:set_place(place), d:set_align(align)    from the menu
+    display.wants_stops()                whether it also names the next good place to stop
+    d:set_place(place), d:set_align(align), d:set_stops(is_on)    from the menu
     d:no_room()                          why it can't stand on the page of this book
     d:give_back(is_closing)              leaves KOReader's bar as it was
 
@@ -35,6 +36,7 @@ local InfoMessage = require("ui/widget/infomessage")
 local UIManager = require("ui/uimanager")
 local _ = require("readingprofile_l10n")
 local T = require("ffi/util").template
+local constants = require("readingprofile_constants")
 local eta = require("readingprofile_eta")
 local page_line = require("readingprofile_line")
 local predictor = require("readingprofile_predictor")
@@ -97,6 +99,10 @@ function display.save_align(align)
     save("line_align", align)
 end
 
+function display.wants_stops()
+    return settings().stops ~= false
+end
+
 -- Words -------------------------------------------------------------------------
 
 -- With a file of translations that isn't finished: all of the line or nothing.
@@ -125,6 +131,16 @@ local function words_for(line, is_book)
     return T(is_book and _("%1 left in book") or _("%1 left in chapter"), duration(line.minutes))
 end
 
+-- The chapter's time with the next good place to stop.
+local function words_with_stop(text, stop)
+    if stop.is_here then
+        -- @translators %1 is the time left in the chapter, such as "32 min left in chapter".
+        return T(_("%1, good place to stop on this page"), text)
+    end
+    -- @translators %1 is the time left in the chapter, such as "32 min left in chapter", %2 a time such as "6 min".
+    return T(_("%1, good place to stop in %2"), text, duration(stop.minutes))
+end
+
 -- KOReader's compact status bar makes every space as thin as a hair, which leaves no
 -- gap between words. It doesn't know this one.
 local function with_firm_spaces(text)
@@ -140,7 +156,9 @@ end
     page_line the one on the page
     is_first  the page the book opened on is still there, and may have a line soon
     kept      what that page was drawn with, from when the book was closed on it
+    has_told  counting for that page is over
     is_covered  it has to wait for that until a window goes away
+    stop      the next good place to stop, if it is worth a word: { is_here, minutes, id }
     unlogged  the row for a new text, written once it can be seen
     awaits_paint  the page or bar with that text hasn't been drawn yet
     is_stale  it was drawn with an older text and has to be drawn again
@@ -152,6 +170,9 @@ function display.new(ui, recorder)
     local self = setmetatable({ ui = ui, recorder = recorder, line = { key = "none" }, is_first = true, tries = 0 },
         Display)
     self.predictor = predictor.new(ui, recorder)
+    -- Goes on without it.
+    local ok, ahead = pcall(require, "readingprofile_ahead")
+    self.ahead = ok and ahead.new(ui, self.predictor) or nil
     -- One function each, so that they can be found again to be removed.
     self.content = function() return self:current_text() end
     self.on_count = function() recorder:tell("count") end
@@ -251,6 +272,9 @@ local function is_lost(now) return now.is_scrolling and not now.new_from end
 
 function Display:set_page_line()
     if not self.page_line then return end
+    if display.place() == "page" and self.text and self.stop then
+        return self.page_line:set_more(self.text, words_with_stop(self.text, self.stop), display.align())
+    end
     self.page_line:set(display.place() == "page" and (self.text or self.kept) or nil, display.align())
 end
 
@@ -313,8 +337,49 @@ function Display:say_first()
     end
 end
 
--- why: how the page was entered.
+function Display:looks_for_stops()
+    return self.ahead ~= nil and display.place() == "page" and display.wants_stops() and not self:is_off()
+end
+
+-- The next good place to stop, with the time to it. nil: none, or the chapter ends soon after
+-- it: that is a better one.
+function Display:next_stop(now, facts, learning)
+    if learning or not self:looks_for_stops() then return nil end
+    local place = self.ahead:stop(now.page, now.signature)
+    if not place then return nil end
+    local words, pages = self.predictor:ahead(now.page, place.page)
+    local on_page = self.predictor.units[place.page]
+    -- A page that hasn't been counted, or was left out.
+    if not on_page or pages ~= place.page - now.page then return nil end
+    local step = self.ui.document:getVisiblePageNumberCount()
+    words, pages = words + place.share * on_page, (pages + place.share) / step
+    if words <= 0 then return nil end
+    local answer = self.recorder:ask_model({ words = words, pages = pages, blank = 0, blank_share = 0 })
+    local mid_s = answer and answer.all.mid_s - now.page_elapsed_s
+    if not mid_s or facts.mid_s - mid_s < constants.defaults.STOP_REST_S then return nil end
+    local is_here = place.page < now.page + step
+    local line = eta.chapter_line({ mid_s = math.max(1, mid_s) })
+    if not is_here and line.key ~= "left" then return nil end
+    return { id = place.id, is_here = is_here, minutes = not is_here and line.minutes or nil, row = { kind = "stop",
+        model_version = place.version, weights_version = place.weights_version,
+        words_left = math.floor(words + 0.5), pages_left = math.ceil(pages), mid_s = math.max(1, mid_s),
+        shown_key = is_here and "here" or "left", shown_value = not is_here and line.minutes or nil } }
+end
+
+-- why: how the page was entered. True if the line says something else.
 function Display:work_out(why)
+    local before, more = self.stop, false
+    self.stop = nil
+    local is_new = self:work_out_chapter(why)
+    local now = self.stop
+    if (before and before.id) ~= (now and now.id) or before and before.minutes ~= now.minutes then
+        more = true
+        self:set_page_line()
+    end
+    return is_new or more
+end
+
+function Display:work_out_chapter(why)
     local now = self.recorder:now()
     if self:is_off() or not now or not now.model or is_lost(now) then
         return self:show({ key = "none" })
@@ -322,6 +387,7 @@ function Display:work_out(why)
     self.predictor:layout(now.signature)
     local facts, left, learning = self:estimate(now)
     if facts then
+        self.stop = self:next_stop(now, facts, learning)
         return self:show(eta.chapter_line({ mid_s = facts.mid_s, low_s = facts.low_s, high_s = facts.high_s,
             learning = learning, is_last_page = left.is_last_page }), left.is_book, facts)
     end
@@ -361,6 +427,17 @@ function Display:is_drawn()
     -- What was really written there: it may be another item's turn, or cut off.
     local drawn = footer.footer_text:getFittedText()
     return without_spaces(drawn or ""):find(without_spaces(self.text), 1, true) ~= nil
+end
+
+-- Each place once, when it is first named: whether people do stop there is worth knowing.
+function Display:log_stop()
+    local stop = self.stop
+    if not stop or stop.id == self.logged_stop or self.awaits_paint or not self.page_line
+            or self.page_line.text ~= words_with_stop(self.text, stop) then return end
+    self.logged_stop = stop.id
+    local row = self.recorder:stamp(stop.row)
+    row.shown_text, row.visible = self.page_line.text, self:is_visible()
+    self.recorder:add_prediction(row)
 end
 
 function Display:log_shown()
@@ -438,6 +515,7 @@ function Display:painted()
     if self.is_stale then self:draw() end
     self.awaits_paint = false
     self:log_shown()
+    self:log_stop()
     self:log_koreader()
     self:say_first()
     self:ask_once()
@@ -473,7 +551,7 @@ end
 function Display:clear()
     UIManager:unschedule(self.on_count)
     UIManager:unschedule(self.on_uncovered)
-    self.text, self.unlogged, self.chapter_start, self.kept = nil, nil, nil, nil
+    self.text, self.unlogged, self.chapter_start, self.kept, self.stop = nil, nil, nil, nil, nil
     self.line = { key = "none" }
     self:set_page_line()
 end
@@ -500,7 +578,10 @@ function Display:count_later(seconds)
         return
     end
     self.predictor:layout(now.signature)
-    if self.predictor:has_work(now.page) then UIManager:scheduleIn(seconds, self.on_count) end
+    if self.predictor:has_work(now.page)
+            or self:looks_for_stops() and self.ahead:has_work(now.page, now.language, now.signature) then
+        UIManager:scheduleIn(seconds, self.on_count)
+    end
 end
 
 function Display:count()
@@ -508,12 +589,21 @@ function Display:count()
     if not now or is_lost(now) or now.is_asleep then return end
     if not now.model then return self:count_later(REST_S) end
     self.predictor:layout(now.signature)
+    -- The chapter's time first. What is found here is said from the next page turn on.
+    if not self.predictor:has_work(now.page) and (self.has_told or not self.is_first) then
+        if self:looks_for_stops() and self.ahead:slice(now.page, now.language, now.signature) then
+            UIManager:scheduleIn(BREAK_S, self.on_count)
+        end
+        return
+    end
     local more, done = self.predictor:slice(now.page, now.language)
     if done then self.recorder:add_perf("count_chapter", done.ms, done.worst_ms, done.units) end
     if more then UIManager:scheduleIn(BREAK_S, self.on_count) end
     if self.is_first and (done or not more) then
+        self.has_told = not more
         self:uncovered()
     end
+    if not more then self:count_later(REST_S) end
 end
 
 -- KOReader's bar ----------------------------------------------------------------------------
@@ -816,6 +906,12 @@ function Display:set_align(align)
     display.save_align(align)
     self:set_page_line()
     if display.place() == "page" then self:draw() end
+end
+
+function Display:set_stops(is_on)
+    save("stops", is_on)
+    if self:work_out() then self:draw() end
+    self:count_later(REST_S)
 end
 
 return display

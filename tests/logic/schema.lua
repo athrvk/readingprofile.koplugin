@@ -139,6 +139,6 @@ return {
         assert_eq(schema.enums["page_view.sleep_cause"], { "button", "cover", "software", "unknown" })
         assert_eq(schema.enums["page_view.wake_cause"], schema.enums["page_view.sleep_cause"])
         assert_eq(schema.enums["prediction.shown_key"], { "learning", "ends_at", "left", "none", "last_page",
-            "short", "long_ends_at", "long_left" })
+            "short", "long_ends_at", "long_left", "here" })
     end,
 }

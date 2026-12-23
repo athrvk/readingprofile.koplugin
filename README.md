@@ -13,6 +13,7 @@ A glance under the text says how much of this chapter is left. Open a book and o
 ## What it does
 
 - **The time left in the chapter:** `13 min left in chapter`, from your own pace, in the bottom margin of the page, on the left, in the center or on the right. KOReader's status bar stays as it is. With a very small bottom margin, in a PDF, in a comic or in continuous view there is no room for it; there it can stand in the status bar instead.
+- **Good places to stop,** in long chapters: `32 min left in chapter, good place to stop in 6 min`. Breaks that are printed in the book are found in every language. In English novels a small neural net, right on your device, also finds the ends of scenes. It was trained on older novels and speaks up only when it is sure. You can switch it off.
 - **One line when you open a book:** `About 4 hours left`, or `You could finish tonight`.
 - **Your reading profile:** a few calm pages about you, such as *The Patient Night Owl*, with the proof under every line. The small facts change from day to day.
 - **All details:** every book, month by month, day by day.
@@ -93,6 +94,7 @@ It was tuned and tested on about a hundred [made-up readers](https://github.com/
 
 ## Credits
 
+- The net for good places to stop was trained on 703 public-domain novels from [Project Gutenberg](https://www.gutenberg.org); [how, and how good it is](https://github.com/athrvk/readingprofile.koplugin/blob/main/docs/design.md#good-places-to-stop).
 - Typical reading speeds per language: [MECO](https://osf.io/3527a/), the Multilingual Eye-movement Corpus (CC BY 4.0).
 - Lists of common words: public-domain books of Project Gutenberg and sentences of [Tatoeba](https://tatoeba.org) (CC BY 2.0); [sources](https://github.com/athrvk/readingprofile.koplugin/blob/main/docs/wordlist.md).
 - The page in the first picture is from *Great Expectations* by Charles Dickens, in the public domain.

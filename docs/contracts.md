@@ -66,6 +66,7 @@ Speed is counted in **units**: a word, or a character in a script written withou
 | `BUFFER_MAX_ROWS` | 1000 | Rows kept while the database can't be written |
 | `CLOCK_JUMP_S` | 60 | Wall clock against boot clock |
 | `COUNT_BUDGET_MS`, `SLICE_MS` | 50, 50 | Counting one page; one slice of background work |
+| `STOP_REST_S` | 600 | A good place to stop is only named if the chapter takes this long after it |
 | `MAX_ERRORS` | 5 | Errors in a row before the recorder turns itself off |
 
 ## Definitions
@@ -267,7 +268,7 @@ Bringing back a copy that is at least a day old writes a `plugin_off` with the m
 | Column | Meaning |
 |---|---|
 | `id`, `ts`, `utc_offset_min`, `book_id`, `page_view_id` | When and where it was shown |
-| `kind` | `chapter_eta`: our line changed. `koreader_chapter`: KOReader's estimate at a chapter start |
+| `kind` | `chapter_eta`: our line changed. `koreader_chapter`: KOReader's estimate at a chapter start. `stop`: a good place to stop was named, one row for each place |
 | `model_version` | The model's `VERSION`, e.g. `speed-2` |
 | `weights_version` | Of the model file in use. NULL when none was used: the built-in values |
 | `target_xp` | The end that is predicted. NULL = end of the document, or no reflow |
@@ -275,7 +276,7 @@ Bringing back a copy that is at least a day old writes a `plugin_off` with the m
 | `pace_s_per_word` | `mid_s / words_left` |
 | `low_s`, `mid_s`, `high_s` | From `m:predict`, minus the time already spent on the page. That is 0 at a page turn, not after a wake |
 | `sitting_elapsed_s`, `usual_sitting_s` | Awake time in the current sitting, the current view included; after a sleep on a page it starts again at the wake. `usual_sitting_s` is NULL |
-| `shown_key` | `learning`, `left`, `last_page`, `none`. Versions before also wrote `ends_at`, `short`, `long_ends_at`, `long_left` |
+| `shown_key` | `learning`, `left`, `last_page`, `none`; for `stop`: `left`, or `here` if it is on the page in view. Versions before also wrote `ends_at`, `short`, `long_ends_at`, `long_left` |
 | `shown_value` | `minutes` for `left`. In old rows also for `long_left` and `short`, and a clock time for `ends_at` and `long_ends_at`. Else NULL |
 | `shown_text` | The exact text, translated. NULL if none |
 | `visible` | 1 if the text was on screen and not cut, else 0 |
@@ -325,7 +326,7 @@ In the header, `install_id` is hashed with the same salt and `exported_ts` follo
 
 ## Model files, format 1
 
-Trained weights and starting values, separate from the code. `readingprofile_models.lua` reads them. No file is shipped yet, and the plugin works without any.
+Trained weights and starting values, separate from the code. `readingprofile_models.lua` reads them. One is shipped, for `stops`; the plugin works without any.
 
 **Data only.** A file is never passed to `load`, `loadstring`, `loadfile`, `dofile` or `require`, and never turned into code or a format string. It is read as bytes, in this order:
 
@@ -381,7 +382,7 @@ Names of params and tensors follow the rule for `model`, with at most 64 charact
 
 `data` is indexed from 0 and may be an FFI array.
 
-**Where they lie:** `models/` in the plugin's folder, and `readingprofile/models/` in KOReader's data folder for the reader's own. The plugin makes neither.
+**Where they lie:** `models/` in the plugin's folder, and `readingprofile/models/` in KOReader's data folder for the reader's own. The plugin makes neither. Files for `stops` lie in `text/` inside of both. They have nothing to do with the reader, so the shelf and the trial below aren't for them: `readingprofile_ahead.lua` reads them once per run, when the first English book asks, and takes the highest `weights_version` that fits.
 
 **From a new file to one in use.** The recorder looks at both folders when it opens the history. New files are checked, and then tried, a slice at a time, while a book is open and nothing else is left to do. `readingprofile_trial.lua` reads the saved history with the values in use and with the new ones. One reader's history can't tell files apart that differ by 1 or 2%, so the new one is taken unless its loss is more than 2% higher. That isn't "better", and is never called so. So that 2% can't add up from file to file, it must also be within 2% of a base that stays: for a file of the reader's own the shipped one, unless that was worse here, else the built-in values; for a shipped one the built-in values. The base reads the history beside the other two, unless it is the one in use. Its panel has learned every page by then and goes on from there. A trial that a restart cuts off begins anew.
 
@@ -634,7 +635,13 @@ The chance that the sitting ends before a stretch of time is over, from the leng
 
 ### `readingprofile_models.lua`, `readingprofile_trial.lua`, `readingprofile_nn.lua`
 
-See "Model files" above, and their headers. `models` never raises for what is in a file, and only `slice()` reads one. `nn` runs small nets from the tensors of a file; nothing uses it yet.
+See "Model files" above, and their headers. `models` never raises for what is in a file, and only `slice()` reads one. `nn` runs small nets from the tensors of a file; nothing uses it.
+
+### `readingprofile_stops.lua`, `readingprofile_ahead.lua`
+
+`stops` is pure: paragraphs in, a score for each gap out. `NAME` = `stops`, `VERSION` = `stops-1`. Its facts are part of what the net was trained with; `tests/logic/stops.lua` holds scores from the training code. The list of words is a tensor of bytes, one word a line, a dash as byte 1. `ahead` reads the chapter's text from KOReader, a slice at a time, and gives the next place with its page. An error in it switches it off for the book and is no error of the line.
+
+A `stop` row has `model_version`, `weights_version` (NULL for a printed break), `words_left` and `pages_left` to the place, `mid_s`, and what was shown. Older versions of the plugin pass over it.
 
 ### `readingprofile_eta.lua`
 

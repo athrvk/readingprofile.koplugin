@@ -4188,3 +4188,23 @@ msgstr "तस्वीरें सेव नहीं हो सकीं। �
 #: readingprofile_screen.lua
 msgid "%1 of %2"
 msgstr "%1 / %2"
+
+#. %1 is the time left in the chapter, such as "32 min left in chapter".
+#: readingprofile_display.lua
+msgid "%1, good place to stop on this page"
+msgstr "%1, इसी पेज पर रुकने की अच्छी जगह"
+
+#. %1 is the time left in the chapter, such as "32 min left in chapter", %2 a time such as "6 min".
+#: readingprofile_display.lua
+msgid "%1, good place to stop in %2"
+msgstr "%1, %2 में रुकने की अच्छी जगह"
+
+#. Entry of a menu: short.
+#: menu.stops
+msgid "Also show good places to stop"
+msgstr "रुकने की अच्छी जगहें भी दिखाएँ"
+
+#. Message or help text.
+#: main.lua
+msgid "Only under the text, and only in a long chapter: a break that is printed in the book, or in English books the end of a scene. To find it, the plugin reads ahead in the chapter. Nothing of the text is kept."
+msgstr "सिर्फ़ टेक्स्ट के नीचे, और सिर्फ़ लंबे अध्याय में: किताब में छपा हुआ विराम, या अंग्रेज़ी किताबों में किसी दृश्य का अंत। इसे ढूँढने के लिए प्लगइन अध्याय को आगे तक पढ़ता है। टेक्स्ट का कुछ भी सहेजा नहीं जाता।"

@@ -28,6 +28,9 @@ For single questions:
     flowing       three chapters that begin in the middle of a page
     many          eight chapters: a short one, a long one, one of a page
     unsaid        the novel, but the file doesn't say its language
+    scenes        one long chapter, then a short one. In its middle a scene ends (fixtures/scenes/story.txt)
+    printed       the same with a row of stars there
+    printed_de    the same, stated as German
     djvu          one empty page whose hidden text is broken
     scanned_pdf   one page with text, five without
     part_scanned  24 pages of a PDF, every third one without text
@@ -338,6 +341,26 @@ function make.novel(path, language)
 end
 
 function make.unsaid(path) make.novel(path, "") end
+
+-- What has to be found is between "no more lamps to count." and "THE NEXT MORNING".
+local function write_scenes(path, language, mark)
+    local file = assert(io.open(TEST_ROOT .. "/tests/fixtures/scenes/story.txt", "rb"))
+    local story, n = {}, 0
+    for text in file:lines() do
+        n = n + 1
+        if n == 7 and mark then story[#story + 1] = "<p>* * *</p>" end
+        story[#story + 1] = "<p>" .. text .. "</p>"
+    end
+    file:close()
+    write_epub(path, { title = "The Lower Lock " .. language, author = "Bo Beispiel", language = language, items = {
+        { id = "one", title = "The Barge", html = "<h2>The Barge</h2>" .. told(9100, 40) .. table.concat(story, "\n")
+            .. told(9700, 110) },
+        { id = "two", title = "After", html = "<h2>After</h2>" .. told(9900, 12) } } })
+end
+
+function make.scenes(path) write_scenes(path, "en") end
+function make.printed(path) write_scenes(path, "en", true) end
+function make.printed_de(path) write_scenes(path, "de", true) end
 
 -- DjVu is made of named pieces with their length in front. The text says that a paragraph of
 -- the kind 255 follows, which there isn't.

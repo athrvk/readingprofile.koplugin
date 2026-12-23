@@ -4188,3 +4188,23 @@ msgstr "Les images n’ont pas pu être enregistrées. Reste-t-il assez d’espa
 #: readingprofile_screen.lua
 msgid "%1 of %2"
 msgstr "%1 sur %2"
+
+#. %1 is the time left in the chapter, such as "32 min left in chapter".
+#: readingprofile_display.lua
+msgid "%1, good place to stop on this page"
+msgstr "%1, bon endroit pour s’arrêter sur cette page"
+
+#. %1 is the time left in the chapter, such as "32 min left in chapter", %2 a time such as "6 min".
+#: readingprofile_display.lua
+msgid "%1, good place to stop in %2"
+msgstr "%1, bon endroit pour s’arrêter dans %2"
+
+#. Entry of a menu: short.
+#: menu.stops
+msgid "Also show good places to stop"
+msgstr "Indiquer aussi les bons endroits pour s’arrêter"
+
+#. Message or help text.
+#: main.lua
+msgid "Only under the text, and only in a long chapter: a break that is printed in the book, or in English books the end of a scene. To find it, the plugin reads ahead in the chapter. Nothing of the text is kept."
+msgstr "Seulement sous le texte, et seulement dans un long chapitre : une séparation imprimée dans le livre ou, dans les livres en anglais, la fin d’une scène. Pour la trouver, le greffon lit la suite du chapitre à l’avance. Rien du texte n’est conservé."

@@ -4084,3 +4084,23 @@ msgstr "无法保存图片。剩余空间足够吗？"
 #: readingprofile_screen.lua
 msgid "%1 of %2"
 msgstr "%1 / %2"
+
+#. %1 is the time left in the chapter, such as "32 min left in chapter".
+#: readingprofile_display.lua
+msgid "%1, good place to stop on this page"
+msgstr "%1，本页有适合停下的地方"
+
+#. %1 is the time left in the chapter, such as "32 min left in chapter", %2 a time such as "6 min".
+#: readingprofile_display.lua
+msgid "%1, good place to stop in %2"
+msgstr "%1，%2后有适合停下的地方"
+
+#. Entry of a menu: short.
+#: menu.stops
+msgid "Also show good places to stop"
+msgstr "同时显示适合停下的地方"
+
+#. Message or help text.
+#: main.lua
+msgid "Only under the text, and only in a long chapter: a break that is printed in the book, or in English books the end of a scene. To find it, the plugin reads ahead in the chapter. Nothing of the text is kept."
+msgstr "仅显示在正文下方，且仅限较长的章节：书中印出的分隔，或英文书中一个场景的结尾。为了找到它，插件会预读本章后面的内容。不会保存任何正文。"

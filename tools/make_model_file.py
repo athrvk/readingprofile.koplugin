@@ -5,7 +5,7 @@
     python3 tools/make_model_file.py --model NAME --weights-version N --licence SPDX
         [--tensors weights.npz | weights.json] [--params params.json]
         [--languages en,de | "*"] [--credit TEXT]... [--int8 all | NAME,...]
-        [--feature-version N] [--created YYYY-MM-DD] [--force] OUT.rpmodel
+        [--bytes NAME,...] [--feature-version N] [--created YYYY-MM-DD] [--force] OUT.rpmodel
 
 weights.json   { "c1_weight": [[...], ...], ... }: lists within lists
 weights.npz    as numpy.savez writes it. numpy isn't needed. Pickled arrays are refused
@@ -14,6 +14,7 @@ params.json    { "first_speed_wpm": 240, ... }
 A dot in a tensor's name becomes _, so names from PyTorch ("c1.weight") work.
 --int8 stores the named tensors, or all with two or more dimensions, as whole
 numbers from -127 to 127 and one scale: a quarter of the size, a little less exact.
+--bytes stores whole numbers from -127 to 127 as they are, such as the letters of a list of words.
 
 The same input always gives the same bytes. Needs nothing but Python 3.
 """
@@ -95,6 +96,12 @@ def pack(name, numbers, as_int8):
         refuse(name + " holds a number too large for float32")
 
 
+def pack_bytes(name, numbers):
+    if any(n != int(n) or abs(n) > 127 for n in numbers):
+        refuse(name + " holds something that is no whole number from -127 to 127")
+    return array.array("b", (int(n) for n in numbers)).tobytes(), {"dtype": "i8", "scale": 1}
+
+
 def is_name(name, longest):
     return len(name) <= longest and re.fullmatch("[a-z][a-z0-9_]*", name)
 
@@ -130,15 +137,19 @@ def build(args):
     all_int8 = args.int8 == "all"
     int8 = set() if all_int8 or not args.int8 else set(args.int8.replace(".", "_").split(","))
     names = {name.replace(".", "_"): name for name in found}
-    if len(names) != len(found) or not int8 <= set(names):
-        refuse("two tensors with one name, or --int8 names one that isn't there")
+    as_bytes = set(args.bytes.replace(".", "_").split(",")) if args.bytes else set()
+    if len(names) != len(found) or not int8 | as_bytes <= set(names):
+        refuse("two tensors with one name, or --int8 or --bytes names one that isn't there")
     for name in sorted(names):
         shape, values = found[names[name]]
         if not is_name(name, 64):
             refuse("tensor " + name + ": a name has only a-z, 0-9 and _")
         if not 1 <= len(shape) <= 4 or 0 in shape:
             refuse("tensor " + name + " must have 1 to 4 dimensions, none of them empty")
-        blob, about = pack(name, values, name in int8 or all_int8 and len(shape) > 1)
+        if name in as_bytes:
+            blob, about = pack_bytes(name, values)
+        else:
+            blob, about = pack(name, values, name in int8 or all_int8 and len(shape) > 1)
         tensors.append({"name": name, "shape": shape, **about})
         blobs.append(blob)
         numbers += len(values)
@@ -172,6 +183,7 @@ def main():
     parser.add_argument("--languages", default="*")
     parser.add_argument("--credit", action="append", default=[])
     parser.add_argument("--int8")
+    parser.add_argument("--bytes")
     parser.add_argument("--feature-version", type=int)
     parser.add_argument("--created")
     parser.add_argument("--force", action="store_true", help="write over a file that is there")

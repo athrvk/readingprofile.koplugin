@@ -313,7 +313,7 @@ The measurements use three data sets, all under CC BY 4.0. Their files are not i
 - **Provo Corpus**: Luke, S. G., & Christianson, K. (2018). The Provo Corpus: A large eye-tracking corpus with predictability norms. *Behavior Research Methods*, 50, 826–833. CC BY 4.0.
 - **OneStop Eye Movements**: Berzak, Y., Malmaud, J., Shubi, O., Meiri, Y., Lion, E., & Levy, R. (2025). OneStop: A 360-participant English eye tracking dataset with different reading regimes. CC BY 4.0.
 
-Two more data sets were used to try out models that were then left out ([design.md](design.md), "No net is shipped"). Nothing of them is in the plugin:
+Two more data sets were used to try out models that were then left out ([design.md](design.md), "Nets that were left out"). Nothing of them is in the plugin:
 
 - **CopCo**, <https://osf.io/ud8s5/>: Hollenstein, N., Barrett, M., & Björnsdóttir, M. (2022). The Copenhagen Corpus of Eye Tracking Recordings from Natural Reading of Danish Texts. *Proceedings of the Thirteenth Language Resources and Evaluation Conference*, 1712–1720. CC BY 4.0.
 - **EMTeC**, <https://osf.io/ajqze/>: Bolliger, L. S., Haller, P., Cretton, I. C. R., Reich, D. R., Kew, T., & Jäger, L. A. EMTeC: A corpus of eye movements on machine-generated texts. [arXiv:2408.04289](https://arxiv.org/abs/2408.04289). CC BY 4.0.

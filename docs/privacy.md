@@ -11,6 +11,7 @@
 - **When you read:** the time each page was opened, by the device's clock, with its time zone, how long it was open, and when the device slept and woke.
 - **The book:** title, author, series, tags, language, list of chapters, file type, size and date, your star rating, whether you finished it, and a fingerprint (KOReader's own checksum) to know the book again.
 - **The page:** its number and place in the book, and counts: words, sentences, pictures, punctuation and the like. For how the counts are made, the text is read and forgotten at once.
+- **Good places to stop:** that one was named, when, and how far away it was. To find it the text of the chapter ahead is read. It stays in memory while that chapter is open, and is never written down.
 - **What you did there:** that you looked something up, searched, marked a passage and how long it was, wrote a note, set a bookmark, followed a link, opened a menu, and how you turned the page.
 - **The device:** model, versions of KOReader and of the system, font and screen settings, light, room light if there is a sensor, battery, charging, and Wi-Fi on or off.
 - **The plugin itself:** the times it showed you, how long its work took, errors, and what it learned about your speed and habits.

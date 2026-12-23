@@ -4292,3 +4292,23 @@ msgstr "Nie udało się zapisać obrazów. Czy jest dość wolnego miejsca?"
 #: readingprofile_screen.lua
 msgid "%1 of %2"
 msgstr "%1 z %2"
+
+#. %1 is the time left in the chapter, such as "32 min left in chapter".
+#: readingprofile_display.lua
+msgid "%1, good place to stop on this page"
+msgstr "%1, dobre miejsce na przerwę na tej stronie"
+
+#. %1 is the time left in the chapter, such as "32 min left in chapter", %2 a time such as "6 min".
+#: readingprofile_display.lua
+msgid "%1, good place to stop in %2"
+msgstr "%1, dobre miejsce na przerwę za %2"
+
+#. Entry of a menu: short.
+#: menu.stops
+msgid "Also show good places to stop"
+msgstr "Pokazuj też dobre miejsca na przerwę"
+
+#. Message or help text.
+#: main.lua
+msgid "Only under the text, and only in a long chapter: a break that is printed in the book, or in English books the end of a scene. To find it, the plugin reads ahead in the chapter. Nothing of the text is kept."
+msgstr "Tylko pod tekstem i tylko w długim rozdziale: przerwa zaznaczona w książce, a w książkach po angielsku koniec sceny. Aby ją znaleźć, wtyczka czyta rozdział z wyprzedzeniem. Nic z tekstu nie jest zapisywane."
