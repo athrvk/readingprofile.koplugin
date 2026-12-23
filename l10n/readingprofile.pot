@@ -2113,19 +2113,11 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. Headline: large letters, better short.
-#. Shown when: they are slower.
 #: tell.firstpages.big
 msgid "The first pages take longer"
 msgstr ""
 
-#. Headline: large letters, better short.
-#. Shown when: the later ones are slower.
-#: tell.firstpages.big
-msgid "The later pages take longer"
-msgstr ""
-
 #. Sentence under the headline “The first pages take longer”.
-#. Shown when: they are slower.
 #. {percent}: 0 to 100. {n}: the number.
 #. Example: Word for word, about 55% longer than the pages after them, in 21 sittings.
 #: tell.firstpages.s1
@@ -2135,22 +2127,12 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. Sentence under the headline “The first pages take longer”.
-#. Shown when: they are slower, in languages written with words.
+#. Shown when: in languages written with words.
 #. {words}: a number of words. {percent}: 0 to 100. {n}: the number.
 #. Example: The first 98,000 words of a sitting took you about 55% longer than the next, over 21 sittings.
 #: tell.firstpages.s1
 msgid "The first {words:number} words of a sitting took you about {percent}% longer than the next, over {n} sitting."
 msgid_plural "The first {words:number} words of a sitting took you about {percent}% longer than the next, over {n} sittings."
-msgstr[0] ""
-msgstr[1] ""
-
-#. Sentence under the headline “The first pages take longer”.
-#. Shown when: the later ones are slower.
-#. {percent}: 0 to 100. {n}: the number.
-#. Example: Word for word, the pages after them took about 55% longer, in 21 sittings.
-#: tell.firstpages.s1
-msgid "Word for word, the pages after them took about {percent}% longer, in {n} sitting."
-msgid_plural "Word for word, the pages after them took about {percent}% longer, in {n} sittings."
 msgstr[0] ""
 msgstr[1] ""
 

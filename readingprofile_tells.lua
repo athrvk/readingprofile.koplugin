@@ -734,10 +734,11 @@ local function has_words_only(snap)
     return true
 end
 
+-- Only this way round. "The later pages take longer" would sound like tiredness, which we can't know.
 add("firstpages", 3, "firstpages", 15, { sittings = 20, least = 0.04, weight = 30 }, function(snap, min)
     local d = compare.proven(snap.first_pages, min.sittings, min.least, min.weight)
-    return d and { is_slower = d > 0, percent = percent_of(d), n = snap.first_pages[1],
-        words = has_words_only(snap) and 1000 or nil }
+    return d and d > 0 and { percent = percent_of(d), n = snap.first_pages[1],
+        words = has_words_only(snap) and 1000 or nil } or nil
 end)
 
 -- Only where they take longer. The other way round would be chance, or a list of names.

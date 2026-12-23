@@ -629,21 +629,13 @@ add("tell.rate.s1", 3,
     { "That is {title}, as its pages look on your screen." },
     { "In {title:in}, over {pages:number} pages so far.", one = "In {title:in}, over {pages:number} page so far.", count = "pages" })
 
-local function is_slower(v) return v.is_slower == true end
-local function is_faster(v) return v.is_slower == false end
-add("tell.firstpages.big", 15,
-    { "The first pages take longer", when = "they are slower", test = is_slower },
-    { "The later pages take longer", when = "the later ones are slower", test = is_faster })
+add("tell.firstpages.big", 15, { "The first pages take longer" })
 add("tell.firstpages.s1", 15,
     { "Word for word, about {percent}% longer than the pages after them, in {n} sittings.",
-        one = "Word for word, about {percent}% longer than the pages after them, in {n} sitting.", count = "n",
-        when = "they are slower", test = is_slower },
+        one = "Word for word, about {percent}% longer than the pages after them, in {n} sitting.", count = "n" },
     { "The first {words:number} words of a sitting took you about {percent}% longer than the next, over {n} sittings.",
         one = "The first {words:number} words of a sitting took you about {percent}% longer than the next, over {n} sitting.",
-        count = "n", when = "they are slower, in languages written with words", test = is_slower },
-    { "Word for word, the pages after them took about {percent}% longer, in {n} sittings.",
-        one = "Word for word, the pages after them took about {percent}% longer, in {n} sitting.", count = "n",
-        when = "the later ones are slower", test = is_faster })
+        count = "n", when = "in languages written with words", test = function(v) return v.words ~= nil end })
 add("tell.uncommon.big", 15, { "Uncommon words take their time" })
 add("tell.uncommon.s1", 15,
     { "Pages with more of them took you about {percent}% longer, word for word, over {n} sittings.",

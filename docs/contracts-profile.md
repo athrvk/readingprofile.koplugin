@@ -325,7 +325,7 @@ tells.second(list, told, today, used, C) -> tell|nil, told                   -- 
 | `bookhours` | 3 | 2 books or more in `totals.books`. The book: 3 hours or more, not finished, read in the last 7 days | `bookhours` | 5 |
 | `weekago` | 3 | The day 7 days ago is a reading day | `weekago` | 8 |
 | `rate` | 3 | The book: 2 hours and 50 pages or more, read in the last 7 days | `rate` | 3 |
-| `firstpages` | 3 | `first_pages`: 20 sittings, 4% or more, and more than chance (below) | `firstpages` | 15 |
+| `firstpages` | 3 | `first_pages`: 20 sittings, 4% or more, more than chance (below). Only if the first ones take longer | `firstpages` | 15 |
 | `uncommon` | 3 | `uncommon`: 20 sittings, 3% or more, more than chance. Only if they take longer | `uncommon` | 15 |
 | `firstdays` | 3 | 8 books begun in their first 2%, each with 5 days of 2 minutes or more besides the last. Units on the first two against the others, as logs, each at most 1.5: 25% more, and more than chance. Fewer isn't told | `firstdays` | 29 |
 | `letters` | 3 | The book: 50 pages, 80% in one size, 10% larger than that of every other book in its language; 3 others like that or more, one of them begun later, while this one was read: else it may be a change for good | `letters` | 8 |
@@ -369,7 +369,7 @@ tells.second(list, told, today, used, C) -> tell|nil, told                   -- 
 | `bookhours` | `read_s`, `title`, `days` = reading days of the book, `week_s` = median of the last whole weeks (4 to 12), nil under half an hour |
 | `weekago` | `read_s`, `pages`, `books`, `title` only if `books` is 1 |
 | `rate` | `n` = pages for every hour of the book's reading time, `title`, `pages` |
-| `firstpages` | `is_slower` = the first ones, `percent`, `n` = sittings, `words` = 1000, nil if anything was read in a language not written with words |
+| `firstpages` | `percent`, `n` = sittings, `words` = 1000, nil if anything was read in a language not written with words |
 | `uncommon` | `percent`, `n` = sittings |
 | `firstdays` | `percent`, to the next 5, `n` = books |
 | `letters` | `title`, `size`, `most` = the largest of the others, `n` = others |
@@ -806,11 +806,9 @@ Made by `luajit tools/phrase_table.lua` from the module; the tests compare the t
 | `tell.rate.big` |  | About {n} pages an hour / *n = 1:* About {n} page an hour |  | 3 |
 | `tell.rate.s1` | 1 | That is {title}, as its pages look on your screen. |  | 3 |
 |  | 2 | In {title:in}, over {pages:number} pages so far. / *pages = 1:* In {title:in}, over {pages:number} page so far. |  | 3 |
-| `tell.firstpages.big` | 1 | The first pages take longer | they are slower | 15 |
-|  | 2 | The later pages take longer | the later ones are slower | 15 |
-| `tell.firstpages.s1` | 1 | Word for word, about {percent}% longer than the pages after them, in {n} sittings. / *n = 1:* Word for word, about {percent}% longer than the pages after them, in {n} sitting. | they are slower | 15 |
-|  | 2 | The first {words:number} words of a sitting took you about {percent}% longer than the next, over {n} sittings. / *n = 1:* The first {words:number} words of a sitting took you about {percent}% longer than the next, over {n} sitting. | they are slower, in languages written with words | 15 |
-|  | 3 | Word for word, the pages after them took about {percent}% longer, in {n} sittings. / *n = 1:* Word for word, the pages after them took about {percent}% longer, in {n} sitting. | the later ones are slower | 15 |
+| `tell.firstpages.big` |  | The first pages take longer |  | 15 |
+| `tell.firstpages.s1` | 1 | Word for word, about {percent}% longer than the pages after them, in {n} sittings. / *n = 1:* Word for word, about {percent}% longer than the pages after them, in {n} sitting. |  | 15 |
+|  | 2 | The first {words:number} words of a sitting took you about {percent}% longer than the next, over {n} sittings. / *n = 1:* The first {words:number} words of a sitting took you about {percent}% longer than the next, over {n} sitting. | in languages written with words | 15 |
 | `tell.uncommon.big` |  | Uncommon words take their time |  | 15 |
 | `tell.uncommon.s1` | 1 | Pages with more of them took you about {percent}% longer, word for word, over {n} sittings. / *n = 1:* Pages with more of them took you about {percent}% longer, word for word, over {n} sitting. |  | 15 |
 |  | 2 | For as many words, the pages with more of them took about {percent}% longer. That is from {n} sittings. / *n = 1:* For as many words, the pages with more of them took about {percent}% longer. That is from {n} sitting. |  | 15 |

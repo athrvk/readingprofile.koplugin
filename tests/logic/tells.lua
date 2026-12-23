@@ -758,11 +758,10 @@ spec["how it goes: first pages, uncommon words, first days, letters, the battery
     local open = { book_id = 1 }
     each_case({
         { "slower", "firstpages", { first_pages = sums(40, 0.1, 0.1) },
-            { is_slower = true, percent = 11, n = 40, words = 1000 } },
-        { "the later ones", "firstpages", { first_pages = sums(40, -0.1, 0.1) },
-            { is_slower = false, percent = 11, n = 40, words = 1000 } },
+            { percent = 11, n = 40, words = 1000 } },
+        { "the later ones aren't told", "firstpages", { first_pages = sums(40, -0.1, 0.1) }, false },
         { "characters aren't words", "firstpages", { first_pages = sums(40, 0.1, 0.1), langs = { zh = { units = 9 } } },
-            { is_slower = true, percent = 11, n = 40 } },
+            { percent = 11, n = 40 } },
         { "too few", "firstpages", { first_pages = sums(19, 0.1, 0.01) }, false },
         { "too little", "firstpages", { first_pages = sums(400, 0.039, 0.01) }, false },
         { "maybe chance", "firstpages", { first_pages = sums(40, 0.1, 0.3) }, false },
