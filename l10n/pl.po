@@ -1,0 +1,4088 @@
+# Reading profile, a plugin for KOReader. Licence: AGPL-3.0-or-later.
+# How to translate: docs/translating.md. The lines with #. are for you, the translator.
+msgid ""
+msgstr ""
+"Project-Id-Version: readingprofile.koplugin\n"
+"Language: pl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
+
+#. Small text over the headline.
+#: label.week
+msgid "Your week"
+msgstr "Twój tydzień"
+
+#. Small text over the headline.
+#. On the left in a list, or the title of one: short.
+#: label.today, details.today
+msgid "Today"
+msgstr "Dzisiaj"
+
+#. Small text under a picture.
+#: cap.sitting
+msgid "Each mark is a sitting."
+msgstr "Każda kreska to sesja czytania."
+
+#. Small text under a picture.
+#: cap.today
+msgid "Each mark is a sitting. Today is counted once it is over."
+msgstr "Każda kreska to sesja czytania. Dzisiejszy dzień zostanie doliczony jutro."
+
+#. Headline: large letters, better short.
+#: day0.big
+msgid "It starts with a page"
+msgstr "Zaczyna się od jednej strony"
+
+#. Sentence under the headline “It starts with a page”.
+#: day0.s1
+msgid "Read as you always do. Your first sitting will be here when you come back."
+msgstr "Czytaj tak jak zawsze. Pierwsza sesja pojawi się tu po twoim powrocie."
+
+#. Sentence under the headline “It starts with a page”.
+#. Shown when: recording is off.
+#: day0.s1
+msgid "Recording is off. Switch it on, and your first sitting will be here."
+msgstr "Zapisywanie jest wyłączone. Włącz je, a pierwsza sesja pojawi się tutaj."
+
+#. Sentence under a headline.
+#. {sittings}: a number of sittings.
+#. Example: Your first day here, in 3 sittings.
+#. Some languages use the first form for 21, 31 and so on, too: keep the number there, as in the second.
+#: first.s1
+msgid "Your first day here, in one sitting."
+msgid_plural "Your first day here, in {sittings} sittings."
+msgstr[0] "Twój pierwszy dzień tutaj, w jednej sesji."
+msgstr[1] "Twój pierwszy dzień tutaj, w {sittings} sesjach."
+msgstr[2] "Twój pierwszy dzień tutaj, w {sittings} sesjach."
+
+#. Sentence under a headline.
+#. Shown when: one book, 1 page or more.
+#. {pages}: a number of pages. {title}: the title of a book.
+#. Example: Your first day here: 49 pages of “Made-up Book 1”.
+#: first.s1
+msgid "Your first day here: {pages} page of {title:of}."
+msgid_plural "Your first day here: {pages} pages of {title:of}."
+msgstr[0] "Twój pierwszy dzień tutaj. {title:start}: {pages} strona."
+msgstr[1] "Twój pierwszy dzień tutaj. {title:start}: {pages} strony."
+msgstr[2] "Twój pierwszy dzień tutaj. {title:start}: {pages} stron."
+
+#. Sentence under a headline.
+#: first.s2
+msgid "This page fills up as you read."
+msgstr "Ta strona zapełnia się w miarę czytania."
+
+#. Sentence under a headline.
+#. {day_no}: the days since the start.
+#. Example: So far, over your first 13 days.
+#: sofar.s1
+msgid "So far, over your first {day_no} day."
+msgid_plural "So far, over your first {day_no} days."
+msgstr[0] "Do tej pory, przez pierwszy dzień."
+msgstr[1] "Do tej pory, przez pierwsze {day_no} dni."
+msgstr[2] "Do tej pory, przez pierwsze {day_no} dni."
+
+#. Sentence under a headline.
+#. Shown when: one book.
+#. {title}: the title of a book. {day_no}: the days since the start.
+#. Example: With “Made-up Book 1” so far, over your first 13 days.
+#: sofar.s1
+msgid "With {title:with} so far, over your first {day_no} day."
+msgid_plural "With {title:with} so far, over your first {day_no} days."
+msgstr[0] "Do tej pory z {title:with}, przez pierwszy dzień."
+msgstr[1] "Do tej pory z {title:with}, przez pierwsze {day_no} dni."
+msgstr[2] "Do tej pory z {title:with}, przez pierwsze {day_no} dni."
+
+#. Sentence under a headline.
+#. Shown when: read on 2 days.
+#. {best_day}: the day with the most reading. {best_s}: how long that was.
+#. Example: So far. Sunday had the most, 1 hour 48 minutes.
+#: sofar.s1
+msgid "So far. {best_day:weekday_start} had the most, {best_s:length}."
+msgstr "Do tej pory. Najwięcej {best_day:on_weekday}: {best_s:length}."
+
+#. Sentence under a headline.
+#. Shown when: 2 books or more.
+#. {books}: a number of books.
+#. Example: So far, in 2 books.
+#: sofar.s1
+msgid "So far, in {books} book."
+msgid_plural "So far, in {books} books."
+msgstr[0] "Do tej pory, w {books} książce."
+msgstr[1] "Do tej pory, w {books} książkach."
+msgstr[2] "Do tej pory, w {books} książkach."
+
+#. Headline: large letters, better short.
+#: firstweek.big
+msgid "Your first week"
+msgstr "Twój pierwszy tydzień"
+
+#. Sentence under the headline “Your first week”.
+#. {read_s}: a length of time read. {days}: a number of days.
+#. Example: 1 hour 48 minutes, on 4 days.
+#. Some languages use the first form for 21, 31 and so on, too: keep the number there, as in the second.
+#: firstweek.s1
+msgid "{read_s:length}, on one day."
+msgid_plural "{read_s:length}, on {days} days."
+msgstr[0] "{read_s:length}, jednego dnia."
+msgstr[1] "{read_s:length} w ciągu {days} dni czytania."
+msgstr[2] "{read_s:length} w ciągu {days} dni czytania."
+
+#. Sentence under the headline “Your first week”.
+#. Shown when: read on 2 days.
+#. {read_s}: a length of time read. {days}: a number of days. {best_day}: the day with the most reading.
+#. Example: 1 hour 48 minutes, on 4 days. Sunday was the longest.
+#: firstweek.s1
+msgid "{read_s:length}, on {days} day. {best_day:weekday_start} was the longest."
+msgid_plural "{read_s:length}, on {days} days. {best_day:weekday_start} was the longest."
+msgstr[0] "{read_s:length}, jednego dnia. Najdłużej {best_day:on_weekday}."
+msgstr[1] "{read_s:length} w ciągu {days} dni czytania. Najdłużej {best_day:on_weekday}."
+msgstr[2] "{read_s:length} w ciągu {days} dni czytania. Najdłużej {best_day:on_weekday}."
+
+#. Sentence under the headline “Your first week”.
+#. Shown when: one book.
+#. {read_s}: a length of time read. {title}: the title of a book. {days}: a number of days.
+#. Example: 1 hour 48 minutes with “Made-up Book 1”, on 4 days.
+#. Some languages use the first form for 21, 31 and so on, too: keep the number there, as in the second.
+#: firstweek.s1
+msgid "{read_s:length} with {title:with}, on one day."
+msgid_plural "{read_s:length} with {title:with}, on {days} days."
+msgstr[0] "{title:start}: {read_s:length}, jednego dnia."
+msgstr[1] "{title:start}: {read_s:length} w ciągu {days} dni czytania."
+msgstr[2] "{title:start}: {read_s:length} w ciągu {days} dni czytania."
+
+#. Sentence under a headline.
+#: form.much
+msgid "A much fuller week than usual. 50 is your normal."
+msgstr "Znacznie więcej czytania niż zwykle. Twoja norma to 50."
+
+#. Sentence under a headline.
+#: form.much
+msgid "Well above your usual week, which is 50."
+msgstr "Wyraźnie powyżej twojego zwykłego tygodnia, czyli 50."
+
+#. Sentence under a headline.
+#. Shown when: read on 2 days.
+#. {best_day}: the day with the most reading.
+#. Example: A much fuller week than usual, fullest on Sunday. 50 is your normal.
+#: form.much
+msgid "A much fuller week than usual, fullest {best_day:on_weekday}. 50 is your normal."
+msgstr "Znacznie więcej czytania niż zwykle, najwięcej {best_day:on_weekday}. Twoja norma to 50."
+
+#. Sentence under a headline.
+#: form.full
+msgid "A fuller week than usual. 50 is your normal."
+msgstr "Więcej czytania niż zwykle. Twoja norma to 50."
+
+#. Sentence under a headline.
+#: form.full
+msgid "Fuller than your usual week, which is 50."
+msgstr "Tydzień pełniejszy niż twój zwykły, czyli 50."
+
+#. Sentence under a headline.
+#. Shown when: read on 2 days.
+#. {best_day}: the day with the most reading.
+#. Example: A fuller week than usual, fullest on Sunday. 50 is your normal.
+#: form.full
+msgid "A fuller week than usual, fullest {best_day:on_weekday}. 50 is your normal."
+msgstr "Więcej czytania niż zwykle, najwięcej {best_day:on_weekday}. Twoja norma to 50."
+
+#. Sentence under a headline.
+#: form.normal
+msgid "A normal week for you. 50 is your normal."
+msgstr "Tydzień taki jak zwykle. Twoja norma to 50."
+
+#. Sentence under a headline.
+#: form.normal
+msgid "Close to your usual week, which is 50."
+msgstr "Blisko twojego zwykłego tygodnia, czyli 50."
+
+#. Sentence under a headline.
+#: form.normal
+msgid "A week much like your others. 50 is your normal."
+msgstr "Tydzień podobny do innych. Twoja norma to 50."
+
+#. Sentence under a headline.
+#. Shown when: read on 2 days.
+#. {best_day}: the day with the most reading.
+#. Example: A normal week for you, fullest on Sunday. 50 is your normal.
+#: form.normal
+msgid "A normal week for you, fullest {best_day:on_weekday}. 50 is your normal."
+msgstr "Tydzień taki jak zwykle, najwięcej czytania {best_day:on_weekday}. Twoja norma to 50."
+
+#. Sentence under a headline.
+#: form.light
+msgid "A lighter week than usual. 50 is your normal."
+msgstr "Mniej czytania niż zwykle. Twoja norma to 50."
+
+#. Sentence under a headline.
+#: form.light
+msgid "Lighter than your usual week, which is 50."
+msgstr "Tydzień lżejszy niż twój zwykły, czyli 50."
+
+#. Sentence under a headline.
+#. Shown when: read on 2 days.
+#. {best_day}: the day with the most reading.
+#. Example: A lighter week than usual, fullest on Sunday. 50 is your normal.
+#: form.light
+msgid "A lighter week than usual, fullest {best_day:on_weekday}. 50 is your normal."
+msgstr "Mniej czytania niż zwykle, najwięcej {best_day:on_weekday}. Twoja norma to 50."
+
+#. Sentence under a headline.
+#. The number is the big one on the screen, from 0 to 100.
+#: form.young
+msgid "This number is still getting to know you."
+msgstr "Ta liczba dopiero cię poznaje."
+
+#. Sentence under a headline.
+#: form.young
+msgid "It settles over the next few weeks."
+msgstr "Ustali się w ciągu najbliższych tygodni."
+
+#. Sentence under a headline.
+#: form.young
+msgid "It has only a few weeks to compare with so far."
+msgstr "Na razie ma tylko kilka tygodni do porównania."
+
+#. Sentence under a headline.
+#. Shown when: the two look different.
+#. {this_s}: the reading time of this week. {usual_s}: a usual length of time.
+#. Example: You read for about 5 hours. Usually it’s about 35 minutes.
+#: form.T
+msgid "You read for about {this_s:rough}. Usually it’s about {usual_s:rough}."
+msgstr "Czytanie zajęło ci około {this_s:rough}. Zwykle jest to około {usual_s:rough}."
+
+#. Sentence under a headline.
+#. Shown when: the two look different.
+#. {this_s}: the reading time of this week. {usual_s}: a usual length of time.
+#. Example: About 5 hours of reading, against about 35 minutes in a usual week.
+#: form.T
+msgid "About {this_s:rough} of reading, against about {usual_s:rough} in a usual week."
+msgstr "Około {this_s:rough} czytania, a w zwykłym tygodniu około {usual_s:rough}."
+
+#. Sentence under a headline.
+#. Shown when: the two look different, read on 1 day.
+#. {this_s}: the reading time of this week. {days}: a number of days. {usual_s}: a usual length of time.
+#. Example: About 5 hours over 4 days. A usual week has about 35 minutes.
+#. Some languages use the first form for 21, 31 and so on, too: keep the number there, as in the second.
+#: form.T
+msgid "About {this_s:rough} on one day. A usual week has about {usual_s:rough}."
+msgid_plural "About {this_s:rough} over {days} days. A usual week has about {usual_s:rough}."
+msgstr[0] "Około {this_s:rough} jednego dnia. Zwykły tydzień to około {usual_s:rough}."
+msgstr[1] "Około {this_s:rough} w ciągu {days} dni czytania. Zwykły tydzień to około {usual_s:rough}."
+msgstr[2] "Około {this_s:rough} w ciągu {days} dni czytania. Zwykły tydzień to około {usual_s:rough}."
+
+#. Sentence under a headline.
+#. Shown when: the two look different, one book.
+#. {this_s}: the reading time of this week. {title}: the title of a book. {usual_s}: a usual length of time.
+#. Example: About 5 hours with “Made-up Book 1”. Usually you read for about 35 minutes.
+#: form.T
+msgid "About {this_s:rough} with {title:with}. Usually you read for about {usual_s:rough}."
+msgstr "{title:start}: około {this_s:rough}. Zwykle czytasz przez około {usual_s:rough}."
+
+#. Sentence under a headline.
+#. {days}: a number of days. {usual_days}: a number of days.
+#. Example: You read on 4 of the last 7 days. Usually it’s 5.
+#. The second number counts days, too. If your language needs the word, write {name:days} for it: that gives “4 days”.
+#: form.D
+msgid "You read on {days} of the last 7 days. Usually it’s {usual_days}."
+msgstr "Dni z czytaniem: {days} z ostatnich 7. Zwykle: {usual_days}."
+
+#. Sentence under a headline.
+#. {days}: a number of days. {usual_days}: a number of days.
+#. Example: 4 of the last 7 days had reading in them. Your usual is 5.
+#. The second number counts days, too. If your language needs the word, write {name:days} for it: that gives “4 days”.
+#: form.D
+msgid "{days} of the last 7 days had reading in them. Your usual is {usual_days}."
+msgstr "Czytanie w {days} z ostatnich 7 dni. Zwykle w {usual_days}."
+
+#. Sentence under a headline.
+#. {days}: a number of days. {usual_days}: a number of days.
+#. Example: You read on 4 days. In a usual week it’s 5.
+#. The second number counts days, too. If your language needs the word, write {name:days} for it: that gives “4 days”. Some languages use the first form for 21, 31 and so on, too: keep the number there, as in the second.
+#: form.D
+msgid "You read on one day. In a usual week it’s {usual_days}."
+msgid_plural "You read on {days} days. In a usual week it’s {usual_days}."
+msgstr[0] "Jeden dzień z czytaniem. W zwykłym tygodniu: {usual_days}."
+msgstr[1] "{days} dni z czytaniem. W zwykłym tygodniu: {usual_days}."
+msgstr[2] "{days} dni z czytaniem. W zwykłym tygodniu: {usual_days}."
+
+#. Sentence under a headline.
+#. {sitting_s}: the length of a sitting. {usual_sitting_s}: the usual length of a sitting.
+#. Example: A typical sitting this week lasted 15 minutes. Usually it’s 34 minutes.
+#: form.S
+msgid "A typical sitting this week lasted {sitting_s:length_for}. Usually it’s {usual_sitting_s:length_for}."
+msgstr "Typowa sesja w tym tygodniu trwała {sitting_s:length_for}. Zwykle trwa {usual_sitting_s:length_for}."
+
+#. Sentence under a headline.
+#. {sitting_s}: the length of a sitting. {usual_sitting_s}: the usual length of a sitting.
+#. Example: Half of your sittings lasted 15 minutes or more. Usually it’s 34 minutes.
+#: form.S
+msgid "Half of your sittings lasted {sitting_s:length_for} or more. Usually it’s {usual_sitting_s:length_for}."
+msgstr "Połowa twoich sesji trwała {sitting_s:length_for} lub dłużej. Zwykle to {usual_sitting_s:length}."
+
+#. Sentence under a headline.
+#. {sitting_s}: the length of a sitting. {usual_sitting_s}: the usual length of a sitting.
+#. Example: Sittings of about 15 minutes this week, against 34 minutes in a usual one.
+#: form.S
+msgid "Sittings of about {sitting_s:length_about} this week, against {usual_sitting_s:length_about} in a usual one."
+msgstr "Sesje w tym tygodniu trwały około {sitting_s:length_about}, a zwykle trwają około {usual_sitting_s:length_about}."
+
+#. Sentence under a headline.
+#. {this_s}: the reading time of this week.
+#. Example: You read for about 5 hours.
+#: form.none
+msgid "You read for about {this_s:rough}."
+msgstr "Czytanie zajęło ci około {this_s:rough}."
+
+#. Sentence under a headline.
+#. {this_s}: the reading time of this week. {days}: a number of days.
+#. Example: About 5 hours of reading, on 4 days.
+#. Some languages use the first form for 21, 31 and so on, too: keep the number there, as in the second.
+#: form.none
+msgid "About {this_s:rough} of reading, on one day."
+msgid_plural "About {this_s:rough} of reading, on {days} days."
+msgstr[0] "Około {this_s:rough} czytania, jednego dnia."
+msgstr[1] "Około {this_s:rough} czytania w ciągu {days} dni."
+msgstr[2] "Około {this_s:rough} czytania w ciągu {days} dni."
+
+#. Headline: large letters, better short.
+#: quiet.big
+msgid "A quiet week"
+msgstr "Spokojny tydzień"
+
+#. Sentence under the headline “A quiet week”.
+#. Shown when: none, all 7 recorded.
+#: quiet.s1
+msgid "No sitting in the 7 days before today."
+msgstr "Żadnej sesji w ciągu 7 dni przed dzisiejszym."
+
+#. Sentence under the headline “A quiet week”.
+#. Shown when: read on 1 day.
+#. {read_s}: a length of time read. {days}: a number of days.
+#. Example: You read for 1 hour 48 minutes, on 4 days.
+#. Some languages use the first form for 21, 31 and so on, too: keep the number there, as in the second.
+#: quiet.s1
+msgid "You read for {read_s:length_for}, on one day."
+msgid_plural "You read for {read_s:length_for}, on {days} days."
+msgstr[0] "{read_s:length} czytania, jednego dnia."
+msgstr[1] "{read_s:length} czytania w ciągu {days} dni."
+msgstr[2] "{read_s:length} czytania w ciągu {days} dni."
+
+#. Sentence under the headline “A quiet week”.
+#. Shown when: read on 1 day.
+#. {read_s}: a length of time read.
+#. Example: 1 hour 48 minutes in the 7 days before today.
+#: quiet.s1
+msgid "{read_s:length} in the 7 days before today."
+msgstr "{read_s:length} w ciągu 7 dni przed dzisiejszym."
+
+#. Sentence under the headline “A quiet week”.
+#. Shown when: none, some not recorded.
+#: quiet.s1
+msgid "Not every day of this week was recorded."
+msgstr "Nie wszystkie dni tego tygodnia zostały zapisane."
+
+#. Sentence under the headline “A quiet week”.
+#: quiet.s2
+msgid "Your book is where you left it."
+msgstr "Twoja książka czeka w tym samym miejscu."
+
+#. Sentence under the headline “A quiet week”.
+#. Shown when: a title.
+#. {title}: the title of a book.
+#. Example: “Made-up Book 1” is where you left it.
+#: quiet.s2
+msgid "{title:start} is where you left it."
+msgstr "{title:start} czeka w tym samym miejscu."
+
+#. Sentence under the headline “A quiet week”.
+#. {title}: the title of a book. {last_day}: the last day.
+#. Example: You last read “Made-up Book 1” on 6 December.
+#: quiet.s2
+msgid "You last read {title:object} on {last_day:date}."
+msgstr "Ostatnia sesja z {title:with}: {last_day:date}."
+
+#. Sentence under a headline.
+#. {days}: a number of days.
+#. Example: In the last 7 days, on 4 days.
+#. Some languages use the first form for 21, 31 and so on, too: keep the number there, as in the second.
+#: seven.s1
+msgid "In the last 7 days, all on one day."
+msgid_plural "In the last 7 days, on {days} days."
+msgstr[0] "W ostatnich 7 dniach, wszystko jednego dnia."
+msgstr[1] "W ostatnich 7 dniach, w tym {days} z czytaniem."
+msgstr[2] "W ostatnich 7 dniach, w tym {days} z czytaniem."
+
+#. Sentence under a headline.
+#. Shown when: read on 2 days.
+#. {best_day}: the day with the most reading.
+#. Example: In the last 7 days. Sunday had the most.
+#: seven.s1
+msgid "In the last 7 days. {best_day:weekday_start} had the most."
+msgstr "W ostatnich 7 dniach. Najwięcej {best_day:on_weekday}."
+
+#. Sentence under a headline.
+#. Shown when: one book.
+#. {title}: the title of a book.
+#. Example: With “Made-up Book 1”, in the last 7 days.
+#: seven.s1
+msgid "With {title:with}, in the last 7 days."
+msgstr "Z {title:with}, w ostatnich 7 dniach."
+
+#. Small text under a picture.
+#: cap.chapter
+msgid "Each mark is a chapter."
+msgstr "Każda kreska to rozdział."
+
+#. Small text under a picture.
+#. {n}: the number.
+#. Example: Each mark is up to 21 chapters.
+#: cap.chapters
+msgid "Each mark is up to {n} chapter."
+msgid_plural "Each mark is up to {n} chapters."
+msgstr[0] "Każda kreska to najwyżej jeden rozdział."
+msgstr[1] "Każda kreska to najwyżej {n} rozdziały."
+msgstr[2] "Każda kreska to najwyżej {n} rozdziałów."
+
+#. Small text under a picture.
+#. Part: the largest division, such as Part One.
+#: cap.part
+msgid "Each mark is a part of the book."
+msgstr "Każda kreska to jedna część książki."
+
+#. Small text under a picture.
+#: cap.twentieth
+msgid "Each mark is a twentieth of the book."
+msgstr "Każda kreska to jedna dwudziesta książki."
+
+#. Headline: large letters, better short.
+#. Shown when: later than tomorrow.
+#. {day}: a day.
+#. Example: Done around 6 December
+#. Headline of a strip shown when a book is opened.
+#. Shown when: later than tomorrow.
+#. {day}: a day.
+#. Example: Done around 6 December
+#: book.big, open.around
+msgid "Done around {day:date}"
+msgstr "Skończysz około {day:date}"
+
+#. Headline: large letters, better short.
+#. Shown when: today or tomorrow.
+#. Headline of a strip shown when a book is opened.
+#. Shown when: today or tomorrow.
+#: book.big, open.around
+msgid "Done in a day or two"
+msgstr "Skończysz za dzień lub dwa"
+
+#. Sentence under a headline.
+#. {left_s}: the time left.
+#. Example: About 11 hours left
+#. Headline of a strip shown when a book is opened.
+#. {left_s}: the time left.
+#. Example: About 11 hours left
+#: book.left, open.left
+msgid "About {left_s:rough} left"
+msgstr "Zostało około {left_s:rough}"
+
+#. Sentence under the headline “Done around 6 December”.
+#. {title}: the title of a book. {left_s}: the time left.
+#. Example: Made-up Book 1. About 11 hours to go.
+#: book.s1
+msgid "{title:start}. About {left_s:rough} to go."
+msgstr "{title:start}. Zostało około {left_s:rough}."
+
+#. Sentence under the headline “Done around 6 December”.
+#. Shown when: 1 chapter behind.
+#. {title}: the title of a book. {done}: the chapters read. {todo}: the chapters still to read. {left_s}: the time left.
+#. Example: Made-up Book 1. 21 chapters behind you, 17 to go: about 11 hours.
+#. The second number counts chapters, too. If your language needs the word, write {name:chapters} for it: that gives “4 chapters”.
+#: book.s1
+msgid "{title:start}. {done} chapter behind you, {todo} to go: about {left_s:rough}."
+msgid_plural "{title:start}. {done} chapters behind you, {todo} to go: about {left_s:rough}."
+msgstr[0] "{title:start}. Za tobą {done} rozdział, przed tobą {todo}: około {left_s:rough}."
+msgstr[1] "{title:start}. Za tobą {done} rozdziały, przed tobą {todo}: około {left_s:rough}."
+msgstr[2] "{title:start}. Za tobą {done} rozdziałów, przed tobą {todo}: około {left_s:rough}."
+
+#. Sentence under the headline “Done around 6 December”.
+#. Shown when: in the last chapter.
+#. {title}: the title of a book. {left_s}: the time left.
+#. Example: Made-up Book 1. You are in the last chapter, with about 11 hours to go.
+#: book.s1
+msgid "{title:start}. You are in the last chapter, with about {left_s:rough} to go."
+msgstr "{title:start}. To już ostatni rozdział, zostało około {left_s:rough}."
+
+#. Sentence under the headline “Done around 6 December”.
+#. Shown when: 1 to 99%.
+#. {title}: the title of a book. {percent}: 0 to 100. {left_s}: the time left.
+#. Example: Made-up Book 1. 55% is behind you, about 11 hours to go.
+#: book.s1
+msgid "{title:start}. {percent}% is behind you, about {left_s:rough} to go."
+msgstr "{title:start}. Za tobą {percent}%, zostało około {left_s:rough}."
+
+#. Sentence under the headline “Done around 6 December”.
+#. Shown when: 2 to 40 sittings.
+#. {title}: the title of a book. {left_s}: the time left. {sittings}: a number of sittings.
+#. Example: Made-up Book 1. About 11 hours to go, or 3 of your usual sittings.
+#: book.s1
+msgid "{title:start}. About {left_s:rough} to go, or {sittings} of your usual sittings."
+msgid_plural "{title:start}. About {left_s:rough} to go, or {sittings} of your usual sittings."
+msgstr[0] "{title:start}. Zostało około {left_s:rough}, czyli {sittings} twoja zwykła sesja."
+msgstr[1] "{title:start}. Zostało około {left_s:rough}, czyli {sittings} twoje zwykłe sesje."
+msgstr[2] "{title:start}. Zostało około {left_s:rough}, czyli {sittings} twoich zwykłych sesji."
+
+#. Sentence under a headline.
+#. {title}: the title of a book.
+#. Example: “Made-up Book 1”, from here to the last page.
+#: book.where
+msgid "{title:start}, from here to the last page."
+msgstr "{title:start}, stąd do ostatniej strony."
+
+#. Sentence under a headline.
+#. Shown when: 1 chapter behind.
+#. {title}: the title of a book. {done}: the chapters read. {todo}: the chapters still to read.
+#. Example: Made-up Book 1. 21 chapters behind you, 17 to go.
+#. The second number counts chapters, too. If your language needs the word, write {name:chapters} for it: that gives “4 chapters”.
+#: book.where
+msgid "{title:start}. {done} chapter behind you, {todo} to go."
+msgid_plural "{title:start}. {done} chapters behind you, {todo} to go."
+msgstr[0] "{title:start}. Za tobą {done} rozdział, przed tobą {todo}."
+msgstr[1] "{title:start}. Za tobą {done} rozdziały, przed tobą {todo}."
+msgstr[2] "{title:start}. Za tobą {done} rozdziałów, przed tobą {todo}."
+
+#. Sentence under a headline.
+#. Shown when: in the last chapter.
+#. {title}: the title of a book.
+#. Example: Made-up Book 1. You are in the last chapter.
+#: book.where
+msgid "{title:start}. You are in the last chapter."
+msgstr "{title:start}. To już ostatni rozdział."
+
+#. Sentence under a headline.
+#. Shown when: 1 to 99%.
+#. {title}: the title of a book. {percent}: 0 to 100.
+#. Example: Made-up Book 1. 55% is behind you.
+#: book.where
+msgid "{title:start}. {percent}% is behind you."
+msgstr "{title:start}. Za tobą {percent}%."
+
+#. Sentence under a headline.
+#: book.guess
+msgid "A first guess, from your first days here."
+msgstr "Pierwszy szacunek, na podstawie pierwszych dni."
+
+#. Sentence under a headline.
+#: book.wait
+msgid "The finish date comes after a week, once you have read on 3 days."
+msgstr "Data ukończenia pojawi się po tygodniu, gdy zbiorą się 3 dni z czytaniem."
+
+#. Sentence under a headline.
+#. Shown when: under 1.5 weeks.
+#: book.weeks
+msgid "That is about a week of your usual reading."
+msgstr "To mniej więcej tydzień twojego zwykłego czytania."
+
+#. Sentence under a headline.
+#. Shown when: from 1.5 weeks.
+#. {weeks}: a number of weeks.
+#. Example: That is about 4 weeks of your usual reading.
+#: book.weeks
+msgid "That is about {weeks:weeks} of your usual reading."
+msgstr "To około {weeks:weeks} twojego zwykłego czytania."
+
+#. Sentence under a headline.
+#. Shown when: from 1.5 weeks.
+#. {weeks}: a number of weeks.
+#. Example: 4 more weeks like your usual ones would finish it.
+#: book.weeks
+msgid "{weeks:more_weeks} like your usual ones would finish it."
+msgstr "{weeks:more_weeks} zwykłego czytania i książka będzie skończona."
+
+#. Headline: large letters, better short.
+#. {title}: the title of a book.
+#. Example: You finished “Made-up Book 1”
+#: done.big
+msgid "You finished {title:object}"
+msgstr "Masz już za sobą {title:object}"
+
+#. Sentence under the headline “You finished “Made-up Book 1””.
+#. Shown when: seen from the start.
+#. {read_s}: a length of time read. {days}: a number of days.
+#. Example: 1 hour 48 minutes, on 4 days.
+#. Some languages use the first form for 21, 31 and so on, too: keep the number there, as in the second.
+#: done.s1
+msgid "{read_s:length}, all on one day."
+msgid_plural "{read_s:length}, on {days} days."
+msgstr[0] "{read_s:length}, wszystko jednego dnia."
+msgstr[1] "{read_s:length} w ciągu {days} dni czytania."
+msgstr[2] "{read_s:length} w ciągu {days} dni czytania."
+
+#. Sentence under the headline “You finished “Made-up Book 1””.
+#. Shown when: seen from the start, over 2 days.
+#. {read_s}: a length of time read. {first_day}: the first day. {last_day}: the last day.
+#. Example: 1 hour 48 minutes, from 24 November to 6 December.
+#: done.s1
+msgid "{read_s:length}, from {first_day:date} to {last_day:date}."
+msgstr "{read_s:length}, od {first_day:date} do {last_day:date}."
+
+#. Sentence under the headline “You finished “Made-up Book 1””.
+#. Shown when: seen from the start, 1 page or more.
+#. {read_s}: a length of time read. {pages}: a number of pages.
+#. Example: 1 hour 48 minutes and 49 pages.
+#: done.s1
+msgid "{read_s:length} and {pages} page."
+msgid_plural "{read_s:length} and {pages} pages."
+msgstr[0] "{read_s:length} i {pages} strona."
+msgstr[1] "{read_s:length} i {pages} strony."
+msgstr[2] "{read_s:length} i {pages} stron."
+
+#. Sentence under the headline “You finished “Made-up Book 1””.
+#. Shown when: not seen from the start, read on 2 days.
+#. {read_s}: a length of time read. {first_day}: the first day. {days}: a number of days.
+#. Example: 1 hour 48 minutes here since 24 November, on 4 days.
+#: done.s1
+msgid "{read_s:length} here since {first_day:date}, on {days} day."
+msgid_plural "{read_s:length} here since {first_day:date}, on {days} days."
+msgstr[0] "{read_s:length} tutaj od {first_day:date}, jednego dnia."
+msgstr[1] "{read_s:length} tutaj od {first_day:date}, w ciągu {days} dni czytania."
+msgstr[2] "{read_s:length} tutaj od {first_day:date}, w ciągu {days} dni czytania."
+
+#. Sentence under the headline “You finished “Made-up Book 1””.
+#. Shown when: not seen from the start, read on 1 day.
+#. {read_s}: a length of time read. {first_day}: the first day.
+#. Example: 1 hour 48 minutes here on 24 November.
+#: done.s1
+msgid "{read_s:length} here on {first_day:date}."
+msgstr "{read_s:length} tutaj, {first_day:date}."
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.steady_weekend
+msgid "The Steady Weekend Wanderer"
+msgstr "Wytrwały weekendowy włóczykij"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.steady_bird
+msgid "The Steady Early Bird"
+msgstr "Wytrwały ranny ptaszek"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.steady_tea
+msgid "The Steady Teatime Reader"
+msgstr "Wytrwały mól książkowy przy herbacie"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.steady_evening
+msgid "The Steady Evening Reader"
+msgstr "Wytrwały wieczorny mól książkowy"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.steady_owl
+msgid "The Steady Night Owl"
+msgstr "Wytrwała nocna sowa"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.steady_reader
+msgid "The Steady Reader"
+msgstr "Wytrwały mól książkowy"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.patient_weekend
+msgid "The Patient Weekend Wanderer"
+msgstr "Cierpliwy weekendowy włóczykij"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.patient_bird
+msgid "The Patient Early Bird"
+msgstr "Cierpliwy ranny ptaszek"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.patient_tea
+msgid "The Patient Teatime Reader"
+msgstr "Cierpliwy mól książkowy przy herbacie"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.patient_evening
+msgid "The Patient Evening Reader"
+msgstr "Cierpliwy wieczorny mól książkowy"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.patient_owl
+msgid "The Patient Night Owl"
+msgstr "Cierpliwa nocna sowa"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.patient_reader
+msgid "The Patient Reader"
+msgstr "Cierpliwy mól książkowy"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.nimble_weekend
+msgid "The Nimble Weekend Wanderer"
+msgstr "Zwinny weekendowy włóczykij"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.nimble_bird
+msgid "The Nimble Early Bird"
+msgstr "Zwinny ranny ptaszek"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.nimble_tea
+msgid "The Nimble Teatime Reader"
+msgstr "Zwinny mól książkowy przy herbacie"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.nimble_evening
+msgid "The Nimble Evening Reader"
+msgstr "Zwinny wieczorny mól książkowy"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.nimble_owl
+msgid "The Nimble Night Owl"
+msgstr "Zwinna nocna sowa"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.nimble_reader
+msgid "The Nimble Reader"
+msgstr "Zwinny mól książkowy"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.hungry_weekend
+msgid "The Hungry Weekend Wanderer"
+msgstr "Nienasycony weekendowy włóczykij"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.hungry_bird
+msgid "The Hungry Early Bird"
+msgstr "Nienasycony ranny ptaszek"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.hungry_tea
+msgid "The Hungry Teatime Reader"
+msgstr "Nienasycony mól książkowy przy herbacie"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.hungry_evening
+msgid "The Hungry Evening Reader"
+msgstr "Nienasycony wieczorny mól książkowy"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.hungry_owl
+msgid "The Hungry Night Owl"
+msgstr "Nienasycona nocna sowa"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.hungry_reader
+msgid "The Hungry Reader"
+msgstr "Nienasycony mól książkowy"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.loyal_weekend
+msgid "The Loyal Weekend Wanderer"
+msgstr "Wierny weekendowy włóczykij"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.loyal_bird
+msgid "The Loyal Early Bird"
+msgstr "Wierny ranny ptaszek"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.loyal_tea
+msgid "The Loyal Teatime Reader"
+msgstr "Wierny mól książkowy przy herbacie"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.loyal_evening
+msgid "The Loyal Evening Reader"
+msgstr "Wierny wieczorny mól książkowy"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.loyal_owl
+msgid "The Loyal Night Owl"
+msgstr "Wierna nocna sowa"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.loyal_reader
+msgid "The Loyal Reader"
+msgstr "Wierny mól książkowy"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.curious_weekend
+msgid "The Curious Weekend Wanderer"
+msgstr "Dociekliwy weekendowy włóczykij"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.curious_bird
+msgid "The Curious Early Bird"
+msgstr "Dociekliwy ranny ptaszek"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.curious_tea
+msgid "The Curious Teatime Reader"
+msgstr "Dociekliwy mól książkowy przy herbacie"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.curious_evening
+msgid "The Curious Evening Reader"
+msgstr "Dociekliwy wieczorny mól książkowy"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.curious_owl
+msgid "The Curious Night Owl"
+msgstr "Dociekliwa nocna sowa"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.curious_reader
+msgid "The Curious Reader"
+msgstr "Dociekliwy mól książkowy"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.weekend
+msgid "The Weekend Wanderer"
+msgstr "Weekendowy włóczykij"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.bird
+msgid "The Early Bird"
+msgstr "Ranny ptaszek"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.tea
+msgid "The Teatime Reader"
+msgstr "Mól książkowy przy herbacie"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.evening
+msgid "The Evening Reader"
+msgstr "Wieczorny mól książkowy"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.owl
+msgid "The Night Owl"
+msgstr "Nocna sowa"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.reader
+msgid "The Reader"
+msgstr "Mól książkowy"
+
+#. Beside a chart: one short word, a part of the day.
+#: band.m
+msgid "Morning"
+msgstr "Ranek"
+
+#. Beside a chart: one short word, a part of the day.
+#: band.d
+msgid "Midday"
+msgstr "Dzień"
+
+#. Beside a chart: one short word, a part of the day.
+#: band.e
+msgid "Evening"
+msgstr "Wieczór"
+
+#. Beside a chart: one short word, a part of the day.
+#: band.n
+msgid "Night"
+msgstr "Noc"
+
+#. Small text under a picture.
+#. {days}: a number of days.
+#. Example: Where your reading time fell in the last 4 days.
+#: cap.band
+msgid "Where your reading time fell in the last {days} day."
+msgid_plural "Where your reading time fell in the last {days} days."
+msgstr[0] "Pory twojego czytania w ciągu ostatniego dnia."
+msgstr[1] "Pory twojego czytania w ciągu ostatnich {days} dni."
+msgstr[2] "Pory twojego czytania w ciągu ostatnich {days} dni."
+
+#. Sentence under a headline.
+#. {percent}: 0 to 100. {from}: a time of the day.
+#. Example: 55% of your reading happens after 9 pm.
+#: noun.owl
+msgid "{percent}% of your reading happens after {from:hour}."
+msgstr "{percent}% twojego czytania przypada po {from:hour}."
+
+#. Sentence under a headline.
+#. {from}: a time of the day. {percent}: 0 to 100.
+#. Example: After 9 pm: that is when 55% of your reading happens.
+#: noun.owl
+msgid "After {from:hour}: that is when {percent}% of your reading happens."
+msgstr "Po {from:hour}: to wtedy przypada {percent}% twojego czytania."
+
+#. Sentence under a headline.
+#. Shown when: 2 to 9 tenths.
+#. {tenths}: a number of hours, 2 to 9. {from}: a time of the day.
+#. Example: Of every 10 hours you read, about 7 come after 9 pm.
+#. The second number counts hours, too. If your language needs the word, write {name:hours} for it: that gives “4 hours”.
+#: noun.owl
+msgid "Of every 10 hours you read, about {tenths} come after {from:hour}."
+msgstr "Z każdych 10 godzin czytania około {tenths} przypada po {from:hour}."
+
+#. Sentence under a headline.
+#. {percent}: 0 to 100. {from}: a time of the day. {to}: a time of the day.
+#. Example: 55% of your reading happens between 9 pm and 11 pm.
+#: noun.band
+msgid "{percent}% of your reading happens between {from:hour} and {to:hour}."
+msgstr "{percent}% twojego czytania przypada między {from:hour} a {to:hour}."
+
+#. Sentence under a headline.
+#. {from}: a time of the day. {to}: a time of the day. {percent}: 0 to 100.
+#. Example: Between 9 pm and 11 pm: that is when 55% of your reading happens.
+#: noun.band
+msgid "Between {from:hour} and {to:hour}: that is when {percent}% of your reading happens."
+msgstr "Między {from:hour} a {to:hour}: to wtedy przypada {percent}% twojego czytania."
+
+#. Sentence under a headline.
+#. Shown when: 2 to 9 tenths.
+#. {tenths}: a number of hours, 2 to 9. {from}: a time of the day. {to}: a time of the day.
+#. Example: Of every 10 hours you read, about 7 fall between 9 pm and 11 pm.
+#. The second number counts hours, too. If your language needs the word, write {name:hours} for it: that gives “4 hours”.
+#: noun.band
+msgid "Of every 10 hours you read, about {tenths} fall between {from:hour} and {to:hour}."
+msgstr "Z każdych 10 godzin czytania około {tenths} przypada między {from:hour} a {to:hour}."
+
+#. Sentence under a headline.
+#. {percent}: 0 to 100.
+#. Example: 55% of your reading happens on Saturdays and Sundays.
+#: noun.sat_sun
+msgid "{percent}% of your reading happens on Saturdays and Sundays."
+msgstr "{percent}% twojego czytania przypada na soboty i niedziele."
+
+#. Sentence under a headline.
+#. {percent}: 0 to 100.
+#. Example: Saturdays and Sundays hold 55% of your reading.
+#: noun.sat_sun
+msgid "Saturdays and Sundays hold {percent}% of your reading."
+msgstr "Soboty i niedziele to {percent}% twojego czytania."
+
+#. Sentence under a headline.
+#. Shown when: 2 to 9 tenths.
+#. {tenths}: a number of hours, 2 to 9.
+#. Example: Of every 10 hours you read, about 7 fall on a Saturday or Sunday.
+#. The second number counts hours, too. If your language needs the word, write {name:hours} for it: that gives “4 hours”.
+#: noun.sat_sun
+msgid "Of every 10 hours you read, about {tenths} fall on a Saturday or Sunday."
+msgstr "Z każdych 10 godzin czytania około {tenths} przypada na sobotę lub niedzielę."
+
+#. Sentence under a headline.
+#. {percent}: 0 to 100.
+#. Example: 55% of your reading happens on Fridays and Saturdays.
+#: noun.fri_sat
+msgid "{percent}% of your reading happens on Fridays and Saturdays."
+msgstr "{percent}% twojego czytania przypada na piątki i soboty."
+
+#. Sentence under a headline.
+#. {percent}: 0 to 100.
+#. Example: Fridays and Saturdays hold 55% of your reading.
+#: noun.fri_sat
+msgid "Fridays and Saturdays hold {percent}% of your reading."
+msgstr "Piątki i soboty to {percent}% twojego czytania."
+
+#. Sentence under a headline.
+#. Shown when: 2 to 9 tenths.
+#. {tenths}: a number of hours, 2 to 9.
+#. Example: Of every 10 hours you read, about 7 fall on a Friday or Saturday.
+#. The second number counts hours, too. If your language needs the word, write {name:hours} for it: that gives “4 hours”.
+#: noun.fri_sat
+msgid "Of every 10 hours you read, about {tenths} fall on a Friday or Saturday."
+msgstr "Z każdych 10 godzin czytania około {tenths} przypada na piątek lub sobotę."
+
+#. Sentence under a headline.
+#. {percent}: 0 to 100. {from}: a time of the day. {to}: a time of the day.
+#. Example: 55% of your reading happens between 9 pm and 11 pm, more than at any other time.
+#: noun.reader
+msgid "{percent}% of your reading happens between {from:hour} and {to:hour}, more than at any other time."
+msgstr "{percent}% twojego czytania przypada między {from:hour} a {to:hour}, więcej niż o każdej innej porze."
+
+#. Sentence under a headline.
+#. {percent}: 0 to 100. {from}: a time of the day. {to}: a time of the day.
+#. Example: The largest part of your reading, 55%, falls between 9 pm and 11 pm.
+#: noun.reader
+msgid "The largest part of your reading, {percent}%, falls between {from:hour} and {to:hour}."
+msgstr "Największa część twojego czytania, {percent}%, przypada między {from:hour} a {to:hour}."
+
+#. Sentence under a headline.
+#. Shown when: under 50%.
+#. {percent}: 0 to 100. {from}: a time of the day. {to}: a time of the day.
+#. Example: Your reading is spread over the day. The most, 38%, falls between 9 pm and 11 pm.
+#: noun.reader
+msgid "Your reading is spread over the day. The most, {percent}%, falls between {from:hour} and {to:hour}."
+msgstr "Twoje czytanie rozkłada się na cały dzień. Najwięcej, {percent}%, przypada między {from:hour} a {to:hour}."
+
+#. Sentence under a headline.
+#. {days}: a number of days. {recorded}: the days on which reading was recorded.
+#. Example: You read on 4 of 28 days.
+#: adjective.steady
+msgid "You read on {days} of {recorded} day."
+msgid_plural "You read on {days} of {recorded} days."
+msgstr[0] "Czytanie w {days} z {recorded} dnia."
+msgstr[1] "Czytanie w {days} z {recorded} dni."
+msgstr[2] "Czytanie w {days} z {recorded} dni."
+
+#. Sentence under a headline.
+#. Shown when: recorded without a gap.
+#. {days}: a number of days. {recorded}: the days on which reading was recorded.
+#. Example: 4 of the last 28 days had reading in them.
+#: adjective.steady
+msgid "{days} of the last {recorded} day had reading in them."
+msgid_plural "{days} of the last {recorded} days had reading in them."
+msgstr[0] "Dni z czytaniem: {days} z ostatnich {recorded}."
+msgstr[1] "Dni z czytaniem: {days} z ostatnich {recorded}."
+msgstr[2] "Dni z czytaniem: {days} z ostatnich {recorded}."
+
+#. Sentence under a headline.
+#. {per_week}: a number of days.
+#. Example: On average you read on about 5 days a week.
+#. Some languages use the first form for 21, 31 and so on, too: keep the number there, as in the second.
+#: adjective.steady
+msgid "On average you read on about one day a week."
+msgid_plural "On average you read on about {per_week} days a week."
+msgstr[0] "Średnio czytasz mniej więcej jeden dzień w tygodniu."
+msgstr[1] "Średnio czytasz mniej więcej {per_week} dni w tygodniu."
+msgstr[2] "Średnio czytasz mniej więcej {per_week} dni w tygodniu."
+
+#. Sentence under a headline.
+#. {sitting_s}: the length of a sitting.
+#. Example: Your usual sitting lasts 15 minutes.
+#: adjective.patient
+msgid "Your usual sitting lasts {sitting_s:length_for}."
+msgstr "Twoja zwykła sesja trwa {sitting_s:length_for}."
+
+#. Sentence under a headline.
+#. {sitting_s}: the length of a sitting.
+#. Example: Half of your sittings last 15 minutes or longer.
+#: adjective.patient
+msgid "Half of your sittings last {sitting_s:length_for} or longer."
+msgstr "Połowa twoich sesji trwa {sitting_s:length_for} lub dłużej."
+
+#. Sentence under a headline.
+#. {sitting_s}: the length of a sitting.
+#. Example: Once you sit down to read, it is usually for 15 minutes.
+#: adjective.patient
+msgid "Once you sit down to read, it is usually for {sitting_s:length_for}."
+msgstr "Gdy już siadasz do czytania, to zwykle na {sitting_s:length_for}."
+
+#. Sentence under a headline.
+#. Shown when: 20 minutes or less.
+#. {sitting_s}: the length of a sitting.
+#. Example: Your sittings are short: usually 15 minutes.
+#: adjective.nimble
+msgid "Your sittings are short: usually {sitting_s:length_for}."
+msgstr "Twoje sesje są krótkie: zwykle {sitting_s:length}."
+
+#. Sentence under a headline.
+#. {sitting_s}: the length of a sitting.
+#. Example: Half of your sittings last 15 minutes or less.
+#: adjective.nimble
+msgid "Half of your sittings last {sitting_s:length_for} or less."
+msgstr "Połowa twoich sesji trwa {sitting_s:length_for} lub krócej."
+
+#. Sentence under a headline.
+#. Shown when: 3 times or more.
+#. {times}: a number.
+#. Example: On a day with reading, you sit down to it about 3 times.
+#: adjective.nimble
+msgid "On a day with reading, you sit down to it about {times} time."
+msgid_plural "On a day with reading, you sit down to it about {times} times."
+msgstr[0] "W dniu z czytaniem siadasz do książki mniej więcej {times} raz."
+msgstr[1] "W dniu z czytaniem siadasz do książki mniej więcej {times} razy."
+msgstr[2] "W dniu z czytaniem siadasz do książki mniej więcej {times} razy."
+
+#. Sentence under a headline.
+#. Shown when: 2 times.
+#: adjective.nimble
+msgid "On a day with reading, you sit down to it about twice."
+msgstr "W dniu z czytaniem siadasz do książki mniej więcej dwa razy."
+
+#. Sentence under a headline.
+#. Shown when: 2 times or more.
+#. {times}: a number. {sitting_s}: the length of a sitting.
+#. Example: About 3 sittings on a day with reading, usually of 15 minutes.
+#: adjective.nimble
+msgid "About {times} sitting on a day with reading, usually of {sitting_s:length_for}."
+msgid_plural "About {times} sittings on a day with reading, usually of {sitting_s:length_for}."
+msgstr[0] "Około {times} sesji w dniu z czytaniem. Zwykła trwa {sitting_s:length_for}."
+msgstr[1] "Około {times} sesji w dniu z czytaniem. Zwykła trwa {sitting_s:length_for}."
+msgstr[2] "Około {times} sesji w dniu z czytaniem. Zwykła trwa {sitting_s:length_for}."
+
+#. Sentence under a headline.
+#. {days}: a number of days.
+#. Example: Half of the books you read from start to finish took you 4 days or less.
+#: adjective.hungry
+msgid "Half of the books you read from start to finish took you {days} day or less."
+msgid_plural "Half of the books you read from start to finish took you {days} days or less."
+msgstr[0] "Połowa książek przeczytanych od początku do końca zajęła ci jeden dzień lub mniej."
+msgstr[1] "Połowa książek przeczytanych od początku do końca zajęła ci {days} dni lub mniej."
+msgstr[2] "Połowa książek przeczytanych od początku do końca zajęła ci {days} dni lub mniej."
+
+#. Sentence under a headline.
+#. {days}: a number of days.
+#. Example: From the first page to the last, your usual book takes 4 days.
+#. Some languages use the first form for 21, 31 and so on, too: keep the number there, as in the second.
+#: adjective.hungry
+msgid "From the first page to the last, your usual book takes one day."
+msgid_plural "From the first page to the last, your usual book takes {days} days."
+msgstr[0] "Od pierwszej do ostatniej strony książka zajmuje ci zwykle jeden dzień."
+msgstr[1] "Od pierwszej do ostatniej strony książka zajmuje ci zwykle {days} dni."
+msgstr[2] "Od pierwszej do ostatniej strony książka zajmuje ci zwykle {days} dni."
+
+#. Sentence under a headline.
+#. Shown when: 2 days or more.
+#. {days}: a number of days.
+#. Example: Your finished books usually took 4 days, counting the day you began and the day you finished.
+#: adjective.hungry
+msgid "Your finished books usually took {days} day, counting the day you began and the day you finished."
+msgid_plural "Your finished books usually took {days} days, counting the day you began and the day you finished."
+msgstr[0] "Ukończone książki zajmowały ci zwykle jeden dzień, licząc dzień rozpoczęcia i dzień ukończenia."
+msgstr[1] "Ukończone książki zajmowały ci zwykle {days} dni, licząc dzień rozpoczęcia i dzień ukończenia."
+msgstr[2] "Ukończone książki zajmowały ci zwykle {days} dni, licząc dzień rozpoczęcia i dzień ukończenia."
+
+#. Sentence under a headline.
+#. {percent}: 0 to 100.
+#. Example: 55% of your sittings went on with the same book as the one before.
+#: adjective.loyal
+msgid "{percent}% of your sittings went on with the same book as the one before."
+msgstr "W {percent}% sesji czytasz tę samą książkę co w poprzedniej."
+
+#. Sentence under a headline.
+#. Shown when: 80% or more.
+#. {percent}: 0 to 100.
+#. Example: You rarely switch: 85% of the time you pick up the book you read last.
+#: adjective.loyal
+msgid "You rarely switch: {percent}% of the time you pick up the book you read last."
+msgstr "Rzadko zmieniasz książkę: w {percent}% przypadków wracasz do tej ostatnio czytanej."
+
+#. Sentence under a headline.
+#. {percent}: 0 to 100.
+#. Example: When you sit down again, it is the same book 55% of the time.
+#: adjective.loyal
+msgid "When you sit down again, it is the same book {percent}% of the time."
+msgstr "Gdy znów siadasz do czytania, w {percent}% przypadków jest to ta sama książka."
+
+#. Sentence under a headline.
+#. {books}: a number of books.
+#. Example: In a week with reading, you read about one book.
+#. Some languages use the first form for 21, 31 and so on, too: keep the number there, as in the second.
+#: adjective.curious
+msgid "In a week with reading, you read about one book."
+msgid_plural "In a week with reading, you read about {books} different books."
+msgstr[0] "W tygodniu z czytaniem sięgasz zwykle po jedną książkę."
+msgstr[1] "W tygodniu z czytaniem sięgasz zwykle po {books} różne książki."
+msgstr[2] "W tygodniu z czytaniem sięgasz zwykle po {books} różnych książek."
+
+#. Sentence under a headline.
+#. Shown when: 2 books or more.
+#. {books}: a number of books.
+#. Example: About 3 books share a week of your reading.
+#: adjective.curious
+msgid "About {books} book share a week of your reading."
+msgid_plural "About {books} books share a week of your reading."
+msgstr[0] "Tydzień twojego czytania to mniej więcej {books} książka."
+msgstr[1] "Tydzień twojego czytania dzielą między siebie mniej więcej {books} książki."
+msgstr[2] "Tydzień twojego czytania dzieli między siebie mniej więcej {books} książek."
+
+#. Sentence under a headline.
+#. {books}: a number of books.
+#. Example: Week by week, you have about one book on the go.
+#. Some languages use the first form for 21, 31 and so on, too: keep the number there, as in the second.
+#: adjective.curious
+msgid "Week by week, you have about one book on the go."
+msgid_plural "Week by week, you have about {books} books on the go."
+msgstr[0] "Tydzień po tygodniu masz w toku mniej więcej jedną książkę."
+msgstr[1] "Tydzień po tygodniu masz w toku mniej więcej {books} książki."
+msgstr[2] "Tydzień po tygodniu masz w toku mniej więcej {books} książek."
+
+#. Sentence under a headline.
+#. Shown when: to day 90.
+#. {day}: a day.
+#. Example: Your longest sitting so far: Sunday, 6 December.
+#: best.s1
+msgid "Your longest sitting so far: {day:weekday}, {day:date}."
+msgstr "Twoja najdłuższa sesja do tej pory: {day:weekday}, {day:date}."
+
+#. Sentence under a headline.
+#. Shown when: to day 90, twice the usual or more.
+#. {day}: a day. {usual_s}: a usual length of time.
+#. Example: Your longest sitting so far, on 6 December. A usual one lasts 34 minutes.
+#: best.s1
+msgid "Your longest sitting so far, on {day:date}. A usual one lasts {usual_s:length_for}."
+msgstr "Twoja najdłuższa sesja do tej pory, {day:date}. Zwykła trwa {usual_s:length_for}."
+
+#. Sentence under a headline.
+#. Shown when: to day 90.
+#. {day}: a day.
+#. Example: No sitting so far has been longer than this one: Sunday, 6 December.
+#: best.s1
+msgid "No sitting so far has been longer than this one: {day:weekday}, {day:date}."
+msgstr "Żadna sesja do tej pory nie była dłuższa od tej: {day:weekday}, {day:date}."
+
+#. Sentence under a headline.
+#. Shown when: after day 90.
+#. {day}: a day.
+#. Example: Your longest sitting in the last 90 days: Sunday, 6 December.
+#: best.s1
+msgid "Your longest sitting in the last 90 days: {day:weekday}, {day:date}."
+msgstr "Twoja najdłuższa sesja z ostatnich 90 dni: {day:weekday}, {day:date}."
+
+#. Sentence under a headline.
+#. Shown when: after day 90, twice the usual or more.
+#. {day}: a day. {usual_s}: a usual length of time.
+#. Example: Your longest sitting in 90 days, on 6 December. A usual one lasts 34 minutes.
+#: best.s1
+msgid "Your longest sitting in 90 days, on {day:date}. A usual one lasts {usual_s:length_for}."
+msgstr "Twoja najdłuższa sesja z 90 dni, {day:date}. Zwykła trwa {usual_s:length_for}."
+
+#. Sentence under a headline.
+#. Shown when: after day 90.
+#. {day}: a day.
+#. Example: No sitting in the last 90 days has been longer than this one: Sunday, 6 December.
+#: best.s1
+msgid "No sitting in the last 90 days has been longer than this one: {day:weekday}, {day:date}."
+msgstr "Żadna sesja z ostatnich 90 dni nie była dłuższa od tej: {day:weekday}, {day:date}."
+
+#. Sentence under a headline.
+#. Shown when: one book.
+#. {pages}: a number of pages. {title}: the title of a book.
+#. Example: 49 pages of “Made-up Book 1”.
+#: best.s2
+msgid "{pages} page of {title:of}."
+msgid_plural "{pages} pages of {title:of}."
+msgstr[0] "{title:start}: {pages} strona."
+msgstr[1] "{title:start}: {pages} strony."
+msgstr[2] "{title:start}: {pages} stron."
+
+#. Sentence under a headline.
+#. Shown when: 2 books or more.
+#. {pages}: a number of pages.
+#. Example: 49 pages, in more than one book.
+#: best.s2
+msgid "{pages} page, in more than one book."
+msgid_plural "{pages} pages, in more than one book."
+msgstr[0] "{pages} strona, w więcej niż jednej książce."
+msgstr[1] "{pages} strony, w więcej niż jednej książce."
+msgstr[2] "{pages} stron, w więcej niż jednej książce."
+
+#. Headline: large letters, better short.
+#. {minutes}: a number of minutes.
+#. Example: Within 41 minutes
+#: close.big
+msgid "Within {minutes} minute"
+msgid_plural "Within {minutes} minutes"
+msgstr[0] "Z dokładnością do {minutes} minuty"
+msgstr[1] "Z dokładnością do {minutes} minut"
+msgstr[2] "Z dokładnością do {minutes} minut"
+
+#. Sentence under the headline “Within 41 minutes”.
+#. {k}: how many of them. {n}: the number.
+#. Example: For 14 of the last 21 chapters that could be checked, the first estimate was that close.
+#. A chapter can be checked if it was read to its end in the same sitting.
+#: close.s1
+msgid "For {k} of the last {n} chapter that could be checked, the first estimate was that close."
+msgid_plural "For {k} of the last {n} chapters that could be checked, the first estimate was that close."
+msgstr[0] "Pierwszy szacunek był tak dokładny w {k} z ostatnich {n} rozdziałów, które dało się sprawdzić."
+msgstr[1] "Pierwszy szacunek był tak dokładny w {k} z ostatnich {n} rozdziałów, które dało się sprawdzić."
+msgstr[2] "Pierwszy szacunek był tak dokładny w {k} z ostatnich {n} rozdziałów, które dało się sprawdzić."
+
+#. Sentence under the headline “Within 41 minutes”.
+#. {k}: how many of them. {n}: the number.
+#. Example: That close, 14 times out of the last 21: the first estimate for a chapter, against when you reached its end.
+#. {n} counts chapters.
+#: close.s1
+msgid "That close, {k} time out of the last {n}: the first estimate for a chapter, against when you reached its end."
+msgid_plural "That close, {k} times out of the last {n}: the first estimate for a chapter, against when you reached its end."
+msgstr[0] "Tak blisko {k} raz na ostatnie {n}: pierwszy szacunek dla rozdziału wobec chwili, w której się skończył."
+msgstr[1] "Tak blisko {k} razy na ostatnie {n}: pierwszy szacunek dla rozdziału wobec chwili, w której się skończył."
+msgstr[2] "Tak blisko {k} razy na ostatnie {n}: pierwszy szacunek dla rozdziału wobec chwili, w której się skończył."
+
+#. Sentence under the headline “Within 41 minutes”.
+#. {n}: the number. {k}: how many of them.
+#. Example: Of the last 21 chapters that could be checked, 14 ended that close to the time first given.
+#: close.s1
+msgid "Of the last {n} chapter that could be checked, {k} ended that close to the time first given."
+msgid_plural "Of the last {n} chapters that could be checked, {k} ended that close to the time first given."
+msgstr[0] "Ostatni {n} rozdział, który dało się sprawdzić, w tym {k} tak blisko czasu podanego na początku."
+msgstr[1] "Ostatnie {n} rozdziały, które dało się sprawdzić, w tym {k} tak blisko czasu podanego na początku."
+msgstr[2] "Ostatnie {n} rozdziałów, które dało się sprawdzić, w tym {k} tak blisko czasu podanego na początku."
+
+#. Headline: large letters, better short.
+#: tell.half.big
+msgid "Past the middle"
+msgstr "Już za połową"
+
+#. Sentence under the headline “Past the middle”.
+#. {title}: the title of a book. {day}: a day.
+#. Example: You passed the middle of “Made-up Book 1” on Sunday.
+#: tell.half.s1
+msgid "You passed the middle of {title:of} {day:on_weekday}."
+msgstr "Połowa {title:of} minęła {day:on_weekday}."
+
+#. Sentence under the headline “Past the middle”.
+#. {title}: the title of a book. {day}: a day.
+#. Example: “Made-up Book 1”: on Sunday you left the first half behind.
+#: tell.half.s1
+msgid "{title:start}: {day:on_weekday} you left the first half behind."
+msgstr "{title:start}: pierwsza połowa jest za tobą, minęła {day:on_weekday}."
+
+#. Headline: large letters, better short.
+#: tell.tenth.big
+msgid "The last tenth"
+msgstr "Ostatnia dziesiąta część"
+
+#. Sentence under the headline “The last tenth”.
+#. {title}: the title of a book. {day}: a day.
+#. Example: You reached it in “Made-up Book 1” on Sunday.
+#: tell.tenth.s1
+msgid "You reached it in {title:in} {day:on_weekday}."
+msgstr "{title:start}: zaczęła się {day:on_weekday}."
+
+#. Headline: large letters, better short.
+#: tell.firstbook.big
+msgid "The first book finished here"
+msgstr "Pierwsza książka ukończona tutaj"
+
+#. Sentence under the headline “The first book finished here”.
+#. {title}: the title of a book. {day}: a day.
+#. Example: “Made-up Book 1”, on Sunday, 6 December.
+#: tell.firstbook.s1
+msgid "{title:start}, {day:on_weekday}, {day:date}."
+msgstr "{title:start}, {day:on_weekday}, {day:date}."
+
+#. Headline: large letters, better short.
+#. {days}: a number of days.
+#. Example: Back after 4 days
+#. Headline of a strip shown when a book is opened.
+#. {days}: a number of days.
+#. Example: Back after 4 days
+#: tell.back.big, open.back
+msgid "Back after {days} day"
+msgid_plural "Back after {days} days"
+msgstr[0] "Powrót po jednym dniu"
+msgstr[1] "Powrót po {days} dniach"
+msgstr[2] "Powrót po {days} dniach"
+
+#. Sentence under the headline “Back after 4 days”.
+#. {day}: a day.
+#. Example: Before that, you last read on Sunday, 6 December.
+#: tell.back.s1
+msgid "Before that, you last read {day:on_weekday}, {day:date}."
+msgstr "Poprzednia sesja była {day:on_weekday}, {day:date}."
+
+#. Headline: large letters, better short.
+#: tell.month.big
+msgid "A month ago today"
+msgstr "Dokładnie miesiąc temu"
+
+#. Sentence under the headline “A month ago today”.
+#. {read_s}: a length of time read.
+#. Example: You read for 1 hour 48 minutes that day.
+#. Sentence under the headline “A year ago today”.
+#. {read_s}: a length of time read.
+#. Example: You read for 1 hour 48 minutes that day.
+#. Sentence under the headline “A week ago today”.
+#. {read_s}: a length of time read.
+#. Example: You read for 1 hour 48 minutes that day.
+#: tell.month.s1, tell.year.s1, tell.weekago.s1
+msgid "You read for {read_s:length_for} that day."
+msgstr "Tego dnia czytanie trwało {read_s:length_for}."
+
+#. Sentence under the headline “A month ago today”.
+#. Shown when: one book.
+#. {title}: the title of a book. {read_s}: a length of time read.
+#. Example: You were reading “Made-up Book 1”, for 1 hour 48 minutes.
+#. Sentence under the headline “A week ago today”.
+#. Shown when: one book.
+#. {title}: the title of a book. {read_s}: a length of time read.
+#. Example: You were reading “Made-up Book 1”, for 1 hour 48 minutes.
+#: tell.month.s1, tell.weekago.s1
+msgid "You were reading {title:object}, for {read_s:length_for}."
+msgstr "{title:start}: {read_s:length} czytania."
+
+#. Headline: large letters, better short.
+#: tell.year.big
+msgid "A year ago today"
+msgstr "Dokładnie rok temu"
+
+#. Headline: large letters, better short.
+#. Shown when: under 95%.
+#. {percent}: 0 to 100.
+#. Example: 55% in one day
+#: tell.share.big
+msgid "{percent}% in one day"
+msgstr "{percent}% w jeden dzień"
+
+#. Headline: large letters, better short.
+#. Shown when: 95% or more.
+#: tell.share.big
+msgid "A whole book in one day"
+msgstr "Cała książka w jeden dzień"
+
+#. Sentence under the headline “55% in one day”.
+#. Shown when: under 95%.
+#. {title}: the title of a book. {day}: a day.
+#. Example: That much of “Made-up Book 1”, on Sunday, 6 December.
+#: tell.share.s1
+msgid "That much of {title:of}, {day:on_weekday}, {day:date}."
+msgstr "Tyle z {title:of}, {day:on_weekday}, {day:date}."
+
+#. Sentence under the headline “55% in one day”.
+#. {day}: a day. {title}: the title of a book.
+#. Example: On Sunday, 6 December, with “Made-up Book 1”.
+#: tell.share.s1
+msgid "{day:start_weekday}, {day:date}, with {title:with}."
+msgstr "{day:start_weekday}, {day:date}, z {title:with}."
+
+#. Sentence under the headline “55% in one day”.
+#. Shown when: 95% or more.
+#. {title}: the title of a book. {day}: a day.
+#. Example: “Made-up Book 1”, read on Sunday, 6 December.
+#: tell.share.s1
+msgid "{title:start}, read {day:on_weekday}, {day:date}."
+msgstr "{title:start}, {day:on_weekday}, {day:date}."
+
+#. Headline: large letters, better short.
+#. {read_s}: a length of time read.
+#. Example: 1 hour 48 minutes in one day
+#: tell.longday.big
+msgid "{read_s:length} in one day"
+msgstr "{read_s:length} w jeden dzień"
+
+#. Sentence under the headline “1 hour 48 minutes in one day”.
+#. Shown when: to day 90.
+#. {day}: a day.
+#. Example: Your longest day so far: Sunday, 6 December.
+#: tell.longday.s1
+msgid "Your longest day so far: {day:weekday}, {day:date}."
+msgstr "Najdłuższy dzień czytania do tej pory: {day:weekday}, {day:date}."
+
+#. Sentence under the headline “1 hour 48 minutes in one day”.
+#. Shown when: after day 90.
+#. {day}: a day.
+#. Example: Your longest day in the last 90: Sunday, 6 December.
+#: tell.longday.s1
+msgid "Your longest day in the last 90: {day:weekday}, {day:date}."
+msgstr "Najdłuższy dzień czytania z ostatnich 90: {day:weekday}, {day:date}."
+
+#. Headline: large letters, better short.
+#. Shown when: 2 books, in turn.
+#: tell.two.big
+msgid "Two books at once"
+msgstr "Dwie książki naraz"
+
+#. Headline: large letters, better short.
+#. Shown when: 3 books or more, in turn.
+#. {n}: the number.
+#. Example: 3 books at once
+#: tell.two.big
+msgid "{n} book at once"
+msgid_plural "{n} books at once"
+msgstr[0] "{n} książka naraz"
+msgstr[1] "{n} książki naraz"
+msgstr[2] "{n} książek naraz"
+
+#. Headline: large letters, better short.
+#. Shown when: 2 books, one after the other.
+#: tell.two.big
+msgid "Two books this week"
+msgstr "Dwie książki w tym tygodniu"
+
+#. Headline: large letters, better short.
+#. Shown when: 3 books or more, not in turn.
+#. {n}: the number.
+#. Example: 3 books this week
+#: tell.two.big
+msgid "{n} book this week"
+msgid_plural "{n} books this week"
+msgstr[0] "{n} książka w tym tygodniu"
+msgstr[1] "{n} książki w tym tygodniu"
+msgstr[2] "{n} książek w tym tygodniu"
+
+#. Sentence under the headline “Two books at once”.
+#. Shown when: 2 books.
+#. {title}: the title of a book. {title2}: the title of another book.
+#. Example: “Made-up Book 1” and “Made-up Book 2”, both in the last 7 days.
+#: tell.two.s1
+msgid "{title:start} and {title2:other}, both in the last 7 days."
+msgstr "{title:start} i {title2:other}, obie w ostatnich 7 dniach."
+
+#. Sentence under the headline “Two books at once”.
+#. Shown when: 3 books or more.
+#. {title}: the title of a book.
+#. Example: All of them read in the last 7 days, the latest “Made-up Book 1”.
+#: tell.two.s1
+msgid "All of them read in the last 7 days, the latest {title}."
+msgstr "Wszystkie czytane w ostatnich 7 dniach, ostatnio {title}."
+
+#. Headline: large letters, better short.
+#. {n}: the number.
+#. Example: The screen slept 21 times mid-page
+#: tell.slept.big
+msgid "The screen slept {n} time mid-page"
+msgid_plural "The screen slept {n} times mid-page"
+msgstr[0] "Ekran zasnął {n} raz w połowie strony"
+msgstr[1] "Ekran zasnął {n} razy w połowie strony"
+msgstr[2] "Ekran zasnął {n} razy w połowie strony"
+
+#. Sentence under the headline “The screen slept 21 times mid-page”.
+#: tell.slept.s1
+msgid "In the last 7 days. Each time you woke it within half a minute."
+msgstr "W ostatnich 7 dniach. Za każdym razem budził się w ciągu pół minuty."
+
+#. Headline: large letters, better short.
+#: tell.stop.big
+msgid "Chapter by chapter"
+msgstr "Rozdział po rozdziale"
+
+#. Sentence under the headline “Chapter by chapter”.
+#. {k}: how many of them. {n}: the number.
+#. Example: In books with chapters, 14 of your last 21 sittings ended at the end of one.
+#: tell.stop.s1
+msgid "In books with chapters, {k} of your last {n} sitting ended at the end of one."
+msgid_plural "In books with chapters, {k} of your last {n} sittings ended at the end of one."
+msgstr[0] "Sesje zakończone razem z rozdziałem: {k} z ostatnich {n}, w książkach z rozdziałami."
+msgstr[1] "Sesje zakończone razem z rozdziałem: {k} z ostatnich {n}, w książkach z rozdziałami."
+msgstr[2] "Sesje zakończone razem z rozdziałem: {k} z ostatnich {n}, w książkach z rozdziałami."
+
+#. Headline: large letters, better short.
+#. {one_in}: a number of pages: one in 20.
+#. Example: One page in 20, read again
+#: tell.again.big
+msgid "One page in {one_in}, read again"
+msgstr "Jedna strona na {one_in}, czytana ponownie"
+
+#. Sentence under the headline “One page in 20, read again”.
+#. {k}: how many of them. {n}: the number.
+#. Example: 14 of the last 21 pages you read were ones you had read before.
+#: tell.again.s1
+msgid "{k} of the last {n} page you read were ones you had read before."
+msgid_plural "{k} of the last {n} pages you read were ones you had read before."
+msgstr[0] "Strony czytane już wcześniej: {k} z ostatnich {n}."
+msgstr[1] "Strony czytane już wcześniej: {k} z ostatnich {n}."
+msgstr[2] "Strony czytane już wcześniej: {k} z ostatnich {n}."
+
+#. Headline: large letters, better short.
+#. {day}: a day.
+#. Example: Sunday comes first
+#: tell.weekday.big
+msgid "{day:weekday_start} comes first"
+msgstr "{day:weekday_start} na pierwszym miejscu"
+
+#. Sentence under the headline “Sunday comes first”.
+#. {percent}: 0 to 100. {weeks}: a number of weeks.
+#. Example: 55% of your reading in the last 4 weeks fell on that day.
+#: tell.weekday.s1
+msgid "{percent}% of your reading in the last {weeks} week fell on that day."
+msgid_plural "{percent}% of your reading in the last {weeks} weeks fell on that day."
+msgstr[0] "{percent}% twojego czytania z ostatniego tygodnia przypadło na ten dzień."
+msgstr[1] "{percent}% twojego czytania z ostatnich {weeks} tygodni przypadło na ten dzień."
+msgstr[2] "{percent}% twojego czytania z ostatnich {weeks} tygodni przypadło na ten dzień."
+
+#. Headline: large letters, better short.
+#: tell.begin.big
+msgid "Often at much the same time"
+msgstr "Często o podobnej porze"
+
+#. Sentence under the headline “Often at much the same time”.
+#. {k}: how many of them. {n}: the number. {from}: a time of the day. {to}: a time of the day.
+#. Example: 14 of your last 21 sittings began between 9 pm and 11 pm.
+#: tell.begin.s1
+msgid "{k} of your last {n} sitting began between {from:hour} and {to:hour}."
+msgid_plural "{k} of your last {n} sittings began between {from:hour} and {to:hour}."
+msgstr[0] "Sesje rozpoczęte między {from:hour} a {to:hour}: {k} z ostatnich {n}."
+msgstr[1] "Sesje rozpoczęte między {from:hour} a {to:hour}: {k} z ostatnich {n}."
+msgstr[2] "Sesje rozpoczęte między {from:hour} a {to:hour}: {k} z ostatnich {n}."
+
+#. Sentence under the headline “Often at much the same time”.
+#. {from}: a time of the day. {to}: a time of the day. {k}: how many of them. {n}: the number.
+#. Example: Between 9 pm and 11 pm: that is when 14 of your last 21 sittings began.
+#: tell.begin.s1
+msgid "Between {from:hour} and {to:hour}: that is when {k} of your last {n} sitting began."
+msgid_plural "Between {from:hour} and {to:hour}: that is when {k} of your last {n} sittings began."
+msgstr[0] "Między {from:hour} a {to:hour}: to początek {k} z ostatnich {n} sesji."
+msgstr[1] "Między {from:hour} a {to:hour}: to początek {k} z ostatnich {n} sesji."
+msgstr[2] "Między {from:hour} a {to:hour}: to początek {k} z ostatnich {n} sesji."
+
+#. Headline: large letters, better short.
+#. Shown when: those have more.
+#: tell.weekend.big
+msgid "More on Saturday and Sunday"
+msgstr "Więcej w sobotę i niedzielę"
+
+#. Headline: large letters, better short.
+#. Shown when: those have more.
+#: tell.weekend.big
+msgid "More from Monday to Friday"
+msgstr "Więcej od poniedziałku do piątku"
+
+#. Sentence under the headline “More on Saturday and Sunday”.
+#. {more_s}: a length of time. {less_s}: a length of time.
+#. Example: About 1 and a half hours a day then, against about 30 minutes on the other days.
+#: tell.weekend.s1
+msgid "About {more_s:rough} a day then, against about {less_s:rough} on the other days."
+msgstr "Wtedy około {more_s:rough} dziennie, a w pozostałe dni około {less_s:rough}."
+
+#. Headline: large letters, better short.
+#: tell.pace.big
+msgid "Two languages, two paces"
+msgstr "Dwa języki, dwa tempa"
+
+#. Sentence under the headline “Two languages, two paces”.
+#. {wpm}: words a minute. {lang}: a language. {wpm2}: words a minute. {lang2}: another language.
+#. Example: About 230 words a minute in English, about 120 in Hindi.
+#: tell.pace.s1
+msgid "About {wpm} word a minute {lang:in_lang}, about {wpm2} {lang2:in_lang}."
+msgid_plural "About {wpm} words a minute {lang:in_lang}, about {wpm2} {lang2:in_lang}."
+msgstr[0] "Około {wpm} słowa na minutę {lang:in_lang}, około {wpm2} {lang2:in_lang}."
+msgstr[1] "Około {wpm} słów na minutę {lang:in_lang}, około {wpm2} {lang2:in_lang}."
+msgstr[2] "Około {wpm} słów na minutę {lang:in_lang}, około {wpm2} {lang2:in_lang}."
+
+#. Headline: large letters, better short.
+#. {words}: a number of words.
+#. Example: About 98,000 words so far
+#: tell.words.big
+msgid "About {words:number} word so far"
+msgid_plural "About {words:number} words so far"
+msgstr[0] "Około {words:number} słowa do tej pory"
+msgstr[1] "Około {words:number} słów do tej pory"
+msgstr[2] "Około {words:number} słów do tej pory"
+
+#. Sentence under the headline “About 98,000 words so far”.
+#. {day}: a day.
+#. Example: That is how many words were on the pages you have read here since 6 December.
+#: tell.words.s1
+msgid "That is how many words were on the pages you have read here since {day:date}."
+msgstr "Tyle słów było na stronach przeczytanych tutaj od {day:date}."
+
+#. Sentence under the headline “About 98,000 words so far”.
+#. {day}: a day.
+#. Example: Counted on the pages you have read here, from 6 December on.
+#: tell.words.s1
+msgid "Counted on the pages you have read here, from {day:date} on."
+msgstr "Policzone na stronach przeczytanych tutaj, od {day:date}."
+
+#. Headline: large letters, better short.
+#. Shown when: half as many again.
+#: tell.lookups.big
+msgid "More looked up than usual"
+msgstr "Więcej sprawdzonych słów niż zwykle"
+
+#. Headline: large letters, better short.
+#. Shown when: two thirds or fewer.
+#: tell.lookups.big
+msgid "Less looked up than usual"
+msgstr "Mniej sprawdzonych słów niż zwykle"
+
+#. Sentence under the headline “More looked up than usual”.
+#. {title}: the title of a book. {here}: lookups in this book. {usual}: lookups in the other books.
+#. Example: “Made-up Book 1”: about 12 lookups for every 10,000 words. In your other books, about 6.
+#: tell.lookups.s1
+msgid "{title:start}: about {here} lookup for every 10,000 words. In your other books, about {usual}."
+msgid_plural "{title:start}: about {here} lookups for every 10,000 words. In your other books, about {usual}."
+msgstr[0] "{title:start}: około {here} sprawdzonego słowa na każde 10 000. W innych twoich książkach około {usual}."
+msgstr[1] "{title:start}: około {here} sprawdzonych słów na każde 10 000. W innych twoich książkach około {usual}."
+msgstr[2] "{title:start}: około {here} sprawdzonych słów na każde 10 000. W innych twoich książkach około {usual}."
+
+#. Headline: large letters, better short.
+#. {n}: the number.
+#. Example: 21 chapters in 7 days
+#: tell.chapters.big
+msgid "{n} chapter in 7 days"
+msgid_plural "{n} chapters in 7 days"
+msgstr[0] "{n} rozdział w 7 dni"
+msgstr[1] "{n} rozdziały w 7 dni"
+msgstr[2] "{n} rozdziałów w 7 dni"
+
+#. Sentence under the headline “21 chapters in 7 days”.
+#: tell.chapters.s1
+msgid "That is how many times you turned the last page of a chapter."
+msgstr "Tyle razy ostatnia strona rozdziału została przewrócona."
+
+#. Sentence under the headline “21 chapters in 7 days”.
+#: tell.chapters.s1
+msgid "Each counted when you turned its last page."
+msgstr "Każdy liczony po przewróceniu ostatniej strony."
+
+#. Headline: large letters, better short.
+#: tell.long.big
+msgid "Most long sittings begin at much the same time"
+msgstr "Większość długich sesji zaczyna się o podobnej porze"
+
+#. Sentence under the headline “Most long sittings begin at much the same time”.
+#. {k}: how many of them. {from}: a time of the day. {to}: a time of the day.
+#. Example: 14 of your 10 longest in the last 90 days began between 9 pm and 11 pm.
+#. The 10 longest sittings.
+#: tell.long.s1
+msgid "{k} of your 10 longest in the last 90 days began between {from:hour} and {to:hour}."
+msgstr "Z 10 najdłuższych w ostatnich 90 dniach {k} zaczęło się między {from:hour} a {to:hour}."
+
+#. Headline: large letters, better short.
+#. {n}: the number.
+#. Example: 21 books finished
+#: tell.finished.big
+msgid "{n} book finished"
+msgid_plural "{n} books finished"
+msgstr[0] "{n} ukończona książka"
+msgstr[1] "{n} ukończone książki"
+msgstr[2] "{n} ukończonych książek"
+
+#. Sentence under the headline “21 books finished”.
+#. {day}: a day. {title}: the title of a book.
+#. Example: Since 6 December. The last one was “Made-up Book 1”.
+#: tell.finished.s1
+msgid "Since {day:date}. The last one was {title}."
+msgstr "Od {day:date}. Ostatnia to {title}."
+
+#. Headline: large letters, better short.
+#. Shown when: no long gap.
+#. {days}: a number of days.
+#. Example: With you for 4 days
+#: tell.companion.big
+msgid "With you for {days} day"
+msgid_plural "With you for {days} days"
+msgstr[0] "Z tobą od jednego dnia"
+msgstr[1] "Z tobą od {days} dni"
+msgstr[2] "Z tobą od {days} dni"
+
+#. Headline: large letters, better short.
+#. Shown when: it lay for 2 weeks or more.
+#: tell.companion.big
+msgid "A long companion"
+msgstr "Długa znajomość"
+
+#. Sentence under the headline “With you for 4 days”.
+#. Shown when: no long gap.
+#. {title}: the title of a book. {day}: a day.
+#. Example: “Made-up Book 1”, since 6 December.
+#: tell.companion.s1
+msgid "{title:start}, since {day:date}."
+msgstr "{title:start}, od {day:date}."
+
+#. Sentence under the headline “With you for 4 days”.
+#. Shown when: no long gap.
+#. {title}: the title of a book. {day}: a day.
+#. Example: You began “Made-up Book 1” on 6 December.
+#: tell.companion.s1
+msgid "You began {title:object} on {day:date}."
+msgstr "{title:start}: pierwsza strona {day:date}."
+
+#. Sentence under the headline “With you for 4 days”.
+#. Shown when: it lay for 2 weeks or more.
+#. {title}: the title of a book. {day}: a day. {gap}: a number of days.
+#. Example: “Made-up Book 1”, since 6 December. It lay for 23 days, and you came back to it.
+#: tell.companion.s1
+msgid "{title:start}, since {day:date}. It lay for {gap} day, and you came back to it."
+msgid_plural "{title:start}, since {day:date}. It lay for {gap} days, and you came back to it."
+msgstr[0] "{title:start}, od {day:date}. Po {gap} dniu przerwy czytasz dalej."
+msgstr[1] "{title:start}, od {day:date}. Po {gap} dniach przerwy czytasz dalej."
+msgstr[2] "{title:start}, od {day:date}. Po {gap} dniach przerwy czytasz dalej."
+
+#. Sentence under the headline “With you for 4 days”.
+#. Shown when: it lay for 2 weeks or more.
+#. {title}: the title of a book. {day}: a day. {gap}: a number of days.
+#. Example: You began “Made-up Book 1” on 6 December, put it down for 23 days, and picked it up again.
+#: tell.companion.s1
+msgid "You began {title:object} on {day:date}, put it down for {gap} day, and picked it up again."
+msgid_plural "You began {title:object} on {day:date}, put it down for {gap} days, and picked it up again."
+msgstr[0] "{title:start}: początek {day:date}, potem {gap} dzień przerwy i powrót."
+msgstr[1] "{title:start}: początek {day:date}, potem {gap} dni przerwy i powrót."
+msgstr[2] "{title:start}: początek {day:date}, potem {gap} dni przerwy i powrót."
+
+#. Headline: large letters, better short.
+#. {n}: the number.
+#. Example: 21 passages marked
+#: tell.marks.big
+msgid "{n} passage marked"
+msgid_plural "{n} passages marked"
+msgstr[0] "{n} zaznaczony fragment"
+msgstr[1] "{n} zaznaczone fragmenty"
+msgstr[2] "{n} zaznaczonych fragmentów"
+
+#. Sentence under the headline “21 passages marked”.
+#. {title}: the title of a book.
+#. Example: In “Made-up Book 1”. What they say is never recorded.
+#: tell.marks.s1
+msgid "In {title:in}. What they say is never recorded."
+msgstr "{title:start}. Treść zaznaczeń nigdy nie jest zapisywana."
+
+#. Headline: large letters, better short.
+#. {read_s}: a length of time read.
+#. Example: 1 hour 48 minutes on a usual day
+#: tell.usual.big
+msgid "{read_s:length} on a usual day"
+msgstr "{read_s:length} w zwykły dzień"
+
+#. Sentence under the headline “1 hour 48 minutes on a usual day”.
+#: tell.usual.s1
+msgid "In the last 4 weeks, half of the days you read on had that much or more."
+msgstr "W ostatnich 4 tygodniach połowa dni z czytaniem miała tyle lub więcej."
+
+#. Sentence under the headline “1 hour 48 minutes on a usual day”.
+#: tell.usual.s1
+msgid "What a day with reading usually holds, going by the last 4 weeks."
+msgstr "Tyle zwykle mieści dzień z czytaniem, sądząc po ostatnich 4 tygodniach."
+
+#. Headline: large letters, better short.
+#. {n}: the number.
+#. Example: 21 hours of reading
+#: tell.hours.big
+msgid "{n:number} hour of reading"
+msgid_plural "{n:number} hours of reading"
+msgstr[0] "{n:number} godzina czytania"
+msgstr[1] "{n:number} godziny czytania"
+msgstr[2] "{n:number} godzin czytania"
+
+#. Sentence under the headline “21 hours of reading”.
+#. {day}: a day. {first_day}: the first day.
+#. Example: You passed that on Sunday. The first of them began on 24 November.
+#: tell.hours.s1
+msgid "You passed that {day:on_weekday}. The first of them began on {first_day:date}."
+msgstr "Próg przekroczony {day:on_weekday}. Pierwsza godzina zaczęła się {first_day:date}."
+
+#. Sentence under the headline “21 hours of reading”.
+#. {first_day}: the first day. {day}: a day.
+#. Example: Counted from 24 November, and passed on Sunday.
+#. Sentence under the headline “21 pages read”.
+#. {first_day}: the first day. {day}: a day.
+#. Example: Counted from 24 November, and passed on Sunday.
+#: tell.hours.s1, tell.pages.s1
+msgid "Counted from {first_day:date}, and passed {day:on_weekday}."
+msgstr "Liczone od {first_day:date}, próg przekroczony {day:on_weekday}."
+
+#. Headline: large letters, better short.
+#. {n}: the number.
+#. Example: 21 pages read
+#: tell.pages.big
+msgid "{n:number} page read"
+msgid_plural "{n:number} pages read"
+msgstr[0] "{n:number} przeczytana strona"
+msgstr[1] "{n:number} przeczytane strony"
+msgstr[2] "{n:number} przeczytanych stron"
+
+#. Sentence under the headline “21 pages read”.
+#. {day}: a day. {first_day}: the first day.
+#. Example: You passed that on Sunday. The first was on 24 November.
+#: tell.pages.s1
+msgid "You passed that {day:on_weekday}. The first was on {first_day:date}."
+msgstr "Próg przekroczony {day:on_weekday}. Pierwsza strona była {first_day:date}."
+
+#. Headline: large letters, better short.
+#. {n}: the number.
+#. Example: Sitting number 21
+#: tell.nth.big
+msgid "Sitting number {n:number}"
+msgstr "Sesja numer {n:number}"
+
+#. Sentence under the headline “Sitting number 21”.
+#. {day}: a day. {read_s}: a length of time read.
+#. Example: It was on Sunday, 6 December, and lasted 1 hour 48 minutes.
+#: tell.nth.s1
+msgid "It was {day:on_weekday}, {day:date}, and lasted {read_s:length_for}."
+msgstr "Była {day:on_weekday}, {day:date}, i trwała {read_s:length_for}."
+
+#. Sentence under the headline “Sitting number 21”.
+#. Shown when: one book.
+#. {title}: the title of a book. {day}: a day. {read_s}: a length of time read.
+#. Example: With “Made-up Book 1”, on Sunday, for 1 hour 48 minutes.
+#: tell.nth.s1
+msgid "With {title:with}, {day:on_weekday}, for {read_s:length_for}."
+msgstr "Z {title:with}, {day:on_weekday}, przez {read_s:length_for}."
+
+#. Headline: large letters, better short.
+#. {known}: the title of a well-known book.
+#. Example: As many words as “Treasure Island”
+#: tell.classic.big
+msgid "As many words as {known:known}"
+msgstr "Tyle słów co w książce {known:known}"
+
+#. Sentence under the headline “As many words as “Treasure Island””.
+#. {day}: a day. {words}: a number of words.
+#. Example: On Sunday, the words on the pages you have read here passed its count, about 98,000.
+#: tell.classic.s1
+msgid "{day:start_weekday}, the words on the pages you have read here passed its count, about {words:number}."
+msgstr "{day:start_weekday} strony przeczytane tutaj miały już łącznie tyle słów: około {words:number}."
+
+#. Headline: large letters, better short.
+#. Shown when: less than twice as many.
+#. {known}: the title of a well-known book.
+#. Example: More words than “Treasure Island”
+#: tell.asmany.big
+msgid "More words than {known:known}"
+msgstr "Więcej słów niż w książce {known:known}"
+
+#. Headline: large letters, better short.
+#. Shown when: twice as many or more.
+#. {times}: a number. {known}: the title of a well-known book.
+#. Example: More words than 3 copies of “Treasure Island”
+#: tell.asmany.big
+msgid "More words than {times} copy of {known:known}"
+msgid_plural "More words than {times} copies of {known:known}"
+msgstr[0] "Więcej słów niż {times} raz {known:known}"
+msgstr[1] "Więcej słów niż {times} razy {known:known}"
+msgstr[2] "Więcej słów niż {times} razy {known:known}"
+
+#. Sentence under the headline “More words than “Treasure Island””.
+#. {book_words}: the words of the well-known book. {words}: a number of words.
+#. Example: The book has about 68,000. The pages you have read here have about 98,000.
+#: tell.asmany.s1
+msgid "The book has about {book_words:number}. The pages you have read here have about {words:number}."
+msgstr "Ta książka ma ich około {book_words:number}. Strony przeczytane tutaj mają około {words:number}."
+
+#. Sentence under the headline “More words than “Treasure Island””.
+#. {words}: a number of words. {book_words}: the words of the well-known book.
+#. Example: About 98,000 on the pages you have read here, and about 68,000 in that book.
+#: tell.asmany.s1
+msgid "About {words:number} on the pages you have read here, and about {book_words:number} in that book."
+msgstr "Około {words:number} na stronach przeczytanych tutaj i około {book_words:number} w tamtej książce."
+
+#. Headline: large letters, better short.
+#. {at}: a time of the day.
+#. Example: Still reading at 1:12 am
+#: tell.late.big
+msgid "Still reading at {at:clock}"
+msgstr "Czytanie jeszcze o {at:clock}"
+
+#. Sentence under the headline “Still reading at 1:12 am”.
+#. {day}: a day.
+#. Example: On Sunday, 6 December: the latest end of a sitting in the last 4 weeks.
+#: tell.late.s1
+msgid "{day:start_weekday}, {day:date}: the latest end of a sitting in the last 4 weeks."
+msgstr "{day:start_weekday}, {day:date}: najpóźniejszy koniec sesji w ostatnich 4 tygodniach."
+
+#. Sentence under the headline “Still reading at 1:12 am”.
+#. {day}: a day.
+#. Example: No sitting in the last 4 weeks ended later at night. The date was 6 December.
+#: tell.late.s1
+msgid "No sitting in the last 4 weeks ended later at night. The date was {day:date}."
+msgstr "Żadna sesja w ostatnich 4 tygodniach nie skończyła się później w nocy. To było {day:date}."
+
+#. Headline: large letters, better short.
+#. {at}: a time of the day.
+#. Example: Reading by 1:12 am
+#: tell.early.big
+msgid "Reading by {at:clock}"
+msgstr "Czytanie już o {at:clock}"
+
+#. Sentence under the headline “Reading by 1:12 am”.
+#. {day}: a day.
+#. Example: Your earliest start in the last 4 weeks: Sunday, 6 December.
+#: tell.early.s1
+msgid "Your earliest start in the last 4 weeks: {day:weekday}, {day:date}."
+msgstr "Twój najwcześniejszy początek w ostatnich 4 tygodniach: {day:weekday}, {day:date}."
+
+#. Sentence under the headline “Reading by 1:12 am”.
+#. {day}: a day.
+#. Example: On Sunday, 6 December. No sitting in the last 4 weeks began earlier in the morning.
+#: tell.early.s1
+msgid "{day:start_weekday}, {day:date}. No sitting in the last 4 weeks began earlier in the morning."
+msgstr "{day:start_weekday}, {day:date}. Żadna sesja w ostatnich 4 tygodniach nie zaczęła się wcześniej rano."
+
+#. Headline: large letters, better short.
+#. {n}: the number.
+#. Example: 21 of the last 30 days
+#: tell.days30.big
+msgid "{n} of the last 30 days"
+msgstr "{n} z ostatnich 30 dni"
+
+#. Sentence under the headline “21 of the last 30 days”.
+#: tell.days30.s1
+msgid "That is how many had reading in them."
+msgstr "Tyle było dni z czytaniem."
+
+#. Sentence under the headline “21 of the last 30 days”.
+#. Shown when: 60 days recorded, some read.
+#. {before}: a number of days.
+#. Example: Those had reading in them. In the 30 days before that, 14 did.
+#. The second number counts days, too. If your language needs the word, write {name:days} for it: that gives “4 days”.
+#: tell.days30.s1
+msgid "Those had reading in them. In the 30 days before that, {before} did."
+msgstr "Tyle było dni z czytaniem. W poprzednich 30 dniach: {before}."
+
+#. Headline: large letters, better short.
+#: tell.quickest.big
+msgid "The shortest read so far"
+msgstr "Najkrótsza lektura do tej pory"
+
+#. Sentence under the headline “The shortest read so far”.
+#. {title}: the title of a book. {read_s}: a length of time read. {n}: the number.
+#. Example: Made-up Book 1. 1 hour 48 minutes. Of the 21 books finished here, it took the least time.
+#: tell.quickest.s1
+msgid "{title:start}. {read_s:length}. Of the {n} book finished here, it took the least time."
+msgid_plural "{title:start}. {read_s:length}. Of the {n} books finished here, it took the least time."
+msgstr[0] "{title:start}. {read_s:length}. Najmniej czasu spośród {n} książki ukończonej tutaj."
+msgstr[1] "{title:start}. {read_s:length}. Najmniej czasu spośród {n} książek ukończonych tutaj."
+msgstr[2] "{title:start}. {read_s:length}. Najmniej czasu spośród {n} książek ukończonych tutaj."
+
+#. Headline: large letters, better short.
+#. Shown when: up to 15,000 words.
+#: tell.slowstart.big
+msgid "A slow start"
+msgstr "Powolny początek"
+
+#. Headline: large letters, better short.
+#. Shown when: after 15,000 words.
+#: tell.slowstart.big
+msgid "Taking your time"
+msgstr "Bez pośpiechu"
+
+#. Sentence under the headline “A slow start”.
+#. Shown when: the first chapter, usually 2 days or more.
+#. {title}: the title of a book. {days}: a number of days. {usual_days}: a number of days.
+#. Example: The first chapter of “Made-up Book 1” took you 4 days. Usually you read that much in 5.
+#. The second number counts days, too. If your language needs the word, write {name:days} for it: that gives “4 days”.
+#: tell.slowstart.s1
+msgid "The first chapter of {title:of} took you {days} day. Usually you read that much in {usual_days}."
+msgid_plural "The first chapter of {title:of} took you {days} days. Usually you read that much in {usual_days}."
+msgstr[0] "Pierwszy rozdział {title:of} zajął ci {days} dzień. Zwykle tyle tekstu zajmuje ci {usual_days:days}."
+msgstr[1] "Pierwszy rozdział {title:of} zajął ci {days} dni. Zwykle tyle tekstu zajmuje ci {usual_days:days}."
+msgstr[2] "Pierwszy rozdział {title:of} zajął ci {days} dni. Zwykle tyle tekstu zajmuje ci {usual_days:days}."
+
+#. Sentence under the headline “A slow start”.
+#. Shown when: the first chapter, usually one day.
+#. {title}: the title of a book. {days}: a number of days.
+#. Example: The first chapter of “Made-up Book 1” took you 4 days. Usually you read that much in one.
+#: tell.slowstart.s1
+msgid "The first chapter of {title:of} took you {days} day. Usually you read that much in one."
+msgid_plural "The first chapter of {title:of} took you {days} days. Usually you read that much in one."
+msgstr[0] "Pierwszy rozdział {title:of} zajął ci {days} dzień. Zwykle tyle tekstu zajmuje ci jeden dzień."
+msgstr[1] "Pierwszy rozdział {title:of} zajął ci {days} dni. Zwykle tyle tekstu zajmuje ci jeden dzień."
+msgstr[2] "Pierwszy rozdział {title:of} zajął ci {days} dni. Zwykle tyle tekstu zajmuje ci jeden dzień."
+
+#. Sentence under the headline “A slow start”.
+#. Shown when: usually 2 days or more.
+#. {title}: the title of a book. {days}: a number of days. {usual_days}: a number of days.
+#. Example: Getting this far in “Made-up Book 1” took you 4 days. Usually it’s 5.
+#. The second number counts days, too. If your language needs the word, write {name:days} for it: that gives “4 days”.
+#: tell.slowstart.s1
+msgid "Getting this far in {title:in} took you {days} day. Usually it’s {usual_days}."
+msgid_plural "Getting this far in {title:in} took you {days} days. Usually it’s {usual_days}."
+msgstr[0] "{title:start}: droga do tego miejsca zajęła ci {days} dzień. Zwykle to {usual_days:days}."
+msgstr[1] "{title:start}: droga do tego miejsca zajęła ci {days} dni. Zwykle to {usual_days:days}."
+msgstr[2] "{title:start}: droga do tego miejsca zajęła ci {days} dni. Zwykle to {usual_days:days}."
+
+#. Sentence under the headline “A slow start”.
+#. Shown when: usually one day.
+#. {title}: the title of a book. {days}: a number of days.
+#. Example: Getting this far in “Made-up Book 1” took you 4 days. Usually it’s one.
+#: tell.slowstart.s1
+msgid "Getting this far in {title:in} took you {days} day. Usually it’s one."
+msgid_plural "Getting this far in {title:in} took you {days} days. Usually it’s one."
+msgstr[0] "{title:start}: droga do tego miejsca zajęła ci {days} dzień. Zwykle to jeden dzień."
+msgstr[1] "{title:start}: droga do tego miejsca zajęła ci {days} dni. Zwykle to jeden dzień."
+msgstr[2] "{title:start}: droga do tego miejsca zajęła ci {days} dni. Zwykle to jeden dzień."
+
+#. Headline: large letters, better short.
+#: tell.longest.big
+msgid "The longest book finished here"
+msgstr "Najdłuższa książka ukończona tutaj"
+
+#. Sentence under the headline “The longest book finished here”.
+#. {title}: the title of a book. {words}: a number of words. {n}: the number.
+#. Example: Made-up Book 1. About 98,000 words. Of the 21 books finished here, it has the most.
+#: tell.longest.s1
+msgid "{title:start}. About {words:number} words. Of the {n} book finished here, it has the most."
+msgid_plural "{title:start}. About {words:number} words. Of the {n} books finished here, it has the most."
+msgstr[0] "{title:start}. Około {words:number} słów, najwięcej spośród {n} książki ukończonej tutaj."
+msgstr[1] "{title:start}. Około {words:number} słów, najwięcej spośród {n} książek ukończonych tutaj."
+msgstr[2] "{title:start}. Około {words:number} słów, najwięcej spośród {n} książek ukończonych tutaj."
+
+#. Headline: large letters, better short.
+#. {pages}: a number of pages.
+#. Example: 49 pages in a usual sitting
+#: tell.sitpages.big
+msgid "{pages} page in a usual sitting"
+msgid_plural "{pages} pages in a usual sitting"
+msgstr[0] "{pages} strona w zwykłej sesji"
+msgstr[1] "{pages} strony w zwykłej sesji"
+msgstr[2] "{pages} stron w zwykłej sesji"
+
+#. Sentence under the headline “49 pages in a usual sitting”.
+#: tell.sitpages.s1
+msgid "In the last 4 weeks, half of your sittings had that many or more."
+msgstr "W ostatnich 4 tygodniach połowa twoich sesji miała tyle lub więcej."
+
+#. Sentence under the headline “49 pages in a usual sitting”.
+#: tell.sitpages.s1
+msgid "About how far you get when you sit down, going by the last 4 weeks."
+msgstr "Mniej więcej tyle czytasz za jednym razem, sądząc po ostatnich 4 tygodniach."
+
+#. Headline: large letters, better short.
+#. {read_s}: a length of time read.
+#. Example: 1 hour 48 minutes in one book
+#: tell.bookhours.big
+msgid "{read_s:length} in one book"
+msgstr "{read_s:length} z jedną książką"
+
+#. Sentence under the headline “1 hour 48 minutes in one book”.
+#. {title}: the title of a book. {days}: a number of days.
+#. Example: “Made-up Book 1” so far, on 4 days.
+#. Some languages use the first form for 21, 31 and so on, too: keep the number there, as in the second.
+#: tell.bookhours.s1
+msgid "{title:start} so far, on one day."
+msgid_plural "{title:start} so far, on {days} days."
+msgstr[0] "{title:start} do tej pory, jednego dnia."
+msgstr[1] "{title:start} do tej pory, w ciągu {days} dni czytania."
+msgstr[2] "{title:start} do tej pory, w ciągu {days} dni czytania."
+
+#. Sentence under the headline “1 hour 48 minutes in one book”.
+#. {title}: the title of a book.
+#. Example: That much of your reading went into “Made-up Book 1”.
+#: tell.bookhours.s1
+msgid "That much of your reading went into {title:object}."
+msgstr "Tyle twojego czytania przypadło na {title:object}."
+
+#. Sentence under the headline “1 hour 48 minutes in one book”.
+#. Shown when: 4 weeks to compare.
+#. {title}: the title of a book. {week_s}: the reading time of a usual week.
+#. Example: “Made-up Book 1” so far. A usual week of yours has about 2 and a half hours.
+#: tell.bookhours.s1
+msgid "{title:start} so far. A usual week of yours has about {week_s:rough}."
+msgstr "{title:start} do tej pory. Twój zwykły tydzień to około {week_s:rough}."
+
+#. Headline: large letters, better short.
+#: tell.weekago.big
+msgid "A week ago today"
+msgstr "Dokładnie tydzień temu"
+
+#. Sentence under the headline “A week ago today”.
+#. Shown when: 2 pages or more.
+#. {read_s}: a length of time read. {pages}: a number of pages.
+#. Example: 1 hour 48 minutes, and 49 pages.
+#: tell.weekago.s1
+msgid "{read_s:length}, and {pages:number} page."
+msgid_plural "{read_s:length}, and {pages:number} pages."
+msgstr[0] "{read_s:length} i {pages:number} strona."
+msgstr[1] "{read_s:length} i {pages:number} strony."
+msgstr[2] "{read_s:length} i {pages:number} stron."
+
+#. Headline: large letters, better short.
+#. {n}: the number.
+#. Example: About 21 pages an hour
+#: tell.rate.big
+msgid "About {n} page an hour"
+msgid_plural "About {n} pages an hour"
+msgstr[0] "Około {n} strony na godzinę"
+msgstr[1] "Około {n} stron na godzinę"
+msgstr[2] "Około {n} stron na godzinę"
+
+#. Sentence under the headline “About 21 pages an hour”.
+#. {title}: the title of a book.
+#. Example: That is “Made-up Book 1”, as its pages look on your screen.
+#: tell.rate.s1
+msgid "That is {title}, as its pages look on your screen."
+msgstr "To {title} w takim układzie stron, jaki masz na ekranie."
+
+#. Sentence under the headline “About 21 pages an hour”.
+#. {title}: the title of a book. {pages}: a number of pages.
+#. Example: In “Made-up Book 1”, over 49 pages so far.
+#: tell.rate.s1
+msgid "In {title:in}, over {pages:number} page so far."
+msgid_plural "In {title:in}, over {pages:number} pages so far."
+msgstr[0] "{title:start}, na podstawie {pages:number} strony."
+msgstr[1] "{title:start}, na podstawie {pages:number} stron."
+msgstr[2] "{title:start}, na podstawie {pages:number} stron."
+
+#. Headline.
+#: more.big
+msgid "More to come"
+msgstr "Ciąg dalszy nastąpi"
+
+#. Left column of a table: when. Short.
+#: more.week1
+msgid "After a week"
+msgstr "Po tygodniu"
+
+#. Left column of a table: when. Short.
+#. {weeks}: a number of weeks.
+#. Example: After 4 weeks
+#: more.week2, more.week4
+msgid "After {weeks} week"
+msgid_plural "After {weeks} weeks"
+msgstr[0] "Po tygodniu"
+msgstr[1] "Po {weeks} tygodniach"
+msgstr[2] "Po {weeks} tygodniach"
+
+#. Left column of a table: when. Short.
+#. Stands where the lines above stand: the time is up, but there was little reading.
+#: more.reading
+msgid "With more reading"
+msgstr "Gdy będzie więcej czytania"
+
+#. Right column of a table: what there will be then.
+#: more.book
+msgid "When you’ll finish, once it’s close"
+msgstr "Kiedy skończysz, gdy koniec będzie blisko"
+
+#. Right column of a table: what there will be then.
+#: more.form
+msgid "How your week compares"
+msgstr "Jak wypada twój tydzień"
+
+#. Right column of a table: what there will be then.
+#: more.type
+msgid "What kind of reader you are"
+msgstr "Jaki jest twój typ czytelniczy"
+
+#. Headline.
+#: last.big
+msgid "That’s you, for now."
+msgstr "Oto twój portret, na razie."
+
+#. A line to tap.
+#. On the left in a list, or the title of one: short.
+#: last.details, details.title
+msgid "All details"
+msgstr "Wszystkie szczegóły"
+
+#. A line to tap.
+#: last.pictures
+msgid "Save these pages as pictures"
+msgstr "Zapisz te strony jako obrazy"
+
+#. A line to tap.
+#. Entry of a menu: short.
+#: last.copy, menu.copy
+msgid "Copy my history to a file"
+msgstr "Skopiuj moją historię do pliku"
+
+#. Small text.
+#: last.foot
+msgid "Everything stays on this device."
+msgstr "Wszystko zostaje na tym urządzeniu."
+
+#. Sentence under a headline.
+#: page.busy
+msgid "One moment. Your history is being read again."
+msgstr "Chwileczkę. Twoja historia jest odczytywana na nowo."
+
+#. Headline of a strip shown when a book is opened.
+#: open.today
+msgid "You could finish today"
+msgstr "Możesz skończyć dzisiaj"
+
+#. Headline of a strip shown when a book is opened.
+#: open.tonight
+msgid "You could finish tonight"
+msgstr "Możesz skończyć dziś wieczorem"
+
+#. Small text in a strip shown when a book is opened.
+#. {left_s}: the time left.
+#. Example: About 11 hours left.
+#: open.s1
+msgid "About {left_s:rough} left."
+msgstr "Zostało około {left_s:rough}."
+
+#. Small text in a strip shown when a book is opened.
+#. Shown when: 2 chapters or more.
+#. {todo}: the chapters still to read. {left_s}: the time left.
+#. Example: 17 chapters and about 11 hours left.
+#: open.s1
+msgid "{todo} chapter and about {left_s:rough} left."
+msgid_plural "{todo} chapters and about {left_s:rough} left."
+msgstr[0] "Jeszcze {todo} rozdział i około {left_s:rough}."
+msgstr[1] "Jeszcze {todo} rozdziały i około {left_s:rough}."
+msgstr[2] "Jeszcze {todo} rozdziałów i około {left_s:rough}."
+
+#. Small text in a strip shown when a book is opened.
+#. Shown when: 1 to 99%.
+#. {percent}: 0 to 100. {left_s}: the time left.
+#. Example: You are at 55%, with about 11 hours left.
+#: open.s1
+msgid "You are at {percent}%, with about {left_s:rough} left."
+msgstr "Za tobą {percent}%, zostało około {left_s:rough}."
+
+#. Small text in a strip shown when a book is opened.
+#. Shown when: a usual sitting.
+#. {left_s}: the time left. {usual_s}: a usual length of time.
+#. Example: About 11 hours left. A usual sitting of yours lasts 34 minutes.
+#: open.s1
+msgid "About {left_s:rough} left. A usual sitting of yours lasts {usual_s:length_for}."
+msgstr "Zostało około {left_s:rough}. Twoja zwykła sesja trwa {usual_s:length_for}."
+
+#. Small text in a strip shown when a book is opened.
+#. Shown when: in the last chapter.
+#. {left_s}: the time left.
+#. Example: The last chapter, and about 11 hours left.
+#: open.s1
+msgid "The last chapter, and about {left_s:rough} left."
+msgstr "Ostatni rozdział, zostało około {left_s:rough}."
+
+#. Small text in a strip shown when a book is opened.
+#. {title}: the title of a book.
+#. Example: To the last page of “Made-up Book 1”.
+#: open.where
+msgid "To the last page of {title:of}."
+msgstr "Do ostatniej strony {title:of}."
+
+#. Small text in a strip shown when a book is opened.
+#. Shown when: 2 chapters or more.
+#. {todo}: the chapters still to read.
+#. Example: 17 chapters to go.
+#: open.where
+msgid "{todo} chapter to go."
+msgid_plural "{todo} chapters to go."
+msgstr[0] "Jeszcze {todo} rozdział."
+msgstr[1] "Jeszcze {todo} rozdziały."
+msgstr[2] "Jeszcze {todo} rozdziałów."
+
+#. Small text in a strip shown when a book is opened.
+#. Shown when: 1 to 99%.
+#. {percent}: 0 to 100.
+#. Example: You are at 55%.
+#: open.where
+msgid "You are at {percent}%."
+msgstr "Za tobą {percent}%."
+
+#. Small text in a strip shown when a book is opened.
+#. Shown when: in the last chapter.
+#: open.where
+msgid "This is the last chapter."
+msgstr "To już ostatni rozdział."
+
+#. On the left in a list, or the title of one: short.
+#. In place of a book's title.
+#. At the start of a sentence, in place of a title.
+#: details.book, title.start
+msgid "This book"
+msgstr "Ta książka"
+
+#. On the left in a list, or the title of one: short.
+#: details.books
+msgid "Every book"
+msgstr "Wszystkie książki"
+
+#. On the left in a list, or the title of one: short.
+#: details.months
+msgid "Month by month"
+msgstr "Miesiąc po miesiącu"
+
+#. On the left in a list, or the title of one: short.
+#: details.days
+msgid "Day by day"
+msgstr "Dzień po dniu"
+
+#. On the left in a list, or the title of one: short.
+#: details.total
+msgid "In total"
+msgstr "Łącznie"
+
+#. On the left in a list, or the title of one: short.
+#: details.sitting
+msgid "This sitting"
+msgstr "Ta sesja"
+
+#. The value on the right in a list.
+#. {read_s}: a length of time read. {pages}: a number of pages.
+#. Example: 1 h 48 min, 49 pages
+#: details.time_pages
+msgid "{read_s:short}, {pages} page"
+msgid_plural "{read_s:short}, {pages} pages"
+msgstr[0] "{read_s:short}, {pages} strona"
+msgstr[1] "{read_s:short}, {pages} strony"
+msgstr[2] "{read_s:short}, {pages} stron"
+
+#. On the left in a list, or the title of one: short.
+#: details.days_read
+msgid "Days read"
+msgstr "Dni z czytaniem"
+
+#. On the left in a list, or the title of one: short.
+#. Average time on a day with reading.
+#: details.a_day
+msgid "A day"
+msgstr "Dziennie"
+
+#. On the left in a list, or the title of one: short.
+#. Average time for a page.
+#: details.a_page
+msgid "A page"
+msgstr "Na stronę"
+
+#. On the left in a list, or the title of one: short.
+#: details.pages
+msgid "Pages"
+msgstr "Strony"
+
+#. On the left in a list, or the title of one: short.
+#: details.started
+msgid "Started"
+msgstr "Początek"
+
+#. On the left in a list, or the title of one: short.
+#: details.last_read
+msgid "Last read"
+msgstr "Ostatnie czytanie"
+
+#. On the left in a list, or the title of one: short.
+#. {day}: a day.
+#. Example: Sun, 6 December
+#: details.weekday_date
+msgid "{day:weekday_short}, {day:date}"
+msgstr "{day:weekday_short}, {day:date}"
+
+#. On the left in a list, or the title of one: short.
+#. {month}: the name of the month. {year}: the year.
+#. Example: December 2026
+#. The name of a month, over its calendar.
+#: details.month
+msgid "{month:month} {year}"
+msgstr "{month:month} {year}"
+
+#. The value on the right in a list.
+#. All the time spent reading.
+#: details.time_read
+msgid "Time"
+msgstr "Czas"
+
+#. The value on the right in a list.
+#: details.time_left
+msgid "Time left"
+msgstr "Pozostały czas"
+
+#. The value on the right in a list.
+#. {left_s}: the time left.
+#. Example: about 11 hours
+#: details.about
+msgid "about {left_s:rough}"
+msgstr "około {left_s:rough}"
+
+#. On the left in a list, or the title of one: short.
+#. The value beside it is a date.
+#: details.done
+msgctxt "when the book will be finished"
+msgid "Done"
+msgstr "Koniec"
+
+#. The value on the right in a list.
+#. {day}: a day.
+#. Example: around 6 December
+#: details.around
+msgid "around {day:date}"
+msgstr "około {day:date}"
+
+#. On the left in a list, or the title of one: short.
+#: details.finished
+msgid "Finished"
+msgstr "Ukończono"
+
+#. On the left in a list, or the title of one: short.
+#: details.marks
+msgid "Highlights and notes"
+msgstr "Zaznaczenia i notatki"
+
+#. On the left in a list, or the title of one: short.
+#: details.lookups
+msgid "Words looked up"
+msgstr "Sprawdzone słowa"
+
+#. On the left in a list, or the title of one: short.
+#: details.books_read
+msgid "Books"
+msgstr "Książki"
+
+#. On the left in a list, or the title of one: short.
+#: details.books_finished
+msgid "Books finished"
+msgstr "Ukończone książki"
+
+#. Small text at the end of a page.
+#. {day}: a day. {minutes}: a number of minutes.
+#. Example: Counted since 6 December. A page counts for at most 41 minutes, so KOReader’s own statistics can differ.
+#: details.foot
+msgid "Counted since {day:date}. A page counts for at most {minutes} minute, so KOReader’s own statistics can differ."
+msgid_plural "Counted since {day:date}. A page counts for at most {minutes} minutes, so KOReader’s own statistics can differ."
+msgstr[0] "Liczone od {day:date}. Za jedną stronę liczy się najwyżej minuta, więc własne statystyki KOReadera mogą się różnić."
+msgstr[1] "Liczone od {day:date}. Za jedną stronę liczą się najwyżej {minutes} minuty, więc własne statystyki KOReadera mogą się różnić."
+msgstr[2] "Liczone od {day:date}. Za jedną stronę liczy się najwyżej {minutes} minut, więc własne statystyki KOReadera mogą się różnić."
+
+#. Small text at the end of a page.
+#: details.foot_books
+msgid "Tap a book for its details."
+msgstr "Dotknij książki, aby zobaczyć szczegóły."
+
+#. Small text at the end of a page.
+#: details.foot_month
+msgid "Tap a day to see its sittings."
+msgstr "Dotknij dnia, aby zobaczyć jego sesje."
+
+#. Entry of a menu: short.
+#. Message or help text.
+#: menu.title, _meta.lua
+msgid "Reading profile"
+msgstr "Profil czytelniczy"
+
+#. Entry of a menu: short.
+#: menu.open
+msgid "Open my profile"
+msgstr "Otwórz mój profil"
+
+#. Entry of a menu: short.
+#: menu.left_in_book
+msgid "Time left in this book"
+msgstr "Czas do końca tej książki"
+
+#. Entry of a menu: short.
+#: menu.line_left
+msgid "Time left in the chapter: left"
+msgstr "Czas do końca rozdziału: z lewej"
+
+#. Entry of a menu: short.
+#: menu.line_center
+msgid "Time left in the chapter: center"
+msgstr "Czas do końca rozdziału: na środku"
+
+#. Entry of a menu: short.
+#: menu.line_right
+msgid "Time left in the chapter: right"
+msgstr "Czas do końca rozdziału: z prawej"
+
+#. Entry of a menu: short.
+#: menu.line_bar
+msgid "Time left in the chapter: status bar"
+msgstr "Czas do końca rozdziału: pasek stanu"
+
+#. Entry of a menu: short.
+#: menu.line_off
+msgid "Time left in the chapter: off"
+msgstr "Czas do końca rozdziału: wyłączony"
+
+#. Entry of a menu: short.
+#: menu.line_no_room
+msgid "Time left in the chapter: no room in this book"
+msgstr "Czas do końca rozdziału: brak miejsca w tej książce"
+
+#. Entry of a menu: short.
+#: menu.left
+msgid "Under the text, left"
+msgstr "Pod tekstem, z lewej"
+
+#. Entry of a menu: short.
+#: menu.center
+msgid "Under the text, center"
+msgstr "Pod tekstem, na środku"
+
+#. Entry of a menu: short.
+#: menu.right
+msgid "Under the text, right"
+msgstr "Pod tekstem, z prawej"
+
+#. Entry of a menu: short.
+#: menu.status_bar
+msgid "In KOReader’s status bar"
+msgstr "Na pasku stanu KOReadera"
+
+#. Entry of a menu: short.
+#: menu.off
+msgid "Off"
+msgstr "Wyłączony"
+
+#. Entry of a menu: short.
+#: menu.opening
+msgid "Show when I’ll finish, when I open a book"
+msgstr "Przy otwieraniu książki pokaż, kiedy skończę"
+
+#. Entry of a menu: short.
+#: menu.history
+msgid "My reading history"
+msgstr "Moja historia czytania"
+
+#. Entry of a menu: short.
+#: menu.record
+msgid "Record my reading"
+msgstr "Zapisuj moje czytanie"
+
+#. Entry of a menu: short.
+#: menu.what
+msgid "What is recorded"
+msgstr "Co jest zapisywane"
+
+#. Entry of a menu: short.
+#: menu.models_back
+msgid "Use the built-in models"
+msgstr "Użyj wbudowanych modeli"
+
+#. Entry of a menu: short.
+#: menu.copy_all
+msgid "Copy for backup"
+msgstr "Kopia zapasowa"
+
+#. Entry of a menu: short.
+#: menu.copy_safe
+msgid "Copy to share, without titles"
+msgstr "Kopia do udostępnienia, bez tytułów"
+
+#. Entry of a menu: short.
+#: menu.csv
+msgid "Save as a spreadsheet"
+msgstr "Zapisz jako arkusz kalkulacyjny"
+
+#. Entry of a menu: short.
+#: menu.import
+msgid "Bring back a saved copy…"
+msgstr "Przywróć zapisaną kopię…"
+
+#. Entry of a menu: short.
+#: menu.delete
+msgid "Delete a book’s history"
+msgstr "Usuń historię książki"
+
+#. Entry of a menu: short.
+#: menu.this_book
+msgid "Delete this book’s history…"
+msgstr "Usuń historię tej książki…"
+
+#. Entry of a menu: short.
+#: menu.other_book
+msgid "Delete another book’s history…"
+msgstr "Usuń historię innej książki…"
+
+#. Entry of a menu: short.
+#: menu.everything
+msgid "Delete all history…"
+msgstr "Usuń całą historię…"
+
+#. Name of an action, in KOReader's list for gestures.
+#: action.open
+msgid "Reading profile: open my profile"
+msgstr "Profil czytelniczy: otwórz mój profil"
+
+#. Name of an action, in KOReader's list for gestures.
+#: action.left
+msgid "Reading profile: time left in this book"
+msgstr "Profil czytelniczy: czas do końca tej książki"
+
+#. Name of an action, in KOReader's list for gestures.
+#: action.bar
+msgid "Reading profile: time left in the chapter, on/off"
+msgstr "Profil czytelniczy: czas do końca rozdziału, wł./wył."
+
+#. Short message.
+#: bar.on
+msgid "Time left in the chapter: shown"
+msgstr "Czas do końca rozdziału: widoczny"
+
+#. Short message.
+#: bar.off
+msgid "Time left in the chapter: hidden"
+msgstr "Czas do końca rozdziału: ukryty"
+
+#. Message.
+#: left.early
+msgid "It’s too early to say how long this book will take. Read on for a few days."
+msgstr "Jest za wcześnie, by powiedzieć, ile zajmie ta książka. Poczytaj jeszcze przez kilka dni."
+
+#. Message.
+#: left.not_recorded
+msgid "Your reading isn’t being recorded, so the time left isn’t known."
+msgstr "Twoje czytanie nie jest zapisywane, więc nie wiadomo, ile czasu zostało."
+
+#. Small text in a strip shown when a book is opened.
+#: open.early
+msgid "Getting to know you"
+msgstr "Dopiero się poznajemy"
+
+#. Small text in a strip shown when a book is opened.
+#: open.early_s
+msgid "After a few days of reading, you’ll see here when you’ll finish."
+msgstr "Po kilku dniach czytania zobaczysz tutaj, kiedy skończysz."
+
+#. On a home screen.
+#: home.learning
+msgid "Learning how you read"
+msgstr "Poznawanie twojego czytania"
+
+#. On a home screen.
+#: home.learning_s
+msgid "Your first line will be here once you have read a little."
+msgstr "Pierwsze zdanie pojawi się tutaj, gdy trochę poczytasz."
+
+#. On a home screen.
+#. Stands there after KOReader has started, until the history is loaded.
+#: home.open
+msgid "How do you read?"
+msgstr "Jak czytasz?"
+
+#. On a home screen.
+#: home.open_s
+msgid "Tap to open your profile."
+msgstr "Dotknij, aby otworzyć swój profil."
+
+#. On a home screen.
+#. {score}: the number of the week, 0 to 100.
+#. Example: Your week: 71. 50 is your normal.
+#: home.week
+msgid "Your week: {score}. 50 is your normal."
+msgstr "Twój tydzień: {score}. Twoja norma to 50."
+
+#. On a home screen.
+#: home.show_week
+msgid "Show the number of your week"
+msgstr "Pokaż liczbę twojego tygodnia"
+
+#. On a home screen.
+#: home.headline
+msgid "Headline"
+msgstr "Nagłówek"
+
+#. On a home screen.
+#: home.sentence
+msgid "Sentence"
+msgstr "Zdanie"
+
+#. Button: one or two words.
+#: ask.cancel, import.cancel
+msgid "Cancel"
+msgstr "Anuluj"
+
+#. Button: one or two words.
+#. Copy the history to a file before deleting it.
+#: ask.copy_first
+msgid "Copy first"
+msgstr "Najpierw kopia"
+
+#. Button: one or two words.
+#: ask.delete
+msgid "Delete"
+msgstr "Usuń"
+
+#. Button: one or two words.
+#: ask.stop
+msgid "Stop"
+msgstr "Zatrzymaj"
+
+#. Button: one or two words.
+#: ask.ok
+msgid "OK"
+msgstr "OK"
+
+#. Button: one or two words.
+#: ask.not_now
+msgid "Not now"
+msgstr "Nie teraz"
+
+#. Button: one or two words.
+#: ask.show
+msgid "Show"
+msgstr "Pokaż"
+
+#. Question before deleting.
+#: ask.delete_all
+msgid "Delete your whole reading history, and what was learned about your speed? Your profile starts again. This can’t be undone."
+msgstr "Usunąć całą twoją historię czytania i wszystko, co wiadomo o twoim tempie? Profil zacznie się od nowa. Tego nie można cofnąć."
+
+#. Question before deleting.
+#. Shown when: read on 1 day.
+#. {title}: the title of a book. {read_s}: a length of time read. {days}: a number of days.
+#. Example: Delete what was recorded about “Made-up Book 1”? 1 hour 48 minutes on 4 days. This can’t be undone.
+#. Some languages use the first form for 21, 31 and so on, too: keep the number there, as in the second.
+#: ask.delete_book
+msgid "Delete what was recorded about {title:in}? {read_s:length} on one day. This can’t be undone."
+msgid_plural "Delete what was recorded about {title:in}? {read_s:length} on {days} days. This can’t be undone."
+msgstr[0] "Usunąć zapis czytania {title:of}? {read_s:length}, jednego dnia. Tego nie można cofnąć."
+msgstr[1] "Usunąć zapis czytania {title:of}? {read_s:length} w ciągu {days} dni. Tego nie można cofnąć."
+msgstr[2] "Usunąć zapis czytania {title:of}? {read_s:length} w ciągu {days} dni. Tego nie można cofnąć."
+
+#. Question before deleting.
+#. Shown when: no reading day.
+#. {title}: the title of a book.
+#. Example: Delete what was recorded about “Made-up Book 1”? This can’t be undone.
+#: ask.delete_book
+msgid "Delete what was recorded about {title:in}? This can’t be undone."
+msgstr "Usunąć zapis czytania {title:of}? Tego nie można cofnąć."
+
+#. Question.
+#: ask.stop_recording
+msgid "Stop recording? The chapter time and your profile stop too. What was recorded so far is kept."
+msgstr "Zatrzymać zapisywanie? Zatrzyma się też czas rozdziału i twój profil. To, co już zapisano, zostanie zachowane."
+
+#. Message.
+#: ask.installed
+msgid "Reading profile is on. It notes when you read, which pages, and for how long. Never the text, the words you look up, or your notes. Everything stays on this device."
+msgstr "Profil czytelniczy jest włączony. Zapisuje, kiedy czytasz, które strony i jak długo. Nigdy nie zapisuje tekstu, sprawdzanych słów ani notatek. Wszystko zostaje na tym urządzeniu."
+
+#. Message.
+#: ask.no_room
+msgid "No room under the text for your chapter time. Make the bottom margin a little larger, or show it in the status bar."
+msgstr "Pod tekstem nie ma miejsca na czas rozdziału. Zwiększ trochę dolny margines albo pokaż go na pasku stanu."
+
+#. Message.
+#: ask.no_margin
+msgid "This kind of book has no margin for your chapter time. Show it in the status bar?"
+msgstr "W książkach tego rodzaju nie ma marginesu na czas rozdziału. Pokazać go na pasku stanu?"
+
+#. Message.
+#: ask.no_page
+msgid "In continuous view there is no margin for your chapter time. Show it in the status bar?"
+msgstr "W trybie ciągłym nie ma marginesu na czas rozdziału. Pokazać go na pasku stanu?"
+
+#. Question or its button.
+#: ask.use_bar
+msgid "Status bar"
+msgstr "Pasek stanu"
+
+#. Question or its button.
+#: ask.bar_is_off
+msgid "The status bar is off, so your chapter time can’t show. Turn it on?"
+msgstr "Pasek stanu jest wyłączony, więc nie widać czasu rozdziału. Włączyć go?"
+
+#. Button: one or two words.
+#: ask.turn_on
+msgid "Turn on"
+msgstr "Włącz"
+
+#. Question or its button.
+#: ask.hidden_bar
+msgid "Your chapter time is ready, but the status bar is showing something else. Show it now?"
+msgstr "Czas rozdziału jest gotowy, ale pasek stanu pokazuje coś innego. Pokazać go teraz?"
+
+#. Message while a saved copy is brought back.
+#. {percent}: 0 to 100.
+#. Example: Looking at the copy: 55%
+#: import.looking
+msgid "Looking at the copy: {percent}%"
+msgstr "Sprawdzanie kopii: {percent}%"
+
+#. Message while a saved copy is brought back.
+#: import.starting
+msgid "Bringing back your history. A long one takes some minutes."
+msgstr "Przywracanie twojej historii. Jeśli jest długa, potrwa to kilka minut."
+
+#. Message while a saved copy is brought back.
+#. {percent}: 0 to 100.
+#. Example: Bringing back your history: 55%. A long one takes some minutes.
+#: import.writing
+msgid "Bringing back your history: {percent}%. A long one takes some minutes."
+msgstr "Przywracanie twojej historii: {percent}%. Jeśli jest długa, potrwa to kilka minut."
+
+#. Message while a saved copy is brought back.
+#: import.saving
+msgid "Almost there."
+msgstr "Już prawie koniec."
+
+#. Message while a saved copy is brought back.
+#: import.ask
+msgid "Bring this copy back?"
+msgstr "Przywrócić tę kopię?"
+
+#. Message while a saved copy is brought back.
+#: import.replace
+msgid "Replace the history on this device with this copy?"
+msgstr "Zastąpić historię na tym urządzeniu tą kopią?"
+
+#. Button: one word.
+#: import.replace_ok
+msgid "Replace"
+msgstr "Zastąp"
+
+#. Message while a saved copy is brought back.
+#. {read_s}: a length of time read. {days}: a number of days.
+#. Example: What was recorded here goes away: 1 hour 48 minutes, on 4 days. It is saved as a file first.
+#: import.gone
+msgid "What was recorded here goes away: {read_s:length}, on {days} day. It is saved as a file first."
+msgid_plural "What was recorded here goes away: {read_s:length}, on {days} days. It is saved as a file first."
+msgstr[0] "To, co zapisano tutaj, zniknie: {read_s:length}, jednego dnia. Najpierw zostanie zapisane w pliku."
+msgstr[1] "To, co zapisano tutaj, zniknie: {read_s:length} w ciągu {days} dni. Najpierw zostanie zapisane w pliku."
+msgstr[2] "To, co zapisano tutaj, zniknie: {read_s:length} w ciągu {days} dni. Najpierw zostanie zapisane w pliku."
+
+#. Message while a saved copy is brought back.
+#. Shown when: no reading day.
+#. {read_s}: a length of time read.
+#. Example: What was recorded here goes away: 2 minutes of reading. It is saved as a file first.
+#: import.gone
+msgid "What was recorded here goes away: {read_s:length} of reading. It is saved as a file first."
+msgstr "To, co zapisano tutaj, zniknie: {read_s:length} czytania. Najpierw zostanie zapisane w pliku."
+
+#. Message while a saved copy is brought back.
+#. Shown when: under a minute.
+#: import.gone
+msgid "What was recorded here goes away: less than a minute of reading. It is saved as a file first."
+msgstr "To, co zapisano tutaj, zniknie: mniej niż minuta czytania. Najpierw zostanie zapisane w pliku."
+
+#. Message while a saved copy is brought back.
+#: import.back
+msgid "Your history is back."
+msgstr "Twoja historia została przywrócona."
+
+#. Message while a saved copy is brought back.
+#: import.kept
+msgid "What was here before is kept in this file:"
+msgstr "To, co było tu wcześniej, jest w tym pliku:"
+
+#. Message while a saved copy is brought back.
+#. {books}: a number of books.
+#. Example: 1 book
+#: import.books
+msgid "{books} book"
+msgid_plural "{books} books"
+msgstr[0] "{books} książka"
+msgstr[1] "{books} książki"
+msgstr[2] "{books} książek"
+
+#. Message while a saved copy is brought back.
+#. {days}: a number of days.
+#. Example: 4 days with reading
+#: import.days
+msgid "{days} day with reading"
+msgid_plural "{days} days with reading"
+msgstr[0] "{days} dzień z czytaniem"
+msgstr[1] "{days} dni z czytaniem"
+msgstr[2] "{days} dni z czytaniem"
+
+#. Message while a saved copy is brought back.
+#. {first_day}: the first day. {last_day}: the last day.
+#. Example: From 24 November to 6 December
+#: import.dates
+msgid "From {first_day:date} to {last_day:date}"
+msgstr "Od {first_day:date} do {last_day:date}"
+
+#. Message while a saved copy is brought back.
+#. Shown when: only one day.
+#. {first_day}: the first day.
+#. Example: On 24 November
+#: import.dates
+msgid "On {first_day:date}"
+msgstr "{first_day:date}"
+
+#. Message while a saved copy is brought back.
+#: import.unsure
+msgid "An older version made this copy. If its last part is missing, that can’t be seen."
+msgstr "Tę kopię utworzyła starsza wersja. Jeśli brakuje jej końca, nie da się tego sprawdzić."
+
+#. Button: one or two words.
+#: import.ok
+msgid "Bring it back"
+msgstr "Przywróć"
+
+#. Message while a saved copy is brought back.
+#. {days}: a number of days.
+#. Example: Your history is back, with 4 days of reading. Your profile catches up over the next minutes.
+#: import.done
+msgid "Your history is back, with {days} day of reading. Your profile catches up over the next minutes."
+msgid_plural "Your history is back, with {days} days of reading. Your profile catches up over the next minutes."
+msgstr[0] "Twoja historia została przywrócona: {days} dzień czytania. Profil uzupełni się w ciągu kilku minut."
+msgstr[1] "Twoja historia została przywrócona: {days} dni czytania. Profil uzupełni się w ciągu kilku minut."
+msgstr[2] "Twoja historia została przywrócona: {days} dni czytania. Profil uzupełni się w ciągu kilku minut."
+
+#. Message while a saved copy is brought back.
+#: import.cancelled
+msgid "Cancelled. Nothing was brought back."
+msgstr "Anulowano. Niczego nie przywrócono."
+
+#. Message while a saved copy is brought back.
+#: import.error.nothing
+msgid "There is no reading in this copy, so nothing was brought back."
+msgstr "W tej kopii nie ma żadnego czytania, więc niczego nie przywrócono."
+
+#. Message while a saved copy is brought back.
+#: import.error.share_safe
+msgid "This copy was made to share, without titles. Only a copy for backup can be brought back."
+msgstr "To kopia do udostępnienia, bez tytułów. Przywrócić można tylko kopię zapasową."
+
+#. Message while a saved copy is brought back.
+#: import.error.not_a_backup
+msgid "This isn’t a saved copy of a reading history."
+msgstr "To nie jest zapisana kopia historii czytania."
+
+#. Message while a saved copy is brought back.
+#: import.error.newer_version
+msgid "This copy was made by a newer version of the plugin. Please update the plugin here first."
+msgstr "Tę kopię utworzyła nowsza wersja wtyczki. Najpierw zaktualizuj wtyczkę na tym urządzeniu."
+
+#. Message while a saved copy is brought back.
+#: import.error.broken
+msgid "This copy is damaged. Nothing was brought back."
+msgstr "Ta kopia jest uszkodzona. Niczego nie przywrócono."
+
+#. Message while a saved copy is brought back.
+#: import.error.cut_off
+msgid "The last part of this copy is missing. Nothing was brought back."
+msgstr "Brakuje końca tej kopii. Niczego nie przywrócono."
+
+#. Message while a saved copy is brought back.
+#: import.error.cannot_read
+msgid "This copy can’t be read. Nothing was brought back."
+msgstr "Nie można odczytać tej kopii. Niczego nie przywrócono."
+
+#. Message while a saved copy is brought back.
+#: import.error.changed
+msgid "This copy changed while it was read. Nothing was brought back."
+msgstr "Ta kopia zmieniła się podczas odczytu. Niczego nie przywrócono."
+
+#. Message while a saved copy is brought back.
+#: import.error.not_kept
+msgid "What was recorded here couldn’t be saved as a file, so nothing was replaced. Is there enough free space?"
+msgstr "Nie udało się zapisać w pliku tego, co jest tutaj, więc niczego nie zastąpiono. Czy jest dość wolnego miejsca?"
+
+#. Message while a saved copy is brought back.
+#: import.error.too_much
+msgid "There is too much reading here by now for a copy to take its place. To bring one back, delete all history first."
+msgstr "Jest tu już za dużo czytania, by zastąpić je kopią. Aby ją przywrócić, najpierw usuń całą historię."
+
+#. Message while a saved copy is brought back.
+#: import.error.meanwhile
+msgid "Something was recorded here in the meantime. Nothing was brought back. Please try again."
+msgstr "W międzyczasie coś tu zapisano. Niczego nie przywrócono. Spróbuj ponownie."
+
+#. Message while a saved copy is brought back.
+#: import.error.full
+msgid "There isn’t enough free space on this device. Nothing was brought back."
+msgstr "Na tym urządzeniu jest za mało wolnego miejsca. Niczego nie przywrócono."
+
+#. Message while a saved copy is brought back.
+#. Message or help text.
+#: import.error.busy, main.lua
+msgid "The reading history is in use right now. Please try again in a moment."
+msgstr "Historia czytania jest teraz w użyciu. Spróbuj ponownie za chwilę."
+
+#. Message while a saved copy is brought back.
+#: import.error.other
+msgid "That didn’t work. Nothing was brought back."
+msgstr "To się nie udało. Niczego nie przywrócono."
+
+#. Heading.
+#: what.kept
+msgid "Kept, on this device only"
+msgstr "Zapisywane, tylko na tym urządzeniu"
+
+#. Small text: what is recorded, exactly.
+#: what.kept1
+msgid "When you read, by this device’s clock and time zone, and how long each page was open."
+msgstr "Kiedy czytasz, według zegara i strefy czasowej tego urządzenia, oraz jak długo każda strona była otwarta."
+
+#. Small text: what is recorded, exactly.
+#: what.kept2
+msgid "What a book says about itself: title, author, series, tags and list of chapters. Your rating, too."
+msgstr "Co książka mówi o sobie: tytuł, autor, cykl, słowa kluczowe i spis rozdziałów. Także twoja ocena."
+
+#. Small text: what is recorded, exactly.
+#: what.kept3
+msgid "Which page it was, and how many words, sentences and pictures are on it. Never the words."
+msgstr "Która to była strona oraz ile jest na niej słów, zdań i obrazów. Nigdy same słowa."
+
+#. Small text: what is recorded, exactly.
+#: what.kept4
+msgid "That you looked something up, highlighted or wrote a note. Never the word or the note."
+msgstr "Sam fakt, że sprawdzono słowo, zaznaczono fragment lub dodano notatkę. Nigdy słowo ani treść notatki."
+
+#. Small text: what is recorded, exactly.
+#: what.kept5
+msgid "Light, battery, Wi-Fi on or off, font and screen settings, and the model of the device."
+msgstr "Oświetlenie, akumulator, Wi-Fi włączone lub wyłączone, ustawienia czcionki i ekranu oraz model urządzenia."
+
+#. Heading.
+#: what.never
+msgid "Never kept"
+msgstr "Nigdy niezapisywane"
+
+#. Small text: what is recorded, exactly.
+#: what.never1
+msgid "The book’s text. Pictures of pages. Where in the world you are."
+msgstr "Tekst książki. Obrazy stron. Miejsce, w którym jesteś."
+
+#. Heading.
+#: what.sent
+msgid "Never sent"
+msgstr "Nigdy niewysyłane"
+
+#. Small text: what is recorded, exactly.
+#: what.sent1
+msgid "The plugin does not use the network."
+msgstr "Wtyczka nie korzysta z sieci."
+
+#. In place of a book's title.
+#. As the subject of a sentence, in place of the title of the open book.
+#: title.none
+msgid "this book"
+msgstr "ta książka"
+
+#. In place of a book's title.
+#. After words such as “you finished”, “you began”, in place of the title of the open book.
+#: title.none_object
+msgctxt "what you read"
+msgid "this book"
+msgstr "tę książkę"
+
+#. In place of a book's title.
+#. After “of”, in place of the title of the open book.
+#: title.none_of
+msgctxt "of"
+msgid "this book"
+msgstr "tej książki"
+
+#. In place of a book's title.
+#. After “with”, in place of the title of the open book.
+#: title.none_with
+msgctxt "with"
+msgid "this book"
+msgstr "tą książką"
+
+#. In place of a book's title.
+#. After “in” and “about”, in place of the title of the open book.
+#: title.none_in
+msgctxt "in"
+msgid "this book"
+msgstr "tej książce"
+
+#. In place of a book's title.
+#. As the subject of a sentence, for a book that isn’t open.
+#: title.unnamed
+msgid "a book without a title"
+msgstr "książka bez tytułu"
+
+#. In place of a book's title.
+#. After words such as “you finished”, “you began”, for a book that isn’t open.
+#: title.unnamed_object
+msgctxt "what you read"
+msgid "a book without a title"
+msgstr "książkę bez tytułu"
+
+#. In place of a book's title.
+#. After “of”, for a book that isn’t open.
+#: title.unnamed_of
+msgctxt "of"
+msgid "a book without a title"
+msgstr "książki bez tytułu"
+
+#. In place of a book's title.
+#. After “with”, for a book that isn’t open.
+#: title.unnamed_with
+msgctxt "with"
+msgid "a book without a title"
+msgstr "książką bez tytułu"
+
+#. In place of a book's title.
+#. After “in” and “about”, for a book that isn’t open.
+#: title.unnamed_in
+msgctxt "in"
+msgid "a book without a title"
+msgstr "książce bez tytułu"
+
+#. In place of a book's title.
+#. At the start of a sentence, for a book that isn’t open.
+#: title.unnamed_start
+msgid "A book without a title"
+msgstr "Książka bez tytułu"
+
+#. In place of a book's title.
+#. In place of the second title of a sentence, and alone in a list.
+#: title.other
+msgid "another book"
+msgstr "inna książka"
+
+#. Alone: “2 hours, on 4 days”.
+#. {n}: the number.
+#: words inside the sentences
+msgid "{n} minute"
+msgid_plural "{n} minutes"
+msgstr[0] "{n} minuta"
+msgstr[1] "{n} minuty"
+msgstr[2] "{n} minut"
+
+#. Alone: “2 hours, on 4 days”.
+#. {n}: the number.
+#: words inside the sentences
+msgid "{n} hour"
+msgid_plural "{n} hours"
+msgstr[0] "{n} godzina"
+msgstr[1] "{n} godziny"
+msgstr[2] "{n} godzin"
+
+#. After “for” or “lasts”: “You read for 2 hours”.
+#. {n}: the number.
+#: words inside the sentences
+msgctxt "for how long"
+msgid "{n} minute"
+msgid_plural "{n} minutes"
+msgstr[0] "{n} minutę"
+msgstr[1] "{n} minuty"
+msgstr[2] "{n} minut"
+
+#. After “for” or “lasts”: “You read for 2 hours”.
+#. {n}: the number.
+#: words inside the sentences
+msgctxt "for how long"
+msgid "{n} hour"
+msgid_plural "{n} hours"
+msgstr[0] "{n} godzinę"
+msgstr[1] "{n} godziny"
+msgstr[2] "{n} godzin"
+
+#. After “about”: “About 2 hours left”.
+#. {n}: the number.
+#: words inside the sentences
+msgctxt "about"
+msgid "{n} minute"
+msgid_plural "{n} minutes"
+msgstr[0] "{n} minuty"
+msgstr[1] "{n} minut"
+msgstr[2] "{n} minut"
+
+#. After “about”: “About 2 hours left”.
+#. {n}: the number.
+#: words inside the sentences
+msgctxt "about"
+msgid "{n} hour"
+msgid_plural "{n} hours"
+msgstr[0] "{n} godziny"
+msgstr[1] "{n} godzin"
+msgstr[2] "{n} godzin"
+
+#. After “about”. {n} is the whole number before “and a half”, and the plural form is chosen by it.
+#. {n}: the number.
+#: words inside the sentences
+msgctxt "about"
+msgid "{n} and a half hours"
+msgid_plural "{n} and a half hours"
+msgstr[0] "półtorej godziny"
+msgstr[1] "{n},5 godziny"
+msgstr[2] "{n},5 godziny"
+
+#. “1 hour 48 minutes”. Both parts come with their words.
+#. {hours}: “1 hour”, with its word. {minutes}: a number of minutes.
+#: words inside the sentences
+msgid "{hours} {minutes}"
+msgstr "{hours} {minutes}"
+
+#. After “about”.
+#. {n}: the number.
+#: words inside the sentences
+msgctxt "about"
+msgid "{n} week"
+msgid_plural "{n} weeks"
+msgstr[0] "{n} tygodnia"
+msgstr[1] "{n} tygodni"
+msgstr[2] "{n} tygodni"
+
+#. After “about”. {n} is the whole number before “and a half”, and the plural form is chosen by it.
+#. {n}: the number.
+#: words inside the sentences
+msgctxt "about"
+msgid "{n} and a half weeks"
+msgid_plural "{n} and a half weeks"
+msgstr[0] "półtora tygodnia"
+msgstr[1] "{n},5 tygodnia"
+msgstr[2] "{n},5 tygodnia"
+
+#. At the start of “3 more weeks like your usual ones would finish it”.
+#. {n}: the number.
+#: words inside the sentences
+msgid "{n} more week"
+msgid_plural "{n} more weeks"
+msgstr[0] "Jeszcze {n} tydzień"
+msgstr[1] "Jeszcze {n} tygodnie"
+msgstr[2] "Jeszcze {n} tygodni"
+
+#. {n} is the whole number before “and a half”, and the plural form is chosen by it.
+#. {n}: the number.
+#: words inside the sentences
+msgid "{n} and a half more weeks"
+msgid_plural "{n} and a half more weeks"
+msgstr[0] "Jeszcze półtora tygodnia"
+msgstr[1] "Jeszcze {n},5 tygodnia"
+msgstr[2] "Jeszcze {n},5 tygodnia"
+
+#. Only used where a translation has {name:days}.
+#. {n}: the number.
+#: words inside the sentences
+msgid "{n} day"
+msgid_plural "{n} days"
+msgstr[0] "{n} dzień"
+msgstr[1] "{n} dni"
+msgstr[2] "{n} dni"
+
+#. Only used where a translation has {name:chapters}.
+#. {n}: the number.
+#: words inside the sentences
+msgid "{n} chapter"
+msgid_plural "{n} chapters"
+msgstr[0] "{n} rozdział"
+msgstr[1] "{n} rozdziały"
+msgstr[2] "{n} rozdziałów"
+
+#. Seconds. Beside a word in a list: short.
+#. {s}: seconds.
+#: words inside the sentences
+msgid "{s} s"
+msgstr "{s} s"
+
+#. Minutes. Beside a word in a list: short.
+#. {m}: minutes.
+#: words inside the sentences
+msgid "{m} min"
+msgstr "{m} min"
+
+#. Minutes and seconds. Beside a word in a list: short.
+#. {m}: minutes. {s}: seconds.
+#: words inside the sentences
+msgid "{m} min {s} s"
+msgstr "{m} min {s} s"
+
+#. Hours. Beside a word in a list: short.
+#. {h}: hours.
+#: words inside the sentences
+msgid "{h} h"
+msgstr "{h} h"
+
+#. Hours and minutes. Beside a word in a list: short.
+#. {h}: hours. {m}: minutes.
+#: words inside the sentences
+msgid "{h} h {m} min"
+msgstr "{h} h {m} min"
+
+#. A date inside a sentence or alone, {d} is the day of the month, {month} its name.
+#. {d}: the day of the month, as a number. {month}: the name of the month.
+#: words inside the sentences
+msgid "{d} {month}"
+msgstr "{d} {month}"
+
+#. The same for the 1st of a month: “1er janvier” in French. Most languages write what they write for the other days.
+#. {d}: the day of the month, as a number. {month}: the name of the month.
+#: words inside the sentences
+msgctxt "first of the month"
+msgid "{d} {month}"
+msgstr "{d} {month}"
+
+#. A date inside a sentence or alone, {d} is the day of the month, {month} its name.
+#. {d}: the day of the month, as a number. {month}: the name of the month. {year}: the year.
+#: words inside the sentences
+msgid "{d} {month} {year}"
+msgstr "{d} {month} {year}"
+
+#. The same for the 1st of a month: “1er janvier” in French. Most languages write what they write for the other days.
+#. {d}: the day of the month, as a number. {month}: the name of the month. {year}: the year.
+#: words inside the sentences
+msgctxt "first of the month"
+msgid "{d} {month} {year}"
+msgstr "{d} {month} {year}"
+
+#. A time of the day in a sentence, with 24 hours. {m} always has two digits. Add a word if one belongs there: “{h}:{m} Uhr” in German.
+#. {h}: hours. {m}: minutes.
+#: words inside the sentences
+msgid "{h}:{m}"
+msgstr "{h}:{m}"
+
+#. A time before noon, with 12 hours: “9 am”, “9:40 am”.
+#. {time}: a time of the day, in digits.
+#: words inside the sentences
+msgid "{time} am"
+msgstr "{time} AM"
+
+#. A time after noon, with 12 hours: “9 pm”, “9:40 pm”.
+#. {time}: a time of the day, in digits.
+#: words inside the sentences
+msgid "{time} pm"
+msgstr "{time} PM"
+
+#. Change only the sign between the two.
+#. {thousands}: the digits before them. {rest}: the last three digits.
+#: words inside the sentences
+msgid "{thousands},{rest}"
+msgstr "{thousands} {rest}"
+
+#. The quotation marks of your language, round the title of a book.
+#. {title}: the title of a book.
+#: words inside the sentences
+msgid "“{title}”"
+msgstr "„{title}”"
+
+#. A month in a date: “6 December”.
+#: words inside the sentences
+msgid "January"
+msgstr "stycznia"
+
+#. A month in a date: “6 December”.
+#: words inside the sentences
+msgid "February"
+msgstr "lutego"
+
+#. A month in a date: “6 December”.
+#: words inside the sentences
+msgid "March"
+msgstr "marca"
+
+#. A month in a date: “6 December”.
+#: words inside the sentences
+msgid "April"
+msgstr "kwietnia"
+
+#. A month in a date: “6 December”.
+#: words inside the sentences
+msgid "May"
+msgstr "maja"
+
+#. A month in a date: “6 December”.
+#: words inside the sentences
+msgid "June"
+msgstr "czerwca"
+
+#. A month in a date: “6 December”.
+#: words inside the sentences
+msgid "July"
+msgstr "lipca"
+
+#. A month in a date: “6 December”.
+#: words inside the sentences
+msgid "August"
+msgstr "sierpnia"
+
+#. A month in a date: “6 December”.
+#: words inside the sentences
+msgid "September"
+msgstr "września"
+
+#. A month in a date: “6 December”.
+#: words inside the sentences
+msgid "October"
+msgstr "października"
+
+#. A month in a date: “6 December”.
+#: words inside the sentences
+msgid "November"
+msgstr "listopada"
+
+#. A month in a date: “6 December”.
+#: words inside the sentences
+msgid "December"
+msgstr "grudnia"
+
+#. A month over its calendar: “December 2026”.
+#: words inside the sentences
+msgctxt "alone"
+msgid "January"
+msgstr "Styczeń"
+
+#. A month over its calendar: “December 2026”.
+#: words inside the sentences
+msgctxt "alone"
+msgid "February"
+msgstr "Luty"
+
+#. A month over its calendar: “December 2026”.
+#: words inside the sentences
+msgctxt "alone"
+msgid "March"
+msgstr "Marzec"
+
+#. A month over its calendar: “December 2026”.
+#: words inside the sentences
+msgctxt "alone"
+msgid "April"
+msgstr "Kwiecień"
+
+#. A month over its calendar: “December 2026”.
+#: words inside the sentences
+msgctxt "alone"
+msgid "May"
+msgstr "Maj"
+
+#. A month over its calendar: “December 2026”.
+#: words inside the sentences
+msgctxt "alone"
+msgid "June"
+msgstr "Czerwiec"
+
+#. A month over its calendar: “December 2026”.
+#: words inside the sentences
+msgctxt "alone"
+msgid "July"
+msgstr "Lipiec"
+
+#. A month over its calendar: “December 2026”.
+#: words inside the sentences
+msgctxt "alone"
+msgid "August"
+msgstr "Sierpień"
+
+#. A month over its calendar: “December 2026”.
+#: words inside the sentences
+msgctxt "alone"
+msgid "September"
+msgstr "Wrzesień"
+
+#. A month over its calendar: “December 2026”.
+#: words inside the sentences
+msgctxt "alone"
+msgid "October"
+msgstr "Październik"
+
+#. A month over its calendar: “December 2026”.
+#: words inside the sentences
+msgctxt "alone"
+msgid "November"
+msgstr "Listopad"
+
+#. A month over its calendar: “December 2026”.
+#: words inside the sentences
+msgctxt "alone"
+msgid "December"
+msgstr "Grudzień"
+
+#. In the middle of a sentence, or with a date: “Sunday, 6 December”.
+#: words inside the sentences
+msgid "Monday"
+msgstr "poniedziałek"
+
+#. “Sunday had the most.”
+#: words inside the sentences
+msgctxt "start of a sentence"
+msgid "Monday"
+msgstr "Poniedziałek"
+
+#. In the middle or at the end of a sentence.
+#: words inside the sentences
+msgid "on Monday"
+msgstr "w poniedziałek"
+
+#. At the start of a sentence.
+#: words inside the sentences
+msgid "On Monday"
+msgstr "W poniedziałek"
+
+#. In the middle of a sentence, or with a date: “Sunday, 6 December”.
+#: words inside the sentences
+msgid "Tuesday"
+msgstr "wtorek"
+
+#. “Sunday had the most.”
+#: words inside the sentences
+msgctxt "start of a sentence"
+msgid "Tuesday"
+msgstr "Wtorek"
+
+#. In the middle or at the end of a sentence.
+#: words inside the sentences
+msgid "on Tuesday"
+msgstr "we wtorek"
+
+#. At the start of a sentence.
+#: words inside the sentences
+msgid "On Tuesday"
+msgstr "We wtorek"
+
+#. In the middle of a sentence, or with a date: “Sunday, 6 December”.
+#: words inside the sentences
+msgid "Wednesday"
+msgstr "środa"
+
+#. “Sunday had the most.”
+#: words inside the sentences
+msgctxt "start of a sentence"
+msgid "Wednesday"
+msgstr "Środa"
+
+#. In the middle or at the end of a sentence.
+#: words inside the sentences
+msgid "on Wednesday"
+msgstr "w środę"
+
+#. At the start of a sentence.
+#: words inside the sentences
+msgid "On Wednesday"
+msgstr "W środę"
+
+#. In the middle of a sentence, or with a date: “Sunday, 6 December”.
+#: words inside the sentences
+msgid "Thursday"
+msgstr "czwartek"
+
+#. “Sunday had the most.”
+#: words inside the sentences
+msgctxt "start of a sentence"
+msgid "Thursday"
+msgstr "Czwartek"
+
+#. In the middle or at the end of a sentence.
+#: words inside the sentences
+msgid "on Thursday"
+msgstr "w czwartek"
+
+#. At the start of a sentence.
+#: words inside the sentences
+msgid "On Thursday"
+msgstr "W czwartek"
+
+#. In the middle of a sentence, or with a date: “Sunday, 6 December”.
+#: words inside the sentences
+msgid "Friday"
+msgstr "piątek"
+
+#. “Sunday had the most.”
+#: words inside the sentences
+msgctxt "start of a sentence"
+msgid "Friday"
+msgstr "Piątek"
+
+#. In the middle or at the end of a sentence.
+#: words inside the sentences
+msgid "on Friday"
+msgstr "w piątek"
+
+#. At the start of a sentence.
+#: words inside the sentences
+msgid "On Friday"
+msgstr "W piątek"
+
+#. In the middle of a sentence, or with a date: “Sunday, 6 December”.
+#: words inside the sentences
+msgid "Saturday"
+msgstr "sobota"
+
+#. “Sunday had the most.”
+#: words inside the sentences
+msgctxt "start of a sentence"
+msgid "Saturday"
+msgstr "Sobota"
+
+#. In the middle or at the end of a sentence.
+#: words inside the sentences
+msgid "on Saturday"
+msgstr "w sobotę"
+
+#. At the start of a sentence.
+#: words inside the sentences
+msgid "On Saturday"
+msgstr "W sobotę"
+
+#. In the middle of a sentence, or with a date: “Sunday, 6 December”.
+#: words inside the sentences
+msgid "Sunday"
+msgstr "niedziela"
+
+#. “Sunday had the most.”
+#: words inside the sentences
+msgctxt "start of a sentence"
+msgid "Sunday"
+msgstr "Niedziela"
+
+#. In the middle or at the end of a sentence.
+#: words inside the sentences
+msgid "on Sunday"
+msgstr "w niedzielę"
+
+#. At the start of a sentence.
+#: words inside the sentences
+msgid "On Sunday"
+msgstr "W niedzielę"
+
+#. Over a calendar and beside a chart: 2 or 3 letters, 4 at most.
+#: words inside the sentences
+msgid "Mon"
+msgstr "Pon"
+
+#. Over a calendar and beside a chart: 2 or 3 letters, 4 at most.
+#: words inside the sentences
+msgid "Tue"
+msgstr "Wt"
+
+#. Over a calendar and beside a chart: 2 or 3 letters, 4 at most.
+#: words inside the sentences
+msgid "Wed"
+msgstr "Śr"
+
+#. Over a calendar and beside a chart: 2 or 3 letters, 4 at most.
+#: words inside the sentences
+msgid "Thu"
+msgstr "Czw"
+
+#. Over a calendar and beside a chart: 2 or 3 letters, 4 at most.
+#: words inside the sentences
+msgid "Fri"
+msgstr "Pt"
+
+#. Over a calendar and beside a chart: 2 or 3 letters, 4 at most.
+#: words inside the sentences
+msgid "Sat"
+msgstr "Sob"
+
+#. Over a calendar and beside a chart: 2 or 3 letters, 4 at most.
+#: words inside the sentences
+msgid "Sun"
+msgstr "Nd"
+
+#. The language of a book: “230 words a minute in Arabic”.
+#: words inside the sentences
+msgid "in Arabic"
+msgstr "po arabsku"
+
+#. The language of a book: “230 words a minute in Czech”.
+#: words inside the sentences
+msgid "in Czech"
+msgstr "po czesku"
+
+#. The language of a book: “230 words a minute in Danish”.
+#: words inside the sentences
+msgid "in Danish"
+msgstr "po duńsku"
+
+#. The language of a book: “230 words a minute in Dutch”.
+#: words inside the sentences
+msgid "in Dutch"
+msgstr "po niderlandzku"
+
+#. The language of a book: “230 words a minute in English”.
+#: words inside the sentences
+msgid "in English"
+msgstr "po angielsku"
+
+#. The language of a book: “230 words a minute in Finnish”.
+#: words inside the sentences
+msgid "in Finnish"
+msgstr "po fińsku"
+
+#. The language of a book: “230 words a minute in French”.
+#: words inside the sentences
+msgid "in French"
+msgstr "po francusku"
+
+#. The language of a book: “230 words a minute in German”.
+#: words inside the sentences
+msgid "in German"
+msgstr "po niemiecku"
+
+#. The language of a book: “230 words a minute in Greek”.
+#: words inside the sentences
+msgid "in Greek"
+msgstr "po grecku"
+
+#. The language of a book: “230 words a minute in Hebrew”.
+#: words inside the sentences
+msgid "in Hebrew"
+msgstr "po hebrajsku"
+
+#. The language of a book: “230 words a minute in Hindi”.
+#: words inside the sentences
+msgid "in Hindi"
+msgstr "w hindi"
+
+#. The language of a book: “230 words a minute in Hungarian”.
+#: words inside the sentences
+msgid "in Hungarian"
+msgstr "po węgiersku"
+
+#. The language of a book: “230 words a minute in Italian”.
+#: words inside the sentences
+msgid "in Italian"
+msgstr "po włosku"
+
+#. The language of a book: “230 words a minute in Korean”.
+#: words inside the sentences
+msgid "in Korean"
+msgstr "po koreańsku"
+
+#. The language of a book: “230 words a minute in Norwegian”.
+#: words inside the sentences
+msgid "in Norwegian"
+msgstr "po norwesku"
+
+#. The language of a book: “230 words a minute in Polish”.
+#: words inside the sentences
+msgid "in Polish"
+msgstr "po polsku"
+
+#. The language of a book: “230 words a minute in Portuguese”.
+#: words inside the sentences
+msgid "in Portuguese"
+msgstr "po portugalsku"
+
+#. The language of a book: “230 words a minute in Russian”.
+#: words inside the sentences
+msgid "in Russian"
+msgstr "po rosyjsku"
+
+#. The language of a book: “230 words a minute in Spanish”.
+#: words inside the sentences
+msgid "in Spanish"
+msgstr "po hiszpańsku"
+
+#. The language of a book: “230 words a minute in Swedish”.
+#: words inside the sentences
+msgid "in Swedish"
+msgstr "po szwedzku"
+
+#. The language of a book: “230 words a minute in Turkish”.
+#: words inside the sentences
+msgid "in Turkish"
+msgstr "po turecku"
+
+#. The language of a book: “230 words a minute in Ukrainian”.
+#: words inside the sentences
+msgid "in Ukrainian"
+msgstr "po ukraińsku"
+
+#. A well-known book, by the title it is known by in your language. Without quotation marks.
+#: words inside the sentences
+msgid "Alice’s Adventures in Wonderland"
+msgstr "Alicja w Krainie Czarów"
+
+#. A well-known book, by the title it is known by in your language. Without quotation marks.
+#: words inside the sentences
+msgid "The Time Machine"
+msgstr "Wehikuł czasu"
+
+#. A well-known book, by the title it is known by in your language. Without quotation marks.
+#: words inside the sentences
+msgid "The Wonderful Wizard of Oz"
+msgstr "Czarnoksiężnik z Krainy Oz"
+
+#. A well-known book, by the title it is known by in your language. Without quotation marks.
+#: words inside the sentences
+msgid "Peter Pan"
+msgstr "Piotruś Pan"
+
+#. A well-known book, by the title it is known by in your language. Without quotation marks.
+#: words inside the sentences
+msgid "The War of the Worlds"
+msgstr "Wojna światów"
+
+#. A well-known book, by the title it is known by in your language. Without quotation marks.
+#: words inside the sentences
+msgid "Treasure Island"
+msgstr "Wyspa skarbów"
+
+#. A well-known book, by the title it is known by in your language. Without quotation marks.
+#: words inside the sentences
+msgid "The Picture of Dorian Gray"
+msgstr "Portret Doriana Graya"
+
+#. A well-known book, by the title it is known by in your language. Without quotation marks.
+#: words inside the sentences
+msgid "Adventures of Huckleberry Finn"
+msgstr "Przygody Hucka Finna"
+
+#. A well-known book, by the title it is known by in your language. Without quotation marks.
+#: words inside the sentences
+msgid "Pride and Prejudice"
+msgstr "Duma i uprzedzenie"
+
+#. A well-known book, by the title it is known by in your language. Without quotation marks.
+#: words inside the sentences
+msgid "A Tale of Two Cities"
+msgstr "Opowieść o dwóch miastach"
+
+#. A well-known book, by the title it is known by in your language. Without quotation marks.
+#: words inside the sentences
+msgid "Dracula"
+msgstr "Dracula"
+
+#. A well-known book, by the title it is known by in your language. Without quotation marks.
+#: words inside the sentences
+msgid "Great Expectations"
+msgstr "Wielkie nadzieje"
+
+#. Message or help text.
+#: _meta.lua
+msgid "Learns how you read, and quietly tells you when you'll finish. Your history stays on this device."
+msgstr "Poznaje twój sposób czytania i dyskretnie mówi, kiedy skończysz. Historia zostaje na tym urządzeniu."
+
+#. Message or help text.
+#: main.lua
+msgid "This reading history was made by a newer version of the plugin. Please update the plugin."
+msgstr "Tę historię czytania utworzyła nowsza wersja wtyczki. Zaktualizuj wtyczkę."
+
+#. Message or help text.
+#: main.lua
+msgid "The reading history file on this device isn't one this plugin can read. It was left as it is."
+msgstr "Wtyczka nie potrafi odczytać pliku historii czytania na tym urządzeniu. Plik pozostał bez zmian."
+
+#. Message or help text.
+#: main.lua
+msgid "Can't save your reading right now. It is tried again while you read."
+msgstr "Nie można teraz zapisać twojego czytania. Kolejne próby nastąpią podczas czytania."
+
+#. Message or help text.
+#: main.lua
+msgid "The file couldn't be saved. Is there enough free space?"
+msgstr "Nie udało się zapisać pliku. Czy jest dość wolnego miejsca?"
+
+#. Message or help text.
+#: main.lua
+msgid "There isn't enough free space on this device. Nothing was changed."
+msgstr "Na tym urządzeniu jest za mało wolnego miejsca. Niczego nie zmieniono."
+
+#. Message or help text.
+#: main.lua
+msgid "Your reading history can't be opened right now. Please try again in a moment."
+msgstr "Nie można teraz otworzyć twojej historii czytania. Spróbuj ponownie za chwilę."
+
+#. Message or help text.
+#: main.lua
+msgid "Saving your reading history…"
+msgstr "Zapisywanie twojej historii czytania…"
+
+#. Message or help text.
+#: main.lua
+msgid "Your reading history was saved as:\n\n%1"
+msgstr "Twoja historia czytania została zapisana jako:\n\n%1"
+
+#. Message or help text.
+#: main.lua
+msgid "Your reading history couldn't be saved."
+msgstr "Nie udało się zapisać twojej historii czytania."
+
+#. Message or help text.
+#: main.lua
+msgid "Nothing has been recorded yet."
+msgstr "Nic jeszcze nie zapisano."
+
+#. Message or help text.
+#: main.lua
+msgid "Your reading was saved as two files, one with your days and one with your books:\n\n%1\n\n%2"
+msgstr "Twoje czytanie zapisano w dwóch plikach, jednym z dniami i jednym z książkami:\n\n%1\n\n%2"
+
+#. Message or help text.
+#: main.lua
+msgid "Deleting…"
+msgstr "Usuwanie…"
+
+#. Message or help text.
+#: main.lua
+msgid "It couldn't be deleted. Nothing was changed. Please try again in a moment."
+msgstr "Nie udało się usunąć. Niczego nie zmieniono. Spróbuj ponownie za chwilę."
+
+#. Message or help text.
+#: main.lua
+msgid "It was deleted, but an old file couldn't be cleaned up. Please delete once more after restarting KOReader."
+msgstr "Usunięto, ale nie udało się posprzątać starego pliku. Usuń jeszcze raz po ponownym uruchomieniu KOReadera."
+
+#. Message or help text.
+#: main.lua
+msgid "Your reading history was deleted. Copies you saved yourself are still there."
+msgstr "Twoja historia czytania została usunięta. Zapisane przez ciebie kopie nadal istnieją."
+
+#. Message or help text.
+#: main.lua
+msgid "What was recorded about this book was deleted."
+msgstr "Zapis czytania tej książki został usunięty."
+
+#. Message or help text.
+#: main.lua
+msgid "Nothing has been recorded about this book."
+msgstr "O tej książce nic nie zapisano."
+
+#. Message or help text.
+#: main.lua
+msgid "Record my reading: can't save right now"
+msgstr "Zapisuj moje czytanie: teraz nie można zapisać"
+
+#. Message or help text.
+#: main.lua
+msgid "A file with your full reading history: books, pages and times. Keep it private."
+msgstr "Plik z pełną historią czytania: książki, strony i godziny. Zachowaj go dla siebie."
+
+#. Message or help text.
+#: main.lua
+msgid "The same file without titles, authors, chapter names and word counts, and with days instead of exact times."
+msgstr "Ten sam plik bez tytułów, autorów, nazw rozdziałów i liczby słów, z dniami zamiast dokładnych godzin."
+
+#. Message or help text.
+#: main.lua
+msgid "One file with your last %1 days, one line for each, and one with your books and their titles. Keep them private. To move your history to another device, use the copy for backup."
+msgstr "Jeden plik z ostatnich %1 dni, po jednym wierszu na dzień, i jeden z książkami i ich tytułami. Zachowaj je dla siebie. Aby przenieść historię na inne urządzenie, użyj kopii zapasowej."
+
+#. Message or help text.
+#: main.lua
+msgid "Puts a copy for backup, from this or another device, in the place of the history here. Only while there are fewer than 3 days of reading here."
+msgstr "Wstawia kopię zapasową, z tego lub innego urządzenia, w miejsce tutejszej historii. Tylko dopóki jest tu mniej niż 3 dni czytania."
+
+#. Message or help text.
+#: main.lua
+msgid "You put a model file of your own into the plugin's folder. This goes back to what came with the plugin. Your history stays."
+msgstr "W folderze wtyczki jest twój własny plik modelu. Ta opcja przywraca to, co było we wtyczce. Historia zostaje."
+
+#. Message or help text.
+#: main.lua
+msgid "In the bottom margin of the page. Only books such as EPUB have one, not PDF files."
+msgstr "Na dolnym marginesie strony. Mają go tylko książki takie jak EPUB, nie pliki PDF."
+
+#. Message or help text.
+#: main.lua
+msgid "Shows how long the rest of the chapter will probably take you, from the speed you read at."
+msgstr "Pokazuje, ile prawdopodobnie zajmie ci reszta rozdziału, przy twoim tempie czytania."
+
+#. Message or help text.
+#: main.lua
+msgid "In KOReader's own status bar, in its font. The bar has to be visible, and to show this item. KOReader's Status bar menu has more settings for it: “External content” switches it on and off, and “Arrange items in status bar” moves it."
+msgstr "Na własnym pasku stanu KOReadera, jego czcionką. Pasek musi być widoczny i pokazywać ten element. W menu „Pasek stanu” KOReadera jest więcej ustawień: „Zawartość zewnętrzna” włącza go i wyłącza, a „Rozmieść elementy na pasku stanu” przenosi."
+
+#. Message or help text.
+#: readingprofile_display.lua
+msgid "%1 min"
+msgstr "%1 min"
+
+#. Message or help text.
+#: readingprofile_display.lua
+msgid "%1 h"
+msgstr "%1 h"
+
+#. Message or help text.
+#: readingprofile_display.lua
+msgid "%1 h %2 min"
+msgstr "%1 h %2 min"
+
+#. Message or help text.
+#: readingprofile_display.lua
+msgid "Learning your reading speed"
+msgstr "Poznawanie twojego tempa czytania"
+
+#. Message or help text.
+#: readingprofile_display.lua
+msgid "Last page of the chapter"
+msgstr "Ostatnia strona rozdziału"
+
+#. A rough time. %1 is one such as "45 min" or "1 h 30 min".
+#: readingprofile_display.lua
+msgid "About %1 left in book"
+msgstr "Do końca książki około %1"
+
+#. A rough time. %1 is one such as "45 min" or "1 h 30 min".
+#: readingprofile_display.lua
+msgid "About %1 left in chapter"
+msgstr "Do końca rozdziału około %1"
+
+#. %1 is a time such as "13 min" or "1 h 25 min".
+#: readingprofile_display.lua
+msgid "%1 left in book"
+msgstr "Do końca książki %1"
+
+#. %1 is a time such as "13 min" or "1 h 25 min".
+#: readingprofile_display.lua
+msgid "%1 left in chapter"
+msgstr "Do końca rozdziału %1"
+
+#. Message or help text.
+#: readingprofile_display.lua
+msgid "The status bar is too full for your chapter time. Take an item out in the Status bar menu."
+msgstr "Pasek stanu jest zbyt pełny, by zmieścić czas rozdziału. Usuń jakiś element w menu „Pasek stanu”."
+
+#. Message or help text.
+#: readingprofile_display.lua
+msgid "The status bar is off, so your chapter time can't show. Turn the bar on, or choose “Under the text” in Reading profile > Time left in the chapter."
+msgstr "Pasek stanu jest wyłączony, więc nie widać czasu rozdziału. Włącz pasek albo wybierz „Pod tekstem” w menu Profil czytelniczy > Czas do końca rozdziału."
+
+#. Message or help text.
+#: readingprofile_profile.lua
+msgid "Opening your profile…"
+msgstr "Otwieranie twojego profilu…"
+
+#. Message or help text.
+#: readingprofile_profile.lua
+msgid "Saving the pictures…"
+msgstr "Zapisywanie obrazów…"
+
+#. Message or help text.
+#: readingprofile_profile.lua
+msgid "The picture was saved in:\n\n%2"
+msgid_plural "%1 pictures were saved in:\n\n%2"
+msgstr[0] "Obraz zapisano w:\n\n%2"
+msgstr[1] "%1 obrazy zapisano w:\n\n%2"
+msgstr[2] "%1 obrazów zapisano w:\n\n%2"
+
+#. Message or help text.
+#: readingprofile_profile.lua
+msgid "The pictures couldn't be saved. Is there enough free space?"
+msgstr "Nie udało się zapisać obrazów. Czy jest dość wolnego miejsca?"
+
+#. Message or help text.
+#: readingprofile_screen.lua
+msgid "%1 of %2"
+msgstr "%1 z %2"
