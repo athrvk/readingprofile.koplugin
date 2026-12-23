@@ -123,7 +123,9 @@ function profile.live(ui, book_id)
     live.is_scrolling = scroll.is_on(ui)
     local in_view = live.is_scrolling and scroll.screen(ui)
     local back = backmatter.page(toc and toc.toc)
-    if backmatter.share(back, page_count) == 1 or back <= (in_view and in_view.top + 1 or page) then back = nil end
+    local has_end = backmatter.share(back, page_count) < 1
+    local is_behind = has_end and back <= (in_view and in_view.top + 1 or page)
+    if is_behind or not has_end then back = nil end
     if back then live.pages_left = live.pages_left - doc:getTotalPagesLeft(back) - 1 end
     if not in_view then live.pages_left = math.max(1, live.pages_left) end
     -- Two pages side by side mostly have one number.
@@ -133,6 +135,12 @@ function profile.live(ui, book_id)
         -- KOReader's page is the last one in view in a PDF. Counted from the top of the screen.
         live.pages_left = live.pages_left + page - 1 - in_view.top
         live.screens_left = live.pages_left
+    end
+    -- Notes and lists of pictures aren't like the pages of the story: by what is known of them.
+    local display = is_behind and ui.readingprofile and ui.readingprofile.display
+    if display and display.predictor then
+        local units, pages = display.predictor:ahead(page, page_count + 1)
+        live.ahead = { units = units, screens = math.min(live.screens_left, pages / at_once) }
     end
     local starts = {}
     for _i, start in ipairs(toc and toc:getTocTicksFlattened(true) or {}) do

@@ -213,12 +213,22 @@ spec["what is left is counted in parts of pages"] = function()
             local top = require("readingprofile_scroll").screen(ui).top
             local live = require("readingprofile_profile").live(ui, 1)
             assert_near(live.screens_left, last - top, 1e-6)
-            assert_eq(live.is_scrolling, true)
+            assert_eq({ live.is_scrolling, live.ahead }, { true, nil })
             -- The time: from where the new part begins, and from the lower edge.
             local now = ui.readingprofile.recorder:now()
             local left = display(ui).predictor:left(now.page, now.new_from, now.new_to)
             assert_near(left.pages - left.pages_after, now.new_to - now.new_from, 1e-6)
             assert_eq(now.new_to % 1 > 0.01, true, "an edge in the middle of a page")
+            -- Behind the story: the pages counted there, as they are.
+            if row.back then
+                ui:handleEvent(Event:new("GotoPage", last + 2))
+                for _ = 1, 5 do reader.run_timers(1) end
+                local units, count = 0, 0
+                for page, known in pairs(display(ui).predictor.units) do
+                    if page > last + 1 and known then units, count = units + known, count + 1 end
+                end
+                assert_eq(count > 0 and require("readingprofile_profile").live(ui, 1).ahead, { units = units, screens = count })
+            end
             assert_eq(reader.stop_plugin().book[1].text_language, row[3])
         end)
     end)

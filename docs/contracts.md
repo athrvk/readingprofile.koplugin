@@ -606,7 +606,7 @@ How long pages without text take in one book: the mean of its last 20, each held
 - `predict(book_id, pages)` → `{ mid_s, low_s, high_s }`, `learning` (fewer than five pages known).
 - Its state is `pagetime` in the panel's own. Without one everything is learned again, once; if it raised, it begins with nothing.
 - **Weak spots:** a book with many blank leaves between its pages (they aren't counted, but are among those left: too late), several pages in a row left open for minutes, and an uneven book. Meant to hold 80 %, the range held 75 to 83 % on the scans it was tuned on and 57 to 72 % on eight others.
-- A PDF whose first pages have no text and are slow to ask (`COUNT_BUDGET_MS`) counts as a scan throughout; comic files are never asked, nor is a DjVu: broken text in one makes KOReader fail with a later page.
+- A PDF whose first pages have no text and are slow to ask (`COUNT_BUDGET_MS`) counts as a scan throughout; comic files are never asked, nor is a DjVu: broken text in one makes KOReader fail with a later page. So does a PDF with fewer than 35 words, or twice as many letters of a script without spaces, on most of nine places in its middle, a few stray words: asked one after the other each time it is opened, before anything is counted. Three that are slow and have no text at all are enough.
 
 ### `readingprofile_ranges.lua`
 

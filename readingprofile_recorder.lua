@@ -52,6 +52,12 @@ local PLUGIN_DIR = debug.getinfo(1, "S").source:match("^@(.*)/[^/]*$") or "."
 local HINT_S = 10
 -- Where in a book its language is looked up, how long that waits each time, and the bytes
 -- below which these pages are taken for pictures.
+-- Picture books and comics as PDF often have a few stray words that a machine has read into
+-- them. If most of these places have fewer than so many, all pages are pictures. Tuned on
+-- comics, scans and text PDFs: most stray ones are below, the thinnest poems above, at 46.
+local FEW_WORDS, WORD_REST_S, WORD_PLACES = 35, 0.3, { 0.5, 0.3, 0.7, 0.4, 0.6, 0.2, 0.8, 0.35, 0.65 }
+-- A scan can take a second for each: so many that are slow and have no text at all are enough.
+local SLOW_BLANKS = 3
 local SAMPLE_PLACES, SAMPLE_REST_S, MIN_SAMPLE = { 0.3, 0.5, 0.7 }, 0.3, 300
 -- The sums behind the profile are saved after this many page views, and only when
 -- nobody is waiting: for years of reading they are large. What a crash costs is read
@@ -1591,7 +1597,7 @@ function Recorder:pdf_text(page, is_ahead, from, to)
     if tostring(doc.file):lower():find("%.cb[7rtz]$") then return "" end
     -- Broken text in a DjVu, and scanned ones are full of it, makes KOReader fail with the next
     -- page it draws. So they are read as what they are, pictures.
-    if doc.provider == "djvulibre" then return "" end
+    if doc.provider == "djvulibre" or self.is_pictures then return "" end
     local lines
     if is_ahead and doc.provider == "mupdf" then
         lines = uncached_lines(doc, page)
@@ -1610,6 +1616,34 @@ function Recorder:pdf_text(page, is_ahead, from, to)
     if not from then return table.concat(parts, " ") end
     local first, last = math.floor(from * #parts + 0.5) + 1, math.floor(to * #parts + 0.5)
     return table.concat(parts, " ", first, last), #parts > 0
+end
+
+-- Before anything is counted in a PDF: whether its pages are pictures, by a few places in the
+-- middle, for one slice of time. They are the same each time it is opened, and so is the
+-- answer. True: not known yet.
+function Recorder:is_undecided()
+    if self.is_pictures ~= nil or self.is_rolling then return false end
+    local votes = self.word_votes or { asked = 0, few = 0, slow_blanks = 0 }
+    self.word_votes = votes
+    local count, half, began, now_asked = self.doc:getPageCount(), #WORD_PLACES / 2, precise_ms(), 0
+    repeat
+        votes.asked, now_asked = votes.asked + 1, now_asked + 1
+        local page = math.max(1, math.floor(count * WORD_PLACES[votes.asked]))
+        local asked_at = precise_ms()
+        -- A page that can't be read has none.
+        local ok, text = pcall(self.pdf_text, self, page, true)
+        local stats = ok and text and text ~= "" and textstats.count(text)
+        -- Two letters of Japanese or Thai say about as much as a word.
+        if not ok or text == "" or stats and stats.words + stats.cjk_chars / 2 < FEW_WORDS then votes.few = votes.few + 1 end
+        if text == "" and precise_ms() - asked_at > C.COUNT_BUDGET_MS then votes.slow_blanks = votes.slow_blanks + 1 end
+        local is_scan = votes.slow_blanks == SLOW_BLANKS and votes.few == votes.asked
+        if is_scan or votes.few > half or votes.asked - votes.few > half then
+            self.is_pictures, self.word_votes = is_scan or votes.few > half, nil
+            return false
+        end
+        -- Another one like these has to fit.
+    until (precise_ms() - began) * (1 + 1 / now_asked) > C.SLICE_MS
+    return true
 end
 
 -- Scroll mode in a PDF: the words of what wasn't on screen before. nil if nothing can be
@@ -1680,6 +1714,11 @@ function Recorder:note_chapter()
 end
 
 function Recorder:count_page()
+    if self:is_undecided() then
+        -- A moment for the reader's next touch.
+        self.paint_pending = true
+        return UIManager:scheduleIn(WORD_REST_S, self.on_painted)
+    end
     self.view.counted = true
     local late = {}
     if self.is_rolling then
@@ -1714,6 +1753,9 @@ function Recorder:count_page()
     history:sample("count_page", took)
     table.insert(self.costs, took)
     if #self.costs > 5 then table.remove(self.costs, 1) end
+    if not self.seen and (not self.is_rolling or self.doc:getVisiblePageNumberCount() == 1) then
+        self:tell("counted", self.place.page, classify.units(stats))
+    end
 end
 
 -- What this page says holds for a moment only: a book may begin with pages in another
@@ -2399,7 +2441,9 @@ function Recorder:now()
     local elapsed, seen = self.pv:elapsed(recorder.boot()), self.seen
     -- In scroll mode the chapter is the one that is being read, not one of which the
     -- beginning is already on the screen.
-    return { store = history.store, model = not history.relearn and history.model or nil,
+    -- Nor before it is known whether a PDF is one of pictures.
+    local has_model = not history.relearn and (self.is_rolling or self.is_pictures ~= nil)
+    return { store = history.store, model = has_model and history.model or nil,
         page = seen and scroll.pages(seen.from, seen.from + 1)[1].page or self.place.page,
         new_from = seen and seen.from, new_to = seen and (seen.share > 0 and seen.bottom or seen.screen.bottom),
         signature = self.signature, language = self.language, is_scrolling = self:is_scrolling(),

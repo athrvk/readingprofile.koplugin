@@ -414,6 +414,7 @@ function Display:scrolled()
 end
 
 function Display:woke()
+    self.predictor:woke()
     if self:is_off() then return end
     self:log_shown()
     if not self:work_out() then return end
@@ -440,6 +441,9 @@ function Display:painted()
     self:ask_once()
     self:count_later(REST_S)
 end
+
+-- The page on screen: known without counting ahead.
+function Display:counted(page, units) self.predictor:note(page, units) end
 
 function Display:uncovered()
     self:say_first()

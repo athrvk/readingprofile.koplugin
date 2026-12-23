@@ -31,6 +31,8 @@ For single questions:
     djvu          one empty page whose hidden text is broken
     scanned_pdf   one page with text, five without
     part_scanned  24 pages of a PDF, every third one without text
+    stray_words   24 pages of a PDF with a sentence on two of three, as a machine reads them into a picture book
+    thin_start    24 pages of a PDF, a sentence on each of the first six, then full ones
     comic         twelve pictures (.cbz)
 ]]
 
@@ -41,7 +43,7 @@ local make = {
         "mixed", "arabic", "pdf" },
 }
 
-local EXTENSIONS = { no_toc = ".fb2", pdf = ".pdf", scanned_pdf = ".pdf", part_scanned = ".pdf",
+local EXTENSIONS = { no_toc = ".fb2", pdf = ".pdf", scanned_pdf = ".pdf", part_scanned = ".pdf", stray_words = ".pdf", thin_start = ".pdf",
     comic = ".cbz", djvu = ".djvu" }
 
 -- Makes the book in this folder, if it isn't there yet.
@@ -227,7 +229,7 @@ function make.hindi(path)
         items = { { id = "all", title = "All", html = table.concat(body) } } })
 end
 
--- has_text(page): whether there is text on it; the first five, if nothing is said.
+-- has_text(page): whether there is text on it, or how many sentences; the first five, if nothing is said.
 function make.pdf(path, has_text, count)
     has_text, count = has_text or function(page) return page <= 5 end, count or 6
     local objects = { "<< /Type /Catalog /Pages 2 0 R >>", false,
@@ -236,7 +238,8 @@ function make.pdf(path, has_text, count)
     for page = 1, count do
         local lines = {}
         if has_text(page) then
-            for i = 1, 30 do lines[i] = "(" .. sentence(page * 40 + i) .. ") Tj T*" end
+            local sentences = tonumber(has_text(page)) or 30
+            for i = 1, sentences do lines[i] = "(" .. sentence(page * 40 + i) .. ") Tj T*" end
         end
         local stream = "BT /F1 11 Tf 14 TL 50 740 Td " .. table.concat(lines, "\n") .. " ET"
         if not has_text(page) then stream = "100 100 200 200 re f" end
@@ -271,6 +274,14 @@ end
 
 function make.part_scanned(path)
     make.pdf(path, function(page) return page % 3 ~= 0 end, 24)
+end
+
+function make.stray_words(path)
+    make.pdf(path, function(page) return page % 3 ~= 0 and 1 end, 24)
+end
+
+function make.thin_start(path)
+    make.pdf(path, function(page) return page <= 6 and 1 or 30 end, 24)
 end
 
 function make.comic(path)

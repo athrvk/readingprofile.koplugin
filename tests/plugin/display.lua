@@ -15,7 +15,7 @@ local made = {}
 local function book(name)
     if not made[name] then
         made[name] = DIR .. "/line_" .. name
-            .. (name:match("pdf") and ".pdf" or name:match("scanned") and ".pdf" or name == "comic" and ".cbz"
+            .. (name:match("pdf") and ".pdf" or name:match("scanned") and ".pdf" or name:match("^stray") and ".pdf" or name:match("^thin") and ".pdf" or name == "comic" and ".cbz"
                 or name == "no_toc" and ".fb2" or ".epub")
         books[name](made[name])
     end
@@ -121,6 +121,8 @@ end
 
 local function minutes(n) return function() return n * 60 end end
 
+local function by_words(words) return words / 4 end
+
 -- Another text on every page.
 local function by_pages(_, pages) return pages * 120 end
 
@@ -195,6 +197,22 @@ local function slow(ms, watch)
         textstats.count = function(...)
             if watch then watch() end
             reader.spend(ms)
+            return real(...)
+        end
+    end
+end
+
+-- Counting one of these texts is a lot of work, not only a long time.
+local function held_up(is_dear)
+    return function()
+        local textstats = require("readingprofile_textstats")
+        local real, clock, spent = textstats.count, os.clock, 0
+        os.clock = function() return clock() + spent end -- luacheck: ignore
+        textstats.count = function(...)
+            if is_dear() then
+                spent = spent + 0.6
+                reader.spend(600)
+            end
             return real(...)
         end
     end
@@ -476,12 +494,16 @@ local spec = {
             { "a comic whose pages are slow to open", { model = minutes(20), prepare = slow(60) }, "comic",
                 { { "SetZoomMode", "page" }, 6 }, "3 min left in book" },
             { "a scan that is slow to ask for text", { model = minutes(20), prepare = slow(60, function() asked = asked + 1 end) },
-                "scanned_pdf", { { "SetZoomMode", "page" }, 1 }, "Learning your reading speed", most_asked = 6 },
+                "scanned_pdf", { { "SetZoomMode", "page" }, 1 }, "Learning your reading speed", most_asked = 4 },
             { "every third page scanned: both times", { model = by_pages }, "part_scanned", { { "SetZoomMode", "page" }, 16 },
                 "12 min left in book" },
             -- No scan: words were found. But too few of the pictures read were asked about to know their time.
             { "the same, slow to ask", { model = by_pages, prepare = slow(60) }, "part_scanned",
                 { { "SetZoomMode", "page" }, 16 }, "Learning your reading speed" },
+            { "pictures with a few stray words: by the page, on all of them", { model = by_words }, "stray_words",
+                { { "SetZoomMode", "page" }, 6 }, "9 min left in book" },
+            { "a text PDF that begins with thin pages", { model = by_words }, "thin_start", { { "SetZoomMode", "page" }, 6 },
+                "25 min left in book" },
             { "in a hidden part", hidden, "hidden", { { "GotoPage", first_hidden }, "settle", 1 }, false },
             { "after a jump, not counted yet", { model = minutes(20) }, "many", { { "GotoPage", function() return 40 end } },
                 false },
@@ -496,6 +518,15 @@ local spec = {
             { "and at once after a jump into a chapter that isn't counted", { model = minutes(20), prepare = slow(60) },
                 "textbook", { 4, { "GotoPage", function(ui) return ui.toc:getTocTicksFlattened(true)[3] + 5 end } },
                 "20 min left in chapter" },
+            { "places that hold up the reader: after two by the pages known", { model = by_words, prepare = held_up(function()
+                asked = asked + 1
+                return true
+            end) }, "textbook", { 16 }, " left in chapter", most_asked = 20 },
+            { "the first one, and one more: counted to the end", { model = by_pages, prepare = held_up(function()
+                asked = asked + 1
+                return asked == 2 or asked == 9
+            end) }, "textbook", { 3, ten, "settle", ten, "settle", { to = function(t) return t[3] - 1 end } },
+                "Last page of the chapter" },
             { "a rest, and on with the counting: all of it in the end", { model = by_pages, prepare = slow(60) }, "textbook",
                 { 3, ten, "settle", ten, "settle", ten, "settle", ten, "settle", { to = function(t) return t[3] - 1 end } },
                 "Last page of the chapter" },

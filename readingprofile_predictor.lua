@@ -9,6 +9,9 @@ what it has counted.
     p:left(page, from, to) -> nil | { words, pages, words_after, pages_after, target_xp, is_book, is_last_page,
                             blank, blank_after, blank_share, is_rough }
     p:turned()                           a page was turned: a rest from counting gets shorter
+    p:ahead(page, stop) -> units, pages  what is known of the pages from one to before the other
+    p:woke()                             after a sleep: the next slice isn't judged
+    p:note(page, units)                  a page on screen that the recorder has counted
     p:has_work(page)                     whether slice() would find something to do
     p:slice(page, language) -> more, done
                                          counts for less than SLICE_MS; done = a
@@ -27,7 +30,9 @@ nil: not counted yet, or not to be told: an e-book without text, or inside a hid
 
 A book whose pages take too long to count gets a rest of some turns after every few of
 them. From then on a page that hasn't been counted is taken for an average one, so that
-the line doesn't go away: is_rough.
+the line doesn't go away: is_rough. In some books KOReader needs a second or more for a
+single place, which can't be cut up: after a few such stalls nothing is counted ahead until
+the book is opened again. The average is then that of the pages read as well.
 
 Looking ahead only reads the document. KOReader's page, selection and list of
 places stay as they are.
@@ -49,6 +54,11 @@ local SCAN_PAGES = 3
 local DEAR_PAGES = 5
 -- Page turns without counting when they took too long.
 local REST_TURNS = 10
+-- One slice of this much work holds up the reader. After so many of them, with no more than so
+-- many slices between them, there are none until the book is opened again.
+local STALL_MS, STALLS, STALL_SLICES = 500, 2, 500
+-- Pages known by then, before they say anything about the others.
+local FEW_PAGES = 5
 -- Turning back this many pages finds them counted.
 local PAGES_BACK = 10
 
@@ -69,12 +79,16 @@ Predictor.__index = Predictor
     costs      ms of the last pages counted
     rest       turns to wait before the next page is counted; nil: none
     is_dear    counting took too long once in this layout
+    stalls     how many slices held up the reader; since_stall: slices since the last
+    is_stopped no counting ahead any more in this opening of the book
+    is_cold    the next slice may take long only because it is the first
+    next_xp    { page, its place }: the end of one page is where the next begins
     blank_run  how many of the last pages asked for their text had none, not in an e-book
     is_scan    asking takes long and brings nothing: the pages not asked yet are pictures, too
 ]]
 function predictor.new(ui, recorder)
     local self = setmetatable({ ui = ui, doc = ui.document, recorder = recorder, costs = {},
-        blank_run = 0, is_rolling = ui.rolling ~= nil }, Predictor)
+        blank_run = 0, stalls = 0, since_stall = 0, is_cold = true, is_rolling = ui.rolling ~= nil }, Predictor)
     self:layout(nil)
     return self
 end
@@ -83,7 +97,7 @@ function Predictor:layout(signature)
     if self.signature == signature and self.units then return end
     self.signature, self.units, self.spills, self.chains, self.open = signature, {}, {}, {}, {}
     -- Other pages, other costs.
-    self.costs, self.rest, self.is_dear = {}, nil, false
+    self.costs, self.rest, self.is_dear, self.next_xp = {}, nil, self.is_stopped or false, nil
 end
 
 -- KOReader's next chapter. The second result is false in a book without any.
@@ -144,16 +158,22 @@ function Predictor:count_range(from, to, language)
     return self:count_text(require("document/credocument").getTextFromXPointers(self.doc, from, to), language)
 end
 
+-- Nothing has to be asked then.
+function Predictor:has_pictures() return self.is_scan or self.recorder.is_pictures end
+
 -- nil for the last page of a book: where its text ends can't be asked from afar.
 function Predictor:count_page(page, language)
     if not self.is_rolling then
-        if self.is_scan then return 0 end
+        if self:has_pictures() then return 0 end
         local units = self:count_text(self.recorder:pdf_text(page, true), language)
         self.blank_run = units == 0 and self.blank_run + 1 or 0
         return units
     end
     if page >= self.doc:getPageCount() then return nil end
-    return self:count_range(self.doc:getPageXPointer(page), self.doc:getPageXPointer(page + 1), language)
+    local known = self.next_xp
+    local from = known and known[1] == page and known[2] or self.doc:getPageXPointer(page)
+    self.next_xp = { page + 1, self.doc:getPageXPointer(page + 1) }
+    return self:count_range(from, self.next_xp[2], language)
 end
 
 -- Adds up what has been counted, from the end to the front.
@@ -178,8 +198,27 @@ function Predictor:is_slow(n)
     return sorted[math.ceil(n / 2)] > C.COUNT_BUDGET_MS
 end
 
+-- By the work done, not by the clock: a busy device or a slow disk isn't the book's fault.
+function Predictor:judge(work_s)
+    local is_cold = self.is_cold
+    self.is_cold = false
+    if is_cold then return end
+    self.since_stall = self.since_stall + 1
+    if work_s * 1000 <= STALL_MS then return end
+    self.stalls = self.since_stall <= STALL_SLICES and self.stalls + 1 or 1
+    self.since_stall = 0
+    if self.stalls >= STALLS then self.is_stopped, self.is_dear = true, true end
+end
+
+function Predictor:woke() self.is_cold = true end
+
+function Predictor:note(page, units)
+    if self.units and self.units[page] == nil then self.units[page] = units end
+end
+
 function Predictor:is_too_slow()
-    if self.is_scan then return false end
+    if self:has_pictures() then return false end
+    if self.is_stopped then return true end
     if self.rest then return true end
     if self.blank_run >= SCAN_PAGES and self:is_slow(SCAN_PAGES) then
         self.is_scan = true
@@ -243,6 +282,13 @@ end
 
 function Predictor:slice(page, language)
     if self:is_too_slow() then return false end
+    local began = os.clock()
+    local more, done = self:count_some(page, language)
+    self:judge(os.clock() - began)
+    return more and not self.is_stopped, done
+end
+
+function Predictor:count_some(page, language)
     local chain = self:open_chain(page)
     if not chain then return false end
     local began = time.now()
@@ -270,7 +316,7 @@ function Predictor:slice(page, language)
         end
         for i = math.max(1, #self.costs - DEAR_PAGES + 1), #self.costs do cost = math.max(cost, self.costs[i]) end
         -- Another one like these has to fit.
-    until not (self.is_rolling or self.is_scan) or time.to_ms(now - began) + cost > C.SLICE_MS
+    until not (self.is_rolling or self:has_pictures()) or time.to_ms(now - began) + cost > C.SLICE_MS
     local ms = time.to_ms(before - began)
     chain.ms, chain.worst_ms = chain.ms + ms, math.max(chain.worst_ms, ms)
     if self:next_piece(chain) then return not self:is_too_slow() end
@@ -288,6 +334,16 @@ function Predictor:is_last(page, chain, step)
     return #chain.pages - chain.index[page] + 1 == step and self.spills[chain.target] == 0
 end
 
+-- What is known of the pages from this one on, up to but not including stop: units, pages.
+function Predictor:ahead(page, stop)
+    local sum, count = 0, 0
+    for at, units in pairs(self.units) do
+        -- A page of a PDF without text isn't an empty one: nobody knows how long it takes.
+        if units and (units > 0 or self.is_rolling) and at >= page and at < stop then sum, count = sum + units, count + 1 end
+    end
+    return sum, count
+end
+
 -- An average page, of all that were counted: its units, the share without text, and how
 -- many those are.
 function Predictor:average()
@@ -302,7 +358,7 @@ end
 -- Units and pages without text from a page of a chain that isn't finished to its end.
 function Predictor:rough_sum(chain, first)
     local average, blank, counted = self:average()
-    if counted < COST_PAGES then return 0, 0 end
+    if counted < (self.is_stopped and FEW_PAGES or COST_PAGES) then return 0, 0 end
     local all, without = 0, 0
     for i = first, #chain.pages do
         local units = self.units[chain.pages[i]]

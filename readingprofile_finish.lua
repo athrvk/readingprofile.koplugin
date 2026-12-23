@@ -63,7 +63,10 @@ function finish.left(live, snap, predict)
     if (book.layout_pages or book.pages) < MIN_LAYOUT_PAGES then return nil end
     local turns, per_page = positive(live.screens_left), positive(book.units_per_page)
     if not turns or not per_page then return nil end
-    local units_left = turns * per_page
+    -- Behind the story: the pages counted ahead are known, and tell something about the rest.
+    local ahead, read = live.ahead or { units = 0, screens = 0 }, book.layout_pages or book.pages
+    per_page = (read * per_page + ahead.units) / (read + ahead.screens)
+    local units_left = ahead.units + (turns - ahead.screens) * per_page
     local left_s = positive(predict(units_left, turns))
     if not left_s then return nil end
 

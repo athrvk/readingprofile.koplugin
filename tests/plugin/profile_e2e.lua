@@ -141,13 +141,19 @@ local function live_of(book_id)
     local page, count, starts = ui:getCurrentPage(), ui.document:getPageCount(), {}
     for i, item in ipairs(ui.toc.toc) do starts[i] = item.page end
     local sizes, no, chapters, last = {}, 0, {}, count
+    local known, ahead = ui.readingprofile.display.predictor.units, nil
     for i, start in ipairs(starts) do
         sizes[i] = (starts[i + 1] or count + 1) - start
         if start <= page then no = i end
         if ui.toc.toc[i].title == "Notes" and page < start then last = start - 1 end
+        -- In the notes: what was counted for the line, page by page.
+        if ui.toc.toc[i].title == "Notes" and page >= start then ahead = { units = 0, screens = 0 } end
         if last == count then chapters[i] = sizes[i] end
     end
-    return { book_id = book_id, page = page, page_count = count, chapter_pages = chapters, chapter_no = no,
+    for at = page, last do
+        if ahead and known[at] then ahead = { units = ahead.units + known[at], screens = ahead.screens + 1 } end
+    end
+    return { book_id = book_id, ahead = ahead, page = page, page_count = count, chapter_pages = chapters, chapter_no = no,
         chapter_share = no > 0 and (page - starts[no]) / sizes[no] or 0, pages_left = last - page + 1,
         screens_left = last - page + 1, is_scrolling = false, part_pages = sizes, part_no = no }
 end

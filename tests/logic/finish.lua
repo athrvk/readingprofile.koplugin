@@ -96,6 +96,12 @@ return {
             assert_eq(finish.left(live, snap, predict).chapters_left, 4)
             live.chapter_pages = {}
             assert_eq(finish.left(live, snap, predict), { left_s = 3000, units_left = 10000 })
+            -- Pages counted ahead: as they are, and in the average of the rest. The last: behind the story, all pictures.
+            snap.books[1].layout_pages = 20
+            for _, row in ipairs({ { 1000, 20, 4750 }, { 6000, 20, 13500 }, { 30, 50, 30 } }) do
+                live.ahead = { units = row[1], screens = row[2] }
+                assert_eq(finish.left(live, snap, predict).units_left, row[3])
+            end
         end
         -- No time left without something to go by.
         do
