@@ -2112,6 +2112,130 @@ msgid_plural "In {title:in}, over {pages:number} pages so far."
 msgstr[0] "En {title:in}, con {pages:number} página hasta ahora."
 msgstr[1] "En {title:in}, con {pages:number} páginas hasta ahora."
 
+#. Headline: large letters, better short.
+#: tell.firstpages.big
+msgid "The first pages take longer"
+msgstr "Las primeras páginas llevan más tiempo"
+
+#. Sentence under the headline “The first pages take longer”.
+#. {percent}: 0 to 100. {n}: the number.
+#. Example: Word for word, about 55% longer than the pages after them, in 21 sittings.
+#: tell.firstpages.s1
+msgid "Word for word, about {percent}% longer than the pages after them, in {n} sitting."
+msgid_plural "Word for word, about {percent}% longer than the pages after them, in {n} sittings."
+msgstr[0] "Palabra por palabra, cerca de un {percent} % más de tiempo que las páginas siguientes, en una sesión."
+msgstr[1] "Palabra por palabra, cerca de un {percent} % más de tiempo que las páginas siguientes, en {n} sesiones."
+
+#. Sentence under the headline “The first pages take longer”.
+#. Shown when: in languages written with words.
+#. {words}: a number of words. {percent}: 0 to 100. {n}: the number.
+#. Example: The first 98,000 words of a sitting took you about 55% longer than the next, over 21 sittings.
+#: tell.firstpages.s1
+msgid "The first {words:number} words of a sitting took you about {percent}% longer than the next, over {n} sitting."
+msgid_plural "The first {words:number} words of a sitting took you about {percent}% longer than the next, over {n} sittings."
+msgstr[0] "Las primeras {words:number} palabras de una sesión le llevaron cerca de un {percent} % más de tiempo que las siguientes, en una sesión."
+msgstr[1] "Las primeras {words:number} palabras de una sesión le llevaron cerca de un {percent} % más de tiempo que las siguientes, en {n} sesiones."
+
+#. Headline: large letters, better short.
+#: tell.uncommon.big
+msgid "Uncommon words take their time"
+msgstr "Las palabras poco comunes llevan su tiempo"
+
+#. Sentence under the headline “Uncommon words take their time”.
+#. {percent}: 0 to 100. {n}: the number.
+#. Example: Pages with more of them took you about 55% longer, word for word, over 21 sittings.
+#: tell.uncommon.s1
+msgid "Pages with more of them took you about {percent}% longer, word for word, over {n} sitting."
+msgid_plural "Pages with more of them took you about {percent}% longer, word for word, over {n} sittings."
+msgstr[0] "Las páginas con más de ellas le llevaron cerca de un {percent} % más de tiempo, palabra por palabra, en una sesión."
+msgstr[1] "Las páginas con más de ellas le llevaron cerca de un {percent} % más de tiempo, palabra por palabra, en {n} sesiones."
+
+#. Sentence under the headline “Uncommon words take their time”.
+#. {percent}: 0 to 100. {n}: the number.
+#. Example: For as many words, the pages with more of them took about 55% longer. That is from 21 sittings.
+#: tell.uncommon.s1
+msgid "For as many words, the pages with more of them took about {percent}% longer. That is from {n} sitting."
+msgid_plural "For as many words, the pages with more of them took about {percent}% longer. That is from {n} sittings."
+msgstr[0] "A igual número de palabras, las páginas con más de ellas llevaron cerca de un {percent} % más de tiempo. Es lo que muestra una sesión."
+msgstr[1] "A igual número de palabras, las páginas con más de ellas llevaron cerca de un {percent} % más de tiempo. Es lo que muestran {n} sesiones."
+
+#. Headline: large letters, better short.
+#: tell.firstdays.big
+msgid "Books begin with a long read"
+msgstr "Los libros empiezan con una lectura larga"
+
+#. Sentence under the headline “Books begin with a long read”.
+#. {percent}: 0 to 100. {n}: the number.
+#. Example: On your first two days with a book you read about 55% more of it than on other days. That is from 21 books.
+#: tell.firstdays.s1
+msgid "On your first two days with a book you read about {percent}% more of it than on other days. That is from {n} book."
+msgid_plural "On your first two days with a book you read about {percent}% more of it than on other days. That is from {n} books."
+msgstr[0] "En sus dos primeros días con un libro leyó cerca de un {percent} % más que en los demás. Es lo que muestra un libro."
+msgstr[1] "En sus dos primeros días con un libro leyó cerca de un {percent} % más que en los demás. Es lo que muestran {n} libros."
+
+#. Sentence under the headline “Books begin with a long read”.
+#. {n}: the number. {percent}: 0 to 100.
+#. Example: In 21 books, the first two days had about 55% more words than the days with them after that.
+#: tell.firstdays.s1
+msgid "In {n} book, the first two days had about {percent}% more words than the days with it after that."
+msgid_plural "In {n} books, the first two days had about {percent}% more words than the days with them after that."
+msgstr[0] "En un libro, los dos primeros días tuvieron cerca de un {percent} % más de palabras que los días posteriores con él."
+msgstr[1] "En {n} libros, los dos primeros días tuvieron cerca de un {percent} % más de palabras que los días posteriores con ellos."
+
+#. Headline: large letters, better short.
+#: tell.letters.big
+msgid "Larger letters in one book"
+msgstr "Letra más grande en un libro"
+
+#. Sentence under the headline “Larger letters in one book”.
+#. {title}: the title of a book. {size}: a font size. {n}: the number. {most}: a font size.
+#. Example: “Made-up Book 1”: font size 26. In 21 other books in the same language it was 22 at most.
+#: tell.letters.s1
+msgid "{title:start}: font size {size}. In {n} other book in the same language it was {most} at most."
+msgid_plural "{title:start}: font size {size}. In {n} other books in the same language it was {most} at most."
+msgstr[0] "{title:start}: tamaño de letra {size}. En otro libro en el mismo idioma fue {most} como máximo."
+msgstr[1] "{title:start}: tamaño de letra {size}. En otros {n} libros en el mismo idioma fue {most} como máximo."
+
+#. Headline: large letters, better short.
+#: tell.nightletters.big
+msgid "Larger letters in the evening"
+msgstr "Letra más grande al anochecer"
+
+#. Sentence under the headline “Larger letters in the evening”.
+#. {n}: the number. {from}: a time of the day. {k}: how many of them.
+#. Example: On 21 days you read in one book before and after 9 pm. On 14 of them, the letters were larger after.
+#: tell.nightletters.s1
+msgid "On {n} day you read in one book before and after {from:hour}. On {k} of them, the letters were larger after."
+msgid_plural "On {n} days you read in one book before and after {from:hour}. On {k} of them, the letters were larger after."
+msgstr[0] "En {n} día leyó un mismo libro antes y después de las {from:hour}. En {k} de ellos, la letra era más grande después."
+msgstr[1] "En {n} días leyó un mismo libro antes y después de las {from:hour}. En {k} de ellos, la letra era más grande después."
+
+#. Headline: large letters, better short.
+#. {read_s}: a length of time read.
+#. Example: A tenth of the battery, about 2 hours
+#: tell.battery.big
+msgid "A tenth of the battery, about {read_s:rough}"
+msgstr "El 10 % de la batería, cerca de {read_s:rough}"
+
+#. Sentence under the headline “A tenth of the battery, about 2 hours”.
+#. {used_h}: a number of hours.
+#. Example: That is with a book open, worked out from about 30 hours of it. Sleep and charging are left out.
+#: tell.battery.s1
+msgid "That is with a book open, worked out from about {used_h} hour of it. Sleep and charging are left out."
+msgid_plural "That is with a book open, worked out from about {used_h} hours of it. Sleep and charging are left out."
+msgstr[0] "Es con un libro abierto, calculado a partir de cerca de una hora así. El reposo y la carga no cuentan."
+msgstr[1] "Es con un libro abierto, calculado a partir de cerca de {used_h} horas así. El reposo y la carga no cuentan."
+
+#. Sentence under the headline “A tenth of the battery, about 2 hours”.
+#. Shown when: 2% an hour or more.
+#. {percent}: 0 to 100. {used_h}: a number of hours.
+#. Example: An hour with a book open takes about 55% of the battery, going by about 30 hours of it.
+#: tell.battery.s1
+msgid "An hour with a book open takes about {percent}% of the battery, going by about {used_h} hour of it."
+msgid_plural "An hour with a book open takes about {percent}% of the battery, going by about {used_h} hours of it."
+msgstr[0] "Una hora con un libro abierto gasta cerca del {percent} % de la batería, según cerca de una hora así."
+msgstr[1] "Una hora con un libro abierto gasta cerca del {percent} % de la batería, según cerca de {used_h} horas así."
+
 #. Headline.
 #: more.big
 msgid "More to come"
@@ -2410,6 +2534,17 @@ msgstr "Libros"
 #: details.books_finished
 msgid "Books finished"
 msgstr "Libros terminados"
+
+#. On the left in a list, or the title of one: short.
+#: details.font_size
+msgid "Font size"
+msgstr "Tamaño de letra"
+
+#. On the left in a list, or the title of one: short.
+#. The value is how long it lasts with a book open.
+#: details.battery
+msgid "A tenth of the battery"
+msgstr "10 % de la batería"
 
 #. Small text at the end of a page.
 #. {day}: a day. {minutes}: a number of minutes.
