@@ -4206,5 +4206,5 @@ msgstr "Mostrar también buenos puntos para parar"
 
 #. Message or help text.
 #: main.lua
-msgid "Only under the text, and only in a long chapter: a break that is printed in the book, or in English books the end of a scene. To find it, the plugin reads ahead in the chapter. Nothing of the text is kept."
+msgid "Only under the text, and only in a long chapter: a break that is printed in the book, or in English books the end of a scene. To find it, the plugin reads ahead in the chapter. Nothing of the text is saved."
 msgstr "Solo bajo el texto y solo en un capítulo largo: una separación impresa en el libro o, en libros en inglés, el final de una escena. Para encontrarlo, el complemento lee por adelantado el capítulo. No se guarda nada del texto."

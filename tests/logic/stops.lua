@@ -48,6 +48,8 @@ return {
 
     ["a scene has to have begun for a while, and a heading begins a new one"] = function()
         local m = stops.new(load())
+        -- Never sure: then only the beginning counts.
+        m.sure = math.huge
         local short, long = finish(m:stretch(story())), {}
         assert_eq(next(short.scores), nil, "the story has fewer than 400 words")
         for _ = 1, 3 do for _, text in ipairs(story()) do long[#long + 1] = text end end
@@ -58,7 +60,7 @@ return {
 
     ["breaks that are printed, and what only looks like one"] = function()
         each_case({
-            { "stars", "* * *", true }, { "one star", "*", true }, { "an asterism", "\u{2042}", true },
+            { "stars", "* * *", true }, { "one star", "*", true }, { "an empty cell", "\u{2014}", false }, { "an asterism", "\u{2042}", true },
             { "a line", "\u{2014}\u{2014}\u{2014}", true }, { "with firm spaces", "*\u{00A0}*\u{00A0}*", true },
             { "hashes", "###", true }, { "an ornament", "\u{2766}", true },
             { "nothing", " ", false }, { "somebody is silent", "\u{201C}. . .\u{201D}", false },
@@ -70,6 +72,36 @@ return {
             assert_eq(s.breaks[3], row[3] and 1 or nil)
             assert_eq(next(s.scores), nil)
         end)
+    end,
+
+    ["a printed break is found after any end of a scene, in any script"] = function()
+        each_case({
+            { "German talk", "\u{201E}Komm mit!\u{201C}" }, { "French talk", "\u{00AB} Viens ! \u{00BB}" },
+            { "trailing off", "She waited\u{2026}" }, { "no full stop", "He slept", "It was late." },
+            { "a letter's date", "London, 12 May 1920", "It was late." }, { "like a title", "Part of him knew." },
+            { "Russian", "\u{041E}\u{043D} \u{0443}\u{0448}\u{0451}\u{043B}." },
+            { "Hindi", "\u{0935}\u{0939} \u{0938}\u{094B} \u{0917}\u{092F}\u{093E}\u{0964}" },
+            { "Chinese", "\u{4ED6}\u{7761}\u{4E86}\u{3002}" },
+            { "a title", "CHAPTER II", nil, true }, { "a number", "IV.", "It was late.", true },
+        }, function(row)
+            local s = finish(stops.new():stretch({ row[3] or "1905.", row[2], "* * *", "He was gone." }))
+            assert_eq(s.breaks[4], not row[4] and 2 or nil)
+        end)
+    end,
+
+    ["a very long sentence takes no time, and two places are never close together"] = function()
+        local m = stops.new(load())
+        local long = ("and the water rose "):rep(1500)
+        local began = os.clock()
+        finish(m:stretch({ long, long .. ".", long }))
+        assert_eq(os.clock() - began < 1, true)
+        -- Sure of everything: then only the distance counts.
+        m.sure = -math.huge
+        local texts = {}
+        for i = 1, 60 do texts[i] = "The boat lay still, and nobody said a word about it to the others." end
+        local s, at = finish(m:stretch(texts)), {}
+        for i = 1, 60 do at[#at + 1] = s.scores[i] and i or nil end
+        assert_eq(at, { 30, 59 }, "every 400 words")
     end,
 
     ["a book that prints its breaks doesn't need the net"] = function()

@@ -4114,7 +4114,7 @@ msgstr ""
 
 #. Message or help text.
 #: main.lua
-msgid "Only under the text, and only in a long chapter: a break that is printed in the book, or in English books the end of a scene. To find it, the plugin reads ahead in the chapter. Nothing of the text is kept."
+msgid "Only under the text, and only in a long chapter: a break that is printed in the book, or in English books the end of a scene. To find it, the plugin reads ahead in the chapter. Nothing of the text is saved."
 msgstr ""
 
 #. Message or help text.

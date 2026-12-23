@@ -4310,5 +4310,5 @@ msgstr "Pokazuj też dobre miejsca na przerwę"
 
 #. Message or help text.
 #: main.lua
-msgid "Only under the text, and only in a long chapter: a break that is printed in the book, or in English books the end of a scene. To find it, the plugin reads ahead in the chapter. Nothing of the text is kept."
+msgid "Only under the text, and only in a long chapter: a break that is printed in the book, or in English books the end of a scene. To find it, the plugin reads ahead in the chapter. Nothing of the text is saved."
 msgstr "Tylko pod tekstem i tylko w długim rozdziale: przerwa zaznaczona w książce, a w książkach po angielsku koniec sceny. Aby ją znaleźć, wtyczka czyta rozdział z wyprzedzeniem. Nic z tekstu nie jest zapisywane."

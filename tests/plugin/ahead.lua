@@ -109,7 +109,7 @@ return {
 
     ["the choice in the menu holds at once"] = function()
         local ui, d = open("printed")
-        read(ui, d, page_with(ui, LAST_WORDS) - 1)
+        read(ui, d, page_with(ui, LAST_WORDS) - 3)
         local with = d.page_line.text
         assert_eq(with:find("good place", 1, true) ~= nil, true)
         local items = {}
@@ -119,8 +119,12 @@ return {
         assert_eq({ item.text, item.checked_func(), item.enabled_func() }, { "Also show good places to stop", true, true })
         reader.input(function() item.callback() end)
         assert_eq({ item.checked_func(), d.page_line.text }, { false, d.text })
+        assert_eq(d.ahead.part, nil, "the text is forgotten")
         reader.input(function() item.callback() end)
-        assert_eq({ item.checked_func(), d.page_line.text }, { true, with })
+        assert_eq(item.checked_func(), true)
+        settle()
+        read(ui, d, 1)
+        assert_eq(d.page_line.text:find("good place", 1, true) ~= nil, true, "read again, and said on the next page")
         reader.stop_plugin()
     end,
 
@@ -150,6 +154,27 @@ return {
         reader.stop_plugin()
     end,
 
+    -- Slices as on a slow device: a few steps for each page turn.
+    ["a long chapter is read in parts, and the place stays named while the next one comes"] = function()
+        local ui, d = open("printed")
+        local a = d.ahead
+        local there = page_with(ui, LAST_WORDS)
+        read(ui, d, there - 3)
+        local place, part, page = a:stop(there - 2, d.recorder.signature), a.part, ui:getCurrentPage()
+        assert_eq({ place.page, page }, { there, there - 2 })
+        part.is_to_the_end, part.last = false, there + 1
+        local steps = 0
+        while a.part == part do
+            assert_eq(a:stop(page, a.signature), place, "after step " .. steps)
+            assert_eq(a:step(page, "en") or a.part ~= part, true, "it ends")
+            steps = steps + 1
+            assert(steps < 5000, "it never ends")
+        end
+        assert_eq({ steps > 10, a.coming }, { true, nil })
+        assert_eq(a:stop(page, a.signature), place, "the same id, from another first page")
+        reader.stop_plugin()
+    end,
+
     ["the time keeps its size: what doesn't fit beside it stays away"] = function()
         local _, d = open("printed")
         local l = d.page_line
@@ -159,6 +184,8 @@ return {
         local px = l:where().px
         l:set_more("10 min left", "10 min left" .. (", and on"):rep(math.ceil(Screen:getWidth() / px / 3)), "left")
         assert_eq({ l.text, l:where().px }, { "10 min left", px })
+        assert_eq({ l:has_room("10 min left", "10 min left, stop"),
+            l:has_room("10 min left", ("stop "):rep(Screen:getWidth())), l.text }, { true, false, "10 min left" })
         UIManager:forceRePaint()
         reader.stop_plugin()
     end,

@@ -4102,5 +4102,5 @@ msgstr "区切りのよい所も表示"
 
 #. Message or help text.
 #: main.lua
-msgid "Only under the text, and only in a long chapter: a break that is printed in the book, or in English books the end of a scene. To find it, the plugin reads ahead in the chapter. Nothing of the text is kept."
+msgid "Only under the text, and only in a long chapter: a break that is printed in the book, or in English books the end of a scene. To find it, the plugin reads ahead in the chapter. Nothing of the text is saved."
 msgstr "本文の下に、長い章でのみ表示します。本に印刷された区切り、または英語の本では場面の終わりです。見つけるために、プラグインが章の先を読みます。本文は一切保存されません。"

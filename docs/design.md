@@ -276,7 +276,7 @@ The end of a chapter is one, and KOReader knows it. In a long chapter there are 
 1. **A break that is printed in the book,** such as a row of stars. Found in any language. In a book that has them the net isn't asked.
 2. **The end of a scene, in English books without printed breaks.** A net with 272,000 weights looks at the gaps between paragraphs, 40 words before and 56 after, together with 23 plain facts: is there talk on both sides, does the next paragraph begin with a time, are there new names. It speaks up only when it is sure.
 
-**How it was made.** 1,299 novels in English from Project Gutenberg, split by author: 65 % to train, 12 % to choose, 23 % for one last look. The authors' own breaks were hidden, and the net had to find them. Before that it learned its words from the same books, and to tell a real next paragraph from one of elsewhere in the book.
+**How it was made.** 866 novels in English from Project Gutenberg, picked from 1,299 and split by author: 703 to train, 38 to choose, 125 for one last look. The authors' own breaks were hidden, and the net had to find them. Before that it learned its words from the same books, and to tell a real next paragraph from one of elsewhere in the book.
 
 **How good it is,** on books it had never seen, looked at once, against the best plain rule from the same 23 facts:
 
@@ -291,7 +291,7 @@ The end of a chapter is one, and KOReader knows it. In a long chapter there are 
 - **Not known:** how it does on recent novels and on non-fiction. Nearly all the books were written before about 1965.
 - The test took the best place of a stretch. The plugin names the next one that is good enough, so that it doesn't change its mind on the way. On the books for choosing both were as good.
 
-**On the device** the text of the chapter is read ahead and looked at in small steps after a page turn, once the chapter's time is known. Nothing of it is kept. In the Lua of KOReader on a PC it takes a tenth of a second for the first page of a book and a hundredth for each page after it, in steps of 3 ms at most; a slow e-reader may need twenty times as long, in the same steps. In a book in which counting pages takes long it stays off.
+**On the device** the text of the chapter is read ahead and looked at in small steps after a page turn, once the chapter's time is known. Nothing of it is written down. In the Lua of KOReader on a PC it takes a tenth of a second for the first page of a book and a hundredth for each page after it, in steps of about 3 ms; a slow e-reader may need twenty times as long. Only a paragraph of many pages makes a longer step, and one of half a second ends it for that book. In a book in which counting pages takes long it stays off.
 
 ### Nets that were left out
 

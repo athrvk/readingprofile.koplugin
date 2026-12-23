@@ -8,13 +8,15 @@ printed there, or in an English book the end of a scene, as far as the net is su
     a:slice(page, language, signature) -> more       works for less than SLICE_MS
     a:stop(page, signature) -> nil | { page, share, id, version, weights_version }
                                          the next one from this page on: share of the page is
-                                         above it. id: the same for the same place.
+                                         above it. id: the same for the same place in a layout.
                                          weights_version: nil for a printed break
+
+    a:forget()                           what was read of the text
 
 signature: of the layout. With another one everything is found anew. None of these raises.
 
-Nothing of the text is kept or written down, and nothing is known longer than the book is
-open. It begins once the predictor has counted the chapter, and not at all in a book in which
+Nothing of the text is written down. What was read stays in memory until another part is
+read or the book is closed. It begins once the predictor has counted the chapter, and not at all in a book in which
 that takes long. If anything goes wrong there are no such places in this book any more; the
 time left goes on.
 ]]
@@ -34,13 +36,15 @@ local PLUGIN_DIR = debug.getinfo(1, "S").source:match("^@(.*)/[^/]*$") or "."
 local FOLDERS = { PLUGIN_DIR .. "/models/text", DataStorage:getDataDir() .. "/readingprofile/models/text" }
 -- Read in one go at most, and from how many pages before the one in view: what is around a
 -- place says whether it is one.
-local MOST_PAGES, PAGES_BEFORE = 60, 2
+local MOST_PAGES, PAGES_BEFORE = 60, 4
 -- When this few pages of it are left, the next part of a long chapter is read.
 local FEW_LEFT = 12
 -- How far ahead a place is looked for, in bytes: about 2,500 words, ten minutes for most.
 local LOOK_AHEAD = 14000
 -- One step that takes this long holds up the reader.
 local STALL_MS = 500
+-- Chapters with a printed break, before the book is one that prints them.
+local CHAPTERS_WITH_BREAKS = 2
 
 local ahead = {}
 
@@ -83,17 +87,22 @@ local function load_step()
     if shelf.reader then
         if shelf.reader:step() then
             local params = shelf.reader.params
-            shelf.file:close()
             if fits(params, "en") and (not shelf.params or params.weights_version > shelf.params.weights_version) then
                 shelf.params = params
             end
-            shelf.reader, shelf.file = nil, nil
+            shelf.reader = nil
         end
     elseif shelf.todo[1] then
         local path = table.remove(shelf.todo)
-        shelf.file = io.open(path, "rb")
-        shelf.reader = shelf.file and models.reader(function(n) return shelf.file:read(n) end,
-            lfs.attributes(path, "size"))
+        local file = io.open(path, "rb")
+        -- Its size in one go: no file stays open when the book is closed. Checking it is what takes time.
+        local bytes = file and file:read(models.MAX_FILE + 1)
+        if file then file:close() end
+        local at = 0
+        shelf.reader = bytes and models.reader(function(n)
+            at = at + n
+            return bytes:sub(at - n + 1, at)
+        end, #bytes)
     else
         shelf.net = shelf.params and stops.new(shelf.params) or false
         shelf.version, shelf.params = shelf.params and shelf.params.weights_version, nil
@@ -109,21 +118,28 @@ Ahead.__index = Ahead
 
 --[[
     part        what is read of a chapter: pages first .. last in a row
+    coming      the next one, until its first places are known
         key, language     the chapter, and what the book is written in
         starts            [page] = where its text begins in all of the text, also of last + 1
         text              all of it, until the paragraphs are known
         from, to          [i] = where paragraph i begins and ends
         stretch           what readingprofile_stops makes of it
         done              all places before this paragraph are known
+    broken      [chapter's key] = true: there is a printed break
     has_breaks  this book prints its breaks, so the net isn't asked
 ]]
 function ahead.new(ui, predictor)
-    return setmetatable({ ui = ui, doc = ui.document, predictor = predictor }, Ahead)
+    return setmetatable({ ui = ui, doc = ui.document, predictor = predictor, broken = {} }, Ahead)
 end
 
 function Ahead:use_layout(signature)
-    if self.signature ~= signature then self.signature, self.part = signature, nil end
+    if self.signature ~= signature then
+        self.signature = signature
+        self:forget()
+    end
 end
+
+function Ahead:forget() self.part, self.coming = nil, nil end
 
 local function short(language) return language and language:match("^%a+"):lower() or nil end
 
@@ -136,8 +152,7 @@ function Ahead:chain(page)
     return chain and chain.suffix and chain.index[page] and chain or nil
 end
 
-function Ahead:is_current(page, language, chain)
-    local part = self.part
+local function is_current(part, page, language, chain)
     if not part or part.key ~= chain.key or part.language ~= short(language) then return false end
     if page < part.first or page > part.last then return false end
     return part.is_to_the_end or part.last - page >= FEW_LEFT
@@ -156,8 +171,8 @@ end
 function Ahead:needs_work(page, language)
     local chain = self:chain(page)
     if not chain then return false end
-    if not self:is_current(page, language, chain) then return true end
     local part = self.part
+    if not is_current(part, page, language, chain) then return true end
     return not part.stretch or part.done < limit_of(part, page)
 end
 
@@ -174,7 +189,7 @@ function Ahead:begin(page, language, chain)
             and last + 1 < self.doc:getPageCount() do
         i, last = i + 1, last + 1
     end
-    self.part = { key = chain.key, language = short(language), first = first, last = last, starts = {}, xps = {},
+    self.coming = { key = chain.key, language = short(language), first = first, last = last, starts = {}, xps = {},
         is_to_the_end = i == count or chain.pages[i + 1] ~= last + 1 or last + 1 >= self.doc:getPageCount(),
         end_xp = i == count and chain.target_xp or nil, next_page = first, done = 0 }
 end
@@ -229,11 +244,14 @@ function Ahead:step(page, language)
     local chain = self:chain(page)
     if not chain then return false end
     if language and short(language) == "en" and not self.has_breaks and load_step() then return true end
-    if not self:is_current(page, language, chain) then
-        self:begin(page, language, chain)
-        return true
-    end
     local part = self.part
+    if not is_current(part, page, language, chain) then
+        part = self.coming
+        if not is_current(part, page, language, chain) then
+            self:begin(page, language, chain)
+            return true
+        end
+    end
     if part.next_page then
         self:find_page(part)
     elseif not part.stretch then
@@ -241,10 +259,16 @@ function Ahead:step(page, language)
     else
         local limit = limit_of(part, page)
         if part.stretch:step(limit, self.has_breaks) then
-            if next(part.stretch.breaks) then self.has_breaks = true end
             return true
         end
+        if next(part.stretch.breaks) and not self.broken[part.key] then
+            self.broken[part.key] = true
+            local count = 0
+            for _key in pairs(self.broken) do count = count + 1 end
+            self.has_breaks = count >= CHAPTERS_WITH_BREAKS
+        end
         part.done = limit
+        if part == self.coming then self.part, self.coming = part, nil end
         return false
     end
     return true
@@ -282,7 +306,7 @@ function Ahead:find_stop(page)
         if at >= from and (stretch.breaks[i] or (stretch.scores[i] or -math.huge) >= sure) then
             local on = page_of(part, at)
             return { page = on, share = (at - part.starts[on] + 1) / math.max(1, part.starts[on + 1] - part.starts[on]),
-                id = part.key .. " " .. on .. " " .. i - 1, version = stops.VERSION,
+                id = part.key .. " " .. on .. " " .. at - part.starts[on], version = stops.VERSION,
                 weights_version = not stretch.breaks[i] and shelf.version or nil }
         end
     end
@@ -299,7 +323,8 @@ local function guarded(name)
         end)
         if ok then return result end
         logger.info("ReadingProfile: no places to stop in this book", tostring(result):match("[%w_]+%.lua:%d+") or "")
-        self.is_off, self.part = true, nil
+        self.is_off = true
+        self:forget()
         return nil
     end
 end

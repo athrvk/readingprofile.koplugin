@@ -99,6 +99,17 @@ function Line:set(text, align)
     self.text, self.align = not self.has_failed and text or nil, align
 end
 
+-- Whether more would be drawn whole, and as large as text.
+function Line:has_room(text, more)
+    local old_text, family = self.text, self.family
+    self:set(text, self.align)
+    local plain = self:where()
+    self:set(more, self.align)
+    local place = self:where()
+    self.text, self.family = old_text, family
+    return plain ~= nil and place ~= nil and not place.cut and place.px == plain.px
+end
+
 function Line:set_more(text, more, align)
     self:set(text, align)
     local plain = self:where()

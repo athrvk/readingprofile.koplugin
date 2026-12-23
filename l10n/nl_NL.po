@@ -4206,5 +4206,5 @@ msgstr "Ook goede plekken om te stoppen tonen"
 
 #. Message or help text.
 #: main.lua
-msgid "Only under the text, and only in a long chapter: a break that is printed in the book, or in English books the end of a scene. To find it, the plugin reads ahead in the chapter. Nothing of the text is kept."
+msgid "Only under the text, and only in a long chapter: a break that is printed in the book, or in English books the end of a scene. To find it, the plugin reads ahead in the chapter. Nothing of the text is saved."
 msgstr "Alleen onder de tekst, en alleen in een lang hoofdstuk: een onderbreking die in het boek gedrukt staat, of in Engelse boeken het einde van een scène. Om die te vinden leest de plug-in vooruit in het hoofdstuk. Van de tekst wordt niets bewaard."

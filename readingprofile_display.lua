@@ -158,6 +158,7 @@ end
     kept      what that page was drawn with, from when the book was closed on it
     has_told  counting for that page is over
     is_covered  it has to wait for that until a window goes away
+    logged_stops  [id] = true: it has its row
     stop      the next good place to stop, if it is worth a word: { is_here, minutes, id }
     unlogged  the row for a new text, written once it can be seen
     awaits_paint  the page or bar with that text hasn't been drawn yet
@@ -173,6 +174,7 @@ function display.new(ui, recorder)
     -- Goes on without it.
     local ok, ahead = pcall(require, "readingprofile_ahead")
     self.ahead = ok and ahead.new(ui, self.predictor) or nil
+    self.logged_stops = {}
     -- One function each, so that they can be found again to be removed.
     self.content = function() return self:current_text() end
     self.on_count = function() recorder:tell("count") end
@@ -341,10 +343,23 @@ function Display:looks_for_stops()
     return self.ahead ~= nil and display.place() == "page" and display.wants_stops() and not self:is_off()
 end
 
+-- Nothing is read ahead where even the shortest of these lines doesn't fit, as with two
+-- pages side by side. Asked once for each page: the status bar may come and go.
+function Display:has_room_for_stops(now)
+    local at = now.page .. " " .. tostring(now.signature)
+    if self.room_at ~= at then
+        local text = words_for({ key = "left", minutes = 9 })
+        self.room_at = at
+        self.has_room = self.page_line ~= nil
+            and self.page_line:has_room(text, words_with_stop(text, { minutes = 1 }))
+    end
+    return self.has_room
+end
+
 -- The next good place to stop, with the time to it. nil: none, or the chapter ends soon after
 -- it: that is a better one.
-function Display:next_stop(now, facts, learning)
-    if learning or not self:looks_for_stops() then return nil end
+function Display:next_stop(now, facts)
+    if not self:looks_for_stops() then return nil end
     local place = self.ahead:stop(now.page, now.signature)
     if not place then return nil end
     local words, pages = self.predictor:ahead(now.page, place.page)
@@ -387,9 +402,10 @@ function Display:work_out_chapter(why)
     self.predictor:layout(now.signature)
     local facts, left, learning = self:estimate(now)
     if facts then
-        self.stop = self:next_stop(now, facts, learning)
-        return self:show(eta.chapter_line({ mid_s = facts.mid_s, low_s = facts.low_s, high_s = facts.high_s,
-            learning = learning, is_last_page = left.is_last_page }), left.is_book, facts)
+        local line = eta.chapter_line({ mid_s = facts.mid_s, low_s = facts.low_s, high_s = facts.high_s,
+            learning = learning, is_last_page = left.is_last_page })
+        self.stop = line.key == "left" and self:next_stop(now, facts) or nil
+        return self:show(line, left.is_book, facts)
     end
     if why == "rerender" and self.text then
         -- Laid out again: the words are the same, they only need counting anew. But
@@ -432,9 +448,9 @@ end
 -- Each place once, when it is first named: whether people do stop there is worth knowing.
 function Display:log_stop()
     local stop = self.stop
-    if not stop or stop.id == self.logged_stop or self.awaits_paint or not self.page_line
+    if not stop or self.logged_stops[stop.id] or self.awaits_paint or not self.page_line
             or self.page_line.text ~= words_with_stop(self.text, stop) then return end
-    self.logged_stop = stop.id
+    self.logged_stops[stop.id] = true
     local row = self.recorder:stamp(stop.row)
     row.shown_text, row.visible = self.page_line.text, self:is_visible()
     self.recorder:add_prediction(row)
@@ -553,6 +569,7 @@ function Display:clear()
     UIManager:unschedule(self.on_uncovered)
     self.text, self.unlogged, self.chapter_start, self.kept, self.stop = nil, nil, nil, nil, nil
     self.line = { key = "none" }
+    if self.ahead then self.ahead:forget() end
     self:set_page_line()
 end
 
@@ -579,7 +596,8 @@ function Display:count_later(seconds)
     end
     self.predictor:layout(now.signature)
     if self.predictor:has_work(now.page)
-            or self:looks_for_stops() and self.ahead:has_work(now.page, now.language, now.signature) then
+            or self:looks_for_stops() and self:has_room_for_stops(now)
+            and self.ahead:has_work(now.page, now.language, now.signature) then
         UIManager:scheduleIn(seconds, self.on_count)
     end
 end
@@ -591,7 +609,8 @@ function Display:count()
     self.predictor:layout(now.signature)
     -- The chapter's time first. What is found here is said from the next page turn on.
     if not self.predictor:has_work(now.page) and (self.has_told or not self.is_first) then
-        if self:looks_for_stops() and self.ahead:slice(now.page, now.language, now.signature) then
+        if self:looks_for_stops() and self:has_room_for_stops(now)
+                and self.ahead:slice(now.page, now.language, now.signature) then
             UIManager:scheduleIn(BREAK_S, self.on_count)
         end
         return
@@ -910,6 +929,7 @@ end
 
 function Display:set_stops(is_on)
     save("stops", is_on)
+    if self.ahead and not is_on then self.ahead:forget() end
     if self:work_out() then self:draw() end
     self:count_later(REST_S)
 end

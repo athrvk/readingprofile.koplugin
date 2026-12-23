@@ -4102,5 +4102,5 @@ msgstr "同时显示适合停下的地方"
 
 #. Message or help text.
 #: main.lua
-msgid "Only under the text, and only in a long chapter: a break that is printed in the book, or in English books the end of a scene. To find it, the plugin reads ahead in the chapter. Nothing of the text is kept."
+msgid "Only under the text, and only in a long chapter: a break that is printed in the book, or in English books the end of a scene. To find it, the plugin reads ahead in the chapter. Nothing of the text is saved."
 msgstr "仅显示在正文下方，且仅限较长的章节：书中印出的分隔，或英文书中一个场景的结尾。为了找到它，插件会预读本章后面的内容。不会保存任何正文。"

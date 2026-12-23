@@ -51,6 +51,7 @@ local trial = require("readingprofile_trial")
 local models = { FORMAT = 1 }
 
 local MAX_FILE = 1024 * 1024
+models.MAX_FILE = MAX_FILE
 local MAX_HEADER = 16 * 1024
 local MAX_PARAMS, MAX_TENSORS, MAX_NUMBERS = 256, 64, 1e6
 local MAX_VERSION = 2 ^ 53 - 1

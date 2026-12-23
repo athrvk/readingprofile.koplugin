@@ -268,7 +268,7 @@ Bringing back a copy that is at least a day old writes a `plugin_off` with the m
 | Column | Meaning |
 |---|---|
 | `id`, `ts`, `utc_offset_min`, `book_id`, `page_view_id` | When and where it was shown |
-| `kind` | `chapter_eta`: our line changed. `koreader_chapter`: KOReader's estimate at a chapter start. `stop`: a good place to stop was named, one row for each place |
+| `kind` | `chapter_eta`: our line changed. `koreader_chapter`: KOReader's estimate at a chapter start. `stop`: a good place to stop was named, one row for each place in a layout |
 | `model_version` | The model's `VERSION`, e.g. `speed-2` |
 | `weights_version` | Of the model file in use. NULL when none was used: the built-in values |
 | `target_xp` | The end that is predicted. NULL = end of the document, or no reflow |

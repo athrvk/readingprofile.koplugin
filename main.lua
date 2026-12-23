@@ -609,7 +609,7 @@ function ReadingProfile:addToMainMenu(menu_items)
                 self:lineItem("menu.off", "off", nil, nil, true),
                 {
                     text = say("menu.stops"),
-                    help_text = _("Only under the text, and only in a long chapter: a break that is printed in the book, or in English books the end of a scene. To find it, the plugin reads ahead in the chapter. Nothing of the text is kept."),
+                    help_text = _("Only under the text, and only in a long chapter: a break that is printed in the book, or in English books the end of a scene. To find it, the plugin reads ahead in the chapter. Nothing of the text is saved."),
                     enabled_func = function() return display.place() == "page" end,
                     checked_func = display.wants_stops,
                     callback = function() self:setStops(not display.wants_stops()) end,

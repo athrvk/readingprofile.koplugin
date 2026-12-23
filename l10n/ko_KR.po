@@ -4102,5 +4102,5 @@ msgstr "멈추기 좋은 곳도 표시"
 
 #. Message or help text.
 #: main.lua
-msgid "Only under the text, and only in a long chapter: a break that is printed in the book, or in English books the end of a scene. To find it, the plugin reads ahead in the chapter. Nothing of the text is kept."
+msgid "Only under the text, and only in a long chapter: a break that is printed in the book, or in English books the end of a scene. To find it, the plugin reads ahead in the chapter. Nothing of the text is saved."
 msgstr "본문 아래에, 긴 장에서만 표시됩니다. 책에 인쇄된 구분 표시이거나, 영어 책에서는 장면이 끝나는 곳입니다. 이를 찾기 위해 플러그인이 장의 뒷부분을 미리 읽습니다. 본문은 전혀 저장되지 않습니다."

@@ -226,23 +226,35 @@ local function count_words(text)
     return count
 end
 
-local LETTER_OR_DIGIT = "[%a%d]"
+-- In any script: what is left without the signs of Unicode's first blocks of them.
+local function has_letters(text)
+    if find(text, "[%a%d]") then return true end
+    if not find(text, "[\128-\255]") then return false end
+    text = gsub(gsub(gsub(text, "\194[\128-\191]", ""), "\226[\128-\175][\128-\191]", ""), "\227\128[\128-\191]", "")
+    return find(text, "[\128-\255]") ~= nil
+end
 
--- Signs that stand alone between two scenes.
-local SIGNS = { "\u{2042}", "\u{2217}", "\u{2731}", "\u{2726}", "\u{2766}", "\u{2767}", "\u{25C6}", "\u{25C7}",
-    "\u{25CF}", "\u{25CB}", "\u{25A0}", "\u{25A1}", "\u{2022}", "\u{2014}", "\u{2013}", "\u{2E3B}", "\u{2015}",
-    "\u{223C}", "\u{2605}", "\u{2606}", "\u{00A7}", "\u{00B7}" }
-local LONGEST_BREAK = 60
+-- Signs that stand between two scenes. A lone one of the plain kind may be anything, such as
+-- an empty cell of a table.
+local ORNAMENTS = { "%*", "\u{2042}", "\u{2217}", "\u{2731}", "\u{2726}", "\u{2766}", "\u{2767}", "\u{25C6}",
+    "\u{25C7}", "\u{2605}", "\u{2606}", "\u{2E3B}" }
+local PLAIN_SIGNS = { "[#~=%-_%+]", "\u{25CF}", "\u{25CB}", "\u{25A0}", "\u{25A1}", "\u{2022}", "\u{2014}", "\u{2013}",
+    "\u{2015}", "\u{223C}", "\u{00A7}", "\u{00B7}" }
+local LONGEST_BREAK, FEWEST_PLAIN = 60, 3
 
 local function is_break(text)
     if #text > LONGEST_BREAK then return false end
-    local rest, found = gsub(text, "[%s%*#~=%-_%+]", "")
-    for _i, sign in ipairs(SIGNS) do
-        local more
-        rest, more = gsub(rest, sign, "")
-        found = found + more
+    local function count(signs)
+        local found, more = 0, 0
+        for _i, sign in ipairs(signs) do
+            text, more = gsub(text, sign, "")
+            found = found + more
+        end
+        return found
     end
-    return rest == "" and found > 0
+    text = gsub(text, "%s", "")
+    local ornaments, plain = count(ORNAMENTS), count(PLAIN_SIGNS)
+    return text == "" and (ornaments > 0 or plain >= FEWEST_PLAIN)
 end
 
 local ENDS_A_LINE = "[%.!%?:;,%-\"'%)%]]$"
@@ -261,11 +273,31 @@ local function is_heading(text)
     return find(small, "^[ivxlc%d]+[%.:]%s") ~= nil
 end
 
+local ENDS_A_SENTENCE = { ".", "!", "?", "\"", "'", ")", "\u{2026}", "\u{201D}", "\u{201C}", "\u{2019}", "\u{2018}",
+    "\u{00AB}", "\u{00BB}", "\u{3002}", "\u{FF01}", "\u{FF1F}", "\u{300D}", "\u{300F}", "\u{0964}", "\u{061F}", "\u{06D4}" }
+-- Longer than any heading, in bytes. Some scripts have no spaces to count words by.
+local LONG = 150
+
+-- The net was taught to take every short line without an end for a heading. A printed break
+-- must not get lost after one, so here a heading has to look like one.
+local function is_certain_heading(text)
+    local small, words = lower(text), count_words(text)
+    if find(small, "^[ivxlc%d]+[%.:]?$") or find(small, "^[ivxlc%d]+[%.:]%s") then return true end
+    local ends = #strip_end(text, ENDS_A_SENTENCE) < #text
+    if HEADINGS[match(small, "^%a+") or ""] then return words <= 3 or not ends end
+    return not ends and text == text:upper() and find(text, "%u%u") ~= nil
+end
+
+local function is_sentence(text)
+    return #text > LONG or #strip_end(text, ENDS_A_SENTENCE) < #text
+end
+
 local LEFT_OUT = { "illustration", "footnote", "transcriber", "sidenote" }
 
 -- "break", "heading", "prose" or nil: not a part of the story.
 local function kind_of(text)
-    if not find(text, LETTER_OR_DIGIT) then return is_break(text) and "break" or nil end
+    if is_break(text) then return "break" end
+    if not has_letters(text) then return nil end
     local start = lower(match(text, "^[%[{]?%s*(.*)"))
     for _i, word in ipairs(LEFT_OUT) do
         if sub(start, 1, #word) == word then return nil end
@@ -369,7 +401,8 @@ end
     prose    the paragraphs of prose: { text, index, first = place in prose where its segment begins }
              then also: words, words_before, ids, starts_at, names, counts, has_speech, first_word
     segment  where the segment that is being read begins in prose
-    before   the last paragraph of prose in it; has_break: a break was printed since
+    before   the last paragraph that a printed break could end; has_break: one was printed since
+    sure_at  how many words of its segment were before the last place the net was sure of
     read, known, scored   how far the three steps have come
 ]]
 local Stretch = {}
@@ -396,12 +429,18 @@ function Stretch:sort()
     local kind = kind_of(text)
     if kind == "break" then
         self.has_break = self.before ~= nil
-    elseif kind == "heading" then
-        self.segment, self.has_break, self.before = #self.prose + 1, false, nil
-    elseif kind == "prose" then
+        return
+    end
+    if not kind then return end
+    if kind == "heading" and is_certain_heading(text) then
+        self.has_break, self.before = false, nil
+    elseif self.before or kind == "prose" or is_sentence(text) then
         if self.has_break then self.breaks[self.read], self.has_break = self.before, false end
         self.before = self.read
-        if not self.model.words then return end
+    end
+    if kind == "heading" then
+        self.segment = #self.prose + 1
+    elseif self.model.words then
         text = gsub(text, "[_=]", "")
         table.insert(self.prose, { text = text, index = self.read, first = self.segment })
         for name in gsub(" " .. text, "([%l,;] )(%u%l+)", "%1\1%2"):gmatch("\1(%a+)") do
@@ -505,7 +544,9 @@ function Stretch:facts(i, last)
 
     local bare = strip_end(p.text, CLOSING)
     local trailing = sub(strip_end(p.text, { "\"", "\u{201D}", "\u{2019}", " " }), -3)
-    local last_sentence = match(strip_end(p.text, { ".", "!", "?", "\"", "\u{201D}", " " }), "[^%.!%?]*$")
+    -- The usual "[^%.!%?]*$" takes minutes for a very long sentence.
+    local last_sentence = strip_end(p.text, { ".", "!", "?", "\"", "\u{201D}", " " })
+    last_sentence = match(last_sentence, "^.*[%.!%?](.*)$") or last_sentence
     local had = 0
     local start = gsub(gsub(gsub(n.text, "^\u{201C}", ""), "^\u{2018}", ""), "^[^%w_\128-\255]+", "")
     local first_name = match(start, "^%a+")
@@ -527,10 +568,14 @@ function Stretch:rate()
     self.scored = self.scored + 1
     local i, prose = self.scored, self.prose
     local n = prose[i]
-    if n.first == i or n.words_before < self.model.settled then return end
+    local settled = self.model.settled
+    if n.first == i then self.sure_at = 0 end
+    if n.first == i or n.words_before - (self.sure_at or 0) < settled then return end
     local last = i
     while last < i + 5 and prose[last + 1] and prose[last + 1].first == n.first do last = last + 1 end
-    self.scores[n.index] = self.model:score(n.ids, n.starts_at, self:facts(i, last))
+    local score = self.model:score(n.ids, n.starts_at, self:facts(i, last))
+    self.scores[n.index] = score
+    if score >= self.model.sure then self.sure_at = n.words_before end
 end
 
 -- All kinds first, for the names; then as far as needed: the net looks 6 paragraphs ahead,
