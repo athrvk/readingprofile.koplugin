@@ -821,7 +821,7 @@ Made by `luajit tools/phrase_table.lua` from the module; the tests compare the t
 | `tell.nightletters.s1` |  | On {n} days you read in one book before and after {from:hour}. On {k} of them, the letters were larger after. / *n = 1:* On {n} day you read in one book before and after {from:hour}. On {k} of them, the letters were larger after. |  | 8 |
 | `tell.battery.big` |  | A tenth of the battery, about {read_s:rough} |  | 15 |
 | `tell.battery.s1` | 1 | That is with a book open, worked out from about {used_h} hours of it. Sleep and charging are left out. / *used_h = 1:* That is with a book open, worked out from about {used_h} hour of it. Sleep and charging are left out. |  | 15 |
-|  | 2 | An hour with a book open takes about {percent}% of it. Worked out from about {used_h} hours, without sleep and charging. / *used_h = 1:* An hour with a book open takes about {percent}% of it. Worked out from about {used_h} hour, without sleep and charging. | 2% an hour or more | 15 |
+|  | 2 | An hour with a book open takes about {percent}% of the battery. Worked out from about {used_h} hours, without sleep and charging. / *used_h = 1:* An hour with a book open takes about {percent}% of the battery. Worked out from about {used_h} hour, without sleep and charging. | 2% an hour or more | 15 |
 | `more.big` |  | More to come |  | 0 |
 | `more.week1` |  | After a week |  | 0 |
 | `more.week2` |  | After {weeks} weeks / *weeks = 1:* After {weeks} week |  | 0 |

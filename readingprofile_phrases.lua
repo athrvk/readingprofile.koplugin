@@ -665,8 +665,8 @@ add("tell.battery.s1", 15,
     { "That is with a book open, worked out from about {used_h} hours of it. Sleep and charging are left out.",
         one = "That is with a book open, worked out from about {used_h} hour of it. Sleep and charging are left out.",
         count = "used_h" },
-    { "An hour with a book open takes about {percent}% of it. Worked out from about {used_h} hours, without sleep and charging.",
-        one = "An hour with a book open takes about {percent}% of it. Worked out from about {used_h} hour, without sleep and charging.",
+    { "An hour with a book open takes about {percent}% of the battery. Worked out from about {used_h} hours, without sleep and charging.",
+        one = "An hour with a book open takes about {percent}% of the battery. Worked out from about {used_h} hour, without sleep and charging.",
         count = "used_h", when = "2% an hour or more", test = takes_much })
 
 -- More to come, the last page -----------------------------------------------------------
