@@ -27,6 +27,7 @@ For single questions:
     hidden_inside a hidden part inside a chapter
     flowing       three chapters that begin in the middle of a page
     many          eight chapters: a short one, a long one, one of a page
+    djvu          one empty page whose hidden text is broken
     scanned_pdf   one page with text, five without
     part_scanned  24 pages of a PDF, every third one without text
     comic         twelve pictures (.cbz)
@@ -40,7 +41,7 @@ local make = {
 }
 
 local EXTENSIONS = { no_toc = ".fb2", pdf = ".pdf", scanned_pdf = ".pdf", part_scanned = ".pdf",
-    comic = ".cbz" }
+    comic = ".cbz", djvu = ".djvu" }
 
 -- Makes the book in this folder, if it isn't there yet.
 function make.path(dir, name)
@@ -322,6 +323,17 @@ function make.novel(path)
     write_epub(path, { title = "The Estuary", author = "Bo Beispiel", language = "en-US",
         series = '<meta name="calibre:series" content="The Lock Keepers"/><meta name="calibre:series_index" content="1"/>',
         items = items })
+end
+
+-- DjVu is made of named pieces with their length in front. The text says that a paragraph of
+-- the kind 255 follows, which there isn't.
+function make.djvu(path)
+    local function piece(name, data) return name .. "\0\0\0" .. string.char(#data) .. data .. ("\0"):rep(#data % 2) end
+    local page = "DJVU" .. piece("INFO", "\0\100\0\140\24\0\100\0\22\1")
+        .. piece("TXTa", "\0\0\5boats\1\255" .. ("\0"):rep(8))
+    local file = assert(io.open(path, "wb"))
+    file:write("AT&T", piece("FORM", page))
+    file:close()
 end
 
 function make.stories(path)

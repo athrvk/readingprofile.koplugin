@@ -1581,6 +1581,9 @@ function Recorder:pdf_text(page, is_ahead, from, to)
     local doc = self.doc
     -- A comic is a pile of pictures. Asking would read each of them from the file.
     if tostring(doc.file):lower():find("%.cb[7rtz]$") then return "" end
+    -- Broken text in a DjVu, and scanned ones are full of it, makes KOReader fail with the next
+    -- page it draws. So they are read as what they are, pictures.
+    if doc.provider == "djvulibre" then return "" end
     local lines
     if is_ahead and doc.provider == "mupdf" then
         lines = uncached_lines(doc, page)

@@ -456,6 +456,14 @@ return {
         books.pdf(path)
         G_reader_settings:saveSetting("kopt_page_scroll", 0)
         reader.start_plugin()
+        -- Asking a DjVu for broken text makes KOReader fail with a later page: it isn't asked.
+        assert_eq(log_of(function()
+            reader.open_new(books.path(DIR, "djvu"))
+            reader.run_timers(5)
+            reader.close()
+        end), {})
+        reader.stop_plugin()
+        reader.start_plugin()
         -- Only the recorder here; the chapter line reads the same text.
         G_reader_settings:saveSetting("readingprofile", { line = "off" })
         class.getPageTextBoxes = function() tries = tries + 1 error("no such method") end
