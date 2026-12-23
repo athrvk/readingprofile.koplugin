@@ -245,6 +245,7 @@ Tried and left out, nearly always because something simpler was as good:
 | Referee (trusts whichever was right lately) | Error at most 1.3 % lower than the speed model alone; 2 % was asked |
 | Text difficulty (dense pages take longer) | A plain sum of three inputs: error on a page 5.8 % lower, a small net 5.3 %. The chapter's median only fell from 9.2 to 9.0 %, and most languages without training got worse |
 | Page image (how many words a picture of a page shows) | A rule that counts lines is off by 3.9 % on unseen scanned books, small nets by 16 to 18 % where the rule has 4 %. But the time left after five pages is off by 19.3 % with the rule and 19.6 % with the mean time of the pages seen, and in comics the rule is worse. Not worth measuring every page |
+| Page image, tried again on far more books (a small net that counts the words and panels of the page ahead) | On 92 unseen US comics from before about 1960 the time left after five pages was off by 19.9 % instead of 28.0 %. On manga (one artist) nothing could be shown, and Japanese volumes got worse; it failed on webcomics and scans. A device can't tell these kinds apart, a guard that was to stop the harm didn't, and drawing the page ahead would need a background process. The times were worked out from words and panels, not measured on readers |
 
 A model reaches the screen only by beating what is there, measured by replaying saved history. KOReader's own estimate is one of the benchmarks. Whether you'll drop a book is shown as history, not predicted: one person gives too few examples.
 
@@ -266,7 +267,7 @@ Trained weights and starting values are **data files, separate from the plugin's
 
 ### No net is shipped
 
-Small nets were trained on a PC and lost to plain rules (above), so the plugin comes without weights. The loader for model files is there. The code that runs small nets is in the repository, not in the package, should a net win one day. `page_view.ink_summary`, meant for the page image, stays empty.
+Small nets were trained on a PC. They lost to plain rules, or won on one kind of book only and did harm on others (above), so the plugin comes without weights. What is missing for comics and manga are modern books by many artists under a free licence, and real page times. The loader for model files is there. The code that runs small nets is in the repository, not in the package, should a net win one day. `page_view.ink_summary`, meant for the page image, stays empty.
 
 The data below was used to check and to try models. No texts and no measurements of single people are in the plugin. Its table of typical speeds holds rounded medians from MECO, one for each language.
 
