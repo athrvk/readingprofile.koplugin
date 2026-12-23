@@ -160,7 +160,7 @@ local function calculate()
     local sums = require("readingprofile_tally").new(nil, C)
     local model = require("readingprofile_speedmodel").new(nil, nil, C)
     local open_id
-    for _, name in ipairs({ "book", "coverage", "toc_snapshot", "book_event", "reader_event" }) do
+    for _, name in ipairs({ "book", "layout", "coverage", "toc_snapshot", "book_event", "reader_event" }) do
         for _, row in ipairs(rows[name]) do
             sums:add(name, row)
             if name == "book" then
@@ -329,6 +329,17 @@ local function check_page(day_no)
     end
     assert_near(expected.snap.totals.read_s, sum.read_s, 1, where)
     assert_eq(expected.snap.totals.pages, sum.pages, where)
+    -- Nobody touched the size of the letters, so all pages of a book have the same.
+    for _, book in pairs(expected.snap.books) do
+        local pages, size = 0, nil
+        for _, mine in ipairs(BOOKS) do
+            if mine.title == book.title then size = mine.font_size end
+            for _, entry in pairs(diary) do
+                if mine.title == book.title and entry.books[mine.name] then pages = pages + entry.books[mine.name].pages end
+            end
+        end
+        assert_eq(book.sizes, { { size = size, pages = pages } }, where .. ": font size of " .. book.title)
+    end
     local long_enough = {}
     for _, sitting in ipairs(sittings) do
         if sitting.read_s >= 120 then long_enough[#long_enough + 1] = sitting.read_s end
@@ -362,7 +373,7 @@ local function open(book, key)
     screen.band = real
     if not ok then error(err, 0) end
     ui = err
-    book.count = ui.document:getPageCount()
+    book.count, book.font_size = ui.document:getPageCount(), ui.document.configurable.font_size
     local where = "opening " .. book.name .. " on day " .. today() - FIRST_DAY + 1
     local line, all
     if is_recording and is_opening_on and opened[book.name] ~= today() then
