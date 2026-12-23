@@ -270,7 +270,7 @@ end
 -- As few lines as before, but of about the same length.
 local function balance(break_at, width, lines)
     local low, high, best = width / #lines * .5, lines.widest, lines
-    while high - low > width * .02 do
+    while high - low > math.max(1, width * .02) do
         local try = floor((low + high) / 2)
         local other = break_at(try)
         if #other <= #lines and not other.split then best, high = other, try else low = try end

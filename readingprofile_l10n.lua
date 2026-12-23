@@ -152,6 +152,8 @@ function l10n.parse(text)
         if done.is_bad then return end
         if not done.msgid or not (done.msgstr or done[0]) then return wrong("half an entry", done.line) end
         if done.msgid == "" and not done.msgctxt then
+            -- Two files joined to one have two: the first counts.
+            if made.header then return wrong("a second head", done.line) end
             made.header = done.msgstr or ""
             made.plural_form, made.forms = l10n.plural_rule(made.header:match("Plural%-Forms:([^\n]*)") or "")
             return
@@ -324,7 +326,7 @@ function l10n.new(options)
             return out
         end
         local forms = catalog.plurals[key]
-        if not forms then return nil end
+        if not forms or not catalog.plural_form then return nil end
         local form = catalog.plural_form(math.floor(math.abs(n)))
         local out = forms[form]
         if not out or l10n.names_problem(text, one, out, form, catalog.plural_form) then return nil end

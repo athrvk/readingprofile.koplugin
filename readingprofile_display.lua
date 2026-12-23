@@ -398,6 +398,8 @@ function Display:turned(entered_by, page)
     self.chapter_start = nil
     -- One of a page that was never drawn.
     self:log_shown()
+    -- The profile asks for the pages known, line or not: none of another layout.
+    self.predictor:layout(self.recorder.signature)
     if self:is_off() then return self.text and self:clear() end
     if page and (entered_by == "forward" or entered_by == "jump") and self.ui.toc
             and self.ui.toc:isChapterStart(page) then

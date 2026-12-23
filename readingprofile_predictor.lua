@@ -81,7 +81,7 @@ Predictor.__index = Predictor
     is_dear    counting took too long once in this layout
     stalls     how many slices held up the reader; since_stall: slices since the last
     is_stopped no counting ahead any more in this opening of the book
-    is_cold    the next slice may take long only because it is the first
+    is_cold    the next slice may take long only because it is the first, also in a new layout
     next_xp    { page, its place }: the end of one page is where the next begins
     blank_run  how many of the last pages asked for their text had none, not in an e-book
     is_scan    asking takes long and brings nothing: the pages not asked yet are pictures, too
@@ -98,6 +98,7 @@ function Predictor:layout(signature)
     self.signature, self.units, self.spills, self.chains, self.open = signature, {}, {}, {}, {}
     -- Other pages, other costs.
     self.costs, self.rest, self.is_dear, self.next_xp = {}, nil, self.is_stopped or false, nil
+    self.is_cold = true
 end
 
 -- KOReader's next chapter. The second result is false in a book without any.

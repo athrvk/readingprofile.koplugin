@@ -79,11 +79,13 @@ tests["a file edited by hand: what is sound counts, the rest is as if it weren't
         { "a \" too many", 'msgid "Text"\nmsgstr "a"b"\n' },
         { "rubbish", 'msgid "Text"\n\1\2\3\nmsgstr "a"\n' },
         { "it ends in the middle", 'msgid "Text"\n' },
+        { "a second head without a rule", 'msgid ""\nmsgstr "x"\n\nmsgid "Text"\nmsgstr "a"\n', "a" },
     }, function(row)
         for _, text in ipairs({ row[2] .. "\n" .. good, good .. "\n" .. row[2] }) do
             for _, whole in ipairs({ head(GERMAN) .. text, "\239\187\191" .. (head(GERMAN) .. text):gsub("\n", "\r\n") }) do
                 local made = l10n.parse(whole)
                 assert_eq(made.strings.Text, row[3])
+                assert_eq(made.forms, 2)
                 if not row[1]:find("middle") then assert_eq(made.strings.Good, "Gut") end
             end
         end

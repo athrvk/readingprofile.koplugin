@@ -511,6 +511,12 @@ local spec = {
                 "20 min left in chapter", lines = 1 },
             { "and is counted again", { model = minutes(20) }, "mixed", { 1, { "SetFontSize", 30 }, "settle", 1 },
                 "20 min left in chapter" },
+            { "without a line, the pages of the old layout are forgotten, too", { model = by_pages, line = "off" }, "textbook",
+                { 4, { "SetFontSize", 30 }, "settle", function(ui)
+                    local known = 0
+                    for _ in pairs(ui.readingprofile.display.predictor.units) do known = known + 1 end
+                    assert_eq(known, 1)
+                end } },
             { "but what was said about one page goes", { model = by_pages }, "mixed", { 6, { "SetFontSize", 30 } },
                 " left in chapter" },
             { "pages that take too long to count: a rough time", { model = minutes(20), prepare = slow(60) }, "textbook", { 7 },
