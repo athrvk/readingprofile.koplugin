@@ -480,6 +480,13 @@ tests["headlines: balanced, smaller for a long word, and what goes when the text
         local lines = style.lines("one two three four five six", face, 900, { how = "balance" })
         assert_eq(#lines, 2)
         assert_eq(lines[1], "one two three")
+        -- As many languages write it: the sign isn't left alone on the next line.
+        for _, text in ipairs({ "mmmmmmmm 55 %", "mmmmmmmm 55 Tage" }) do
+            local room = style.lines(text:match("^%a+ %d+"), face, 9000, {}).widest + 5
+            lines = style.lines(text, face, room, {})
+            assert_eq(#lines, 2)
+            assert_eq(lines[1], "mmmmmmmm")
+        end
     end
     -- A long word makes the headline smaller, not broken.
     do
@@ -488,8 +495,11 @@ tests["headlines: balanced, smaller for a long word, and what goes when the text
     end
     -- What goes when the text is long, in order.
     do
+        -- Up to six lines stay if there is room: German and Russian are a third longer.
         local long = ("word and more "):rep(12) .. "end."
         local widget = screen.story({ big = "Short", says = { "First.", long }, pic = STORY.form.pic }, 1236, 1648)
+        assert_eq(widget.dropped, {})
+        widget = screen.story({ big = "Short", says = { "First.", long .. " " .. long }, pic = STORY.form.pic }, 1236, 1648)
         assert_eq(widget.dropped, { "second" })
         widget = screen.story({ big = "Short", says = { long .. " " .. long, "Second." } }, 1236, 1648)
         assert_eq(widget.dropped, { "second", "cut" })

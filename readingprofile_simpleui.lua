@@ -18,7 +18,7 @@ local UIManager = require("ui/uimanager")
 local VerticalGroup = require("ui/widget/verticalgroup")
 local VerticalSpan = require("ui/widget/verticalspan")
 local logger = require("logger")
-local _ = require("gettext")
+local _ = require("readingprofile_l10n")
 local api = require("readingprofile_api")
 local phrases = require("readingprofile_phrases")
 
@@ -43,7 +43,7 @@ local function report(err)
 end
 
 local function say(key, values)
-    return phrases.text(key, values, { gettext = _, ngettext = _.ngettext }) or key
+    return phrases.text(key, values, _.env()) or key
 end
 
 -- What it says ---------------------------------------------------------------------------

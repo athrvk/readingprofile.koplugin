@@ -389,13 +389,16 @@ phrases.fits(key, variant, values) -> boolean
 phrases.choose(key, values, today, said) -> variant|nil, said
 phrases.length(s, env)  phrases.rough(s, env)  phrases.short(s, env)
 phrases.date(day, env)  phrases.clock(min, env)  phrases.weekday_short(day, env)
--- env = { gettext, ngettext, is_24h, today, no_titles }: on the device _ and _.ngettext, on a PC nothing
+-- env = { find, untranslated, is_24h, today, no_titles }: on the device readingprofile_l10n.env({ ... }),
+--       on a PC nothing, or gettext and ngettext
 ```
 
 - **A variant fits** if every value it names is there and its condition holds. So story fills in what it knows and leaves the rest nil. A missing title isn't a missing value: nil becomes "this book", which is only right for the open one; `false` becomes "a book without a title".
 - **Which wording,** `phrases.choose`: if the key was used today and that variant still fits, the same one. Else leave out the one used last, if others fit. Those with a condition come before the general ones, because they say more. Of the n that remain, number `floor(today / 2) % n + 1`. The answer goes into `said[key] = { today, variant }`; keys with one wording aren't kept. So a wording never comes on two days running while another one fits.
 - **Whole sentences.** No sentence is put together from parts. A template has at most one number that needs a plural form, `count`; `ngettext` gets that number, of "3 and a half" the 3. Other languages use the first form for 21, 31 … too, so it keeps the number; where English says "one day" instead, a note for translators says so. What is only true for 1 is a variant of its own. Values that are the same for everyone, such as "After 2 weeks", come from the constants (`fixed`). A second number stands without a noun. Lengths, dates and clock times are values.
 - `{name:kind}` in a template says how a value is written, see the head of the module. The caller never formats anything.
+- **Translations** are in `l10n/<code>.po`, see [translating.md](translating.md). If one part of a sentence isn't translated, all of it is English.
+- **Kinds may be swapped by a translator** within a family, `phrases.kinds_problem`: lengths (`length`, `length_for`, `length_about`, …), days, titles (`title`, `object`, `of`, `with`, `in`, `start`, `other`) and counts (`number`, `days`, `chapters`, `hours`). So a language with cases has the form it needs.
 - **About lengths.** `length` is exact to the minute, for what was read. `rough` is for estimates and comparisons and always stands after "about": 5-minute steps under an hour, half hours to 10 hours, then whole hours.
 - Days in `date`, `weekday` and `date`-like values are **calendar days**, except for days taken from `snap.days` or `around_day`, whose number is the date already.
 - **Titles** stand in quotation marks, by one template for translators. Only a title that is a sentence of its own, "{title:start}.", has none, and no full stop after a `.`, `!`, `?` or `…` of its own. Titles over 60 characters are cut.
@@ -507,7 +510,7 @@ All sizes in em. 1 em is 1/41.2 of the shorter screen side, at most 1.15 times w
 - Clock times stand in Figtree, except in the headlines of `tell.late` and `tell.early`.
 - **All text is black.** Nothing is smaller than 1.4 em. Grey is only for marks of what lies ahead. Weight 400, never bold, never faked.
 - **Marks** are 0.7 em high with round ends, 0.62 em apart, at least 0.7 em wide. A line of sittings that is too long goes on in a second one, indented to the marks. The paragraph of a book has at most 8 lines; the marks share one scale, set so that they fill about 5, and none is longer than a line. Every picture has its caption under it.
-- **Long text.** The headline has at most 3 lines, the sentences at most 4 together, and the folio is never covered. If it doesn't fit: (1) the headline goes one size down, twice at most; (2) the picture loses height, to half; (3) the second sentence goes; (4) the first is cut with "…". A headline that would still lose its end, or have a word broken, shrinks below 3.6 em, down to 2.7; only then is it cut, which in practice happens to long book titles alone. A single word wider than the screen may go down to the size of the sentences.
+- **Long text.** The headline has at most 3 lines, the sentences at most 4 together, or 6 if the page has the room for them without cutting anything, and the folio is never covered. If it doesn't fit: (1) the headline goes one size down, twice at most; (2) the picture loses height, to half; (3) the second sentence goes; (4) the first is cut with "…". A headline that would still lose its end, or have a word broken, shrinks below 3.6 em, down to 2.7; only then is it cut, which in practice happens to long book titles alone. A single word wider than the screen may go down to the size of the sentences.
 - Lines of a headline are balanced: as few as possible, then the longest as short as possible. Never hyphenated. A number stays with its unit.
 - Landscape: picture left, text right, same rules. Right to left: everything mirrored.
 - **Fonts are decided per page, not per letter.** If Fraunces lacks one character of the page's headlines, the whole page uses KOReader's own serif and sans. In small text a foreign title falls back letter by letter; if more than half of the small text's letters are missing, the page changes too.
@@ -532,17 +535,17 @@ Made by `luajit tools/phrase_table.lua` from the module; the tests compare the t
 |  | 2 | Recording is off. Switch it on, and your first sitting will be here. | recording is off | 0 |
 | `first.big` |  | {read_s:length} |  | 1 |
 | `first.s1` | 1 | Your first day here, in {sittings} sittings. / *sittings = 1:* Your first day here, in one sitting. |  | 1 |
-|  | 2 | Your first day here: {pages} pages of {title}. / *pages = 1:* Your first day here: {pages} page of {title}. | one book, 1 page or more | 1 |
+|  | 2 | Your first day here: {pages} pages of {title:of}. / *pages = 1:* Your first day here: {pages} page of {title:of}. | one book, 1 page or more | 1 |
 | `first.s2` |  | This page fills up as you read. |  | 1 |
 | `sofar.big` |  | {read_s:length} |  | 2 |
 | `sofar.s1` | 1 | So far, over your first {day_no} days. / *day_no = 1:* So far, over your first {day_no} day. |  | 2 |
-|  | 2 | With {title} so far, over your first {day_no} days. / *day_no = 1:* With {title} so far, over your first {day_no} day. | one book | 2 |
-|  | 3 | So far. {best_day:weekday} had the most, {best_s:length}. | read on 2 days | 2 |
+|  | 2 | With {title:with} so far, over your first {day_no} days. / *day_no = 1:* With {title:with} so far, over your first {day_no} day. | one book | 2 |
+|  | 3 | So far. {best_day:weekday_start} had the most, {best_s:length}. | read on 2 days | 2 |
 |  | 4 | So far, in {books} books. / *books = 1:* So far, in {books} book. | 2 books or more | 2 |
 | `firstweek.big` |  | Your first week |  | 8 |
 | `firstweek.s1` | 1 | {read_s:length}, on {days} days. / *days = 1:* {read_s:length}, on one day. |  | 8 |
-|  | 2 | {read_s:length}, on {days} days. {best_day:weekday} was the longest. / *days = 1:* {read_s:length}, on {days} day. {best_day:weekday} was the longest. | read on 2 days | 8 |
-|  | 3 | {read_s:length} with {title}, on {days} days. / *days = 1:* {read_s:length} with {title}, on one day. | one book | 8 |
+|  | 2 | {read_s:length}, on {days} days. {best_day:weekday_start} was the longest. / *days = 1:* {read_s:length}, on {days} day. {best_day:weekday_start} was the longest. | read on 2 days | 8 |
+|  | 3 | {read_s:length} with {title:with}, on {days} days. / *days = 1:* {read_s:length} with {title:with}, on one day. | one book | 8 |
 | `form.big` |  | {score} |  | 15 |
 | `form.much` | 1 | A much fuller week than usual. 50 is your normal. |  | 15 |
 |  | 2 | Well above your usual week, which is 50. |  | 15 |
@@ -563,27 +566,27 @@ Made by `luajit tools/phrase_table.lua` from the module; the tests compare the t
 | `form.T` | 1 | You read for about {this_s:rough}. Usually it’s about {usual_s:rough}. | the two look different | 22 |
 |  | 2 | About {this_s:rough} of reading, against about {usual_s:rough} in a usual week. | the two look different | 22 |
 |  | 3 | About {this_s:rough} over {days} days. A usual week has about {usual_s:rough}. / *days = 1:* About {this_s:rough} on one day. A usual week has about {usual_s:rough}. | the two look different, read on 1 day | 22 |
-|  | 4 | About {this_s:rough} with {title}. Usually you read for about {usual_s:rough}. | the two look different, one book | 22 |
+|  | 4 | About {this_s:rough} with {title:with}. Usually you read for about {usual_s:rough}. | the two look different, one book | 22 |
 | `form.D` | 1 | You read on {days} of the last 7 days. Usually it’s {usual_days}. |  | 22 |
 |  | 2 | {days} of the last 7 days had reading in them. Your usual is {usual_days}. |  | 22 |
 |  | 3 | You read on {days} days. In a usual week it’s {usual_days}. / *days = 1:* You read on one day. In a usual week it’s {usual_days}. |  | 22 |
-| `form.S` | 1 | A typical sitting this week lasted {sitting_s:length}. Usually it’s {usual_sitting_s:length}. |  | 22 |
-|  | 2 | Half of your sittings lasted {sitting_s:length} or more. Usually it’s {usual_sitting_s:length}. |  | 22 |
-|  | 3 | Sittings of about {sitting_s:length} this week, against {usual_sitting_s:length} in a usual one. |  | 22 |
+| `form.S` | 1 | A typical sitting this week lasted {sitting_s:length_for}. Usually it’s {usual_sitting_s:length_for}. |  | 22 |
+|  | 2 | Half of your sittings lasted {sitting_s:length_for} or more. Usually it’s {usual_sitting_s:length_for}. |  | 22 |
+|  | 3 | Sittings of about {sitting_s:length_about} this week, against {usual_sitting_s:length_about} in a usual one. |  | 22 |
 | `form.none` | 1 | You read for about {this_s:rough}. |  | 22 |
 |  | 2 | About {this_s:rough} of reading, on {days} days. / *days = 1:* About {this_s:rough} of reading, on one day. |  | 22 |
 | `quiet.big` |  | A quiet week |  | 15 |
 | `quiet.s1` | 1 | No sitting in the 7 days before today. | none, all 7 recorded | 15 |
-|  | 2 | You read for {read_s:length}, on {days} days. / *days = 1:* You read for {read_s:length}, on one day. | read on 1 day | 15 |
+|  | 2 | You read for {read_s:length_for}, on {days} days. / *days = 1:* You read for {read_s:length_for}, on one day. | read on 1 day | 15 |
 |  | 3 | {read_s:length} in the 7 days before today. | read on 1 day | 15 |
 |  | 4 | Not every day of this week was recorded. | none, some not recorded | 15 |
 | `quiet.s2` | 1 | Your book is where you left it. |  | 15 |
 |  | 2 | {title:start} is where you left it. | a title | 15 |
-|  | 3 | You last read {title} on {last_day:date}. |  | 15 |
+|  | 3 | You last read {title:object} on {last_day:date}. |  | 15 |
 | `seven.big` |  | {read_s:length} |  | 9 |
 | `seven.s1` | 1 | In the last 7 days, on {days} days. / *days = 1:* In the last 7 days, all on one day. |  | 9 |
-|  | 2 | In the last 7 days. {best_day:weekday} had the most. | read on 2 days | 9 |
-|  | 3 | With {title}, in the last 7 days. | one book | 9 |
+|  | 2 | In the last 7 days. {best_day:weekday_start} had the most. | read on 2 days | 9 |
+|  | 3 | With {title:with}, in the last 7 days. | one book | 9 |
 | `cap.chapter` |  | Each mark is a chapter. |  | 1 |
 | `cap.chapters` |  | Each mark is up to {n} chapters. / *n = 1:* Each mark is up to {n} chapter. |  | 1 |
 | `cap.part` |  | Each mark is a part of the book. |  | 1 |
@@ -603,9 +606,9 @@ Made by `luajit tools/phrase_table.lua` from the module; the tests compare the t
 | `book.guess` |  | A first guess, from your first days here. |  | 8 |
 | `book.wait` |  | The finish date comes after a week, once you have read on 3 days. |  | 2 |
 | `book.weeks` | 1 | That is about a week of your usual reading. | under 1.5 weeks | 36 |
-|  | 2 | That is about {weeks:half} weeks of your usual reading. / *weeks = 1:* That is about {weeks:half} weeks of your usual reading. | from 1.5 weeks | 36 |
-|  | 3 | {weeks:half} more weeks like your usual ones would finish it. / *weeks = 1:* {weeks:half} more weeks like your usual ones would finish it. | from 1.5 weeks | 36 |
-| `done.big` |  | You finished {title} |  | 1 |
+|  | 2 | That is about {weeks:weeks} of your usual reading. | from 1.5 weeks | 36 |
+|  | 3 | {weeks:more_weeks} like your usual ones would finish it. | from 1.5 weeks | 36 |
+| `done.big` |  | You finished {title:object} |  | 1 |
 | `done.s1` | 1 | {read_s:length}, on {days} days. / *days = 1:* {read_s:length}, all on one day. | seen from the start | 1 |
 |  | 2 | {read_s:length}, from {first_day:date} to {last_day:date}. | seen from the start, over 2 days | 1 |
 |  | 3 | {read_s:length} and {pages} pages. / *pages = 1:* {read_s:length} and {pages} page. | seen from the start, 1 page or more | 1 |
@@ -635,14 +638,14 @@ Made by `luajit tools/phrase_table.lua` from the module; the tests compare the t
 | `adjective.steady` | 1 | You read on {days} of {recorded} days. / *recorded = 1:* You read on {days} of {recorded} day. |  | 29 |
 |  | 2 | {days} of the last {recorded} days had reading in them. / *recorded = 1:* {days} of the last {recorded} day had reading in them. | recorded without a gap | 29 |
 |  | 3 | On average you read on about {per_week} days a week. / *per_week = 1:* On average you read on about one day a week. |  | 29 |
-| `adjective.patient` | 1 | Your usual sitting lasts {sitting_s:length}. |  | 29 |
-|  | 2 | Half of your sittings last {sitting_s:length} or longer. |  | 29 |
-|  | 3 | Once you sit down to read, it is usually for {sitting_s:length}. |  | 29 |
-| `adjective.nimble` | 1 | Your sittings are short: usually {sitting_s:length}. | 20 minutes or less | 29 |
-|  | 2 | Half of your sittings last {sitting_s:length} or less. |  | 29 |
+| `adjective.patient` | 1 | Your usual sitting lasts {sitting_s:length_for}. |  | 29 |
+|  | 2 | Half of your sittings last {sitting_s:length_for} or longer. |  | 29 |
+|  | 3 | Once you sit down to read, it is usually for {sitting_s:length_for}. |  | 29 |
+| `adjective.nimble` | 1 | Your sittings are short: usually {sitting_s:length_for}. | 20 minutes or less | 29 |
+|  | 2 | Half of your sittings last {sitting_s:length_for} or less. |  | 29 |
 |  | 3 | On a day with reading, you sit down to it about {times} times. / *times = 1:* On a day with reading, you sit down to it about {times} time. | 3 times or more | 29 |
 |  | 4 | On a day with reading, you sit down to it about twice. | 2 times | 29 |
-|  | 5 | About {times} sittings on a day with reading, usually of {sitting_s:length}. / *times = 1:* About {times} sitting on a day with reading, usually of {sitting_s:length}. | 2 times or more | 29 |
+|  | 5 | About {times} sittings on a day with reading, usually of {sitting_s:length_for}. / *times = 1:* About {times} sitting on a day with reading, usually of {sitting_s:length_for}. | 2 times or more | 29 |
 | `adjective.hungry` | 1 | Half of the books you read from start to finish took you {days} days or less. / *days = 1:* Half of the books you read from start to finish took you {days} day or less. |  | 29 |
 |  | 2 | From the first page to the last, your usual book takes {days} days. / *days = 1:* From the first page to the last, your usual book takes one day. |  | 29 |
 |  | 3 | Your finished books usually took {days} days, counting the day you began and the day you finished. / *days = 1:* Your finished books usually took {days} day, counting the day you began and the day you finished. | 2 days or more | 29 |
@@ -654,35 +657,35 @@ Made by `luajit tools/phrase_table.lua` from the module; the tests compare the t
 |  | 3 | Week by week, you have about {books} books on the go. / *books = 1:* Week by week, you have about one book on the go. |  | 29 |
 | `best.big` |  | {read_s:length} |  | 8 |
 | `best.s1` | 1 | Your longest sitting so far: {day:weekday}, {day:date}. | to day 90 | 8 |
-|  | 2 | Your longest sitting so far, on {day:date}. A usual one lasts {usual_s:length}. | to day 90, twice the usual or more | 8 |
+|  | 2 | Your longest sitting so far, on {day:date}. A usual one lasts {usual_s:length_for}. | to day 90, twice the usual or more | 8 |
 |  | 3 | No sitting so far has been longer than this one: {day:weekday}, {day:date}. | to day 90 | 8 |
 |  | 4 | Your longest sitting in the last 90 days: {day:weekday}, {day:date}. | after day 90 | 91 |
-|  | 5 | Your longest sitting in 90 days, on {day:date}. A usual one lasts {usual_s:length}. | after day 90, twice the usual or more | 91 |
+|  | 5 | Your longest sitting in 90 days, on {day:date}. A usual one lasts {usual_s:length_for}. | after day 90, twice the usual or more | 91 |
 |  | 6 | No sitting in the last 90 days has been longer than this one: {day:weekday}, {day:date}. | after day 90 | 91 |
-| `best.s2` | 1 | {pages} pages of {title}. / *pages = 1:* {pages} page of {title}. | one book | 8 |
+| `best.s2` | 1 | {pages} pages of {title:of}. / *pages = 1:* {pages} page of {title:of}. | one book | 8 |
 |  | 2 | {pages} pages, in more than one book. / *pages = 1:* {pages} page, in more than one book. | 2 books or more | 8 |
 | `close.big` |  | Within {minutes} minutes / *minutes = 1:* Within {minutes} minute |  | 2 |
 | `close.s1` | 1 | For {k} of the last {n} chapters that could be checked, the first estimate was that close. / *n = 1:* For {k} of the last {n} chapter that could be checked, the first estimate was that close. |  | 2 |
 |  | 2 | That close, {k} times out of the last {n}: the first estimate for a chapter, against when you reached its end. / *k = 1:* That close, {k} time out of the last {n}: the first estimate for a chapter, against when you reached its end. |  | 2 |
 |  | 3 | Of the last {n} chapters that could be checked, {k} ended that close to the time first given. / *n = 1:* Of the last {n} chapter that could be checked, {k} ended that close to the time first given. |  | 2 |
 | `tell.half.big` |  | Past the middle |  | 2 |
-| `tell.half.s1` | 1 | You passed the middle of {title} {day:on_weekday}. |  | 2 |
+| `tell.half.s1` | 1 | You passed the middle of {title:of} {day:on_weekday}. |  | 2 |
 |  | 2 | {title:start}: {day:on_weekday} you left the first half behind. |  | 2 |
 | `tell.tenth.big` |  | The last tenth |  | 2 |
-| `tell.tenth.s1` |  | You reached it in {title} {day:on_weekday}. |  | 2 |
+| `tell.tenth.s1` |  | You reached it in {title:in} {day:on_weekday}. |  | 2 |
 | `tell.firstbook.big` |  | The first book finished here |  | 2 |
 | `tell.firstbook.s1` |  | {title:start}, {day:on_weekday}, {day:date}. |  | 2 |
 | `tell.back.big` |  | Back after {days} days / *days = 1:* Back after {days} day |  | 9 |
 | `tell.back.s1` |  | Before that, you last read {day:on_weekday}, {day:date}. |  | 9 |
 | `tell.month.big` |  | A month ago today |  | 29 |
-| `tell.month.s1` | 1 | You read for {read_s:length} that day. |  | 29 |
-|  | 2 | You were reading {title}, for {read_s:length}. | one book | 29 |
+| `tell.month.s1` | 1 | You read for {read_s:length_for} that day. |  | 29 |
+|  | 2 | You were reading {title:object}, for {read_s:length_for}. | one book | 29 |
 | `tell.year.big` |  | A year ago today |  | 366 |
-| `tell.year.s1` |  | You read for {read_s:length} that day. |  | 366 |
+| `tell.year.s1` |  | You read for {read_s:length_for} that day. |  | 366 |
 | `tell.share.big` | 1 | {percent}% in one day | under 95% | 2 |
 |  | 2 | A whole book in one day | 95% or more | 2 |
-| `tell.share.s1` | 1 | That much of {title}, {day:on_weekday}, {day:date}. | under 95% | 2 |
-|  | 2 | {day:start_weekday}, {day:date}, with {title}. |  | 2 |
+| `tell.share.s1` | 1 | That much of {title:of}, {day:on_weekday}, {day:date}. | under 95% | 2 |
+|  | 2 | {day:start_weekday}, {day:date}, with {title:with}. |  | 2 |
 |  | 3 | {title:start}, read {day:on_weekday}, {day:date}. | 95% or more | 2 |
 | `tell.longday.big` |  | {read_s:length} in one day |  | 15 |
 | `tell.longday.s1` | 1 | Your longest day so far: {day:weekday}, {day:date}. | to day 90 | 15 |
@@ -699,7 +702,7 @@ Made by `luajit tools/phrase_table.lua` from the module; the tests compare the t
 | `tell.stop.s1` |  | In books with chapters, {k} of your last {n} sittings ended at the end of one. / *n = 1:* In books with chapters, {k} of your last {n} sitting ended at the end of one. |  | 8 |
 | `tell.again.big` |  | One page in {one_in}, read again |  | 8 |
 | `tell.again.s1` |  | {k} of the last {n} pages you read were ones you had read before. / *n = 1:* {k} of the last {n} page you read were ones you had read before. |  | 8 |
-| `tell.weekday.big` |  | {day:weekday} comes first |  | 29 |
+| `tell.weekday.big` |  | {day:weekday_start} comes first |  | 29 |
 | `tell.weekday.s1` |  | {percent}% of your reading in the last {weeks} weeks fell on that day. / *weeks = 1:* {percent}% of your reading in the last {weeks} week fell on that day. |  | 29 |
 | `tell.begin.big` |  | Often at much the same time |  | 5 |
 | `tell.begin.s1` | 1 | {k} of your last {n} sittings began between {from:hour} and {to:hour}. / *n = 1:* {k} of your last {n} sitting began between {from:hour} and {to:hour}. |  | 5 |
@@ -708,7 +711,7 @@ Made by `luajit tools/phrase_table.lua` from the module; the tests compare the t
 |  | 2 | More from Monday to Friday | those have more | 29 |
 | `tell.weekend.s1` |  | About {more_s:rough} a day then, against about {less_s:rough} on the other days. |  | 29 |
 | `tell.pace.big` |  | Two languages, two paces |  | 3 |
-| `tell.pace.s1` |  | About {wpm} words a minute in {lang:lang}, about {wpm2} in {lang2:lang}. / *wpm = 1:* About {wpm} word a minute in {lang:lang}, about {wpm2} in {lang2:lang}. |  | 3 |
+| `tell.pace.s1` |  | About {wpm} words a minute {lang:in_lang}, about {wpm2} {lang2:in_lang}. / *wpm = 1:* About {wpm} word a minute {lang:in_lang}, about {wpm2} {lang2:in_lang}. |  | 3 |
 | `tell.words.big` |  | About {words:number} words so far / *words = 1:* About {words:number} word so far |  | 2 |
 | `tell.words.s1` | 1 | That is how many words were on the pages you have read here since {day:date}. |  | 2 |
 |  | 2 | Counted on the pages you have read here, from {day:date} on. |  | 2 |
@@ -725,11 +728,11 @@ Made by `luajit tools/phrase_table.lua` from the module; the tests compare the t
 | `tell.companion.big` | 1 | With you for {days} days / *days = 1:* With you for {days} day | no long gap | 22 |
 |  | 2 | A long companion | it lay for 2 weeks or more | 46 |
 | `tell.companion.s1` | 1 | {title:start}, since {day:date}. | no long gap | 22 |
-|  | 2 | You began {title} on {day:date}. | no long gap | 22 |
+|  | 2 | You began {title:object} on {day:date}. | no long gap | 22 |
 |  | 3 | {title:start}, since {day:date}. It lay for {gap} days, and you came back to it. / *gap = 1:* {title:start}, since {day:date}. It lay for {gap} day, and you came back to it. | it lay for 2 weeks or more | 46 |
-|  | 4 | You began {title} on {day:date}, put it down for {gap} days, and picked it up again. / *gap = 1:* You began {title} on {day:date}, put it down for {gap} day, and picked it up again. | it lay for 2 weeks or more | 46 |
+|  | 4 | You began {title:object} on {day:date}, put it down for {gap} days, and picked it up again. / *gap = 1:* You began {title:object} on {day:date}, put it down for {gap} day, and picked it up again. | it lay for 2 weeks or more | 46 |
 | `tell.marks.big` |  | {n} passages marked / *n = 1:* {n} passage marked |  | 2 |
-| `tell.marks.s1` |  | In {title}. What they say is never recorded. |  | 2 |
+| `tell.marks.s1` |  | In {title:in}. What they say is never recorded. |  | 2 |
 | `tell.usual.big` |  | {read_s:length} on a usual day |  | 11 |
 | `tell.usual.s1` | 1 | In the last 4 weeks, half of the days you read on had that much or more. |  | 11 |
 |  | 2 | What a day with reading usually holds, going by the last 4 weeks. |  | 11 |
@@ -740,8 +743,8 @@ Made by `luajit tools/phrase_table.lua` from the module; the tests compare the t
 | `tell.pages.s1` | 1 | You passed that {day:on_weekday}. The first was on {first_day:date}. |  | 2 |
 |  | 2 | Counted from {first_day:date}, and passed {day:on_weekday}. |  | 2 |
 | `tell.nth.big` |  | Sitting number {n:number} |  | 2 |
-| `tell.nth.s1` | 1 | It was {day:on_weekday}, {day:date}, and lasted {read_s:length}. |  | 2 |
-|  | 2 | With {title}, {day:on_weekday}, for {read_s:length}. | one book | 2 |
+| `tell.nth.s1` | 1 | It was {day:on_weekday}, {day:date}, and lasted {read_s:length_for}. |  | 2 |
+|  | 2 | With {title:with}, {day:on_weekday}, for {read_s:length_for}. | one book | 2 |
 | `tell.classic.big` |  | As many words as {known:known} |  | 2 |
 | `tell.classic.s1` |  | {day:start_weekday}, the words on the pages you have read here passed its count, about {words:number}. |  | 2 |
 | `tell.asmany.big` | 1 | More words than {known:known} | less than twice as many | 2 |
@@ -761,10 +764,10 @@ Made by `luajit tools/phrase_table.lua` from the module; the tests compare the t
 | `tell.quickest.s1` |  | {title:start}. {read_s:length}. Of the {n} books finished here, it took the least time. / *n = 1:* {title:start}. {read_s:length}. Of the {n} book finished here, it took the least time. |  | 2 |
 | `tell.slowstart.big` | 1 | A slow start | up to 15,000 words | 15 |
 |  | 2 | Taking your time | after 15,000 words | 15 |
-| `tell.slowstart.s1` | 1 | The first chapter of {title} took you {days} days. Usually you read that much in {usual_days}. / *days = 1:* The first chapter of {title} took you {days} day. Usually you read that much in {usual_days}. | the first chapter, usually 2 days or more | 15 |
-|  | 2 | The first chapter of {title} took you {days} days. Usually you read that much in one. / *days = 1:* The first chapter of {title} took you {days} day. Usually you read that much in one. | the first chapter, usually one day | 15 |
-|  | 3 | Getting this far in {title} took you {days} days. Usually it’s {usual_days}. / *days = 1:* Getting this far in {title} took you {days} day. Usually it’s {usual_days}. | usually 2 days or more | 15 |
-|  | 4 | Getting this far in {title} took you {days} days. Usually it’s one. / *days = 1:* Getting this far in {title} took you {days} day. Usually it’s one. | usually one day | 15 |
+| `tell.slowstart.s1` | 1 | The first chapter of {title:of} took you {days} days. Usually you read that much in {usual_days}. / *days = 1:* The first chapter of {title:of} took you {days} day. Usually you read that much in {usual_days}. | the first chapter, usually 2 days or more | 15 |
+|  | 2 | The first chapter of {title:of} took you {days} days. Usually you read that much in one. / *days = 1:* The first chapter of {title:of} took you {days} day. Usually you read that much in one. | the first chapter, usually one day | 15 |
+|  | 3 | Getting this far in {title:in} took you {days} days. Usually it’s {usual_days}. / *days = 1:* Getting this far in {title:in} took you {days} day. Usually it’s {usual_days}. | usually 2 days or more | 15 |
+|  | 4 | Getting this far in {title:in} took you {days} days. Usually it’s one. / *days = 1:* Getting this far in {title:in} took you {days} day. Usually it’s one. | usually one day | 15 |
 | `tell.longest.big` |  | The longest book finished here |  | 2 |
 | `tell.longest.s1` |  | {title:start}. About {words:number} words. Of the {n} books finished here, it has the most. / *n = 1:* {title:start}. About {words:number} words. Of the {n} book finished here, it has the most. |  | 2 |
 | `tell.sitpages.big` |  | {pages} pages in a usual sitting / *pages = 1:* {pages} page in a usual sitting |  | 8 |
@@ -772,15 +775,15 @@ Made by `luajit tools/phrase_table.lua` from the module; the tests compare the t
 |  | 2 | About how far you get when you sit down, going by the last 4 weeks. |  | 8 |
 | `tell.bookhours.big` |  | {read_s:length} in one book |  | 5 |
 | `tell.bookhours.s1` | 1 | {title:start} so far, on {days} days. / *days = 1:* {title:start} so far, on one day. |  | 5 |
-|  | 2 | That much of your reading went into {title}. |  | 5 |
+|  | 2 | That much of your reading went into {title:object}. |  | 5 |
 |  | 3 | {title:start} so far. A usual week of yours has about {week_s:rough}. | 4 weeks to compare | 29 |
 | `tell.weekago.big` |  | A week ago today |  | 8 |
-| `tell.weekago.s1` | 1 | You read for {read_s:length} that day. |  | 8 |
+| `tell.weekago.s1` | 1 | You read for {read_s:length_for} that day. |  | 8 |
 |  | 2 | {read_s:length}, and {pages:number} pages. / *pages = 1:* {read_s:length}, and {pages:number} page. | 2 pages or more | 8 |
-|  | 3 | You were reading {title}, for {read_s:length}. | one book | 8 |
+|  | 3 | You were reading {title:object}, for {read_s:length_for}. | one book | 8 |
 | `tell.rate.big` |  | About {n} pages an hour / *n = 1:* About {n} page an hour |  | 3 |
 | `tell.rate.s1` | 1 | That is {title}, as its pages look on your screen. |  | 3 |
-|  | 2 | In {title}, over {pages:number} pages so far. / *pages = 1:* In {title}, over {pages:number} page so far. |  | 3 |
+|  | 2 | In {title:in}, over {pages:number} pages so far. / *pages = 1:* In {title:in}, over {pages:number} page so far. |  | 3 |
 | `more.big` |  | More to come |  | 0 |
 | `more.week1` |  | After a week |  | 0 |
 | `more.week2` |  | After {weeks} weeks / *weeks = 1:* After {weeks} week |  | 0 |
@@ -804,9 +807,9 @@ Made by `luajit tools/phrase_table.lua` from the module; the tests compare the t
 | `open.s1` | 1 | About {left_s:rough} left. |  | 2 |
 |  | 2 | {todo} chapters and about {left_s:rough} left. / *todo = 1:* {todo} chapter and about {left_s:rough} left. | 2 chapters or more | 2 |
 |  | 3 | You are at {percent}%, with about {left_s:rough} left. | 1 to 99% | 2 |
-|  | 4 | About {left_s:rough} left. A usual sitting of yours lasts {usual_s:length}. | a usual sitting | 2 |
+|  | 4 | About {left_s:rough} left. A usual sitting of yours lasts {usual_s:length_for}. | a usual sitting | 2 |
 |  | 5 | The last chapter, and about {left_s:rough} left. | in the last chapter | 2 |
-| `open.where` | 1 | To the last page of {title}. |  | 2 |
+| `open.where` | 1 | To the last page of {title:of}. |  | 2 |
 |  | 2 | {todo} chapters to go. / *todo = 1:* {todo} chapter to go. | 2 chapters or more | 2 |
 |  | 3 | You are at {percent}%. | 1 to 99% | 2 |
 |  | 4 | This is the last chapter. | in the last chapter | 2 |
@@ -827,6 +830,9 @@ Made by `luajit tools/phrase_table.lua` from the module; the tests compare the t
 | `details.started` |  | Started |  | 0 |
 | `details.last_read` |  | Last read |  | 0 |
 | `details.date` |  | {day:date} |  | 0 |
+| `details.weekday_date` |  | {day:weekday_short}, {day:date} |  | 0 |
+| `details.month` |  | {month:month} {year} |  | 0 |
+| `details.time_read` |  | Time |  | 0 |
 | `details.time_left` |  | Time left |  | 0 |
 | `details.about` |  | about {left_s:rough} |  | 0 |
 | `details.done` |  | Done |  | 0 |
@@ -892,8 +898,8 @@ Made by `luajit tools/phrase_table.lua` from the module; the tests compare the t
 | `ask.not_now` |  | Not now |  | 0 |
 | `ask.show` |  | Show |  | 0 |
 | `ask.delete_all` |  | Delete your whole reading history, and what was learned about your speed? Your profile starts again. This can’t be undone. |  | 0 |
-| `ask.delete_book` | 1 | Delete what was recorded about {title}? {read_s:length} on {days} days. This can’t be undone. / *days = 1:* Delete what was recorded about {title}? {read_s:length} on one day. This can’t be undone. | read on 1 day | 0 |
-|  | 2 | Delete what was recorded about {title}? This can’t be undone. | no reading day | 0 |
+| `ask.delete_book` | 1 | Delete what was recorded about {title:in}? {read_s:length} on {days} days. This can’t be undone. / *days = 1:* Delete what was recorded about {title:in}? {read_s:length} on one day. This can’t be undone. | read on 1 day | 0 |
+|  | 2 | Delete what was recorded about {title:in}? This can’t be undone. | no reading day | 0 |
 | `ask.stop_recording` |  | Stop recording? The chapter time and your profile stop too. What was recorded so far is kept. |  | 0 |
 | `ask.installed` |  | Reading profile is on. It notes when you read, which pages, and for how long. Never the text, the words you look up, or your notes. Everything stays on this device. |  | 0 |
 | `ask.no_room` |  | No room under the text for your chapter time. Make the bottom margin a little larger, or show it in the status bar. |  | 0 |
@@ -949,8 +955,16 @@ Made by `luajit tools/phrase_table.lua` from the module; the tests compare the t
 | `what.sent` |  | Never sent |  | 0 |
 | `what.sent1` |  | The plugin does not use the network. |  | 0 |
 | `title.none` |  | this book |  | 0 |
+| `title.none_object` |  | this book |  | 0 |
+| `title.none_of` |  | this book |  | 0 |
+| `title.none_with` |  | this book |  | 0 |
+| `title.none_in` |  | this book |  | 0 |
 | `title.start` |  | This book |  | 0 |
 | `title.unnamed` |  | a book without a title |  | 0 |
+| `title.unnamed_object` |  | a book without a title |  | 0 |
+| `title.unnamed_of` |  | a book without a title |  | 0 |
+| `title.unnamed_with` |  | a book without a title |  | 0 |
+| `title.unnamed_in` |  | a book without a title |  | 0 |
 | `title.unnamed_start` |  | A book without a title |  | 0 |
 | `title.other` |  | another book |  | 0 |
 <!-- /phrases -->

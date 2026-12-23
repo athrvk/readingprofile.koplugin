@@ -211,7 +211,7 @@ tests["for translators: whole sentences, one number each, the right plural"] = f
                 return "{pages}|{title}"
             end }
         assert_eq(phrases.text("best.s2", { pages = 3, title = "T", books = 1 }, env), "3|“T”")
-        assert_eq(asked, { { "{pages} page of {title}.", "{pages} pages of {title}.", 3 }, "“{title}”" })
+        assert_eq(asked, { { "{pages} page of {title:of}.", "{pages} pages of {title:of}.", 3 }, "“{title}”" })
     end
     -- Templates: one number with a plural, and its singular where there is one.
     do

@@ -12,7 +12,7 @@ if [ -n "$(git status --porcelain)" ]; then
     echo "Note: there are changes that aren't committed. They are not in the zip." >&2
 fi
 git archive --format=zip --prefix="$name/" -o "dist/$name.zip" HEAD -- \
-    LICENSE README.md _meta.lua main.lua 'readingprofile_*.lua' data fonts \
-    ':(exclude)readingprofile_nn.lua'
+    LICENSE README.md _meta.lua main.lua 'readingprofile_*.lua' data fonts l10n \
+    ':(exclude)readingprofile_nn.lua' ':(exclude)l10n/*.pot'
 (cd dist && sha256sum "$name.zip" > "$name.zip.sha256")
 cat "dist/$name.zip.sha256"

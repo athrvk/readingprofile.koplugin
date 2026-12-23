@@ -35,7 +35,7 @@ local UIManager = require("ui/uimanager")
 local lfs = require("libs/libkoreader-lfs")
 local logger = require("logger")
 local util = require("util")
-local _ = require("gettext")
+local _ = require("readingprofile_l10n")
 local T = require("ffi/util").template
 local backmatter = require("readingprofile_backmatter")
 local constants = require("readingprofile_constants")
@@ -71,8 +71,8 @@ end
 
 function profile.env(no_titles)
     local ts, offset = recorder.wall()
-    return { gettext = _, ngettext = _.ngettext, is_24h = not G_reader_settings:isTrue("twelve_hour_clock"),
-        today = math.floor((ts + 60 * offset) / 86400), no_titles = no_titles }
+    return _.env({ is_24h = not G_reader_settings:isTrue("twelve_hour_clock"),
+        today = math.floor((ts + 60 * offset) / 86400), no_titles = no_titles })
 end
 
 -- A title that runs the other way than the sentence would take the full stop and

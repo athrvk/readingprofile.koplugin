@@ -109,6 +109,9 @@ done < "$scratch/sh"
 # shellcheck disable=SC2086
 luajit tests/test_logic.lua ${LOGIC:-} || problem "logic tests"
 
+# The template is up to date, and every translation can be used as it is.
+luajit tools/make_pot.lua --check || problem "translations"
+
 # 3. Inside KOReader's Lua environment ----------------------------------------
 
 if [ -z "${KOREADER_DIR:-}" ]; then

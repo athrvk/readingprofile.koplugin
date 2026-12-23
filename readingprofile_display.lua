@@ -33,7 +33,7 @@ local ConfirmBox = require("ui/widget/confirmbox")
 local Event = require("ui/event")
 local InfoMessage = require("ui/widget/infomessage")
 local UIManager = require("ui/uimanager")
-local _ = require("gettext")
+local _ = require("readingprofile_l10n")
 local T = require("ffi/util").template
 local eta = require("readingprofile_eta")
 local page_line = require("readingprofile_line")
@@ -99,7 +99,12 @@ end
 
 -- Words -------------------------------------------------------------------------
 
+-- With a file of translations that isn't finished: all of the line or nothing.
+local PARTS = { "%1 min", "%1 h", "%1 h %2 min", "%1 left in chapter", "%1 left in book", "About %1 left in chapter",
+    "About %1 left in book" }
+
 local function duration(minutes)
+    local _ = _.whole(PARTS)
     local hours, rest = math.floor(minutes / 60), minutes % 60
     if hours == 0 then return T(_("%1 min"), rest) end
     if rest == 0 then return T(_("%1 h"), hours) end
@@ -111,6 +116,7 @@ local function words_for(line, is_book)
     if line.key == "learning" then return _("Learning your reading speed") end
     if line.key == "last_page" then return _("Last page of the chapter") end
     if line.key ~= "left" then return nil end
+    local _ = _.whole(PARTS)
     if line.about then
         -- @translators A rough time. %1 is one such as "45 min" or "1 h 30 min".
         return T(is_book and _("About %1 left in book") or _("About %1 left in chapter"), duration(line.minutes))
@@ -691,7 +697,7 @@ function Display:obstacle()
 end
 
 local function say(key)
-    return require("readingprofile_phrases").text(key, nil, { gettext = _, ngettext = _.ngettext })
+    return require("readingprofile_phrases").text(key, nil, _.env())
 end
 
 function Display:show_item()

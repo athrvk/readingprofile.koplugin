@@ -189,9 +189,10 @@ end
 
 -- Lines -----------------------------------------------------------------------
 
--- "2 minutes", "10 January": a number stays with the word after it.
+-- "2 minutes", "10 January", "55 %" as many languages write it: a number stays with
+-- what comes after it.
 local function glue(text)
-    return (text:gsub("(%d) ([%a\128-\255])", "%1" .. NBSP .. "%2"))
+    return (text:gsub("(%d) ([%a%%\128-\255])", "%1" .. NBSP .. "%2"))
 end
 
 local function width_of(text, face)

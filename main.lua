@@ -18,7 +18,7 @@ local WidgetContainer = require("ui/widget/container/widgetcontainer")
 local lfs = require("libs/libkoreader-lfs")
 local logger = require("logger")
 local time = require("ui/time")
-local _ = require("gettext")
+local _ = require("readingprofile_l10n")
 local T = require("ffi/util").template
 
 local constants = require("readingprofile_constants")
@@ -35,7 +35,7 @@ local SETTINGS_KEY = "readingprofile"
 -- Not self.name: KOReader makes "readerreadingprofile" of that in a book.
 local MENU_ID = "readingprofile"
 local PLUGIN_DIR = debug.getinfo(1, "S").source:match("^@(.*)/[^/]*$") or "."
-local ENV = { gettext = _, ngettext = _.ngettext }
+local ENV = _.env()
 
 local function settings()
     local saved = G_reader_settings:readSetting(SETTINGS_KEY)

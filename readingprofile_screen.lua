@@ -67,7 +67,7 @@ local Geom = require("ui/geometry")
 local TextWidget = require("ui/widget/textwidget")
 local Widget = require("ui/widget/widget")
 local Screen = require("device").screen
-local _ = require("gettext")
+local _ = require("readingprofile_l10n")
 local T = require("ffi/util").template
 local style = require("readingprofile_style")
 
@@ -87,6 +87,9 @@ local WIDE_LEFT, WIDE_GAP = .45, 3
 -- A sentence longer than this is hard to follow.
 local MAX_MEASURE = 40
 local MAX_SAY_LINES = 4
+-- German and Russian are a third longer. Rather more lines than a sentence less, if the
+-- page has the room anyway.
+local MOST_SAY_LINES = 6
 local NOTE_LINE, SAY_LINE, ROW_LINE = 1.3, 1.42, 1.45
 
 local function round(x) return floor(x + .5) end
@@ -390,7 +393,7 @@ function pictures.rows(plan, pic, width, room)
         count = count + 1
     end
     local loose = plan.loose.small
-    local pitch = max(note * 1.12 * loose, min(1.96 * plan.em * loose, room / max(count, 1)))
+    local pitch = max(note * 1.12, min(1.96 * plan.em * loose, room / max(count, 1)))
     if count * pitch > room + 1 then return end
     return count * pitch, function(x, y)
         for _i, line in ipairs(lines) do
@@ -467,7 +470,7 @@ function Plan:picture(width, room)
     local spec = self.spec
     if not spec.pic then return end
     local caption = spec.caption
-        and self:block(spec.caption, "small", SIZE.note, NOTE_LINE, width, { max = 2, how = "avoid_orphan" })
+        and self:block(spec.caption, "small", SIZE.note, NOTE_LINE, width, { max = 3, how = "avoid_orphan" })
     local gap = caption and 1.45 * self.em or 0
     local below = caption and caption.height + gap or 0
     local height, draw = pictures[spec.pic.kind](self, spec.pic, width, room - below)
@@ -495,7 +498,8 @@ function Plan:words(width, step, with_second, say_lines)
         add(self:block(spec.label, "small", SIZE.say, NOTE_LINE, width, { max = 1 }))
         y = y + .34 * em
     end
-    local size, line = sizes[step], spec.size == "num" and 1 or 1.1
+    -- Digits are no taller in KOReader's fonts than in ours.
+    local size, line = sizes[step], spec.size == "num" and 1 / self.loose.big or 1.1
     local big = self:block(spec.big, "big", size, line, width, { how = "balance" })
     -- Rather a little smaller still than a type of reader without its last word, or
     -- a word broken in two.
@@ -527,14 +531,14 @@ function Plan:words(width, step, with_second, say_lines)
         end
         column = min(width * .45, max(min(12.24, .36 * width / em) * em, column + 1.2 * em))
         for i, row in ipairs(spec.rows) do
-            local right = self:block(row[2], "small", SIZE.say, SAY_LINE, width - column, { max = 2 })
+            local right = self:block(row[2], "small", SIZE.say, SAY_LINE, width - column, { max = 3 })
             y = y + .7 * SIZE.say * em
             add(blocks[i], 0, false)
             add(right, column, false)
             y = y + max(blocks[i].height, right.height)
         end
     end
-    return { height = y, say_lines = lines, big = big, cut = was_cut, draw = function(x, top)
+    return { height = y, say_lines = lines, has_second = with_second and true or false, big = big, cut = was_cut, draw = function(x, top)
         for _i, part in ipairs(parts) do self:put(part.block, x + part.x, top + part.y) end
     end }
 end
@@ -574,7 +578,16 @@ function Plan:fit_words(width, room, more_room)
         for step = 1, 3 do steps[step] = self:words(width, step, second, MAX_SAY_LINES) end
     end
     all_steps(true)
-    if steps[1].say_lines > MAX_SAY_LINES then
+    local function fits_anyway()
+        for step = 1, 3 do
+            local words = steps[step]
+            if words.say_lines <= MOST_SAY_LINES and words.height <= more_room and not words.cut and not words.big.split then
+                return true
+            end
+        end
+        return false
+    end
+    if steps[1].say_lines > MAX_SAY_LINES and not (has_second and fits_anyway()) then
         if has_second then self:drop("second") end
         has_second = nil
         all_steps(false)
@@ -623,8 +636,22 @@ local function upright(plan)
     local y = min(start, bottom - words.height)
 
     if plan.spec.pic then
-        local room = y - PIC_GAP * em - top
-        local picture = plan:picture(width, room)
+        -- Some scripts need taller lines, and then a picture more room: the words go down.
+        local function draw_in()
+            local lowest = bottom - words.height
+            while true do
+                local picture = plan:picture(width, y - PIC_GAP * em - top)
+                if picture or y >= lowest then return picture end
+                y = min(lowest, y + em)
+            end
+        end
+        local picture = draw_in()
+        if not picture and plan.spec.says and plan.spec.says[2] and words.has_second then
+            plan:drop("second")
+            words = plan:words(width, 3, false, MAX_SAY_LINES)
+            y = min(start, bottom - words.height)
+            picture = draw_in()
+        end
         if picture then
             picture.draw(left, y - PIC_GAP * em - picture.height)
         else
@@ -686,8 +713,11 @@ function Plan:row(row, width, lines)
     local right = 0
     if row.value then
         local label = self:block(row[1], "small", SIZE.row, ROW_LINE, width, { max = 1 })
-        made.value = self:block(row.value, "big", SIZE.row, ROW_LINE,
-            max(width * .62, width - label.widest - 1.5 * em), { max = 1 })
+        local size, most = SIZE.row, max(width * .62, width - label.widest - 1.5 * em)
+        repeat
+            made.value = self:block(row.value, "big", size, ROW_LINE, most, { max = 1 })
+            size = size * .93
+        until not made.value.cut or size < .75 * SIZE.row
         right = made.value.widest
     elseif row.go then
         made.value = self:arrow(true, SIZE.row, "big", ROW_LINE)
@@ -805,8 +835,15 @@ function screen.list(spec, w, h)
             plan.wide and head_width or width - 2.6 * em, { how = "balance" })
         if #title <= 2 and not title.split then break end
         if step == #SIZE.title then
-            title = plan:block(spec.title, "big", SIZE.title[step], 1.15,
-                plan.wide and head_width or width - 2.6 * em, { max = 2 })
+            local size, room = SIZE.title[step], plan.wide and head_width or width - 2.6 * em
+            local lines = { max = plan.wide and not spec.month and 3 or 2 }
+            title = plan:block(spec.title, "big", size, 1.15, room, lines)
+            -- A date in a narrow column: smaller rather than without its end. A book's title may be cut.
+            for _i = 1, 5 do
+                if not (title.cut or title.split) or not plan.wide then break end
+                size = size * .93
+                title = plan:block(spec.title, "big", size, 1.15, room, lines)
+            end
         end
     end
     local title_y = plan.wide and TOP * em or y
@@ -821,9 +858,10 @@ function screen.list(spec, w, h)
         y = max(title_y, title_y + baseline(title) - baseline(first) - (spec.month and 0 or ROW_PAD * em))
     end
 
+    -- Beside the rows, or beside a month and below its two rows, there is room for more lines.
     local foot = spec.foot
         and plan:block(spec.foot, "small", SIZE.note, NOTE_LINE, head_width,
-            { max = plan.wide and 6 or 4, how = "avoid_orphan" })
+            { max = plan.wide and 9 or 5, how = "avoid_orphan" })
     local foot_room = foot and foot.height + em or 0
     local folio_room = plan.h - plan:folio_top() + .6 * em
 

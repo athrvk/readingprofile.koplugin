@@ -20,16 +20,10 @@ They only say what stands in a list; readingprofile_profile draws and turns them
 Every figure is one of the snapshot, or a sum or average of those.
 ]]
 
-local datetime = require("datetime")
-local _ = require("gettext")
-local T = require("ffi/util").template
 local constants = require("readingprofile_constants")
 local phrases = require("readingprofile_phrases")
 
 local C = constants.defaults
-
-local MONTHS = { "January", "February", "March", "April", "May", "June", "July", "August", "September",
-    "October", "November", "December" }
 
 local details = {}
 
@@ -43,16 +37,6 @@ local function time(data, read_s) return data.say("details.time", { read_s = rea
 
 local function time_pages(data, item)
     return data.say("details.time_pages", { read_s = item.read_s, pages = item.pages })
-end
-
--- As phrases writes them: "2,156".
-local function number(n)
-    local text = tostring(n)
-    while true do
-        local more, count = text:gsub("^(%d+)(%d%d%d)", "%1,%2")
-        if count == 0 then return text end
-        text = more
-    end
 end
 
 local function date(data, day) return data.say("details.date", { day = day }) end
@@ -154,7 +138,7 @@ end
 -- Days and months -----------------------------------------------------------------
 
 local function weekday_date(data, day)
-    return T("%1, %2", data.weekday_short(day), date(data, day))
+    return data.say("details.weekday_date", { day = day })
 end
 
 local function sittings_of(snap, day)
@@ -206,9 +190,9 @@ local function first_of(year, month)
     end
 end
 
-local function month_name(name)
+local function month_name(data, name)
     local year, month = name:match("^(%d+)-(%d+)$")
-    return datetime.longMonthTranslation[MONTHS[tonumber(month)]] .. " " .. year
+    return data.say("details.month", { month = tonumber(month), year = tonumber(year) })
 end
 
 -- names: the months whose days are still known, oldest first.
@@ -229,7 +213,7 @@ local function month(data, names, at)
     local sum = snap.months[names[at]]
     return { days = openers,
         beside = function(step) return names[at + step] and month(data, names, at + step) end,
-        spec = { title = month_name(names[at]), folio = names[2] and { at, #names } or nil,
+        spec = { title = month_name(data, names[at]), folio = names[2] and { at, #names } or nil,
             month = { heads = heads, first = phrases.weekday(first), days = count, marks = marks, full = full },
             rows = { { data.say("details.days_read"), value = tostring(sum.reading_days) },
                 { data.say("details.total"), value = time(data, sum.read_s) } },
@@ -253,7 +237,7 @@ local function months(data)
     end
     for i = #all, 1, -1 do
         local name = all[i]
-        rows[#rows + 1] = { month_name(name), value = time(data, snap.months[name].read_s),
+        rows[#rows + 1] = { month_name(data, name), value = time(data, snap.months[name].read_s),
             open = at[name] and function() return month(data, known, at[name]) end or nil }
     end
     return { spec = { title = data.say("details.months"), rows = rows, even = true, foot = foot(data) } }
@@ -264,7 +248,7 @@ end
 local function total(data)
     local sums, say = data.snap.totals, data.say
     local rows = grouped({
-        { { _("Time"), value = time(data, sums.read_s) }, { say("details.pages"), value = number(sums.pages) },
+        { { say("details.time_read"), value = time(data, sums.read_s) }, { say("details.pages"), value = phrases.number(sums.pages, data.env) },
             { say("details.days_read"), value = tostring(sums.reading_days) } },
         { { say("details.books_read"), value = tostring(sums.books) },
             { say("details.books_finished"), value = tostring(sums.finished) } },

@@ -10,7 +10,7 @@ return {
         tenths = 7, from = 21, to = 23, recorded = 28, no_gap = true, per_week = 5, times = 3,
         sitting_s = 900, one_in = 20, weeks = 4, more_s = 5400, less_s = 1800, wpm = 230, wpm2 = 120, lang = "en",
         lang2 = "hi", words = 98000, here = 12, usual = 6, is_weekend = true,
-        known = "Treasure Island", book_words = 68000, at = 72, before = 14, week_s = 9000 },
+        known = "Treasure Island", book_words = 68000, month = 12, year = 2026, at = 72, before = 14, week_s = 9000 },
     keys = {
         ["day0.s1"] = { [2] = { is_off = true } },
         ["sofar.s1"] = { [4] = { books = 2 } },

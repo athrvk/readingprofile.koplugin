@@ -15,22 +15,36 @@ Pure: no KOReader imports, no clock. The rules: docs/contracts-profile.md.
     phrases.weekday_short(day, env)   "Mon"
     phrases.list             the entries, in order
 
-    env = { gettext, ngettext, is_24h, today, no_titles }, all optional
+    phrases.number(n, env)   "48,000"
+    phrases.pieces           the words that values are made of, for make_pot
+    phrases.kinds_problem(text, translation) -> nil | what is wrong with its {name:kind}s
+
+    env = { gettext, ngettext, find, untranslated, is_24h, today, no_titles }, all optional
+        find(ctx, text, many, n) -> translation | nil, and untranslated(text): from
+        readingprofile_l10n. With them a sentence is all in one language: if any part of
+        it has no translation, all of it is English
         today: calendar day, for leaving out the year; no_titles: for pictures
 
-For translators. {name} is filled in, {name:kind} says as what:
-    length, rough, short, date, clock, hour, lang   as they look
-    weekday                "Monday"
-    on_weekday, start_weekday   "on Monday", "On Monday" at the start of a sentence
+{name} is filled in, {name:kind} says as what. Kinds on one line are the same value
+in other words; a translation may take another one of them.
+    length, length_for, length_about   "2 hours": alone, after "for" or a verb, after "about"
+    rough                  always after "about"
+    short, date, clock, hour, month    as they look
+    weekday, weekday_start, on_weekday, start_weekday, weekday_short
+                           "Monday", the same at the start of a sentence, "on Monday",
+                           "On Monday", "Mon"
+    in_lang                "in German"
+    weeks, more_weeks      "3 and a half weeks", "3 and a half more weeks"
     known                  the title of a well-known book, see phrases.known
-    title, start, other    a book's title in quotation marks, `start` without them
-                           if it is a sentence of its own: "{title:start}."
-                           Without a title: "this book" for the open one,
-                           "a book without a title" if the value is false,
-                           and "another book" for `other`
-    number                 with separators: 48,000
-    half                   in halves: 1 and a half, 4
+    title, object, of, with, in, start    a book's title in quotation marks, `start` without
+                           them if it is a sentence of its own: "{title:start}."
+                           Without a title: "this book" for the open one, "a book without
+                           a title" if the value is false. The kind says what stands before it
+    other                  the same, but "another book"
+    (none), number, days, chapters, hours    4; with separators; "4 days", "4 chapters", "4 hours"
 Every sentence is whole, and has at most one number that needs a plural form.
+How the words get translated: readingprofile_l10n.lua. The template for translators
+is made of this file by tools/make_pot.lua: run it after a change.
 ]]
 
 local constants = require("readingprofile_constants")
@@ -43,6 +57,7 @@ local by_key = {}
 An entry: { key, day = first day it can appear, { text, ... }, ... }. A variant:
     { text, one = singular, count = name of the number, when = "in words",
       test = function(values), note = for translators, day = if later,
+      ctx = tells the same English in two uses apart,
       fixed = values that are the same for everyone }
 Those without a `when` are general. Values that a text
 names must be there, or it doesn't fit; that needs no test of its own.
@@ -59,6 +74,13 @@ local function add(key, day, ...)
     phrases.list[#phrases.list + 1] = entry
     by_key[key] = entry
 end
+
+-- A second number, without its noun in English.
+local function second(noun)
+    return ("The second number counts %s, too. If your language needs the word, write {name:%s} for it: that gives “4 %s”."):format(
+        noun, noun, noun)
+end
+local SECOND_DAYS, SECOND_CHAPTERS, SECOND_HOURS = second("days"), second("chapters"), second("hours")
 
 -- Shared conditions ---------------------------------------------------------------
 
@@ -90,7 +112,7 @@ add("day0.s1", 0,
 add("first.big", 1, { "{read_s:length}" })
 add("first.s1", 1,
     { "Your first day here, in {sittings} sittings.", one = "Your first day here, in one sitting.", count = "sittings" },
-    { "Your first day here: {pages} pages of {title}.", one = "Your first day here: {pages} page of {title}.",
+    { "Your first day here: {pages} pages of {title:of}.", one = "Your first day here: {pages} page of {title:of}.",
         count = "pages", when = "one book, 1 page or more",
         test = function(v) return one_book(v) and v.pages >= 1 end })
 add("first.s2", 1, { "This page fills up as you read." })
@@ -98,19 +120,19 @@ add("first.s2", 1, { "This page fills up as you read." })
 add("sofar.big", 2, { "{read_s:length}" })
 add("sofar.s1", 2,
     { "So far, over your first {day_no} days.", one = "So far, over your first {day_no} day.", count = "day_no" },
-    { "With {title} so far, over your first {day_no} days.", one = "With {title} so far, over your first {day_no} day.",
+    { "With {title:with} so far, over your first {day_no} days.", one = "With {title:with} so far, over your first {day_no} day.",
         count = "day_no", when = "one book", test = one_book },
-    { "So far. {best_day:weekday} had the most, {best_s:length}.", when = "read on 2 days", test = two_days },
+    { "So far. {best_day:weekday_start} had the most, {best_s:length}.", when = "read on 2 days", test = two_days },
     { "So far, in {books} books.", one = "So far, in {books} book.", count = "books", when = "2 books or more",
         test = function(v) return v.books ~= nil and v.books >= 2 end })
 
 add("firstweek.big", 8, { "Your first week" })
 add("firstweek.s1", 8,
     { "{read_s:length}, on {days} days.", one = "{read_s:length}, on one day.", count = "days" },
-    { "{read_s:length}, on {days} days. {best_day:weekday} was the longest.",
-        one = "{read_s:length}, on {days} day. {best_day:weekday} was the longest.", count = "days", when = "read on 2 days",
+    { "{read_s:length}, on {days} days. {best_day:weekday_start} was the longest.",
+        one = "{read_s:length}, on {days} day. {best_day:weekday_start} was the longest.", count = "days", when = "read on 2 days",
         test = two_days },
-    { "{read_s:length} with {title}, on {days} days.", one = "{read_s:length} with {title}, on one day.",
+    { "{read_s:length} with {title:with}, on {days} days.", one = "{read_s:length} with {title:with}, on one day.",
         count = "days", when = "one book", test = one_book })
 
 add("form.big", 15, { "{score}" })
@@ -152,18 +174,18 @@ add("form.T", 22,
         one = "About {this_s:rough} on one day. A usual week has about {usual_s:rough}.", count = "days",
         when = OTHER .. ", read on 1 day",
         test = function(v) return looks_other(v) and v.days ~= nil and v.days >= 1 end },
-    { "About {this_s:rough} with {title}. Usually you read for about {usual_s:rough}.",
+    { "About {this_s:rough} with {title:with}. Usually you read for about {usual_s:rough}.",
         when = OTHER .. ", one book", test = function(v) return looks_other(v) and one_book(v) end })
 add("form.D", 22,
-    { "You read on {days} of the last 7 days. Usually it’s {usual_days}." },
-    { "{days} of the last 7 days had reading in them. Your usual is {usual_days}." },
+    { "You read on {days} of the last 7 days. Usually it’s {usual_days}.", note = SECOND_DAYS },
+    { "{days} of the last 7 days had reading in them. Your usual is {usual_days}.", note = SECOND_DAYS },
     { "You read on {days} days. In a usual week it’s {usual_days}.",
         one = "You read on one day. In a usual week it’s {usual_days}.", count = "days",
-        note = "The second number counts days, too." })
+        note = SECOND_DAYS })
 add("form.S", 22,
-    { "A typical sitting this week lasted {sitting_s:length}. Usually it’s {usual_sitting_s:length}." },
-    { "Half of your sittings lasted {sitting_s:length} or more. Usually it’s {usual_sitting_s:length}." },
-    { "Sittings of about {sitting_s:length} this week, against {usual_sitting_s:length} in a usual one." })
+    { "A typical sitting this week lasted {sitting_s:length_for}. Usually it’s {usual_sitting_s:length_for}." },
+    { "Half of your sittings lasted {sitting_s:length_for} or more. Usually it’s {usual_sitting_s:length_for}." },
+    { "Sittings of about {sitting_s:length_about} this week, against {usual_sitting_s:length_about} in a usual one." })
 add("form.none", 22,
     { "You read for about {this_s:rough}." },
     { "About {this_s:rough} of reading, on {days} days.", one = "About {this_s:rough} of reading, on one day.",
@@ -173,7 +195,7 @@ add("quiet.big", 15, { "A quiet week" })
 add("quiet.s1", 15,
     { "No sitting in the 7 days before today.", when = "none, all 7 recorded",
         test = function(v) return v.days == 0 and not v.has_gap end },
-    { "You read for {read_s:length}, on {days} days.", one = "You read for {read_s:length}, on one day.",
+    { "You read for {read_s:length_for}, on {days} days.", one = "You read for {read_s:length_for}, on one day.",
         count = "days", when = "read on 1 day", test = function(v) return v.days >= 1 end },
     { "{read_s:length} in the 7 days before today.", when = "read on 1 day", test = function(v) return v.days >= 1 end },
     { "Not every day of this week was recorded.", when = "none, some not recorded",
@@ -181,13 +203,13 @@ add("quiet.s1", 15,
 add("quiet.s2", 15,
     { "Your book is where you left it." },
     { "{title:start} is where you left it.", when = "a title", test = function(v) return v.title and true end },
-    { "You last read {title} on {last_day:date}." })
+    { "You last read {title:object} on {last_day:date}." })
 
 add("seven.big", 9, { "{read_s:length}" })
 add("seven.s1", 9,
     { "In the last 7 days, on {days} days.", one = "In the last 7 days, all on one day.", count = "days" },
-    { "In the last 7 days. {best_day:weekday} had the most.", when = "read on 2 days", test = two_days },
-    { "With {title}, in the last 7 days.", when = "one book", test = one_book })
+    { "In the last 7 days. {best_day:weekday_start} had the most.", when = "read on 2 days", test = two_days },
+    { "With {title:with}, in the last 7 days.", when = "one book", test = one_book })
 
 -- This book -------------------------------------------------------------------------
 
@@ -204,7 +226,7 @@ add("book.s1", 8,
     { "{title:start}. About {left_s:rough} to go." },
     { "{title:start}. {done} chapters behind you, {todo} to go: about {left_s:rough}.",
         one = "{title:start}. {done} chapter behind you, {todo} to go: about {left_s:rough}.", count = "done",
-        when = "1 chapter behind", test = has_chapters, note = "{todo} counts chapters, too." },
+        when = "1 chapter behind", test = has_chapters, note = SECOND_CHAPTERS },
     { "{title:start}. You are in the last chapter, with about {left_s:rough} to go.", when = "in the last chapter",
         test = in_last_chapter },
     { "{title:start}. {percent}% is behind you, about {left_s:rough} to go.", when = "1 to 99%", test = under_way },
@@ -217,7 +239,7 @@ add("book.where", 2,
     { "{title:start}, from here to the last page." },
     { "{title:start}. {done} chapters behind you, {todo} to go.",
         one = "{title:start}. {done} chapter behind you, {todo} to go.", count = "done", when = "1 chapter behind",
-        test = has_chapters, note = "{todo} counts chapters, too." },
+        test = has_chapters, note = SECOND_CHAPTERS },
     { "{title:start}. You are in the last chapter.", when = "in the last chapter", test = in_last_chapter },
     { "{title:start}. {percent}% is behind you.", when = "1 to 99%", test = under_way })
 add("book.guess", 8, { "A first guess, from your first days here." })
@@ -226,14 +248,10 @@ add("book.wait", 2, { "The finish date comes after a week, once you have read on
 add("book.weeks", 36,
     { "That is about a week of your usual reading.", when = "under 1.5 weeks",
         test = function(v) return v.weeks < 1.5 end },
-    { "That is about {weeks:half} weeks of your usual reading.",
-        one = "That is about {weeks:half} weeks of your usual reading.", count = "weeks", when = "from 1.5 weeks",
-        test = over_a_week, note = "The first form is for 1 and a half." },
-    { "{weeks:half} more weeks like your usual ones would finish it.",
-        one = "{weeks:half} more weeks like your usual ones would finish it.", count = "weeks",
-        when = "from 1.5 weeks", test = over_a_week, note = "The first form is for 1 and a half." })
+    { "That is about {weeks:weeks} of your usual reading.", when = "from 1.5 weeks", test = over_a_week },
+    { "{weeks:more_weeks} like your usual ones would finish it.", when = "from 1.5 weeks", test = over_a_week })
 
-add("done.big", 1, { "You finished {title}" })
+add("done.big", 1, { "You finished {title:object}" })
 add("done.s1", 1,
     { "{read_s:length}, on {days} days.", one = "{read_s:length}, all on one day.", count = "days",
         when = "seen from the start", test = function(v) return v.whole end },
@@ -303,23 +321,23 @@ add("noun.owl", 29,
     { "{percent}% of your reading happens after {from:hour}." },
     { "After {from:hour}: that is when {percent}% of your reading happens." },
     { "Of every 10 hours you read, about {tenths} come after {from:hour}.", when = "2 to 9 tenths",
-        test = has_tenths, note = "{tenths} counts hours." })
+        test = has_tenths, note = SECOND_HOURS })
 -- Early Bird, Teatime Reader and Evening Reader.
 add("noun.band", 29,
     { "{percent}% of your reading happens between {from:hour} and {to:hour}." },
     { "Between {from:hour} and {to:hour}: that is when {percent}% of your reading happens." },
     { "Of every 10 hours you read, about {tenths} fall between {from:hour} and {to:hour}.", when = "2 to 9 tenths",
-        test = has_tenths, note = "{tenths} counts hours." })
+        test = has_tenths, note = SECOND_HOURS })
 add("noun.sat_sun", 29,
     { "{percent}% of your reading happens on Saturdays and Sundays." },
     { "Saturdays and Sundays hold {percent}% of your reading." },
     { "Of every 10 hours you read, about {tenths} fall on a Saturday or Sunday.", when = "2 to 9 tenths",
-        test = has_tenths, note = "{tenths} counts hours." })
+        test = has_tenths, note = SECOND_HOURS })
 add("noun.fri_sat", 29,
     { "{percent}% of your reading happens on Fridays and Saturdays." },
     { "Fridays and Saturdays hold {percent}% of your reading." },
     { "Of every 10 hours you read, about {tenths} fall on a Friday or Saturday.", when = "2 to 9 tenths",
-        test = has_tenths, note = "{tenths} counts hours." })
+        test = has_tenths, note = SECOND_HOURS })
 add("noun.reader", 29,
     { "{percent}% of your reading happens between {from:hour} and {to:hour}, more than at any other time." },
     { "The largest part of your reading, {percent}%, falls between {from:hour} and {to:hour}." },
@@ -333,20 +351,20 @@ add("adjective.steady", 29,
     { "On average you read on about {per_week} days a week.", one = "On average you read on about one day a week.",
         count = "per_week" })
 add("adjective.patient", 29,
-    { "Your usual sitting lasts {sitting_s:length}." },
-    { "Half of your sittings last {sitting_s:length} or longer." },
-    { "Once you sit down to read, it is usually for {sitting_s:length}." })
+    { "Your usual sitting lasts {sitting_s:length_for}." },
+    { "Half of your sittings last {sitting_s:length_for} or longer." },
+    { "Once you sit down to read, it is usually for {sitting_s:length_for}." })
 add("adjective.nimble", 29,
-    { "Your sittings are short: usually {sitting_s:length}.", when = "20 minutes or less",
+    { "Your sittings are short: usually {sitting_s:length_for}.", when = "20 minutes or less",
         test = function(v) return v.minutes ~= nil and v.minutes <= 20 end },
-    { "Half of your sittings last {sitting_s:length} or less." },
+    { "Half of your sittings last {sitting_s:length_for} or less." },
     { "On a day with reading, you sit down to it about {times} times.",
         one = "On a day with reading, you sit down to it about {times} time.", count = "times", when = "3 times or more",
         test = function(v) return v.times ~= nil and v.times >= 3 end },
     { "On a day with reading, you sit down to it about twice.", when = "2 times",
         test = function(v) return v.times == 2 end },
-    { "About {times} sittings on a day with reading, usually of {sitting_s:length}.",
-        one = "About {times} sitting on a day with reading, usually of {sitting_s:length}.", count = "times",
+    { "About {times} sittings on a day with reading, usually of {sitting_s:length_for}.",
+        one = "About {times} sitting on a day with reading, usually of {sitting_s:length_for}.", count = "times",
         when = "2 times or more", test = function(v) return v.times ~= nil and v.times >= 2 end })
 add("adjective.hungry", 29,
     { "Half of the books you read from start to finish took you {days} days or less.",
@@ -374,20 +392,20 @@ add("adjective.curious", 29,
 add("best.big", 8, { "{read_s:length}" })
 add("best.s1", 8,
     { "Your longest sitting so far: {day:weekday}, {day:date}.", when = "to day 90", test = is_early },
-    { "Your longest sitting so far, on {day:date}. A usual one lasts {usual_s:length}.",
+    { "Your longest sitting so far, on {day:date}. A usual one lasts {usual_s:length_for}.",
         when = "to day 90, twice the usual or more",
         test = function(v) return is_early(v) and v.usual_s ~= nil and v.read_s >= 2 * v.usual_s end },
     { "No sitting so far has been longer than this one: {day:weekday}, {day:date}.", when = "to day 90",
         test = is_early },
     { "Your longest sitting in the last 90 days: {day:weekday}, {day:date}.", when = "after day 90", day = 91,
         test = is_later },
-    { "Your longest sitting in 90 days, on {day:date}. A usual one lasts {usual_s:length}.",
+    { "Your longest sitting in 90 days, on {day:date}. A usual one lasts {usual_s:length_for}.",
         when = "after day 90, twice the usual or more", day = 91,
         test = function(v) return is_later(v) and v.usual_s ~= nil and v.read_s >= 2 * v.usual_s end },
     { "No sitting in the last 90 days has been longer than this one: {day:weekday}, {day:date}.",
         when = "after day 90", day = 91, test = is_later })
 add("best.s2", 8,
-    { "{pages} pages of {title}.", one = "{pages} page of {title}.", count = "pages", when = "one book", test = one_book },
+    { "{pages} pages of {title:of}.", one = "{pages} page of {title:of}.", count = "pages", when = "one book", test = one_book },
     { "{pages} pages, in more than one book.", one = "{pages} page, in more than one book.", count = "pages", when = "2 books or more",
         test = function(v) return v.books ~= nil and v.books >= 2 end })
 
@@ -410,11 +428,11 @@ add("close.s1", 2,
 
 add("tell.half.big", 2, { "Past the middle" })
 add("tell.half.s1", 2,
-    { "You passed the middle of {title} {day:on_weekday}." },
+    { "You passed the middle of {title:of} {day:on_weekday}." },
     { "{title:start}: {day:on_weekday} you left the first half behind." })
 add("tell.tenth.big", 2, { "The last tenth" })
 add("tell.tenth.s1", 2,
-    { "You reached it in {title} {day:on_weekday}." })
+    { "You reached it in {title:in} {day:on_weekday}." })
 add("tell.firstbook.big", 2, { "The first book finished here" })
 add("tell.firstbook.s1", 2, { "{title:start}, {day:on_weekday}, {day:date}." })
 add("tell.back.big", 9, { "Back after {days} days", one = "Back after {days} day", count = "days" })
@@ -422,10 +440,10 @@ add("tell.back.s1", 9,
     { "Before that, you last read {day:on_weekday}, {day:date}." })
 add("tell.month.big", 29, { "A month ago today" })
 add("tell.month.s1", 29,
-    { "You read for {read_s:length} that day." },
-    { "You were reading {title}, for {read_s:length}.", when = "one book", test = one_book })
+    { "You read for {read_s:length_for} that day." },
+    { "You were reading {title:object}, for {read_s:length_for}.", when = "one book", test = one_book })
 add("tell.year.big", 366, { "A year ago today" })
-add("tell.year.s1", 366, { "You read for {read_s:length} that day." })
+add("tell.year.s1", 366, { "You read for {read_s:length_for} that day." })
 -- A page or two at the end is often left out, by the reader or by the book.
 local function whole_book(v) return v.percent >= 95 end
 local function part_of_book(v) return v.percent < 95 end
@@ -433,8 +451,8 @@ add("tell.share.big", 2,
     { "{percent}% in one day", when = "under 95%", test = part_of_book },
     { "A whole book in one day", when = "95% or more", test = whole_book })
 add("tell.share.s1", 2,
-    { "That much of {title}, {day:on_weekday}, {day:date}.", when = "under 95%", test = part_of_book },
-    { "{day:start_weekday}, {day:date}, with {title}." },
+    { "That much of {title:of}, {day:on_weekday}, {day:date}.", when = "under 95%", test = part_of_book },
+    { "{day:start_weekday}, {day:date}, with {title:with}." },
     { "{title:start}, read {day:on_weekday}, {day:date}.", when = "95% or more", test = whole_book })
 add("tell.longday.big", 15, { "{read_s:length} in one day" })
 add("tell.longday.s1", 15,
@@ -467,7 +485,7 @@ add("tell.again.big", 8, { "One page in {one_in}, read again" })
 add("tell.again.s1", 8,
     { "{k} of the last {n} pages you read were ones you had read before.",
         one = "{k} of the last {n} page you read were ones you had read before.", count = "n" })
-add("tell.weekday.big", 29, { "{day:weekday} comes first" })
+add("tell.weekday.big", 29, { "{day:weekday_start} comes first" })
 add("tell.weekday.s1", 29,
     { "{percent}% of your reading in the last {weeks} weeks fell on that day.",
         one = "{percent}% of your reading in the last {weeks} week fell on that day.", count = "weeks" })
@@ -484,8 +502,8 @@ add("tell.weekend.s1", 29,
     { "About {more_s:rough} a day then, against about {less_s:rough} on the other days." })
 add("tell.pace.big", 3, { "Two languages, two paces" })
 add("tell.pace.s1", 3,
-    { "About {wpm} words a minute in {lang:lang}, about {wpm2} in {lang2:lang}.",
-        one = "About {wpm} word a minute in {lang:lang}, about {wpm2} in {lang2:lang}.", count = "wpm" })
+    { "About {wpm} words a minute {lang:in_lang}, about {wpm2} {lang2:in_lang}.",
+        one = "About {wpm} word a minute {lang:in_lang}, about {wpm2} {lang2:in_lang}.", count = "wpm" })
 add("tell.words.big", 2, { "About {words:number} words so far", one = "About {words:number} word so far", count = "words" })
 add("tell.words.s1", 2,
     { "That is how many words were on the pages you have read here since {day:date}." },
@@ -513,15 +531,15 @@ add("tell.companion.big", 22,
     { "A long companion", when = "it lay for 2 weeks or more", day = 46, test = has_gap })
 add("tell.companion.s1", 22,
     { "{title:start}, since {day:date}.", when = "no long gap", test = no_gap },
-    { "You began {title} on {day:date}.", when = "no long gap", test = no_gap },
+    { "You began {title:object} on {day:date}.", when = "no long gap", test = no_gap },
     { "{title:start}, since {day:date}. It lay for {gap} days, and you came back to it.",
         one = "{title:start}, since {day:date}. It lay for {gap} day, and you came back to it.", count = "gap",
         when = "it lay for 2 weeks or more", day = 46, test = has_gap },
-    { "You began {title} on {day:date}, put it down for {gap} days, and picked it up again.",
-        one = "You began {title} on {day:date}, put it down for {gap} day, and picked it up again.", count = "gap",
+    { "You began {title:object} on {day:date}, put it down for {gap} days, and picked it up again.",
+        one = "You began {title:object} on {day:date}, put it down for {gap} day, and picked it up again.", count = "gap",
         when = "it lay for 2 weeks or more", day = 46, test = has_gap })
 add("tell.marks.big", 2, { "{n} passages marked", one = "{n} passage marked", count = "n" })
-add("tell.marks.s1", 2, { "In {title}. What they say is never recorded." })
+add("tell.marks.s1", 2, { "In {title:in}. What they say is never recorded." })
 add("tell.usual.big", 11, { "{read_s:length} on a usual day" })
 add("tell.usual.s1", 11,
     { "In the last 4 weeks, half of the days you read on had that much or more." },
@@ -536,8 +554,8 @@ add("tell.pages.s1", 2,
     { "Counted from {first_day:date}, and passed {day:on_weekday}." })
 add("tell.nth.big", 2, { "Sitting number {n:number}" })
 add("tell.nth.s1", 2,
-    { "It was {day:on_weekday}, {day:date}, and lasted {read_s:length}." },
-    { "With {title}, {day:on_weekday}, for {read_s:length}.", when = "one book", test = one_book })
+    { "It was {day:on_weekday}, {day:date}, and lasted {read_s:length_for}." },
+    { "With {title:with}, {day:on_weekday}, for {read_s:length_for}.", when = "one book", test = one_book })
 add("tell.classic.big", 2, { "As many words as {known:known}" })
 add("tell.classic.s1", 2,
     { "{day:start_weekday}, the words on the pages you have read here passed its count, about {words:number}." })
@@ -560,6 +578,7 @@ add("tell.days30.big", 31, { "{n} of the last 30 days" })
 add("tell.days30.s1", 31,
     { "That is how many had reading in them." },
     { "Those had reading in them. In the 30 days before that, {before} did.", when = "60 days recorded, some read", day = 61,
+        note = SECOND_DAYS,
         test = function(v) return v.before ~= nil and v.before >= 1 end })
 add("tell.quickest.big", 2, { "The shortest read so far" })
 add("tell.quickest.s1", 2,
@@ -569,20 +588,20 @@ add("tell.slowstart.big", 15,
     { "A slow start", when = "up to 15,000 words", test = function(v) return not v.is_past_opening end },
     { "Taking your time", when = "after 15,000 words", test = function(v) return v.is_past_opening end })
 add("tell.slowstart.s1", 15,
-    { "The first chapter of {title} took you {days} days. Usually you read that much in {usual_days}.",
-        one = "The first chapter of {title} took you {days} day. Usually you read that much in {usual_days}.",
-        count = "days", when = "the first chapter, usually 2 days or more",
+    { "The first chapter of {title:of} took you {days} days. Usually you read that much in {usual_days}.",
+        one = "The first chapter of {title:of} took you {days} day. Usually you read that much in {usual_days}.",
+        count = "days", note = SECOND_DAYS, when = "the first chapter, usually 2 days or more",
         test = function(v) return v.is_chapter and v.usual_days > 1 end },
-    { "The first chapter of {title} took you {days} days. Usually you read that much in one.",
-        one = "The first chapter of {title} took you {days} day. Usually you read that much in one.",
+    { "The first chapter of {title:of} took you {days} days. Usually you read that much in one.",
+        one = "The first chapter of {title:of} took you {days} day. Usually you read that much in one.",
         count = "days", when = "the first chapter, usually one day",
         test = function(v) return v.is_chapter and v.usual_days == 1 end },
-    { "Getting this far in {title} took you {days} days. Usually it’s {usual_days}.",
-        one = "Getting this far in {title} took you {days} day. Usually it’s {usual_days}.",
-        count = "days", when = "usually 2 days or more",
+    { "Getting this far in {title:in} took you {days} days. Usually it’s {usual_days}.",
+        one = "Getting this far in {title:in} took you {days} day. Usually it’s {usual_days}.",
+        count = "days", note = SECOND_DAYS, when = "usually 2 days or more",
         test = function(v) return not v.is_chapter and v.usual_days > 1 end },
-    { "Getting this far in {title} took you {days} days. Usually it’s one.",
-        one = "Getting this far in {title} took you {days} day. Usually it’s one.",
+    { "Getting this far in {title:in} took you {days} days. Usually it’s one.",
+        one = "Getting this far in {title:in} took you {days} day. Usually it’s one.",
         count = "days", when = "usually one day",
         test = function(v) return not v.is_chapter and v.usual_days == 1 end })
 add("tell.longest.big", 2, { "The longest book finished here" })
@@ -596,19 +615,19 @@ add("tell.sitpages.s1", 8,
 add("tell.bookhours.big", 5, { "{read_s:length} in one book" })
 add("tell.bookhours.s1", 5,
     { "{title:start} so far, on {days} days.", one = "{title:start} so far, on one day.", count = "days" },
-    { "That much of your reading went into {title}." },
+    { "That much of your reading went into {title:object}." },
     { "{title:start} so far. A usual week of yours has about {week_s:rough}.", when = "4 weeks to compare", day = 29,
         test = function(v) return v.week_s ~= nil end })
 add("tell.weekago.big", 8, { "A week ago today" })
 add("tell.weekago.s1", 8,
-    { "You read for {read_s:length} that day." },
+    { "You read for {read_s:length_for} that day." },
     { "{read_s:length}, and {pages:number} pages.", one = "{read_s:length}, and {pages:number} page.", count = "pages",
         when = "2 pages or more", test = function(v) return v.pages ~= nil and v.pages >= 2 end },
-    { "You were reading {title}, for {read_s:length}.", when = "one book", test = one_book })
+    { "You were reading {title:object}, for {read_s:length_for}.", when = "one book", test = one_book })
 add("tell.rate.big", 3, { "About {n} pages an hour", one = "About {n} page an hour", count = "n" })
 add("tell.rate.s1", 3,
     { "That is {title}, as its pages look on your screen." },
-    { "In {title}, over {pages:number} pages so far.", one = "In {title}, over {pages:number} page so far.", count = "pages" })
+    { "In {title:in}, over {pages:number} pages so far.", one = "In {title:in}, over {pages:number} page so far.", count = "pages" })
 
 -- More to come, the last page -----------------------------------------------------------
 
@@ -646,10 +665,10 @@ add("open.s1", 2,
     { "{todo} chapters and about {left_s:rough} left.", one = "{todo} chapter and about {left_s:rough} left.",
         count = "todo", when = "2 chapters or more", test = has_more_chapters },
     { "You are at {percent}%, with about {left_s:rough} left.", when = "1 to 99%", test = under_way },
-    { "About {left_s:rough} left. A usual sitting of yours lasts {usual_s:length}.", when = "a usual sitting" },
+    { "About {left_s:rough} left. A usual sitting of yours lasts {usual_s:length_for}.", when = "a usual sitting" },
     { "The last chapter, and about {left_s:rough} left.", when = "in the last chapter", test = in_last_chapter })
 add("open.where", 2,
-    { "To the last page of {title}." },
+    { "To the last page of {title:of}." },
     { "{todo} chapters to go.", one = "{todo} chapter to go.", count = "todo", when = "2 chapters or more",
         test = has_more_chapters },
     { "You are at {percent}%.", when = "1 to 99%", test = under_way },
@@ -674,9 +693,12 @@ add("details.pages", 0, { "Pages" })
 add("details.started", 0, { "Started" })
 add("details.last_read", 0, { "Last read" })
 add("details.date", 0, { "{day:date}" })
+add("details.weekday_date", 0, { "{day:weekday_short}, {day:date}" })
+add("details.month", 0, { "{month:month} {year}", note = "The name of a month, over its calendar." })
+add("details.time_read", 0, { "Time", note = "All the time spent reading." })
 add("details.time_left", 0, { "Time left" })
 add("details.about", 0, { "about {left_s:rough}" })
-add("details.done", 0, { "Done", note = "When the book will be finished; the value is a date." })
+add("details.done", 0, { "Done", ctx = "when the book will be finished", note = "The value beside it is a date." })
 add("details.around", 0, { "around {day:date}" })
 add("details.finished", 0, { "Finished" })
 add("details.marks", 0, { "Highlights and notes" })
@@ -753,10 +775,10 @@ add("ask.not_now", 0, { "Not now" })
 add("ask.show", 0, { "Show" })
 add("ask.delete_all", 0, { "Delete your whole reading history, and what was learned about your speed? Your profile starts again. This can’t be undone." })
 add("ask.delete_book", 0,
-    { "Delete what was recorded about {title}? {read_s:length} on {days} days. This can’t be undone.",
-        one = "Delete what was recorded about {title}? {read_s:length} on one day. This can’t be undone.", count = "days",
+    { "Delete what was recorded about {title:in}? {read_s:length} on {days} days. This can’t be undone.",
+        one = "Delete what was recorded about {title:in}? {read_s:length} on one day. This can’t be undone.", count = "days",
         when = "read on 1 day", test = function(v) return v.days >= 1 end },
-    { "Delete what was recorded about {title}? This can’t be undone.", when = "no reading day",
+    { "Delete what was recorded about {title:in}? This can’t be undone.", when = "no reading day",
         test = function(v) return v.days == 0 end })
 add("ask.stop_recording", 0, { "Stop recording? The chapter time and your profile stop too. What was recorded so far is kept." })
 add("ask.installed", 0, { "Reading profile is on. It notes when you read, which pages, and for how long. Never the text, the words you look up, or your notes. Everything stays on this device." })
@@ -832,11 +854,26 @@ add("what.sent1", 0, { "The plugin does not use the network." })
 
 -- Names -------------------------------------------------------------------------------------
 
-add("title.none", 0, { "this book", note = "In the middle of a sentence, in place of the title of the open book." })
+-- In place of a title. English needs one form, other languages one for each way it is used.
+-- For translators: {title} in quotation marks stays as it is, these words may change.
+local USES = {
+    { "", nil, "As the subject of a sentence" },
+    { "_object", "what you read", "After words such as “you finished”, “you began”" },
+    { "_of", "of", "After “of”" },
+    { "_with", "with", "After “with”" },
+    { "_in", "in", "After “in” and “about”" },
+}
+for _, use in ipairs(USES) do
+    add("title.none" .. use[1], 0, { "this book", ctx = use[2],
+        note = use[3] .. ", in place of the title of the open book." })
+end
 add("title.start", 0, { "This book", note = "At the start of a sentence, in place of a title." })
-add("title.unnamed", 0, { "a book without a title", note = "In the middle of a sentence, for a book that isn't open." })
-add("title.unnamed_start", 0, { "A book without a title", note = "At the start of a sentence, for a book that isn't open." })
-add("title.other", 0, { "another book", note = "In place of the second title of a sentence." })
+for _, use in ipairs(USES) do
+    add("title.unnamed" .. use[1], 0, { "a book without a title", ctx = use[2],
+        note = use[3] .. ", for a book that isn’t open." })
+end
+add("title.unnamed_start", 0, { "A book without a title", note = "At the start of a sentence, for a book that isn’t open." })
+add("title.other", 0, { "another book", note = "In place of the second title of a sentence, and alone in a list." })
 
 local WEEKDAYS = { "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday" }
 -- "On Monday" is one text: other languages change the name of the day, or the word before it.
@@ -870,63 +907,157 @@ for _, book in ipairs(phrases.known) do KNOWN[book[1]] = true end
 
 -- Values -------------------------------------------------------------------------------------
 
--- Keeps a number and its unit on one line.
+-- Keeps a number and its unit on one line. Translators never see it: they write spaces.
 local NBSP = "\194\160"
 local MAX_TITLE = 60
 
-local function get(env, text)
-    return env and env.gettext and env.gettext(text) or text
+--[[
+The words that values are made of: { text, one, count = "n", ctx, note }. Whatever the
+functions below look up is in here, or translators would never get it.
+]]
+phrases.pieces = {}
+local PIECES = {}
+local function piece(name, item)
+    if item.one then item.count = "n" end
+    phrases.pieces[#phrases.pieces + 1] = item
+    PIECES[name] = item
 end
 
-local function plural(env, one, many, n)
-    if env and env.ngettext then return env.ngettext(one, many, n) end
-    return n == 1 and one or many
+-- The ctx of each kind of length.
+local LENGTHS = { length = "", length_for = "for how long", length_about = "about" }
+for _, use in ipairs({ { "", "Alone: “2 hours, on 4 days”." },
+    { "for how long", "After “for” or “lasts”: “You read for 2 hours”." }, { "about", "After “about”: “About 2 hours left”." } }) do
+    local ctx, note = use[1], use[2]
+    local context = ctx ~= "" and ctx or nil
+    piece("minutes" .. ctx, { "{n} minutes", one = "{n} minute", ctx = context, note = note })
+    piece("hours" .. ctx, { "{n} hours", one = "{n} hour", ctx = context, note = note })
 end
+local HALF = "{n} is the whole number before “and a half”, and the plural form is chosen by it."
+piece("half_hours", { "{n} and a half hours", one = "{n} and a half hours", ctx = "about",
+    note = "After “about”. " .. HALF })
+piece("hours_minutes", { "{hours} {minutes}", note = "“1 hour 48 minutes”. Both parts come with their words." })
+piece("weeks", { "{n} weeks", one = "{n} week", ctx = "about", note = "After “about”." })
+piece("half_weeks", { "{n} and a half weeks", one = "{n} and a half weeks", ctx = "about",
+    note = "After “about”. " .. HALF })
+piece("more_weeks", { "{n} more weeks", one = "{n} more week",
+    note = "At the start of “3 more weeks like your usual ones would finish it”." })
+piece("half_more_weeks", { "{n} and a half more weeks", one = "{n} and a half more weeks", note = HALF })
+piece("days", { "{n} days", one = "{n} day", note = "Only used where a translation has {name:days}." })
+piece("chapters", { "{n} chapters", one = "{n} chapter", note = "Only used where a translation has {name:chapters}." })
+local SHORT = "Beside a word in a list: short."
+piece("s", { "{s} s", note = "Seconds. " .. SHORT })
+piece("min", { "{m} min", note = "Minutes. " .. SHORT })
+piece("min_s", { "{m} min {s} s", note = "Minutes and seconds. " .. SHORT })
+piece("h", { "{h} h", note = "Hours. " .. SHORT })
+piece("h_min", { "{h} h {m} min", note = "Hours and minutes. " .. SHORT })
+local DATE = "A date inside a sentence or alone, {d} is the day of the month, {month} its name."
+local FIRST = "The same for the 1st of a month: “1er janvier” in French. Most languages write what they write for the other days."
+piece("date", { "{d} {month}", note = DATE })
+piece("date_first", { "{d} {month}", ctx = "first of the month", note = FIRST })
+piece("date_year", { "{d} {month} {year}", note = DATE })
+piece("date_year_first", { "{d} {month} {year}", ctx = "first of the month", note = FIRST })
+piece("time", { "{h}:{m}", note = "A time of the day in a sentence, with 24 hours. {m} always has two digits. "
+    .. "Add a word if one belongs there: “{h}:{m} Uhr” in German." })
+piece("am", { "{time} am", note = "A time before noon, with 12 hours: “9 am”, “9:40 am”." })
+piece("pm", { "{time} pm", note = "A time after noon, with 12 hours: “9 pm”, “9:40 pm”." })
+piece("thousands", { "{thousands},{rest}", note = "Change only the sign between the two." })
+piece("quoted", { "“{title}”", note = "The quotation marks of your language, round the title of a book." })
+for _, name in ipairs(MONTHS) do piece(name, { name, note = "A month in a date: “6 December”." }) end
+for _, name in ipairs(MONTHS) do
+    piece(name .. "alone", { name, ctx = "alone", note = "A month over its calendar: “December 2026”." })
+end
+for i, name in ipairs(WEEKDAYS) do
+    piece(name, { name, note = "In the middle of a sentence, or with a date: “Sunday, 6 December”." })
+    piece(name .. "start", { name, ctx = "start of a sentence", note = "“Sunday had the most.”" })
+    piece(ON_WEEKDAYS[i], { ON_WEEKDAYS[i], note = "In the middle or at the end of a sentence." })
+    piece(START_WEEKDAYS[i], { START_WEEKDAYS[i], note = "At the start of a sentence." })
+end
+for _, name in ipairs(SHORT_WEEKDAYS) do
+    piece(name, { name, note = "Over a calendar and beside a chart: 2 or 3 letters, 4 at most." })
+end
+local by_lang, langs = {}, {}
+for _, name in pairs(LANGUAGES) do
+    if not by_lang[name] then by_lang[name], langs[#langs + 1] = true, name end
+end
+table.sort(langs)
+for _, name in ipairs(langs) do
+    piece("in " .. name, { "in " .. name, note = "The language of a book: “230 words a minute in " .. name .. "”." })
+end
+for _, book in ipairs(phrases.known) do
+    piece(book[1], { book[1], note = "A well-known book, by the title it is known by in your language. Without quotation marks." })
+end
+
+-- Set when a text had no translation. A sentence is then made again, all in English.
+local missed
+
+local function look_up(env, item, n)
+    if env and env.find then
+        local text = env.find(item.ctx, item[1], item.one, n)
+        if text then return text end
+        missed = true
+    elseif item.one and env and env.ngettext then
+        return env.ngettext(item.one, item[1], n)
+    elseif not item.one and env and env.gettext then
+        return env.gettext(item[1])
+    end
+    return item.one and n == 1 and item.one or item[1]
+end
+
+local function word(env, name, n) return look_up(env, PIECES[name], n) end
 
 local function round(x) return math.floor(x + 0.5) end
 
--- Puts plain values into a template of this file.
+-- Puts plain values into a piece.
 local function put(template, values)
-    return (template:gsub("{(%w+)}", function(name) return tostring(values[name]) end))
+    return (template:gsub("{(%w+)}", function(name) return tostring(values[name] or "") end))
 end
 
-local function minutes_text(n, env)
-    return put(plural(env, "{n}" .. NBSP .. "minute", "{n}" .. NBSP .. "minutes", n), { n = n })
+-- "{n} minutes": the first space after a number doesn't break.
+local function firm(template) return (template:gsub("({%w+}) ([^{])", "%1" .. NBSP .. "%2")) end
+local function all_firm(template) return (template:gsub(" ", NBSP)) end
+
+local function counted(env, name, n) return put(firm(word(env, name, n)), { n = n }) end
+
+-- "3 and a half hours" is a text of its own: in other languages the word after a half
+-- isn't the one after 3.
+local function halves(env, whole_name, half_name, n)
+    local whole = math.floor(n)
+    if n == whole then return counted(env, whole_name, whole) end
+    return put((word(env, half_name, whole):gsub("^(.*) ", "%1" .. NBSP)), { n = whole })
 end
 
-local function hours_text(n, env)
-    return put(plural(env, "{n}" .. NBSP .. "hour", "{n}" .. NBSP .. "hours", n), { n = n })
-end
-
-function phrases.length(s, env)
+function phrases.length(s, env, ctx)
+    ctx = ctx or ""
     local minutes = math.max(1, round(s / 60))
     local hours = math.floor(minutes / 60)
-    if hours == 0 then return minutes_text(minutes, env) end
-    if minutes % 60 == 0 then return hours_text(hours, env) end
-    return put(get(env, "{hours} {minutes}"), { hours = hours_text(hours, env), minutes = minutes_text(minutes % 60, env) })
+    if hours == 0 then return counted(env, "minutes" .. ctx, minutes) end
+    if minutes % 60 == 0 then return counted(env, "hours" .. ctx, hours) end
+    return put(word(env, "hours_minutes"), { hours = counted(env, "hours" .. ctx, hours),
+        minutes = counted(env, "minutes" .. ctx, minutes % 60) })
 end
 
 -- 5 minutes under an hour, then half hours, from 10 hours on whole ones.
 function phrases.rough(s, env)
     local minutes = math.max(5, 5 * round(s / 300))
-    if minutes < 60 then return minutes_text(minutes, env) end
-    local halves = math.max(2, round(s / 1800))
-    if halves % 2 == 0 or halves > 20 then return hours_text(round(s >= 36000 and s / 3600 or halves / 2), env) end
-    local hours = (halves - 1) / 2
-    return put(plural(env, "{n} and a half" .. NBSP .. "hours", "{n} and a half" .. NBSP .. "hours", hours), { n = hours })
+    if minutes < 60 then return counted(env, "minutesabout", minutes) end
+    local half_hours = math.max(2, round(s / 1800))
+    local hours = (half_hours % 2 == 0 or half_hours > 20) and round(s >= 36000 and s / 3600 or half_hours / 2)
+        or half_hours / 2
+    return halves(env, "hoursabout", "half_hours", hours)
 end
 
 function phrases.short(s, env)
+    local function short(name, values) return put(firm(word(env, name)), values) end
     if s < 600 then
         local whole = round(s)
-        if whole < 60 then return put(get(env, "{s}" .. NBSP .. "s"), { s = whole }) end
-        if whole % 60 == 0 then return put(get(env, "{m}" .. NBSP .. "min"), { m = whole / 60 }) end
-        return put(get(env, "{m}" .. NBSP .. "min {s}" .. NBSP .. "s"), { m = math.floor(whole / 60), s = whole % 60 })
+        if whole < 60 then return short("s", { s = whole }) end
+        if whole % 60 == 0 then return short("min", { m = whole / 60 }) end
+        return short("min_s", { m = math.floor(whole / 60), s = whole % 60 })
     end
     local minutes = round(s / 60)
-    if minutes < 60 then return put(get(env, "{m}" .. NBSP .. "min"), { m = minutes }) end
-    if minutes % 60 == 0 then return put(get(env, "{h}" .. NBSP .. "h"), { h = minutes / 60 }) end
-    return put(get(env, "{h}" .. NBSP .. "h {m}" .. NBSP .. "min"), { h = math.floor(minutes / 60), m = minutes % 60 })
+    if minutes < 60 then return short("min", { m = minutes }) end
+    if minutes % 60 == 0 then return short("h", { h = minutes / 60 }) end
+    return short("h_min", { h = math.floor(minutes / 60), m = minutes % 60 })
 end
 
 -- Year, month and day of the month. Day 0 is 1 January 1970.
@@ -944,40 +1075,38 @@ end
 -- 1 is Monday.
 function phrases.weekday(day) return (day + 3) % 7 + 1 end
 
-function phrases.weekday_short(day, env) return get(env, SHORT_WEEKDAYS[phrases.weekday(day)]) end
+function phrases.weekday_short(day, env) return word(env, SHORT_WEEKDAYS[phrases.weekday(day)]) end
 
 function phrases.date(day, env)
     local year, month, d = phrases.civil(day)
-    local values = { d = d, month = get(env, MONTHS[month]), year = year }
-    if env and env.today and phrases.civil(env.today) ~= year then
-        return put(get(env, "{d}" .. NBSP .. "{month} {year}"), values)
-    end
-    return put(get(env, "{d}" .. NBSP .. "{month}"), values)
+    local name = (env and env.today and phrases.civil(env.today) ~= year and "date_year" or "date")
+        .. (d == 1 and "_first" or "")
+    local template = word(env, name):gsub("({d}[^ {]*) ", "%1" .. NBSP)
+    return put(template, { d = d, month = word(env, MONTHS[month]), year = year })
 end
 
-function phrases.clock(min, env, whole)
+-- in_sentence: with the word that belongs there, "21:40 Uhr".
+function phrases.clock(min, env, whole, in_sentence)
     min = math.floor(min) % 1440
     local h, m = math.floor(min / 60), min % 60
-    if env and env.is_24h then return string.format("%d:%02d", h, m) end
+    if env and env.is_24h then
+        local digits = string.format("%02d", m)
+        if not in_sentence then return h .. ":" .. digits end
+        return put(all_firm(word(env, "time")), { h = h, m = digits })
+    end
     local text = tostring((h + 11) % 12 + 1)
     if not whole then text = string.format("%s:%02d", text, m) end
-    return put(h < 12 and get(env, "{time}" .. NBSP .. "am") or get(env, "{time}" .. NBSP .. "pm"), { time = text })
+    return put(all_firm(word(env, h < 12 and "am" or "pm")), { time = text })
 end
 
--- For translators: change only what stands between the two.
-local function grouped(n, env)
+function phrases.number(n, env)
     local text = string.format("%d", round(n))
     local first = (#text - 1) % 3 + 1
     local out = text:sub(1, first)
     for at = first + 1, #text, 3 do
-        out = put(get(env, "{thousands},{rest}"), { thousands = out, rest = text:sub(at, at + 2) })
+        out = put(all_firm(word(env, "thousands")), { thousands = out, rest = text:sub(at, at + 2) })
     end
     return out
-end
-
-local function halves(n, env)
-    local whole = math.floor(n)
-    return n == whole and tostring(whole) or put(get(env, "{n} and a half"), { n = whole })
 end
 
 -- A title on one line, cut between two characters if it is very long.
@@ -993,22 +1122,45 @@ local function title_text(title)
     return title
 end
 
-local NO_TITLE = { title = "title.none", start = "title.start", other = "title.other" }
+local NO_TITLE = { title = "title.none", object = "title.none_object", of = "title.none_of", with = "title.none_with",
+    ["in"] = "title.none_in", start = "title.start", other = "title.other" }
 -- For a book that isn't the open one.
-local UNNAMED = { title = "title.unnamed", start = "title.unnamed_start", other = "title.other" }
+local UNNAMED = { title = "title.unnamed", object = "title.unnamed_object", of = "title.unnamed_of",
+    with = "title.unnamed_with", ["in"] = "title.unnamed_in", start = "title.unnamed_start", other = "title.other" }
 
--- For translators: the quotation marks of your language.
-local function quoted(title, env) return (put(get(env, "“{title}”"), { title = title })) end
+local function quoted(title, env) return put(all_firm(word(env, "quoted")), { title = title }) end
+
+local function length_as(ctx) return function(s, env) return phrases.length(s, env, ctx) end end
+local function day_as(names, more)
+    return function(day, env) return word(env, names[phrases.weekday(day)] .. (more or "")) end
+end
+local function counted_as(name) return function(n, env) return counted(env, name, n) end end
 
 local FORMAT = {
-    length = phrases.length, rough = phrases.rough, short = phrases.short, date = phrases.date, clock = phrases.clock,
-    weekday = function(day, env) return get(env, WEEKDAYS[phrases.weekday(day)]) end,
-    on_weekday = function(day, env) return get(env, ON_WEEKDAYS[phrases.weekday(day)]) end,
-    start_weekday = function(day, env) return get(env, START_WEEKDAYS[phrases.weekday(day)]) end,
-    hour = function(hour, env) return phrases.clock(hour * 60, env, true) end,
-    lang = function(lang, env) return get(env, LANGUAGES[lang]) end,
-    known = function(title, env) return quoted(get(env, title), env) end, number = grouped, half = halves,
+    length = length_as(LENGTHS.length), length_for = length_as(LENGTHS.length_for),
+    length_about = length_as(LENGTHS.length_about),
+    rough = phrases.rough, short = phrases.short, date = phrases.date, number = phrases.number,
+    clock = function(min, env) return phrases.clock(min, env, false, true) end,
+    hour = function(hour, env) return phrases.clock(hour * 60, env, true, true) end,
+    month = function(month, env) return word(env, MONTHS[month] .. "alone") end,
+    weekday = day_as(WEEKDAYS), weekday_start = day_as(WEEKDAYS, "start"), on_weekday = day_as(ON_WEEKDAYS),
+    start_weekday = day_as(START_WEEKDAYS), weekday_short = phrases.weekday_short,
+    in_lang = function(lang, env) return word(env, "in " .. LANGUAGES[lang]) end,
+    known = function(title, env) return quoted(word(env, title), env) end,
+    weeks = function(n, env) return halves(env, "weeks", "half_weeks", n) end,
+    more_weeks = function(n, env) return halves(env, "more_weeks", "half_more_weeks", n) end,
+    days = counted_as("days"), chapters = counted_as("chapters"), hours = counted_as("hours"),
 }
+
+-- Kinds of one family say the same value in other words.
+local FAMILY = { plain = "number", number = "number", days = "number", chapters = "number", hours = "number",
+    weeks = "weeks", more_weeks = "weeks", length = "length", length_for = "length", length_about = "length",
+    rough = "rough", short = "short", date = "day", clock = "clock", hour = "hour", month = "month",
+    in_lang = "in_lang", known = "known", other = "other" }
+for _, kind in ipairs({ "weekday", "weekday_start", "on_weekday", "start_weekday", "weekday_short" }) do
+    FAMILY[kind] = "day"
+end
+for _, kind in ipairs({ "title", "object", "of", "with", "in", "start" }) do FAMILY[kind] = "title" end
 
 local function kind_of(name, kind)
     if kind == "" then return name == "title" and "title" or "plain" end
@@ -1017,12 +1169,26 @@ end
 
 local function is_usable(value, kind)
     if NO_TITLE[kind] then return true end
-    if kind == "lang" then return LANGUAGES[value] ~= nil end
+    if kind == "in_lang" then return LANGUAGES[value] ~= nil end
     if kind == "known" then return value ~= nil and KNOWN[value] == true end
+    if kind == "month" then return MONTHS[value] ~= nil end
     return type(value) == "number" and value == value and math.abs(value) < math.huge
 end
 
 local PLACE = "{([%w_]+):?([%a_]*)}"
+
+function phrases.kinds_problem(text, translation)
+    local families = {}
+    for name, kind in text:gmatch(PLACE) do families[name] = FAMILY[kind_of(name, kind)] end
+    for name, kind in translation:gmatch(PLACE) do
+        kind = kind_of(name, kind)
+        if not families[name] then return "{" .. name .. "} isn't in the original" end
+        if not FAMILY[kind] then return "there is no kind :" .. kind end
+        if FAMILY[kind] ~= families[name] then return "{" .. name .. "} can't be written as :" .. kind end
+    end
+    if translation:gsub(PLACE, ""):find("[{}]") then return "a { or } too many, or a space inside them" end
+    return nil
+end
 
 -- With what is the same for everyone.
 local function all_values(item, values)
@@ -1047,6 +1213,61 @@ function phrases.fits(key, variant, values)
     return ok and fits and true or false
 end
 
+-- What ends a sentence, in scripts whose texts can hold a title of their own.
+local STOPS = { ".", "。", "।", "۔", "։", "።" }
+local ENDS = { ".", "!", "?", "…", "。", "！", "？", "؟" }
+
+local function ends_itself(title)
+    for _, sign in ipairs(ENDS) do
+        if title:sub(-#sign) == sign then return true end
+    end
+    return false
+end
+
+local function a_title(value, kind, stop, env)
+    local title = type(value) == "string" and not (env and env.no_titles) and title_text(value) or ""
+    if title == "" then
+        return look_up(env, by_key[(value == false and UNNAMED or NO_TITLE)[kind]][1]) .. stop
+    end
+    if kind ~= "start" or stop == "" then return quoted(title, env) .. stop end
+    -- A sentence of its own. It may end with a mark: no full stop after "Who is there?".
+    return title .. (ends_itself(title) and "" or stop)
+end
+
+-- Nothing in it but a value.
+local function is_bare(text) return text:find("^{[^{}]*}$") ~= nil end
+phrases.is_bare = is_bare
+
+local function fill(item, values, env)
+    local n = item.count and math.floor(values[item.count])
+    local template = is_bare(item[1]) and item[1] or look_up(env, item, n)
+    if template ~= item[1] and template ~= item.one and phrases.kinds_problem(item[1], template) then
+        missed = true
+        template = item[1]
+    end
+    local out, at = {}, 1
+    while true do
+        local from, to, name, kind = template:find(PLACE, at)
+        if not from then break end
+        out[#out + 1] = template:sub(at, from - 1)
+        at = to + 1
+        kind = kind_of(name, kind)
+        local value = values[name]
+        if NO_TITLE[kind] then
+            local stop = ""
+            for _, sign in ipairs(STOPS) do
+                if template:sub(at, at + #sign - 1) == sign then stop = sign end
+            end
+            at = at + #stop
+            out[#out + 1] = a_title(value, kind, stop, env)
+        elseif is_usable(value, kind) then
+            out[#out + 1] = FORMAT[kind] and FORMAT[kind](value, env) or tostring(value)
+        end
+    end
+    out[#out + 1] = template:sub(at)
+    return table.concat(out)
+end
+
 function phrases.text(key, values, env, variant)
     values = values or {}
     local entry = by_key[key]
@@ -1061,24 +1282,11 @@ function phrases.text(key, values, env, variant)
     if not variant or not phrases.fits(key, variant, values) then return nil end
     local item = entry[variant]
     values = all_values(item, values)
-    -- Of "3 and a half weeks" the 3.
-    local template = item.count and plural(env, item.one, item[1], math.floor(values[item.count])) or get(env, item[1])
-    return (template:gsub(PLACE .. "(%.?)", function(name, kind, stop)
-        local value = values[name]
-        kind = kind_of(name, kind)
-        if NO_TITLE[kind] then
-            local title = type(value) == "string" and not (env and env.no_titles) and title_text(value) or ""
-            if title == "" then
-                return get(env, by_key[(value == false and UNNAMED or NO_TITLE)[kind]][1][1]) .. stop
-            end
-            if kind ~= "start" or stop == "" then return quoted(title, env) .. stop end
-            -- A sentence of its own. It may end with a mark: no full stop after "Who is there?".
-            return title .. ((title:match("[.!?]$") or title:match("…$")) and "" or stop)
-        end
-        if not is_usable(value, kind) then return "" end
-        local text = FORMAT[kind] and FORMAT[kind](value, env) or tostring(value)
-        return text .. stop
-    end))
+    missed = false
+    local text = fill(item, values, env)
+    if not missed then return text end
+    text = fill(item, values, { is_24h = env.is_24h, today = env.today, no_titles = env.no_titles })
+    return env.untranslated and env.untranslated(text) or text
 end
 
 --[[
