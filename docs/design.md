@@ -233,11 +233,12 @@ In use:
 
 All these numbers come from made-up readers.
 
-Tried and left out, each because something simpler was as good:
+Tried and left out, nearly always because something simpler was as good:
 
 | Model | Result |
 |---|---|
 | Page state (hidden Markov model: reading, skimming or away) | Chapter time after 20 skimmed pages off by 28.9 %, with the rule for odd pages in the speed model 21.1 %. On 180 real people worse than plain rules at sorting pages (Brier 0.113 against 0.099) |
+| "You'll likely finish this chapter", from the session end model | Where the time left doesn't already say so (10 minutes or more, and a quarter or more of your usual sitting): right in 84 % of the few chapter beginnings (2 %) it would have been said at. On the first page of a sitting right in 89 %, but said only about once in ten sittings, and how real sittings vary is not known yet. To be looked at again with real ones |
 | Quantile model (predicts the range directly) | Pinball loss 0.7 to 2.2 % under speed plus ranges; 3 % was asked |
 | Referee (trusts whichever was right lately) | Error at most 1.3 % lower than the speed model alone; 2 % was asked |
 | Text difficulty (dense pages take longer) | A plain sum of three inputs: error on a page 5.8 % lower, a small net 5.3 %. The chapter's median only fell from 9.2 to 9.0 %, and most languages without training got worse |
