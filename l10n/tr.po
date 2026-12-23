@@ -1,0 +1,3994 @@
+# Reading profile, a plugin for KOReader. Licence: AGPL-3.0-or-later.
+# How to translate: docs/translating.md. The lines with #. are for you, the translator.
+msgid ""
+msgstr ""
+"Project-Id-Version: readingprofile.koplugin\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n > 1;\n"
+
+#. Small text over the headline.
+#: label.week
+msgid "Your week"
+msgstr "Haftanız"
+
+#. Small text over the headline.
+#. On the left in a list, or the title of one: short.
+#: label.today, details.today
+msgid "Today"
+msgstr "Bugün"
+
+#. Small text under a picture.
+#: cap.sitting
+msgid "Each mark is a sitting."
+msgstr "Her işaret bir okuma oturumu."
+
+#. Small text under a picture.
+#: cap.today
+msgid "Each mark is a sitting. Today is counted once it is over."
+msgstr "Her işaret bir okuma oturumu. Bugün, gün bitince sayılır."
+
+#. Headline: large letters, better short.
+#: day0.big
+msgid "It starts with a page"
+msgstr "Bir sayfayla başlar"
+
+#. Sentence under the headline “It starts with a page”.
+#: day0.s1
+msgid "Read as you always do. Your first sitting will be here when you come back."
+msgstr "Her zamanki gibi okuyun. Döndüğünüzde ilk oturumunuz burada olacak."
+
+#. Sentence under the headline “It starts with a page”.
+#. Shown when: recording is off.
+#: day0.s1
+msgid "Recording is off. Switch it on, and your first sitting will be here."
+msgstr "Kayıt kapalı. Açtığınızda ilk oturumunuz burada olacak."
+
+#. Sentence under a headline.
+#. {sittings}: a number of sittings.
+#. Example: Your first day here, in 3 sittings.
+#. Some languages use the first form for 21, 31 and so on, too: keep the number there, as in the second.
+#: first.s1
+msgid "Your first day here, in one sitting."
+msgid_plural "Your first day here, in {sittings} sittings."
+msgstr[0] "Buradaki ilk gününüz: {sittings} oturum."
+msgstr[1] "Buradaki ilk gününüz: {sittings} oturum."
+
+#. Sentence under a headline.
+#. Shown when: one book, 1 page or more.
+#. {pages}: a number of pages. {title}: the title of a book.
+#. Example: Your first day here: 49 pages of “Made-up Book 1”.
+#: first.s1
+msgid "Your first day here: {pages} page of {title:of}."
+msgid_plural "Your first day here: {pages} pages of {title:of}."
+msgstr[0] "Buradaki ilk gününüz. {title:start}: {pages} sayfa."
+msgstr[1] "Buradaki ilk gününüz. {title:start}: {pages} sayfa."
+
+#. Sentence under a headline.
+#: first.s2
+msgid "This page fills up as you read."
+msgstr "Siz okudukça bu sayfa dolacak."
+
+#. Sentence under a headline.
+#. {day_no}: the days since the start.
+#. Example: So far, over your first 13 days.
+#: sofar.s1
+msgid "So far, over your first {day_no} day."
+msgid_plural "So far, over your first {day_no} days."
+msgstr[0] "Şimdiye kadar, ilk {day_no} gününüzde."
+msgstr[1] "Şimdiye kadar, ilk {day_no} gününüzde."
+
+#. Sentence under a headline.
+#. Shown when: one book.
+#. {title}: the title of a book. {day_no}: the days since the start.
+#. Example: With “Made-up Book 1” so far, over your first 13 days.
+#: sofar.s1
+msgid "With {title:with} so far, over your first {day_no} day."
+msgid_plural "With {title:with} so far, over your first {day_no} days."
+msgstr[0] "Şimdiye kadar {title:with} ile, ilk {day_no} gününüzde."
+msgstr[1] "Şimdiye kadar {title:with} ile, ilk {day_no} gününüzde."
+
+#. Sentence under a headline.
+#. Shown when: read on 2 days.
+#. {best_day}: the day with the most reading. {best_s}: how long that was.
+#. Example: So far. Sunday had the most, 1 hour 48 minutes.
+#: sofar.s1
+msgid "So far. {best_day:weekday_start} had the most, {best_s:length}."
+msgstr "Şimdiye kadar. En çok {best_day:on_weekday} okudunuz: {best_s:length}."
+
+#. Sentence under a headline.
+#. Shown when: 2 books or more.
+#. {books}: a number of books.
+#. Example: So far, in 2 books.
+#: sofar.s1
+msgid "So far, in {books} book."
+msgid_plural "So far, in {books} books."
+msgstr[0] "Şimdiye kadar {books} kitapta."
+msgstr[1] "Şimdiye kadar {books} kitapta."
+
+#. Headline: large letters, better short.
+#: firstweek.big
+msgid "Your first week"
+msgstr "İlk haftanız"
+
+#. Sentence under the headline “Your first week”.
+#. {read_s}: a length of time read. {days}: a number of days.
+#. Example: 1 hour 48 minutes, on 4 days.
+#. Some languages use the first form for 21, 31 and so on, too: keep the number there, as in the second.
+#: firstweek.s1
+msgid "{read_s:length}, on one day."
+msgid_plural "{read_s:length}, on {days} days."
+msgstr[0] "{days} günde {read_s:length}."
+msgstr[1] "{days} günde {read_s:length}."
+
+#. Sentence under the headline “Your first week”.
+#. Shown when: read on 2 days.
+#. {read_s}: a length of time read. {days}: a number of days. {best_day}: the day with the most reading.
+#. Example: 1 hour 48 minutes, on 4 days. Sunday was the longest.
+#: firstweek.s1
+msgid "{read_s:length}, on {days} day. {best_day:weekday_start} was the longest."
+msgid_plural "{read_s:length}, on {days} days. {best_day:weekday_start} was the longest."
+msgstr[0] "{days} günde {read_s:length}. En uzunu {best_day:on_weekday}."
+msgstr[1] "{days} günde {read_s:length}. En uzunu {best_day:on_weekday}."
+
+#. Sentence under the headline “Your first week”.
+#. Shown when: one book.
+#. {read_s}: a length of time read. {title}: the title of a book. {days}: a number of days.
+#. Example: 1 hour 48 minutes with “Made-up Book 1”, on 4 days.
+#. Some languages use the first form for 21, 31 and so on, too: keep the number there, as in the second.
+#: firstweek.s1
+msgid "{read_s:length} with {title:with}, on one day."
+msgid_plural "{read_s:length} with {title:with}, on {days} days."
+msgstr[0] "{title:start} ile {days} günde {read_s:length}."
+msgstr[1] "{title:start} ile {days} günde {read_s:length}."
+
+#. Sentence under a headline.
+#: form.much
+msgid "A much fuller week than usual. 50 is your normal."
+msgstr "Her zamankinden çok daha dolu bir hafta. Sizin normaliniz 50."
+
+#. Sentence under a headline.
+#: form.much
+msgid "Well above your usual week, which is 50."
+msgstr "Olağan haftanız 50; bu hafta epey üstünde."
+
+#. Sentence under a headline.
+#. Shown when: read on 2 days.
+#. {best_day}: the day with the most reading.
+#. Example: A much fuller week than usual, fullest on Sunday. 50 is your normal.
+#: form.much
+msgid "A much fuller week than usual, fullest {best_day:on_weekday}. 50 is your normal."
+msgstr "Her zamankinden çok daha dolu bir hafta, en dolusu {best_day:on_weekday}. Sizin normaliniz 50."
+
+#. Sentence under a headline.
+#: form.full
+msgid "A fuller week than usual. 50 is your normal."
+msgstr "Her zamankinden dolu bir hafta. Sizin normaliniz 50."
+
+#. Sentence under a headline.
+#: form.full
+msgid "Fuller than your usual week, which is 50."
+msgstr "Olağan haftanız 50; bu hafta daha dolu."
+
+#. Sentence under a headline.
+#. Shown when: read on 2 days.
+#. {best_day}: the day with the most reading.
+#. Example: A fuller week than usual, fullest on Sunday. 50 is your normal.
+#: form.full
+msgid "A fuller week than usual, fullest {best_day:on_weekday}. 50 is your normal."
+msgstr "Her zamankinden dolu bir hafta, en dolusu {best_day:on_weekday}. Sizin normaliniz 50."
+
+#. Sentence under a headline.
+#: form.normal
+msgid "A normal week for you. 50 is your normal."
+msgstr "Sizin için olağan bir hafta. Normaliniz 50."
+
+#. Sentence under a headline.
+#: form.normal
+msgid "Close to your usual week, which is 50."
+msgstr "Olağan haftanız 50; bu hafta ona yakın."
+
+#. Sentence under a headline.
+#: form.normal
+msgid "A week much like your others. 50 is your normal."
+msgstr "Öbür haftalarınıza çok benzeyen bir hafta. Sizin normaliniz 50."
+
+#. Sentence under a headline.
+#. Shown when: read on 2 days.
+#. {best_day}: the day with the most reading.
+#. Example: A normal week for you, fullest on Sunday. 50 is your normal.
+#: form.normal
+msgid "A normal week for you, fullest {best_day:on_weekday}. 50 is your normal."
+msgstr "Sizin için olağan bir hafta, en dolusu {best_day:on_weekday}. Normaliniz 50."
+
+#. Sentence under a headline.
+#: form.light
+msgid "A lighter week than usual. 50 is your normal."
+msgstr "Her zamankinden hafif bir hafta. Sizin normaliniz 50."
+
+#. Sentence under a headline.
+#: form.light
+msgid "Lighter than your usual week, which is 50."
+msgstr "Olağan haftanız 50; bu hafta daha hafif."
+
+#. Sentence under a headline.
+#. Shown when: read on 2 days.
+#. {best_day}: the day with the most reading.
+#. Example: A lighter week than usual, fullest on Sunday. 50 is your normal.
+#: form.light
+msgid "A lighter week than usual, fullest {best_day:on_weekday}. 50 is your normal."
+msgstr "Her zamankinden hafif bir hafta, en dolusu {best_day:on_weekday}. Sizin normaliniz 50."
+
+#. Sentence under a headline.
+#. The number is the big one on the screen, from 0 to 100.
+#: form.young
+msgid "This number is still getting to know you."
+msgstr "Bu sayı sizi daha yeni tanıyor."
+
+#. Sentence under a headline.
+#: form.young
+msgid "It settles over the next few weeks."
+msgstr "Birkaç hafta içinde yerine oturur."
+
+#. Sentence under a headline.
+#: form.young
+msgid "It has only a few weeks to compare with so far."
+msgstr "Şimdilik karşılaştırabileceği yalnızca birkaç hafta var."
+
+#. Sentence under a headline.
+#. Shown when: the two look different.
+#. {this_s}: the reading time of this week. {usual_s}: a usual length of time.
+#. Example: You read for about 5 hours. Usually it’s about 35 minutes.
+#: form.T
+msgid "You read for about {this_s:rough}. Usually it’s about {usual_s:rough}."
+msgstr "Yaklaşık {this_s:rough} okudunuz. Genellikle yaklaşık {usual_s:rough} okursunuz."
+
+#. Sentence under a headline.
+#. Shown when: the two look different.
+#. {this_s}: the reading time of this week. {usual_s}: a usual length of time.
+#. Example: About 5 hours of reading, against about 35 minutes in a usual week.
+#: form.T
+msgid "About {this_s:rough} of reading, against about {usual_s:rough} in a usual week."
+msgstr "Yaklaşık {this_s:rough} okuma. Olağan bir haftada yaklaşık {usual_s:rough}."
+
+#. Sentence under a headline.
+#. Shown when: the two look different, read on 1 day.
+#. {this_s}: the reading time of this week. {days}: a number of days. {usual_s}: a usual length of time.
+#. Example: About 5 hours over 4 days. A usual week has about 35 minutes.
+#. Some languages use the first form for 21, 31 and so on, too: keep the number there, as in the second.
+#: form.T
+msgid "About {this_s:rough} on one day. A usual week has about {usual_s:rough}."
+msgid_plural "About {this_s:rough} over {days} days. A usual week has about {usual_s:rough}."
+msgstr[0] "{days} günde yaklaşık {this_s:rough}. Olağan bir haftada yaklaşık {usual_s:rough}."
+msgstr[1] "{days} günde yaklaşık {this_s:rough}. Olağan bir haftada yaklaşık {usual_s:rough}."
+
+#. Sentence under a headline.
+#. Shown when: the two look different, one book.
+#. {this_s}: the reading time of this week. {title}: the title of a book. {usual_s}: a usual length of time.
+#. Example: About 5 hours with “Made-up Book 1”. Usually you read for about 35 minutes.
+#: form.T
+msgid "About {this_s:rough} with {title:with}. Usually you read for about {usual_s:rough}."
+msgstr "{title:start} ile yaklaşık {this_s:rough}. Genellikle yaklaşık {usual_s:rough} okursunuz."
+
+#. Sentence under a headline.
+#. {days}: a number of days. {usual_days}: a number of days.
+#. Example: You read on 4 of the last 7 days. Usually it’s 5.
+#. The second number counts days, too. If your language needs the word, write {name:days} for it: that gives “4 days”.
+#: form.D
+msgid "You read on {days} of the last 7 days. Usually it’s {usual_days}."
+msgstr "Son 7 günün {days} gününde okudunuz. Genellikle {usual_days} gün okursunuz."
+
+#. Sentence under a headline.
+#. {days}: a number of days. {usual_days}: a number of days.
+#. Example: 4 of the last 7 days had reading in them. Your usual is 5.
+#. The second number counts days, too. If your language needs the word, write {name:days} for it: that gives “4 days”.
+#: form.D
+msgid "{days} of the last 7 days had reading in them. Your usual is {usual_days}."
+msgstr "Son 7 günde {days} okuma günü. Sizin için olağanı {usual_days} gün."
+
+#. Sentence under a headline.
+#. {days}: a number of days. {usual_days}: a number of days.
+#. Example: You read on 4 days. In a usual week it’s 5.
+#. The second number counts days, too. If your language needs the word, write {name:days} for it: that gives “4 days”. Some languages use the first form for 21, 31 and so on, too: keep the number there, as in the second.
+#: form.D
+msgid "You read on one day. In a usual week it’s {usual_days}."
+msgid_plural "You read on {days} days. In a usual week it’s {usual_days}."
+msgstr[0] "{days} gün okudunuz. Olağan bir haftada {usual_days} gün okursunuz."
+msgstr[1] "{days} gün okudunuz. Olağan bir haftada {usual_days} gün okursunuz."
+
+#. Sentence under a headline.
+#. {sitting_s}: the length of a sitting. {usual_sitting_s}: the usual length of a sitting.
+#. Example: A typical sitting this week lasted 15 minutes. Usually it’s 34 minutes.
+#: form.S
+msgid "A typical sitting this week lasted {sitting_s:length_for}. Usually it’s {usual_sitting_s:length_for}."
+msgstr "Bu hafta tipik bir oturum {sitting_s:length_for} sürdü. Genellikle {usual_sitting_s:length_for} sürer."
+
+#. Sentence under a headline.
+#. {sitting_s}: the length of a sitting. {usual_sitting_s}: the usual length of a sitting.
+#. Example: Half of your sittings lasted 15 minutes or more. Usually it’s 34 minutes.
+#: form.S
+msgid "Half of your sittings lasted {sitting_s:length_for} or more. Usually it’s {usual_sitting_s:length_for}."
+msgstr "Oturumlarınızın yarısı en az {sitting_s:length_for} sürdü. Genellikle bu süre {usual_sitting_s:length_for}."
+
+#. Sentence under a headline.
+#. {sitting_s}: the length of a sitting. {usual_sitting_s}: the usual length of a sitting.
+#. Example: Sittings of about 15 minutes this week, against 34 minutes in a usual one.
+#: form.S
+msgid "Sittings of about {sitting_s:length_about} this week, against {usual_sitting_s:length_about} in a usual one."
+msgstr "Bu hafta oturumlar yaklaşık {sitting_s:length_about}, olağan bir haftada {usual_sitting_s:length_about}."
+
+#. Sentence under a headline.
+#. {this_s}: the reading time of this week.
+#. Example: You read for about 5 hours.
+#: form.none
+msgid "You read for about {this_s:rough}."
+msgstr "Yaklaşık {this_s:rough} okudunuz."
+
+#. Sentence under a headline.
+#. {this_s}: the reading time of this week. {days}: a number of days.
+#. Example: About 5 hours of reading, on 4 days.
+#. Some languages use the first form for 21, 31 and so on, too: keep the number there, as in the second.
+#: form.none
+msgid "About {this_s:rough} of reading, on one day."
+msgid_plural "About {this_s:rough} of reading, on {days} days."
+msgstr[0] "{days} günde yaklaşık {this_s:rough} okuma."
+msgstr[1] "{days} günde yaklaşık {this_s:rough} okuma."
+
+#. Headline: large letters, better short.
+#: quiet.big
+msgid "A quiet week"
+msgstr "Sakin bir hafta"
+
+#. Sentence under the headline “A quiet week”.
+#. Shown when: none, all 7 recorded.
+#: quiet.s1
+msgid "No sitting in the 7 days before today."
+msgstr "Bugünden önceki 7 günde hiç oturum yok."
+
+#. Sentence under the headline “A quiet week”.
+#. Shown when: read on 1 day.
+#. {read_s}: a length of time read. {days}: a number of days.
+#. Example: You read for 1 hour 48 minutes, on 4 days.
+#. Some languages use the first form for 21, 31 and so on, too: keep the number there, as in the second.
+#: quiet.s1
+msgid "You read for {read_s:length_for}, on one day."
+msgid_plural "You read for {read_s:length_for}, on {days} days."
+msgstr[0] "{days} günde {read_s:length_for} okudunuz."
+msgstr[1] "{days} günde {read_s:length_for} okudunuz."
+
+#. Sentence under the headline “A quiet week”.
+#. Shown when: read on 1 day.
+#. {read_s}: a length of time read.
+#. Example: 1 hour 48 minutes in the 7 days before today.
+#: quiet.s1
+msgid "{read_s:length} in the 7 days before today."
+msgstr "Bugünden önceki 7 günde {read_s:length}."
+
+#. Sentence under the headline “A quiet week”.
+#. Shown when: none, some not recorded.
+#: quiet.s1
+msgid "Not every day of this week was recorded."
+msgstr "Bu haftanın bazı günleri kaydedilmedi."
+
+#. Sentence under the headline “A quiet week”.
+#: quiet.s2
+msgid "Your book is where you left it."
+msgstr "Kitabınız bıraktığınız yerde."
+
+#. Sentence under the headline “A quiet week”.
+#. Shown when: a title.
+#. {title}: the title of a book.
+#. Example: “Made-up Book 1” is where you left it.
+#: quiet.s2
+msgid "{title:start} is where you left it."
+msgstr "{title:start} bıraktığınız yerde."
+
+#. Sentence under the headline “A quiet week”.
+#. {title}: the title of a book. {last_day}: the last day.
+#. Example: You last read “Made-up Book 1” on 6 December.
+#: quiet.s2
+msgid "You last read {title:object} on {last_day:date}."
+msgstr "{title:start} en son {last_day:date} günü okundu."
+
+#. Sentence under a headline.
+#. {days}: a number of days.
+#. Example: In the last 7 days, on 4 days.
+#. Some languages use the first form for 21, 31 and so on, too: keep the number there, as in the second.
+#: seven.s1
+msgid "In the last 7 days, all on one day."
+msgid_plural "In the last 7 days, on {days} days."
+msgstr[0] "Son 7 günün {days} gününde."
+msgstr[1] "Son 7 günün {days} gününde."
+
+#. Sentence under a headline.
+#. Shown when: read on 2 days.
+#. {best_day}: the day with the most reading.
+#. Example: In the last 7 days. Sunday had the most.
+#: seven.s1
+msgid "In the last 7 days. {best_day:weekday_start} had the most."
+msgstr "Son 7 gün. En çok {best_day:on_weekday} okudunuz."
+
+#. Sentence under a headline.
+#. Shown when: one book.
+#. {title}: the title of a book.
+#. Example: With “Made-up Book 1”, in the last 7 days.
+#: seven.s1
+msgid "With {title:with}, in the last 7 days."
+msgstr "{title:start} ile, son 7 günde."
+
+#. Small text under a picture.
+#: cap.chapter
+msgid "Each mark is a chapter."
+msgstr "Her işaret bir bölüm."
+
+#. Small text under a picture.
+#. {n}: the number.
+#. Example: Each mark is up to 21 chapters.
+#: cap.chapters
+msgid "Each mark is up to {n} chapter."
+msgid_plural "Each mark is up to {n} chapters."
+msgstr[0] "Her işaret en çok {n} bölüm."
+msgstr[1] "Her işaret en çok {n} bölüm."
+
+#. Small text under a picture.
+#. Part: the largest division, such as Part One.
+#: cap.part
+msgid "Each mark is a part of the book."
+msgstr "Her işaret kitabın bir kısmı."
+
+#. Small text under a picture.
+#: cap.twentieth
+msgid "Each mark is a twentieth of the book."
+msgstr "Her işaret kitabın yirmide biri."
+
+#. Headline: large letters, better short.
+#. Shown when: later than tomorrow.
+#. {day}: a day.
+#. Example: Done around 6 December
+#. Headline of a strip shown when a book is opened.
+#. Shown when: later than tomorrow.
+#. {day}: a day.
+#. Example: Done around 6 December
+#: book.big, open.around
+msgid "Done around {day:date}"
+msgstr "{day:date} civarında biter"
+
+#. Headline: large letters, better short.
+#. Shown when: today or tomorrow.
+#. Headline of a strip shown when a book is opened.
+#. Shown when: today or tomorrow.
+#: book.big, open.around
+msgid "Done in a day or two"
+msgstr "Bir iki güne biter"
+
+#. Sentence under a headline.
+#. {left_s}: the time left.
+#. Example: About 11 hours left
+#. Headline of a strip shown when a book is opened.
+#. {left_s}: the time left.
+#. Example: About 11 hours left
+#: book.left, open.left
+msgid "About {left_s:rough} left"
+msgstr "Yaklaşık {left_s:rough} kaldı"
+
+#. Sentence under the headline “Done around 6 December”.
+#. {title}: the title of a book. {left_s}: the time left.
+#. Example: Made-up Book 1. About 11 hours to go.
+#: book.s1
+msgid "{title:start}. About {left_s:rough} to go."
+msgstr "{title:start}. Yaklaşık {left_s:rough} kaldı."
+
+#. Sentence under the headline “Done around 6 December”.
+#. Shown when: 1 chapter behind.
+#. {title}: the title of a book. {done}: the chapters read. {todo}: the chapters still to read. {left_s}: the time left.
+#. Example: Made-up Book 1. 21 chapters behind you, 17 to go: about 11 hours.
+#. The second number counts chapters, too. If your language needs the word, write {name:chapters} for it: that gives “4 chapters”.
+#: book.s1
+msgid "{title:start}. {done} chapter behind you, {todo} to go: about {left_s:rough}."
+msgid_plural "{title:start}. {done} chapters behind you, {todo} to go: about {left_s:rough}."
+msgstr[0] "{title:start}. {done} bölüm geride, {todo} bölüm kaldı: yaklaşık {left_s:rough}."
+msgstr[1] "{title:start}. {done} bölüm geride, {todo} bölüm kaldı: yaklaşık {left_s:rough}."
+
+#. Sentence under the headline “Done around 6 December”.
+#. Shown when: in the last chapter.
+#. {title}: the title of a book. {left_s}: the time left.
+#. Example: Made-up Book 1. You are in the last chapter, with about 11 hours to go.
+#: book.s1
+msgid "{title:start}. You are in the last chapter, with about {left_s:rough} to go."
+msgstr "{title:start}. Son bölümdesiniz, yaklaşık {left_s:rough} kaldı."
+
+#. Sentence under the headline “Done around 6 December”.
+#. Shown when: 1 to 99%.
+#. {title}: the title of a book. {percent}: 0 to 100. {left_s}: the time left.
+#. Example: Made-up Book 1. 55% is behind you, about 11 hours to go.
+#: book.s1
+msgid "{title:start}. {percent}% is behind you, about {left_s:rough} to go."
+msgstr "{title:start}. %{percent} geride, yaklaşık {left_s:rough} kaldı."
+
+#. Sentence under the headline “Done around 6 December”.
+#. Shown when: 2 to 40 sittings.
+#. {title}: the title of a book. {left_s}: the time left. {sittings}: a number of sittings.
+#. Example: Made-up Book 1. About 11 hours to go, or 3 of your usual sittings.
+#: book.s1
+msgid "{title:start}. About {left_s:rough} to go, or {sittings} of your usual sittings."
+msgid_plural "{title:start}. About {left_s:rough} to go, or {sittings} of your usual sittings."
+msgstr[0] "{title:start}. Yaklaşık {left_s:rough} ya da her zamanki oturumlarınızdan {sittings} tane kaldı."
+msgstr[1] "{title:start}. Yaklaşık {left_s:rough} ya da her zamanki oturumlarınızdan {sittings} tane kaldı."
+
+#. Sentence under a headline.
+#. {title}: the title of a book.
+#. Example: “Made-up Book 1”, from here to the last page.
+#: book.where
+msgid "{title:start}, from here to the last page."
+msgstr "{title:start}, buradan son sayfaya kadar."
+
+#. Sentence under a headline.
+#. Shown when: 1 chapter behind.
+#. {title}: the title of a book. {done}: the chapters read. {todo}: the chapters still to read.
+#. Example: Made-up Book 1. 21 chapters behind you, 17 to go.
+#. The second number counts chapters, too. If your language needs the word, write {name:chapters} for it: that gives “4 chapters”.
+#: book.where
+msgid "{title:start}. {done} chapter behind you, {todo} to go."
+msgid_plural "{title:start}. {done} chapters behind you, {todo} to go."
+msgstr[0] "{title:start}. {done} bölüm geride, {todo} bölüm kaldı."
+msgstr[1] "{title:start}. {done} bölüm geride, {todo} bölüm kaldı."
+
+#. Sentence under a headline.
+#. Shown when: in the last chapter.
+#. {title}: the title of a book.
+#. Example: Made-up Book 1. You are in the last chapter.
+#: book.where
+msgid "{title:start}. You are in the last chapter."
+msgstr "{title:start}. Son bölümdesiniz."
+
+#. Sentence under a headline.
+#. Shown when: 1 to 99%.
+#. {title}: the title of a book. {percent}: 0 to 100.
+#. Example: Made-up Book 1. 55% is behind you.
+#: book.where
+msgid "{title:start}. {percent}% is behind you."
+msgstr "{title:start}. %{percent} geride kaldı."
+
+#. Sentence under a headline.
+#: book.guess
+msgid "A first guess, from your first days here."
+msgstr "Buradaki ilk günlerinize dayanan bir ilk tahmin."
+
+#. Sentence under a headline.
+#: book.wait
+msgid "The finish date comes after a week, once you have read on 3 days."
+msgstr "Bitiş tarihi bir hafta sonra, 3 ayrı gün okumuşsanız görünür."
+
+#. Sentence under a headline.
+#. Shown when: under 1.5 weeks.
+#: book.weeks
+msgid "That is about a week of your usual reading."
+msgstr "Bu, her zamanki okumanızla yaklaşık bir hafta demek."
+
+#. Sentence under a headline.
+#. Shown when: from 1.5 weeks.
+#. {weeks}: a number of weeks.
+#. Example: That is about 4 weeks of your usual reading.
+#: book.weeks
+msgid "That is about {weeks:weeks} of your usual reading."
+msgstr "Bu, her zamanki okumanızla yaklaşık {weeks:weeks} demek."
+
+#. Sentence under a headline.
+#. Shown when: from 1.5 weeks.
+#. {weeks}: a number of weeks.
+#. Example: 4 more weeks like your usual ones would finish it.
+#: book.weeks
+msgid "{weeks:more_weeks} like your usual ones would finish it."
+msgstr "Her zamanki gibi {weeks:weeks} daha okursanız biter."
+
+#. Headline: large letters, better short.
+#. {title}: the title of a book.
+#. Example: You finished “Made-up Book 1”
+#: done.big
+msgid "You finished {title:object}"
+msgstr "{title:start} bitti"
+
+#. Sentence under the headline “You finished “Made-up Book 1””.
+#. Shown when: seen from the start.
+#. {read_s}: a length of time read. {days}: a number of days.
+#. Example: 1 hour 48 minutes, on 4 days.
+#. Some languages use the first form for 21, 31 and so on, too: keep the number there, as in the second.
+#: done.s1
+msgid "{read_s:length}, all on one day."
+msgid_plural "{read_s:length}, on {days} days."
+msgstr[0] "{days} günde {read_s:length}."
+msgstr[1] "{days} günde {read_s:length}."
+
+#. Sentence under the headline “You finished “Made-up Book 1””.
+#. Shown when: seen from the start, over 2 days.
+#. {read_s}: a length of time read. {first_day}: the first day. {last_day}: the last day.
+#. Example: 1 hour 48 minutes, from 24 November to 6 December.
+#: done.s1
+msgid "{read_s:length}, from {first_day:date} to {last_day:date}."
+msgstr "{first_day:date} ile {last_day:date} arasında {read_s:length}."
+
+#. Sentence under the headline “You finished “Made-up Book 1””.
+#. Shown when: seen from the start, 1 page or more.
+#. {read_s}: a length of time read. {pages}: a number of pages.
+#. Example: 1 hour 48 minutes and 49 pages.
+#: done.s1
+msgid "{read_s:length} and {pages} page."
+msgid_plural "{read_s:length} and {pages} pages."
+msgstr[0] "{read_s:length} ve {pages} sayfa."
+msgstr[1] "{read_s:length} ve {pages} sayfa."
+
+#. Sentence under the headline “You finished “Made-up Book 1””.
+#. Shown when: not seen from the start, read on 2 days.
+#. {read_s}: a length of time read. {first_day}: the first day. {days}: a number of days.
+#. Example: 1 hour 48 minutes here since 24 November, on 4 days.
+#: done.s1
+msgid "{read_s:length} here since {first_day:date}, on {days} day."
+msgid_plural "{read_s:length} here since {first_day:date}, on {days} days."
+msgstr[0] "{first_day:date} gününden beri burada {days} günde {read_s:length}."
+msgstr[1] "{first_day:date} gününden beri burada {days} günde {read_s:length}."
+
+#. Sentence under the headline “You finished “Made-up Book 1””.
+#. Shown when: not seen from the start, read on 1 day.
+#. {read_s}: a length of time read. {first_day}: the first day.
+#. Example: 1 hour 48 minutes here on 24 November.
+#: done.s1
+msgid "{read_s:length} here on {first_day:date}."
+msgstr "{first_day:date} günü burada {read_s:length}."
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.steady_weekend
+msgid "The Steady Weekend Wanderer"
+msgstr "Düzenli Hafta Sonu Gezgini"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.steady_bird
+msgid "The Steady Early Bird"
+msgstr "Düzenli Erkenci Kuş"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.steady_tea
+msgid "The Steady Teatime Reader"
+msgstr "Düzenli Çay Saati Okuru"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.steady_evening
+msgid "The Steady Evening Reader"
+msgstr "Düzenli Akşam Okuru"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.steady_owl
+msgid "The Steady Night Owl"
+msgstr "Düzenli Gece Kuşu"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.steady_reader
+msgid "The Steady Reader"
+msgstr "Düzenli Okur"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.patient_weekend
+msgid "The Patient Weekend Wanderer"
+msgstr "Sabırlı Hafta Sonu Gezgini"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.patient_bird
+msgid "The Patient Early Bird"
+msgstr "Sabırlı Erkenci Kuş"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.patient_tea
+msgid "The Patient Teatime Reader"
+msgstr "Sabırlı Çay Saati Okuru"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.patient_evening
+msgid "The Patient Evening Reader"
+msgstr "Sabırlı Akşam Okuru"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.patient_owl
+msgid "The Patient Night Owl"
+msgstr "Sabırlı Gece Kuşu"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.patient_reader
+msgid "The Patient Reader"
+msgstr "Sabırlı Okur"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.nimble_weekend
+msgid "The Nimble Weekend Wanderer"
+msgstr "Çevik Hafta Sonu Gezgini"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.nimble_bird
+msgid "The Nimble Early Bird"
+msgstr "Çevik Erkenci Kuş"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.nimble_tea
+msgid "The Nimble Teatime Reader"
+msgstr "Çevik Çay Saati Okuru"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.nimble_evening
+msgid "The Nimble Evening Reader"
+msgstr "Çevik Akşam Okuru"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.nimble_owl
+msgid "The Nimble Night Owl"
+msgstr "Çevik Gece Kuşu"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.nimble_reader
+msgid "The Nimble Reader"
+msgstr "Çevik Okur"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.hungry_weekend
+msgid "The Hungry Weekend Wanderer"
+msgstr "İştahlı Hafta Sonu Gezgini"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.hungry_bird
+msgid "The Hungry Early Bird"
+msgstr "İştahlı Erkenci Kuş"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.hungry_tea
+msgid "The Hungry Teatime Reader"
+msgstr "İştahlı Çay Saati Okuru"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.hungry_evening
+msgid "The Hungry Evening Reader"
+msgstr "İştahlı Akşam Okuru"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.hungry_owl
+msgid "The Hungry Night Owl"
+msgstr "İştahlı Gece Kuşu"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.hungry_reader
+msgid "The Hungry Reader"
+msgstr "İştahlı Okur"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.loyal_weekend
+msgid "The Loyal Weekend Wanderer"
+msgstr "Sadık Hafta Sonu Gezgini"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.loyal_bird
+msgid "The Loyal Early Bird"
+msgstr "Sadık Erkenci Kuş"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.loyal_tea
+msgid "The Loyal Teatime Reader"
+msgstr "Sadık Çay Saati Okuru"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.loyal_evening
+msgid "The Loyal Evening Reader"
+msgstr "Sadık Akşam Okuru"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.loyal_owl
+msgid "The Loyal Night Owl"
+msgstr "Sadık Gece Kuşu"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.loyal_reader
+msgid "The Loyal Reader"
+msgstr "Sadık Okur"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.curious_weekend
+msgid "The Curious Weekend Wanderer"
+msgstr "Meraklı Hafta Sonu Gezgini"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.curious_bird
+msgid "The Curious Early Bird"
+msgstr "Meraklı Erkenci Kuş"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.curious_tea
+msgid "The Curious Teatime Reader"
+msgstr "Meraklı Çay Saati Okuru"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.curious_evening
+msgid "The Curious Evening Reader"
+msgstr "Meraklı Akşam Okuru"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.curious_owl
+msgid "The Curious Night Owl"
+msgstr "Meraklı Gece Kuşu"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.curious_reader
+msgid "The Curious Reader"
+msgstr "Meraklı Okur"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.weekend
+msgid "The Weekend Wanderer"
+msgstr "Hafta Sonu Gezgini"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.bird
+msgid "The Early Bird"
+msgstr "Erkenci Kuş"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.tea
+msgid "The Teatime Reader"
+msgstr "Çay Saati Okuru"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.evening
+msgid "The Evening Reader"
+msgstr "Akşam Okuru"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.owl
+msgid "The Night Owl"
+msgstr "Gece Kuşu"
+
+#. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
+#: type.reader
+msgid "The Reader"
+msgstr "Okur"
+
+#. Beside a chart: one short word, a part of the day.
+#: band.m
+msgid "Morning"
+msgstr "Sabah"
+
+#. Beside a chart: one short word, a part of the day.
+#: band.d
+msgid "Midday"
+msgstr "Öğle"
+
+#. Beside a chart: one short word, a part of the day.
+#: band.e
+msgid "Evening"
+msgstr "Akşam"
+
+#. Beside a chart: one short word, a part of the day.
+#: band.n
+msgid "Night"
+msgstr "Gece"
+
+#. Small text under a picture.
+#. {days}: a number of days.
+#. Example: Where your reading time fell in the last 4 days.
+#: cap.band
+msgid "Where your reading time fell in the last {days} day."
+msgid_plural "Where your reading time fell in the last {days} days."
+msgstr[0] "Son {days} günde okuma sürenizin güne dağılımı."
+msgstr[1] "Son {days} günde okuma sürenizin güne dağılımı."
+
+#. Sentence under a headline.
+#. {percent}: 0 to 100. {from}: a time of the day.
+#. Example: 55% of your reading happens after 9 pm.
+#: noun.owl
+msgid "{percent}% of your reading happens after {from:hour}."
+msgstr "Okuma sürenizde saat {from:hour} sonrasının payı %{percent}."
+
+#. Sentence under a headline.
+#. {from}: a time of the day. {percent}: 0 to 100.
+#. Example: After 9 pm: that is when 55% of your reading happens.
+#: noun.owl
+msgid "After {from:hour}: that is when {percent}% of your reading happens."
+msgstr "Saat {from:hour} sonrası: okumanızdaki payı %{percent}."
+
+#. Sentence under a headline.
+#. Shown when: 2 to 9 tenths.
+#. {tenths}: a number of hours, 2 to 9. {from}: a time of the day.
+#. Example: Of every 10 hours you read, about 7 come after 9 pm.
+#. The second number counts hours, too. If your language needs the word, write {name:hours} for it: that gives “4 hours”.
+#: noun.owl
+msgid "Of every 10 hours you read, about {tenths} come after {from:hour}."
+msgstr "Her 10 saatlik okumanızın yaklaşık {tenths} saati, saat {from:hour} sonrasına denk geliyor."
+
+#. Sentence under a headline.
+#. {percent}: 0 to 100. {from}: a time of the day. {to}: a time of the day.
+#. Example: 55% of your reading happens between 9 pm and 11 pm.
+#: noun.band
+msgid "{percent}% of your reading happens between {from:hour} and {to:hour}."
+msgstr "Okuma sürenizde {from:hour} ile {to:hour} arasının payı %{percent}."
+
+#. Sentence under a headline.
+#. {from}: a time of the day. {to}: a time of the day. {percent}: 0 to 100.
+#. Example: Between 9 pm and 11 pm: that is when 55% of your reading happens.
+#: noun.band
+msgid "Between {from:hour} and {to:hour}: that is when {percent}% of your reading happens."
+msgstr "Saat {from:hour} ile {to:hour} arası: okumanızdaki payı %{percent}."
+
+#. Sentence under a headline.
+#. Shown when: 2 to 9 tenths.
+#. {tenths}: a number of hours, 2 to 9. {from}: a time of the day. {to}: a time of the day.
+#. Example: Of every 10 hours you read, about 7 fall between 9 pm and 11 pm.
+#. The second number counts hours, too. If your language needs the word, write {name:hours} for it: that gives “4 hours”.
+#: noun.band
+msgid "Of every 10 hours you read, about {tenths} fall between {from:hour} and {to:hour}."
+msgstr "Her 10 saatlik okumanızın yaklaşık {tenths} saati, saat {from:hour} ile {to:hour} arasına denk geliyor."
+
+#. Sentence under a headline.
+#. {percent}: 0 to 100.
+#. Example: 55% of your reading happens on Saturdays and Sundays.
+#: noun.sat_sun
+msgid "{percent}% of your reading happens on Saturdays and Sundays."
+msgstr "Okuma sürenizde cumartesi ve pazar günlerinin payı %{percent}."
+
+#. Sentence under a headline.
+#. {percent}: 0 to 100.
+#. Example: Saturdays and Sundays hold 55% of your reading.
+#: noun.sat_sun
+msgid "Saturdays and Sundays hold {percent}% of your reading."
+msgstr "Cumartesi ve pazar günleri: okumanızdaki payları %{percent}."
+
+#. Sentence under a headline.
+#. Shown when: 2 to 9 tenths.
+#. {tenths}: a number of hours, 2 to 9.
+#. Example: Of every 10 hours you read, about 7 fall on a Saturday or Sunday.
+#. The second number counts hours, too. If your language needs the word, write {name:hours} for it: that gives “4 hours”.
+#: noun.sat_sun
+msgid "Of every 10 hours you read, about {tenths} fall on a Saturday or Sunday."
+msgstr "Her 10 saatlik okumanızın yaklaşık {tenths} saati cumartesi ya da pazar gününe denk geliyor."
+
+#. Sentence under a headline.
+#. {percent}: 0 to 100.
+#. Example: 55% of your reading happens on Fridays and Saturdays.
+#: noun.fri_sat
+msgid "{percent}% of your reading happens on Fridays and Saturdays."
+msgstr "Okuma sürenizde cuma ve cumartesi günlerinin payı %{percent}."
+
+#. Sentence under a headline.
+#. {percent}: 0 to 100.
+#. Example: Fridays and Saturdays hold 55% of your reading.
+#: noun.fri_sat
+msgid "Fridays and Saturdays hold {percent}% of your reading."
+msgstr "Cuma ve cumartesi günleri: okumanızdaki payları %{percent}."
+
+#. Sentence under a headline.
+#. Shown when: 2 to 9 tenths.
+#. {tenths}: a number of hours, 2 to 9.
+#. Example: Of every 10 hours you read, about 7 fall on a Friday or Saturday.
+#. The second number counts hours, too. If your language needs the word, write {name:hours} for it: that gives “4 hours”.
+#: noun.fri_sat
+msgid "Of every 10 hours you read, about {tenths} fall on a Friday or Saturday."
+msgstr "Her 10 saatlik okumanızın yaklaşık {tenths} saati cuma ya da cumartesi gününe denk geliyor."
+
+#. Sentence under a headline.
+#. {percent}: 0 to 100. {from}: a time of the day. {to}: a time of the day.
+#. Example: 55% of your reading happens between 9 pm and 11 pm, more than at any other time.
+#: noun.reader
+msgid "{percent}% of your reading happens between {from:hour} and {to:hour}, more than at any other time."
+msgstr "En çok {from:hour} ile {to:hour} arasında okuyorsunuz: bu saatlerin payı %{percent}."
+
+#. Sentence under a headline.
+#. {percent}: 0 to 100. {from}: a time of the day. {to}: a time of the day.
+#. Example: The largest part of your reading, 55%, falls between 9 pm and 11 pm.
+#: noun.reader
+msgid "The largest part of your reading, {percent}%, falls between {from:hour} and {to:hour}."
+msgstr "Okumanızda en büyük pay saat {from:hour} ile {to:hour} arasında: %{percent}."
+
+#. Sentence under a headline.
+#. Shown when: under 50%.
+#. {percent}: 0 to 100. {from}: a time of the day. {to}: a time of the day.
+#. Example: Your reading is spread over the day. The most, 38%, falls between 9 pm and 11 pm.
+#: noun.reader
+msgid "Your reading is spread over the day. The most, {percent}%, falls between {from:hour} and {to:hour}."
+msgstr "Okumanız güne yayılıyor. En büyük pay {from:hour} ile {to:hour} arasında: %{percent}."
+
+#. Sentence under a headline.
+#. {days}: a number of days. {recorded}: the days on which reading was recorded.
+#. Example: You read on 4 of 28 days.
+#: adjective.steady
+msgid "You read on {days} of {recorded} day."
+msgid_plural "You read on {days} of {recorded} days."
+msgstr[0] "{recorded} günün {days} gününde okudunuz."
+msgstr[1] "{recorded} günün {days} gününde okudunuz."
+
+#. Sentence under a headline.
+#. Shown when: recorded without a gap.
+#. {days}: a number of days. {recorded}: the days on which reading was recorded.
+#. Example: 4 of the last 28 days had reading in them.
+#: adjective.steady
+msgid "{days} of the last {recorded} day had reading in them."
+msgid_plural "{days} of the last {recorded} days had reading in them."
+msgstr[0] "Son {recorded} günün {days} gününde okuma var."
+msgstr[1] "Son {recorded} günün {days} gününde okuma var."
+
+#. Sentence under a headline.
+#. {per_week}: a number of days.
+#. Example: On average you read on about 5 days a week.
+#. Some languages use the first form for 21, 31 and so on, too: keep the number there, as in the second.
+#: adjective.steady
+msgid "On average you read on about one day a week."
+msgid_plural "On average you read on about {per_week} days a week."
+msgstr[0] "Haftada ortalama {per_week} gün kadar okuyorsunuz."
+msgstr[1] "Haftada ortalama {per_week} gün kadar okuyorsunuz."
+
+#. Sentence under a headline.
+#. {sitting_s}: the length of a sitting.
+#. Example: Your usual sitting lasts 15 minutes.
+#: adjective.patient
+msgid "Your usual sitting lasts {sitting_s:length_for}."
+msgstr "Olağan bir oturumunuz {sitting_s:length_for} sürüyor."
+
+#. Sentence under a headline.
+#. {sitting_s}: the length of a sitting.
+#. Example: Half of your sittings last 15 minutes or longer.
+#: adjective.patient
+msgid "Half of your sittings last {sitting_s:length_for} or longer."
+msgstr "Oturumlarınızın yarısı en az {sitting_s:length_for} sürüyor."
+
+#. Sentence under a headline.
+#. {sitting_s}: the length of a sitting.
+#. Example: Once you sit down to read, it is usually for 15 minutes.
+#: adjective.patient
+msgid "Once you sit down to read, it is usually for {sitting_s:length_for}."
+msgstr "Okumaya oturunca genellikle {sitting_s:length_for} okuyorsunuz."
+
+#. Sentence under a headline.
+#. Shown when: 20 minutes or less.
+#. {sitting_s}: the length of a sitting.
+#. Example: Your sittings are short: usually 15 minutes.
+#: adjective.nimble
+msgid "Your sittings are short: usually {sitting_s:length_for}."
+msgstr "Oturumlarınız kısa: genellikle {sitting_s:length_for}."
+
+#. Sentence under a headline.
+#. {sitting_s}: the length of a sitting.
+#. Example: Half of your sittings last 15 minutes or less.
+#: adjective.nimble
+msgid "Half of your sittings last {sitting_s:length_for} or less."
+msgstr "Oturumlarınızın yarısı en çok {sitting_s:length_for} sürüyor."
+
+#. Sentence under a headline.
+#. Shown when: 3 times or more.
+#. {times}: a number.
+#. Example: On a day with reading, you sit down to it about 3 times.
+#: adjective.nimble
+msgid "On a day with reading, you sit down to it about {times} time."
+msgid_plural "On a day with reading, you sit down to it about {times} times."
+msgstr[0] "Okuduğunuz günlerde yaklaşık {times} kez okumaya oturuyorsunuz."
+msgstr[1] "Okuduğunuz günlerde yaklaşık {times} kez okumaya oturuyorsunuz."
+
+#. Sentence under a headline.
+#. Shown when: 2 times.
+#: adjective.nimble
+msgid "On a day with reading, you sit down to it about twice."
+msgstr "Okuduğunuz günlerde yaklaşık iki kez okumaya oturuyorsunuz."
+
+#. Sentence under a headline.
+#. Shown when: 2 times or more.
+#. {times}: a number. {sitting_s}: the length of a sitting.
+#. Example: About 3 sittings on a day with reading, usually of 15 minutes.
+#: adjective.nimble
+msgid "About {times} sitting on a day with reading, usually of {sitting_s:length_for}."
+msgid_plural "About {times} sittings on a day with reading, usually of {sitting_s:length_for}."
+msgstr[0] "Okuduğunuz günlerde yaklaşık {times} oturum, genellikle {sitting_s:length_for}."
+msgstr[1] "Okuduğunuz günlerde yaklaşık {times} oturum, genellikle {sitting_s:length_for}."
+
+#. Sentence under a headline.
+#. {days}: a number of days.
+#. Example: Half of the books you read from start to finish took you 4 days or less.
+#: adjective.hungry
+msgid "Half of the books you read from start to finish took you {days} day or less."
+msgid_plural "Half of the books you read from start to finish took you {days} days or less."
+msgstr[0] "Baştan sona okuduğunuz kitapların yarısı en çok {days} gün sürdü."
+msgstr[1] "Baştan sona okuduğunuz kitapların yarısı en çok {days} gün sürdü."
+
+#. Sentence under a headline.
+#. {days}: a number of days.
+#. Example: From the first page to the last, your usual book takes 4 days.
+#. Some languages use the first form for 21, 31 and so on, too: keep the number there, as in the second.
+#: adjective.hungry
+msgid "From the first page to the last, your usual book takes one day."
+msgid_plural "From the first page to the last, your usual book takes {days} days."
+msgstr[0] "İlk sayfadan son sayfaya, olağan bir kitap sizde {days} gün sürüyor."
+msgstr[1] "İlk sayfadan son sayfaya, olağan bir kitap sizde {days} gün sürüyor."
+
+#. Sentence under a headline.
+#. Shown when: 2 days or more.
+#. {days}: a number of days.
+#. Example: Your finished books usually took 4 days, counting the day you began and the day you finished.
+#: adjective.hungry
+msgid "Your finished books usually took {days} day, counting the day you began and the day you finished."
+msgid_plural "Your finished books usually took {days} days, counting the day you began and the day you finished."
+msgstr[0] "Bitirdiğiniz kitaplar, başladığınız ve bitirdiğiniz günler dahil, genellikle {days} gün sürdü."
+msgstr[1] "Bitirdiğiniz kitaplar, başladığınız ve bitirdiğiniz günler dahil, genellikle {days} gün sürdü."
+
+#. Sentence under a headline.
+#. {percent}: 0 to 100.
+#. Example: 55% of your sittings went on with the same book as the one before.
+#: adjective.loyal
+msgid "{percent}% of your sittings went on with the same book as the one before."
+msgstr "Bir önceki oturumun kitabıyla devam ettiğiniz oturumların payı %{percent}."
+
+#. Sentence under a headline.
+#. Shown when: 80% or more.
+#. {percent}: 0 to 100.
+#. Example: You rarely switch: 85% of the time you pick up the book you read last.
+#: adjective.loyal
+msgid "You rarely switch: {percent}% of the time you pick up the book you read last."
+msgstr "Seyrek kitap değiştiriyorsunuz: son okuduğunuz kitaba dönme oranınız %{percent}."
+
+#. Sentence under a headline.
+#. {percent}: 0 to 100.
+#. Example: When you sit down again, it is the same book 55% of the time.
+#: adjective.loyal
+msgid "When you sit down again, it is the same book {percent}% of the time."
+msgstr "Yeniden okumaya oturduğunuzda aynı kitabı açma oranınız %{percent}."
+
+#. Sentence under a headline.
+#. {books}: a number of books.
+#. Example: In a week with reading, you read about one book.
+#. Some languages use the first form for 21, 31 and so on, too: keep the number there, as in the second.
+#: adjective.curious
+msgid "In a week with reading, you read about one book."
+msgid_plural "In a week with reading, you read about {books} different books."
+msgstr[0] "Okuduğunuz haftalarda yaklaşık {books} kitap okuyorsunuz."
+msgstr[1] "Okuduğunuz haftalarda yaklaşık {books} farklı kitap okuyorsunuz."
+
+#. Sentence under a headline.
+#. Shown when: 2 books or more.
+#. {books}: a number of books.
+#. Example: About 3 books share a week of your reading.
+#: adjective.curious
+msgid "About {books} book share a week of your reading."
+msgid_plural "About {books} books share a week of your reading."
+msgstr[0] "Okuma haftanızı yaklaşık {books} kitap paylaşıyor."
+msgstr[1] "Okuma haftanızı yaklaşık {books} kitap paylaşıyor."
+
+#. Sentence under a headline.
+#. {books}: a number of books.
+#. Example: Week by week, you have about one book on the go.
+#. Some languages use the first form for 21, 31 and so on, too: keep the number there, as in the second.
+#: adjective.curious
+msgid "Week by week, you have about one book on the go."
+msgid_plural "Week by week, you have about {books} books on the go."
+msgstr[0] "Haftadan haftaya, elinizde yaklaşık {books} kitap oluyor."
+msgstr[1] "Haftadan haftaya, elinizde yaklaşık {books} kitap oluyor."
+
+#. Sentence under a headline.
+#. Shown when: to day 90.
+#. {day}: a day.
+#. Example: Your longest sitting so far: Sunday, 6 December.
+#: best.s1
+msgid "Your longest sitting so far: {day:weekday}, {day:date}."
+msgstr "Şimdiye kadarki en uzun oturumunuz: {day:date} {day:weekday}."
+
+#. Sentence under a headline.
+#. Shown when: to day 90, twice the usual or more.
+#. {day}: a day. {usual_s}: a usual length of time.
+#. Example: Your longest sitting so far, on 6 December. A usual one lasts 34 minutes.
+#: best.s1
+msgid "Your longest sitting so far, on {day:date}. A usual one lasts {usual_s:length_for}."
+msgstr "Şimdiye kadarki en uzun oturumunuz, {day:date} günü. Olağan bir oturum {usual_s:length_for} sürüyor."
+
+#. Sentence under a headline.
+#. Shown when: to day 90.
+#. {day}: a day.
+#. Example: No sitting so far has been longer than this one: Sunday, 6 December.
+#: best.s1
+msgid "No sitting so far has been longer than this one: {day:weekday}, {day:date}."
+msgstr "Şimdiye kadar bundan uzun bir oturum olmadı: {day:date} {day:weekday}."
+
+#. Sentence under a headline.
+#. Shown when: after day 90.
+#. {day}: a day.
+#. Example: Your longest sitting in the last 90 days: Sunday, 6 December.
+#: best.s1
+msgid "Your longest sitting in the last 90 days: {day:weekday}, {day:date}."
+msgstr "Son 90 gündeki en uzun oturumunuz: {day:date} {day:weekday}."
+
+#. Sentence under a headline.
+#. Shown when: after day 90, twice the usual or more.
+#. {day}: a day. {usual_s}: a usual length of time.
+#. Example: Your longest sitting in 90 days, on 6 December. A usual one lasts 34 minutes.
+#: best.s1
+msgid "Your longest sitting in 90 days, on {day:date}. A usual one lasts {usual_s:length_for}."
+msgstr "Son 90 günün en uzun oturumu, {day:date} günü. Olağan bir oturum {usual_s:length_for} sürüyor."
+
+#. Sentence under a headline.
+#. Shown when: after day 90.
+#. {day}: a day.
+#. Example: No sitting in the last 90 days has been longer than this one: Sunday, 6 December.
+#: best.s1
+msgid "No sitting in the last 90 days has been longer than this one: {day:weekday}, {day:date}."
+msgstr "Son 90 günde bundan uzun bir oturum olmadı: {day:date} {day:weekday}."
+
+#. Sentence under a headline.
+#. Shown when: one book.
+#. {pages}: a number of pages. {title}: the title of a book.
+#. Example: 49 pages of “Made-up Book 1”.
+#: best.s2
+msgid "{pages} page of {title:of}."
+msgid_plural "{pages} pages of {title:of}."
+msgstr[0] "{title:start}, {pages} sayfa."
+msgstr[1] "{title:start}, {pages} sayfa."
+
+#. Sentence under a headline.
+#. Shown when: 2 books or more.
+#. {pages}: a number of pages.
+#. Example: 49 pages, in more than one book.
+#: best.s2
+msgid "{pages} page, in more than one book."
+msgid_plural "{pages} pages, in more than one book."
+msgstr[0] "{pages} sayfa, birden fazla kitapta."
+msgstr[1] "{pages} sayfa, birden fazla kitapta."
+
+#. Headline: large letters, better short.
+#. {minutes}: a number of minutes.
+#. Example: Within 41 minutes
+#: close.big
+msgid "Within {minutes} minute"
+msgid_plural "Within {minutes} minutes"
+msgstr[0] "En çok {minutes} dakika farkla"
+msgstr[1] "En çok {minutes} dakika farkla"
+
+#. Sentence under the headline “Within 41 minutes”.
+#. {k}: how many of them. {n}: the number.
+#. Example: For 14 of the last 21 chapters that could be checked, the first estimate was that close.
+#. A chapter can be checked if it was read to its end in the same sitting.
+#: close.s1
+msgid "For {k} of the last {n} chapter that could be checked, the first estimate was that close."
+msgid_plural "For {k} of the last {n} chapters that could be checked, the first estimate was that close."
+msgstr[0] "Denetlenebilen son {n} bölümün {k} tanesinde ilk tahmin bu kadar yakındı."
+msgstr[1] "Denetlenebilen son {n} bölümün {k} tanesinde ilk tahmin bu kadar yakındı."
+
+#. Sentence under the headline “Within 41 minutes”.
+#. {k}: how many of them. {n}: the number.
+#. Example: That close, 14 times out of the last 21: the first estimate for a chapter, against when you reached its end.
+#. {n} counts chapters.
+#: close.s1
+msgid "That close, {k} time out of the last {n}: the first estimate for a chapter, against when you reached its end."
+msgid_plural "That close, {k} times out of the last {n}: the first estimate for a chapter, against when you reached its end."
+msgstr[0] "Son {n} bölümün {k} tanesinde bölüm için ilk tahmin, sona vardığınız ana bu kadar yakındı."
+msgstr[1] "Son {n} bölümün {k} tanesinde bölüm için ilk tahmin, sona vardığınız ana bu kadar yakındı."
+
+#. Sentence under the headline “Within 41 minutes”.
+#. {n}: the number. {k}: how many of them.
+#. Example: Of the last 21 chapters that could be checked, 14 ended that close to the time first given.
+#: close.s1
+msgid "Of the last {n} chapter that could be checked, {k} ended that close to the time first given."
+msgid_plural "Of the last {n} chapters that could be checked, {k} ended that close to the time first given."
+msgstr[0] "Denetlenebilen son {n} bölümün {k} tanesi, ilk verilen süreye bu kadar yakın bitti."
+msgstr[1] "Denetlenebilen son {n} bölümün {k} tanesi, ilk verilen süreye bu kadar yakın bitti."
+
+#. Headline: large letters, better short.
+#: tell.half.big
+msgid "Past the middle"
+msgstr "Yarısı geride"
+
+#. Sentence under the headline “Past the middle”.
+#. {title}: the title of a book. {day}: a day.
+#. Example: You passed the middle of “Made-up Book 1” on Sunday.
+#: tell.half.s1
+msgid "You passed the middle of {title:of} {day:on_weekday}."
+msgstr "{title:start}: ortasını {day:on_weekday} geçtiniz."
+
+#. Sentence under the headline “Past the middle”.
+#. {title}: the title of a book. {day}: a day.
+#. Example: “Made-up Book 1”: on Sunday you left the first half behind.
+#: tell.half.s1
+msgid "{title:start}: {day:on_weekday} you left the first half behind."
+msgstr "{title:start}: ilk yarıyı {day:on_weekday} geride bıraktınız."
+
+#. Headline: large letters, better short.
+#: tell.tenth.big
+msgid "The last tenth"
+msgstr "Kitabın son onda biri"
+
+#. Sentence under the headline “The last tenth”.
+#. {title}: the title of a book. {day}: a day.
+#. Example: You reached it in “Made-up Book 1” on Sunday.
+#: tell.tenth.s1
+msgid "You reached it in {title:in} {day:on_weekday}."
+msgstr "{title:start}: buraya {day:on_weekday} ulaştınız."
+
+#. Headline: large letters, better short.
+#: tell.firstbook.big
+msgid "The first book finished here"
+msgstr "Burada biten ilk kitap"
+
+#. Sentence under the headline “The first book finished here”.
+#. {title}: the title of a book. {day}: a day.
+#. Example: “Made-up Book 1”, on Sunday, 6 December.
+#: tell.firstbook.s1
+msgid "{title:start}, {day:on_weekday}, {day:date}."
+msgstr "{title:start}, {day:date} {day:weekday} günü."
+
+#. Headline: large letters, better short.
+#. {days}: a number of days.
+#. Example: Back after 4 days
+#. Headline of a strip shown when a book is opened.
+#. {days}: a number of days.
+#. Example: Back after 4 days
+#: tell.back.big, open.back
+msgid "Back after {days} day"
+msgid_plural "Back after {days} days"
+msgstr[0] "{days} gün sonra yeniden"
+msgstr[1] "{days} gün sonra yeniden"
+
+#. Sentence under the headline “Back after 4 days”.
+#. {day}: a day.
+#. Example: Before that, you last read on Sunday, 6 December.
+#: tell.back.s1
+msgid "Before that, you last read {day:on_weekday}, {day:date}."
+msgstr "Ondan önce en son {day:date} {day:weekday} günü okudunuz."
+
+#. Headline: large letters, better short.
+#: tell.month.big
+msgid "A month ago today"
+msgstr "Bir ay önce bugün"
+
+#. Sentence under the headline “A month ago today”.
+#. {read_s}: a length of time read.
+#. Example: You read for 1 hour 48 minutes that day.
+#. Sentence under the headline “A year ago today”.
+#. {read_s}: a length of time read.
+#. Example: You read for 1 hour 48 minutes that day.
+#. Sentence under the headline “A week ago today”.
+#. {read_s}: a length of time read.
+#. Example: You read for 1 hour 48 minutes that day.
+#: tell.month.s1, tell.year.s1, tell.weekago.s1
+msgid "You read for {read_s:length_for} that day."
+msgstr "O gün {read_s:length_for} okudunuz."
+
+#. Sentence under the headline “A month ago today”.
+#. Shown when: one book.
+#. {title}: the title of a book. {read_s}: a length of time read.
+#. Example: You were reading “Made-up Book 1”, for 1 hour 48 minutes.
+#. Sentence under the headline “A week ago today”.
+#. Shown when: one book.
+#. {title}: the title of a book. {read_s}: a length of time read.
+#. Example: You were reading “Made-up Book 1”, for 1 hour 48 minutes.
+#: tell.month.s1, tell.weekago.s1
+msgid "You were reading {title:object}, for {read_s:length_for}."
+msgstr "{title:start} elinizdeydi, {read_s:length_for} okudunuz."
+
+#. Headline: large letters, better short.
+#: tell.year.big
+msgid "A year ago today"
+msgstr "Bir yıl önce bugün"
+
+#. Headline: large letters, better short.
+#. Shown when: under 95%.
+#. {percent}: 0 to 100.
+#. Example: 55% in one day
+#: tell.share.big
+msgid "{percent}% in one day"
+msgstr "Bir günde %{percent}"
+
+#. Headline: large letters, better short.
+#. Shown when: 95% or more.
+#: tell.share.big
+msgid "A whole book in one day"
+msgstr "Bir günde bütün bir kitap"
+
+#. Sentence under the headline “55% in one day”.
+#. Shown when: under 95%.
+#. {title}: the title of a book. {day}: a day.
+#. Example: That much of “Made-up Book 1”, on Sunday, 6 December.
+#: tell.share.s1
+msgid "That much of {title:of}, {day:on_weekday}, {day:date}."
+msgstr "{title:start}, {day:date} {day:weekday} günü bu kadar ilerledi."
+
+#. Sentence under the headline “55% in one day”.
+#. {day}: a day. {title}: the title of a book.
+#. Example: On Sunday, 6 December, with “Made-up Book 1”.
+#: tell.share.s1
+msgid "{day:start_weekday}, {day:date}, with {title:with}."
+msgstr "{day:date} {day:weekday} günü, {title:with} ile."
+
+#. Sentence under the headline “55% in one day”.
+#. Shown when: 95% or more.
+#. {title}: the title of a book. {day}: a day.
+#. Example: “Made-up Book 1”, read on Sunday, 6 December.
+#: tell.share.s1
+msgid "{title:start}, read {day:on_weekday}, {day:date}."
+msgstr "{title:start}, {day:date} {day:weekday} günü okundu."
+
+#. Headline: large letters, better short.
+#. {read_s}: a length of time read.
+#. Example: 1 hour 48 minutes in one day
+#: tell.longday.big
+msgid "{read_s:length} in one day"
+msgstr "Bir günde {read_s:length}"
+
+#. Sentence under the headline “1 hour 48 minutes in one day”.
+#. Shown when: to day 90.
+#. {day}: a day.
+#. Example: Your longest day so far: Sunday, 6 December.
+#: tell.longday.s1
+msgid "Your longest day so far: {day:weekday}, {day:date}."
+msgstr "Şimdiye kadarki en uzun gününüz: {day:date} {day:weekday}."
+
+#. Sentence under the headline “1 hour 48 minutes in one day”.
+#. Shown when: after day 90.
+#. {day}: a day.
+#. Example: Your longest day in the last 90: Sunday, 6 December.
+#: tell.longday.s1
+msgid "Your longest day in the last 90: {day:weekday}, {day:date}."
+msgstr "Son 90 günün en uzunu: {day:date} {day:weekday}."
+
+#. Headline: large letters, better short.
+#. Shown when: 2 books, in turn.
+#: tell.two.big
+msgid "Two books at once"
+msgstr "Aynı anda iki kitap"
+
+#. Headline: large letters, better short.
+#. Shown when: 3 books or more, in turn.
+#. {n}: the number.
+#. Example: 3 books at once
+#: tell.two.big
+msgid "{n} book at once"
+msgid_plural "{n} books at once"
+msgstr[0] "Aynı anda {n} kitap"
+msgstr[1] "Aynı anda {n} kitap"
+
+#. Headline: large letters, better short.
+#. Shown when: 2 books, one after the other.
+#: tell.two.big
+msgid "Two books this week"
+msgstr "Bu hafta iki kitap"
+
+#. Headline: large letters, better short.
+#. Shown when: 3 books or more, not in turn.
+#. {n}: the number.
+#. Example: 3 books this week
+#: tell.two.big
+msgid "{n} book this week"
+msgid_plural "{n} books this week"
+msgstr[0] "Bu hafta {n} kitap"
+msgstr[1] "Bu hafta {n} kitap"
+
+#. Sentence under the headline “Two books at once”.
+#. Shown when: 2 books.
+#. {title}: the title of a book. {title2}: the title of another book.
+#. Example: “Made-up Book 1” and “Made-up Book 2”, both in the last 7 days.
+#: tell.two.s1
+msgid "{title:start} and {title2:other}, both in the last 7 days."
+msgstr "{title:start} ve {title2:other}, ikisi de son 7 günde."
+
+#. Sentence under the headline “Two books at once”.
+#. Shown when: 3 books or more.
+#. {title}: the title of a book.
+#. Example: All of them read in the last 7 days, the latest “Made-up Book 1”.
+#: tell.two.s1
+msgid "All of them read in the last 7 days, the latest {title}."
+msgstr "Hepsi son 7 günde okundu, sonuncusu {title}."
+
+#. Headline: large letters, better short.
+#. {n}: the number.
+#. Example: The screen slept 21 times mid-page
+#: tell.slept.big
+msgid "The screen slept {n} time mid-page"
+msgid_plural "The screen slept {n} times mid-page"
+msgstr[0] "Ekran {n} kez sayfa ortasında uyudu"
+msgstr[1] "Ekran {n} kez sayfa ortasında uyudu"
+
+#. Sentence under the headline “The screen slept 21 times mid-page”.
+#: tell.slept.s1
+msgid "In the last 7 days. Each time you woke it within half a minute."
+msgstr "Son 7 günde. Her seferinde yarım dakika içinde uyandırdınız."
+
+#. Headline: large letters, better short.
+#: tell.stop.big
+msgid "Chapter by chapter"
+msgstr "Bölüm bölüm"
+
+#. Sentence under the headline “Chapter by chapter”.
+#. {k}: how many of them. {n}: the number.
+#. Example: In books with chapters, 14 of your last 21 sittings ended at the end of one.
+#: tell.stop.s1
+msgid "In books with chapters, {k} of your last {n} sitting ended at the end of one."
+msgid_plural "In books with chapters, {k} of your last {n} sittings ended at the end of one."
+msgstr[0] "Bölümlü kitaplarda son {n} oturumunuzun {k} tanesi bir bölümün sonunda bitti."
+msgstr[1] "Bölümlü kitaplarda son {n} oturumunuzun {k} tanesi bir bölümün sonunda bitti."
+
+#. Headline: large letters, better short.
+#. {one_in}: a number of pages: one in 20.
+#. Example: One page in 20, read again
+#: tell.again.big
+msgid "One page in {one_in}, read again"
+msgstr "Her {one_in} sayfadan biri yeniden okundu"
+
+#. Sentence under the headline “One page in 20, read again”.
+#. {k}: how many of them. {n}: the number.
+#. Example: 14 of the last 21 pages you read were ones you had read before.
+#: tell.again.s1
+msgid "{k} of the last {n} page you read were ones you had read before."
+msgid_plural "{k} of the last {n} pages you read were ones you had read before."
+msgstr[0] "Okuduğunuz son {n} sayfanın {k} tanesini daha önce de okumuştunuz."
+msgstr[1] "Okuduğunuz son {n} sayfanın {k} tanesini daha önce de okumuştunuz."
+
+#. Headline: large letters, better short.
+#. {day}: a day.
+#. Example: Sunday comes first
+#: tell.weekday.big
+msgid "{day:weekday_start} comes first"
+msgstr "İlk sırada {day:on_weekday}"
+
+#. Sentence under the headline “Sunday comes first”.
+#. {percent}: 0 to 100. {weeks}: a number of weeks.
+#. Example: 55% of your reading in the last 4 weeks fell on that day.
+#: tell.weekday.s1
+msgid "{percent}% of your reading in the last {weeks} week fell on that day."
+msgid_plural "{percent}% of your reading in the last {weeks} weeks fell on that day."
+msgstr[0] "Son {weeks} haftadaki okumanızda bu günün payı %{percent}."
+msgstr[1] "Son {weeks} haftadaki okumanızda bu günün payı %{percent}."
+
+#. Headline: large letters, better short.
+#: tell.begin.big
+msgid "Often at much the same time"
+msgstr "Çoğunlukla aynı saatlerde"
+
+#. Sentence under the headline “Often at much the same time”.
+#. {k}: how many of them. {n}: the number. {from}: a time of the day. {to}: a time of the day.
+#. Example: 14 of your last 21 sittings began between 9 pm and 11 pm.
+#: tell.begin.s1
+msgid "{k} of your last {n} sitting began between {from:hour} and {to:hour}."
+msgid_plural "{k} of your last {n} sittings began between {from:hour} and {to:hour}."
+msgstr[0] "Son {n} oturumunuzun {k} tanesi {from:hour} ile {to:hour} arasında başladı."
+msgstr[1] "Son {n} oturumunuzun {k} tanesi {from:hour} ile {to:hour} arasında başladı."
+
+#. Sentence under the headline “Often at much the same time”.
+#. {from}: a time of the day. {to}: a time of the day. {k}: how many of them. {n}: the number.
+#. Example: Between 9 pm and 11 pm: that is when 14 of your last 21 sittings began.
+#: tell.begin.s1
+msgid "Between {from:hour} and {to:hour}: that is when {k} of your last {n} sitting began."
+msgid_plural "Between {from:hour} and {to:hour}: that is when {k} of your last {n} sittings began."
+msgstr[0] "Saat {from:hour} ile {to:hour} arası: son {n} oturumunuzun {k} tanesi bu saatlerde başladı."
+msgstr[1] "Saat {from:hour} ile {to:hour} arası: son {n} oturumunuzun {k} tanesi bu saatlerde başladı."
+
+#. Headline: large letters, better short.
+#. Shown when: those have more.
+#: tell.weekend.big
+msgid "More on Saturday and Sunday"
+msgstr "Cumartesi ve pazar daha çok"
+
+#. Headline: large letters, better short.
+#. Shown when: those have more.
+#: tell.weekend.big
+msgid "More from Monday to Friday"
+msgstr "Pazartesiden cumaya daha çok"
+
+#. Sentence under the headline “More on Saturday and Sunday”.
+#. {more_s}: a length of time. {less_s}: a length of time.
+#. Example: About 1 and a half hours a day then, against about 30 minutes on the other days.
+#: tell.weekend.s1
+msgid "About {more_s:rough} a day then, against about {less_s:rough} on the other days."
+msgstr "O günlerde yaklaşık {more_s:rough}, öbür günlerde günde yaklaşık {less_s:rough}."
+
+#. Headline: large letters, better short.
+#: tell.pace.big
+msgid "Two languages, two paces"
+msgstr "İki dil, iki tempo"
+
+#. Sentence under the headline “Two languages, two paces”.
+#. {wpm}: words a minute. {lang}: a language. {wpm2}: words a minute. {lang2}: another language.
+#. Example: About 230 words a minute in English, about 120 in Hindi.
+#: tell.pace.s1
+msgid "About {wpm} word a minute {lang:in_lang}, about {wpm2} {lang2:in_lang}."
+msgid_plural "About {wpm} words a minute {lang:in_lang}, about {wpm2} {lang2:in_lang}."
+msgstr[0] "{lang:in_lang} okurken dakikada yaklaşık {wpm} sözcük, {lang2:in_lang} okurken yaklaşık {wpm2}."
+msgstr[1] "{lang:in_lang} okurken dakikada yaklaşık {wpm} sözcük, {lang2:in_lang} okurken yaklaşık {wpm2}."
+
+#. Headline: large letters, better short.
+#. {words}: a number of words.
+#. Example: About 98,000 words so far
+#: tell.words.big
+msgid "About {words:number} word so far"
+msgid_plural "About {words:number} words so far"
+msgstr[0] "Şimdiye kadar yaklaşık {words:number} sözcük"
+msgstr[1] "Şimdiye kadar yaklaşık {words:number} sözcük"
+
+#. Sentence under the headline “About 98,000 words so far”.
+#. {day}: a day.
+#. Example: That is how many words were on the pages you have read here since 6 December.
+#: tell.words.s1
+msgid "That is how many words were on the pages you have read here since {day:date}."
+msgstr "{day:date} gününden beri burada okuduğunuz sayfalarda bu kadar sözcük vardı."
+
+#. Sentence under the headline “About 98,000 words so far”.
+#. {day}: a day.
+#. Example: Counted on the pages you have read here, from 6 December on.
+#: tell.words.s1
+msgid "Counted on the pages you have read here, from {day:date} on."
+msgstr "{day:date} gününden beri burada okuduğunuz sayfalardan sayıldı."
+
+#. Headline: large letters, better short.
+#. Shown when: half as many again.
+#: tell.lookups.big
+msgid "More looked up than usual"
+msgstr "Sözlüğe her zamankinden çok bakıldı"
+
+#. Headline: large letters, better short.
+#. Shown when: two thirds or fewer.
+#: tell.lookups.big
+msgid "Less looked up than usual"
+msgstr "Sözlüğe her zamankinden az bakıldı"
+
+#. Sentence under the headline “More looked up than usual”.
+#. {title}: the title of a book. {here}: lookups in this book. {usual}: lookups in the other books.
+#. Example: “Made-up Book 1”: about 12 lookups for every 10,000 words. In your other books, about 6.
+#: tell.lookups.s1
+msgid "{title:start}: about {here} lookup for every 10,000 words. In your other books, about {usual}."
+msgid_plural "{title:start}: about {here} lookups for every 10,000 words. In your other books, about {usual}."
+msgstr[0] "{title:start}: her 10.000 sözcükte yaklaşık {here} arama. Öbür kitaplarınızda yaklaşık {usual}."
+msgstr[1] "{title:start}: her 10.000 sözcükte yaklaşık {here} arama. Öbür kitaplarınızda yaklaşık {usual}."
+
+#. Headline: large letters, better short.
+#. {n}: the number.
+#. Example: 21 chapters in 7 days
+#: tell.chapters.big
+msgid "{n} chapter in 7 days"
+msgid_plural "{n} chapters in 7 days"
+msgstr[0] "7 günde {n} bölüm"
+msgstr[1] "7 günde {n} bölüm"
+
+#. Sentence under the headline “21 chapters in 7 days”.
+#: tell.chapters.s1
+msgid "That is how many times you turned the last page of a chapter."
+msgstr "Bir bölümün son sayfasını bu kadar kez çevirdiniz."
+
+#. Sentence under the headline “21 chapters in 7 days”.
+#: tell.chapters.s1
+msgid "Each counted when you turned its last page."
+msgstr "Her biri, son sayfası çevrilince sayıldı."
+
+#. Headline: large letters, better short.
+#: tell.long.big
+msgid "Most long sittings begin at much the same time"
+msgstr "Uzun oturumların çoğu aynı saatlerde başlıyor"
+
+#. Sentence under the headline “Most long sittings begin at much the same time”.
+#. {k}: how many of them. {from}: a time of the day. {to}: a time of the day.
+#. Example: 14 of your 10 longest in the last 90 days began between 9 pm and 11 pm.
+#. The 10 longest sittings.
+#: tell.long.s1
+msgid "{k} of your 10 longest in the last 90 days began between {from:hour} and {to:hour}."
+msgstr "Son 90 gündeki en uzun 10 oturumunuzun {k} tanesi {from:hour} ile {to:hour} arasında başladı."
+
+#. Headline: large letters, better short.
+#. {n}: the number.
+#. Example: 21 books finished
+#: tell.finished.big
+msgid "{n} book finished"
+msgid_plural "{n} books finished"
+msgstr[0] "{n} kitap bitti"
+msgstr[1] "{n} kitap bitti"
+
+#. Sentence under the headline “21 books finished”.
+#. {day}: a day. {title}: the title of a book.
+#. Example: Since 6 December. The last one was “Made-up Book 1”.
+#: tell.finished.s1
+msgid "Since {day:date}. The last one was {title}."
+msgstr "{day:date} gününden beri. Sonuncusu {title}."
+
+#. Headline: large letters, better short.
+#. Shown when: no long gap.
+#. {days}: a number of days.
+#. Example: With you for 4 days
+#: tell.companion.big
+msgid "With you for {days} day"
+msgid_plural "With you for {days} days"
+msgstr[0] "{days} gündür sizinle"
+msgstr[1] "{days} gündür sizinle"
+
+#. Headline: large letters, better short.
+#. Shown when: it lay for 2 weeks or more.
+#: tell.companion.big
+msgid "A long companion"
+msgstr "Uzun bir yol arkadaşı"
+
+#. Sentence under the headline “With you for 4 days”.
+#. Shown when: no long gap.
+#. {title}: the title of a book. {day}: a day.
+#. Example: “Made-up Book 1”, since 6 December.
+#: tell.companion.s1
+msgid "{title:start}, since {day:date}."
+msgstr "{title:start}, {day:date} gününden beri."
+
+#. Sentence under the headline “With you for 4 days”.
+#. Shown when: no long gap.
+#. {title}: the title of a book. {day}: a day.
+#. Example: You began “Made-up Book 1” on 6 December.
+#: tell.companion.s1
+msgid "You began {title:object} on {day:date}."
+msgstr "{title:start}: {day:date} günü başladınız."
+
+#. Sentence under the headline “With you for 4 days”.
+#. Shown when: it lay for 2 weeks or more.
+#. {title}: the title of a book. {day}: a day. {gap}: a number of days.
+#. Example: “Made-up Book 1”, since 6 December. It lay for 23 days, and you came back to it.
+#: tell.companion.s1
+msgid "{title:start}, since {day:date}. It lay for {gap} day, and you came back to it."
+msgid_plural "{title:start}, since {day:date}. It lay for {gap} days, and you came back to it."
+msgstr[0] "{title:start}, {day:date} gününden beri. {gap} gün bekledi, sonra ona döndünüz."
+msgstr[1] "{title:start}, {day:date} gününden beri. {gap} gün bekledi, sonra ona döndünüz."
+
+#. Sentence under the headline “With you for 4 days”.
+#. Shown when: it lay for 2 weeks or more.
+#. {title}: the title of a book. {day}: a day. {gap}: a number of days.
+#. Example: You began “Made-up Book 1” on 6 December, put it down for 23 days, and picked it up again.
+#: tell.companion.s1
+msgid "You began {title:object} on {day:date}, put it down for {gap} day, and picked it up again."
+msgid_plural "You began {title:object} on {day:date}, put it down for {gap} days, and picked it up again."
+msgstr[0] "{title:start}: {day:date} günü başladınız, {gap} gün ara verdiniz, sonra yeniden elinize aldınız."
+msgstr[1] "{title:start}: {day:date} günü başladınız, {gap} gün ara verdiniz, sonra yeniden elinize aldınız."
+
+#. Headline: large letters, better short.
+#. {n}: the number.
+#. Example: 21 passages marked
+#: tell.marks.big
+msgid "{n} passage marked"
+msgid_plural "{n} passages marked"
+msgstr[0] "{n} yer vurgulandı"
+msgstr[1] "{n} yer vurgulandı"
+
+#. Sentence under the headline “21 passages marked”.
+#. {title}: the title of a book.
+#. Example: In “Made-up Book 1”. What they say is never recorded.
+#: tell.marks.s1
+msgid "In {title:in}. What they say is never recorded."
+msgstr "{title:start}. Vurguladığınız metin asla kaydedilmez."
+
+#. Headline: large letters, better short.
+#. {read_s}: a length of time read.
+#. Example: 1 hour 48 minutes on a usual day
+#: tell.usual.big
+msgid "{read_s:length} on a usual day"
+msgstr "Olağan bir günde {read_s:length}"
+
+#. Sentence under the headline “1 hour 48 minutes on a usual day”.
+#: tell.usual.s1
+msgid "In the last 4 weeks, half of the days you read on had that much or more."
+msgstr "Son 4 haftada okuduğunuz günlerin yarısında en az bu kadar okudunuz."
+
+#. Sentence under the headline “1 hour 48 minutes on a usual day”.
+#: tell.usual.s1
+msgid "What a day with reading usually holds, going by the last 4 weeks."
+msgstr "Son 4 haftaya göre, okuduğunuz bir günün olağan süresi."
+
+#. Headline: large letters, better short.
+#. {n}: the number.
+#. Example: 21 hours of reading
+#: tell.hours.big
+msgid "{n:number} hour of reading"
+msgid_plural "{n:number} hours of reading"
+msgstr[0] "{n:number} saat okuma"
+msgstr[1] "{n:number} saat okuma"
+
+#. Sentence under the headline “21 hours of reading”.
+#. {day}: a day. {first_day}: the first day.
+#. Example: You passed that on Sunday. The first of them began on 24 November.
+#: tell.hours.s1
+msgid "You passed that {day:on_weekday}. The first of them began on {first_day:date}."
+msgstr "Bunu {day:on_weekday} geçtiniz. İlki {first_day:date} günü başladı."
+
+#. Sentence under the headline “21 hours of reading”.
+#. {first_day}: the first day. {day}: a day.
+#. Example: Counted from 24 November, and passed on Sunday.
+#. Sentence under the headline “21 pages read”.
+#. {first_day}: the first day. {day}: a day.
+#. Example: Counted from 24 November, and passed on Sunday.
+#: tell.hours.s1, tell.pages.s1
+msgid "Counted from {first_day:date}, and passed {day:on_weekday}."
+msgstr "{first_day:date} gününden beri sayıldı, {day:on_weekday} geçildi."
+
+#. Headline: large letters, better short.
+#. {n}: the number.
+#. Example: 21 pages read
+#: tell.pages.big
+msgid "{n:number} page read"
+msgid_plural "{n:number} pages read"
+msgstr[0] "{n:number} sayfa okundu"
+msgstr[1] "{n:number} sayfa okundu"
+
+#. Sentence under the headline “21 pages read”.
+#. {day}: a day. {first_day}: the first day.
+#. Example: You passed that on Sunday. The first was on 24 November.
+#: tell.pages.s1
+msgid "You passed that {day:on_weekday}. The first was on {first_day:date}."
+msgstr "Bunu {day:on_weekday} geçtiniz. İlkini {first_day:date} günü okudunuz."
+
+#. Headline: large letters, better short.
+#. {n}: the number.
+#. Example: Sitting number 21
+#: tell.nth.big
+msgid "Sitting number {n:number}"
+msgstr "{n:number}. oturum"
+
+#. Sentence under the headline “Sitting number 21”.
+#. {day}: a day. {read_s}: a length of time read.
+#. Example: It was on Sunday, 6 December, and lasted 1 hour 48 minutes.
+#: tell.nth.s1
+msgid "It was {day:on_weekday}, {day:date}, and lasted {read_s:length_for}."
+msgstr "{day:date} {day:weekday} günüydü ve {read_s:length_for} sürdü."
+
+#. Sentence under the headline “Sitting number 21”.
+#. Shown when: one book.
+#. {title}: the title of a book. {day}: a day. {read_s}: a length of time read.
+#. Example: With “Made-up Book 1”, on Sunday, for 1 hour 48 minutes.
+#: tell.nth.s1
+msgid "With {title:with}, {day:on_weekday}, for {read_s:length_for}."
+msgstr "{title:start} ile, {day:on_weekday}, {read_s:length_for}."
+
+#. Headline: large letters, better short.
+#. {known}: the title of a well-known book.
+#. Example: As many words as “Treasure Island”
+#: tell.classic.big
+msgid "As many words as {known:known}"
+msgstr "{known:known} kadar sözcük"
+
+#. Sentence under the headline “As many words as “Treasure Island””.
+#. {day}: a day. {words}: a number of words.
+#. Example: On Sunday, the words on the pages you have read here passed its count, about 98,000.
+#: tell.classic.s1
+msgid "{day:start_weekday}, the words on the pages you have read here passed its count, about {words:number}."
+msgstr "Burada okuduğunuz sayfalardaki sözcükler bu sayıyı {day:on_weekday} geçti: yaklaşık {words:number}."
+
+#. Headline: large letters, better short.
+#. Shown when: less than twice as many.
+#. {known}: the title of a well-known book.
+#. Example: More words than “Treasure Island”
+#: tell.asmany.big
+msgid "More words than {known:known}"
+msgstr "{known:known} kitabından çok sözcük"
+
+#. Headline: large letters, better short.
+#. Shown when: twice as many or more.
+#. {times}: a number. {known}: the title of a well-known book.
+#. Example: More words than 3 copies of “Treasure Island”
+#: tell.asmany.big
+msgid "More words than {times} copy of {known:known}"
+msgid_plural "More words than {times} copies of {known:known}"
+msgstr[0] "{known:known} kitabının {times} katından çok sözcük"
+msgstr[1] "{known:known} kitabının {times} katından çok sözcük"
+
+#. Sentence under the headline “More words than “Treasure Island””.
+#. {book_words}: the words of the well-known book. {words}: a number of words.
+#. Example: The book has about 68,000. The pages you have read here have about 98,000.
+#: tell.asmany.s1
+msgid "The book has about {book_words:number}. The pages you have read here have about {words:number}."
+msgstr "Kitapta yaklaşık {book_words:number} sözcük var. Burada okuduğunuz sayfalarda yaklaşık {words:number}."
+
+#. Sentence under the headline “More words than “Treasure Island””.
+#. {words}: a number of words. {book_words}: the words of the well-known book.
+#. Example: About 98,000 on the pages you have read here, and about 68,000 in that book.
+#: tell.asmany.s1
+msgid "About {words:number} on the pages you have read here, and about {book_words:number} in that book."
+msgstr "Burada okuduğunuz sayfalarda yaklaşık {words:number}, o kitapta yaklaşık {book_words:number} sözcük var."
+
+#. Headline: large letters, better short.
+#. {at}: a time of the day.
+#. Example: Still reading at 1:12 am
+#: tell.late.big
+msgid "Still reading at {at:clock}"
+msgstr "Saat {at:clock}, okuma sürüyor"
+
+#. Sentence under the headline “Still reading at 1:12 am”.
+#. {day}: a day.
+#. Example: On Sunday, 6 December: the latest end of a sitting in the last 4 weeks.
+#: tell.late.s1
+msgid "{day:start_weekday}, {day:date}: the latest end of a sitting in the last 4 weeks."
+msgstr "{day:date} {day:weekday}: son 4 haftanın en geç biten oturumu."
+
+#. Sentence under the headline “Still reading at 1:12 am”.
+#. {day}: a day.
+#. Example: No sitting in the last 4 weeks ended later at night. The date was 6 December.
+#: tell.late.s1
+msgid "No sitting in the last 4 weeks ended later at night. The date was {day:date}."
+msgstr "Son 4 haftada gece daha geç biten oturum yok. Tarih: {day:date}."
+
+#. Headline: large letters, better short.
+#. {at}: a time of the day.
+#. Example: Reading by 1:12 am
+#: tell.early.big
+msgid "Reading by {at:clock}"
+msgstr "Saat {at:clock}, okuma başlamış"
+
+#. Sentence under the headline “Reading by 1:12 am”.
+#. {day}: a day.
+#. Example: Your earliest start in the last 4 weeks: Sunday, 6 December.
+#: tell.early.s1
+msgid "Your earliest start in the last 4 weeks: {day:weekday}, {day:date}."
+msgstr "Son 4 haftadaki en erken başlangıcınız: {day:date} {day:weekday}."
+
+#. Sentence under the headline “Reading by 1:12 am”.
+#. {day}: a day.
+#. Example: On Sunday, 6 December. No sitting in the last 4 weeks began earlier in the morning.
+#: tell.early.s1
+msgid "{day:start_weekday}, {day:date}. No sitting in the last 4 weeks began earlier in the morning."
+msgstr "{day:date} {day:weekday}. Son 4 haftada sabah daha erken başlayan oturum yok."
+
+#. Headline: large letters, better short.
+#. {n}: the number.
+#. Example: 21 of the last 30 days
+#: tell.days30.big
+msgid "{n} of the last 30 days"
+msgstr "Son 30 günün {n} günü"
+
+#. Sentence under the headline “21 of the last 30 days”.
+#: tell.days30.s1
+msgid "That is how many had reading in them."
+msgstr "Okuduğunuz günlerin sayısı bu."
+
+#. Sentence under the headline “21 of the last 30 days”.
+#. Shown when: 60 days recorded, some read.
+#. {before}: a number of days.
+#. Example: Those had reading in them. In the 30 days before that, 14 did.
+#. The second number counts days, too. If your language needs the word, write {name:days} for it: that gives “4 days”.
+#: tell.days30.s1
+msgid "Those had reading in them. In the 30 days before that, {before} did."
+msgstr "Okuduğunuz günlerin sayısı bu. Ondan önceki 30 günde {before} gün okumuştunuz."
+
+#. Headline: large letters, better short.
+#: tell.quickest.big
+msgid "The shortest read so far"
+msgstr "Şimdiye kadar en kısa süren kitap"
+
+#. Sentence under the headline “The shortest read so far”.
+#. {title}: the title of a book. {read_s}: a length of time read. {n}: the number.
+#. Example: Made-up Book 1. 1 hour 48 minutes. Of the 21 books finished here, it took the least time.
+#: tell.quickest.s1
+msgid "{title:start}. {read_s:length}. Of the {n} book finished here, it took the least time."
+msgid_plural "{title:start}. {read_s:length}. Of the {n} books finished here, it took the least time."
+msgstr[0] "{title:start}. {read_s:length}. Burada biten {n} kitap arasında en az zaman alan bu."
+msgstr[1] "{title:start}. {read_s:length}. Burada biten {n} kitap arasında en az zaman alan bu."
+
+#. Headline: large letters, better short.
+#. Shown when: up to 15,000 words.
+#: tell.slowstart.big
+msgid "A slow start"
+msgstr "Yavaş bir başlangıç"
+
+#. Headline: large letters, better short.
+#. Shown when: after 15,000 words.
+#: tell.slowstart.big
+msgid "Taking your time"
+msgstr "Acele etmeden"
+
+#. Sentence under the headline “A slow start”.
+#. Shown when: the first chapter, usually 2 days or more.
+#. {title}: the title of a book. {days}: a number of days. {usual_days}: a number of days.
+#. Example: The first chapter of “Made-up Book 1” took you 4 days. Usually you read that much in 5.
+#. The second number counts days, too. If your language needs the word, write {name:days} for it: that gives “4 days”.
+#: tell.slowstart.s1
+msgid "The first chapter of {title:of} took you {days} day. Usually you read that much in {usual_days}."
+msgid_plural "The first chapter of {title:of} took you {days} days. Usually you read that much in {usual_days}."
+msgstr[0] "{title:start}: ilk bölüm {days} gün sürdü. Bu kadarını genellikle {usual_days} günde okursunuz."
+msgstr[1] "{title:start}: ilk bölüm {days} gün sürdü. Bu kadarını genellikle {usual_days} günde okursunuz."
+
+#. Sentence under the headline “A slow start”.
+#. Shown when: the first chapter, usually one day.
+#. {title}: the title of a book. {days}: a number of days.
+#. Example: The first chapter of “Made-up Book 1” took you 4 days. Usually you read that much in one.
+#: tell.slowstart.s1
+msgid "The first chapter of {title:of} took you {days} day. Usually you read that much in one."
+msgid_plural "The first chapter of {title:of} took you {days} days. Usually you read that much in one."
+msgstr[0] "{title:start}: ilk bölüm {days} gün sürdü. Bu kadarını genellikle bir günde okursunuz."
+msgstr[1] "{title:start}: ilk bölüm {days} gün sürdü. Bu kadarını genellikle bir günde okursunuz."
+
+#. Sentence under the headline “A slow start”.
+#. Shown when: usually 2 days or more.
+#. {title}: the title of a book. {days}: a number of days. {usual_days}: a number of days.
+#. Example: Getting this far in “Made-up Book 1” took you 4 days. Usually it’s 5.
+#. The second number counts days, too. If your language needs the word, write {name:days} for it: that gives “4 days”.
+#: tell.slowstart.s1
+msgid "Getting this far in {title:in} took you {days} day. Usually it’s {usual_days}."
+msgid_plural "Getting this far in {title:in} took you {days} days. Usually it’s {usual_days}."
+msgstr[0] "{title:start}: buraya gelmeniz {days} gün sürdü. Genellikle {usual_days} gün sürer."
+msgstr[1] "{title:start}: buraya gelmeniz {days} gün sürdü. Genellikle {usual_days} gün sürer."
+
+#. Sentence under the headline “A slow start”.
+#. Shown when: usually one day.
+#. {title}: the title of a book. {days}: a number of days.
+#. Example: Getting this far in “Made-up Book 1” took you 4 days. Usually it’s one.
+#: tell.slowstart.s1
+msgid "Getting this far in {title:in} took you {days} day. Usually it’s one."
+msgid_plural "Getting this far in {title:in} took you {days} days. Usually it’s one."
+msgstr[0] "{title:start}: buraya gelmeniz {days} gün sürdü. Genellikle bir gün sürer."
+msgstr[1] "{title:start}: buraya gelmeniz {days} gün sürdü. Genellikle bir gün sürer."
+
+#. Headline: large letters, better short.
+#: tell.longest.big
+msgid "The longest book finished here"
+msgstr "Burada biten en uzun kitap"
+
+#. Sentence under the headline “The longest book finished here”.
+#. {title}: the title of a book. {words}: a number of words. {n}: the number.
+#. Example: Made-up Book 1. About 98,000 words. Of the 21 books finished here, it has the most.
+#: tell.longest.s1
+msgid "{title:start}. About {words:number} words. Of the {n} book finished here, it has the most."
+msgid_plural "{title:start}. About {words:number} words. Of the {n} books finished here, it has the most."
+msgstr[0] "{title:start}. Yaklaşık {words:number} sözcük. Burada biten {n} kitap arasında en çok sözcük bunda."
+msgstr[1] "{title:start}. Yaklaşık {words:number} sözcük. Burada biten {n} kitap arasında en çok sözcük bunda."
+
+#. Headline: large letters, better short.
+#. {pages}: a number of pages.
+#. Example: 49 pages in a usual sitting
+#: tell.sitpages.big
+msgid "{pages} page in a usual sitting"
+msgid_plural "{pages} pages in a usual sitting"
+msgstr[0] "Olağan bir oturumda {pages} sayfa"
+msgstr[1] "Olağan bir oturumda {pages} sayfa"
+
+#. Sentence under the headline “49 pages in a usual sitting”.
+#: tell.sitpages.s1
+msgid "In the last 4 weeks, half of your sittings had that many or more."
+msgstr "Son 4 haftada oturumlarınızın yarısında en az bu kadar sayfa var."
+
+#. Sentence under the headline “49 pages in a usual sitting”.
+#: tell.sitpages.s1
+msgid "About how far you get when you sit down, going by the last 4 weeks."
+msgstr "Son 4 haftaya göre, bir oturuşta aşağı yukarı bu kadar ilerliyorsunuz."
+
+#. Headline: large letters, better short.
+#. {read_s}: a length of time read.
+#. Example: 1 hour 48 minutes in one book
+#: tell.bookhours.big
+msgid "{read_s:length} in one book"
+msgstr "Tek kitapta {read_s:length}"
+
+#. Sentence under the headline “1 hour 48 minutes in one book”.
+#. {title}: the title of a book. {days}: a number of days.
+#. Example: “Made-up Book 1” so far, on 4 days.
+#. Some languages use the first form for 21, 31 and so on, too: keep the number there, as in the second.
+#: tell.bookhours.s1
+msgid "{title:start} so far, on one day."
+msgid_plural "{title:start} so far, on {days} days."
+msgstr[0] "{title:start}, şimdiye kadar {days} günde."
+msgstr[1] "{title:start}, şimdiye kadar {days} günde."
+
+#. Sentence under the headline “1 hour 48 minutes in one book”.
+#. {title}: the title of a book.
+#. Example: That much of your reading went into “Made-up Book 1”.
+#: tell.bookhours.s1
+msgid "That much of your reading went into {title:object}."
+msgstr "Okumanızın bu kadarı {title:with} ile geçti."
+
+#. Sentence under the headline “1 hour 48 minutes in one book”.
+#. Shown when: 4 weeks to compare.
+#. {title}: the title of a book. {week_s}: the reading time of a usual week.
+#. Example: “Made-up Book 1” so far. A usual week of yours has about 2 and a half hours.
+#: tell.bookhours.s1
+msgid "{title:start} so far. A usual week of yours has about {week_s:rough}."
+msgstr "{title:start}, şimdiye kadar. Olağan bir haftanızda yaklaşık {week_s:rough} okuma var."
+
+#. Headline: large letters, better short.
+#: tell.weekago.big
+msgid "A week ago today"
+msgstr "Bir hafta önce bugün"
+
+#. Sentence under the headline “A week ago today”.
+#. Shown when: 2 pages or more.
+#. {read_s}: a length of time read. {pages}: a number of pages.
+#. Example: 1 hour 48 minutes, and 49 pages.
+#: tell.weekago.s1
+msgid "{read_s:length}, and {pages:number} page."
+msgid_plural "{read_s:length}, and {pages:number} pages."
+msgstr[0] "{read_s:length} ve {pages:number} sayfa."
+msgstr[1] "{read_s:length} ve {pages:number} sayfa."
+
+#. Headline: large letters, better short.
+#. {n}: the number.
+#. Example: About 21 pages an hour
+#: tell.rate.big
+msgid "About {n} page an hour"
+msgid_plural "About {n} pages an hour"
+msgstr[0] "Saatte yaklaşık {n} sayfa"
+msgstr[1] "Saatte yaklaşık {n} sayfa"
+
+#. Sentence under the headline “About 21 pages an hour”.
+#. {title}: the title of a book.
+#. Example: That is “Made-up Book 1”, as its pages look on your screen.
+#: tell.rate.s1
+msgid "That is {title}, as its pages look on your screen."
+msgstr "{title:start} için, sayfaların ekranınızdaki haliyle."
+
+#. Sentence under the headline “About 21 pages an hour”.
+#. {title}: the title of a book. {pages}: a number of pages.
+#. Example: In “Made-up Book 1”, over 49 pages so far.
+#: tell.rate.s1
+msgid "In {title:in}, over {pages:number} page so far."
+msgid_plural "In {title:in}, over {pages:number} pages so far."
+msgstr[0] "{title:start}, şimdiye kadar {pages:number} sayfada."
+msgstr[1] "{title:start}, şimdiye kadar {pages:number} sayfada."
+
+#. Headline.
+#: more.big
+msgid "More to come"
+msgstr "Devamı gelecek"
+
+#. Left column of a table: when. Short.
+#: more.week1
+msgid "After a week"
+msgstr "Bir hafta sonra"
+
+#. Left column of a table: when. Short.
+#. {weeks}: a number of weeks.
+#. Example: After 4 weeks
+#: more.week2, more.week4
+msgid "After {weeks} week"
+msgid_plural "After {weeks} weeks"
+msgstr[0] "{weeks} hafta sonra"
+msgstr[1] "{weeks} hafta sonra"
+
+#. Left column of a table: when. Short.
+#. Stands where the lines above stand: the time is up, but there was little reading.
+#: more.reading
+msgid "With more reading"
+msgstr "Daha çok okudukça"
+
+#. Right column of a table: what there will be then.
+#: more.book
+msgid "When you’ll finish, once it’s close"
+msgstr "Bitmesine az kala, ne zaman bitireceğiniz"
+
+#. Right column of a table: what there will be then.
+#: more.form
+msgid "How your week compares"
+msgstr "Haftanızın öbür haftalardan farkı"
+
+#. Right column of a table: what there will be then.
+#: more.type
+msgid "What kind of reader you are"
+msgstr "Nasıl bir okur olduğunuz"
+
+#. Headline.
+#: last.big
+msgid "That’s you, for now."
+msgstr "İşte siz, şimdilik."
+
+#. A line to tap.
+#. On the left in a list, or the title of one: short.
+#: last.details, details.title
+msgid "All details"
+msgstr "Tüm ayrıntılar"
+
+#. A line to tap.
+#: last.pictures
+msgid "Save these pages as pictures"
+msgstr "Bu sayfaları resim olarak kaydet"
+
+#. A line to tap.
+#. Entry of a menu: short.
+#: last.copy, menu.copy
+msgid "Copy my history to a file"
+msgstr "Geçmişimi bir dosyaya kopyala"
+
+#. Small text.
+#: last.foot
+msgid "Everything stays on this device."
+msgstr "Her şey bu aygıtta kalır."
+
+#. Sentence under a headline.
+#: page.busy
+msgid "One moment. Your history is being read again."
+msgstr "Bir dakika. Geçmişiniz yeniden okunuyor."
+
+#. Headline of a strip shown when a book is opened.
+#: open.today
+msgid "You could finish today"
+msgstr "Bugün bitirebilirsiniz"
+
+#. Headline of a strip shown when a book is opened.
+#: open.tonight
+msgid "You could finish tonight"
+msgstr "Bu akşam bitirebilirsiniz"
+
+#. Small text in a strip shown when a book is opened.
+#. {left_s}: the time left.
+#. Example: About 11 hours left.
+#: open.s1
+msgid "About {left_s:rough} left."
+msgstr "Yaklaşık {left_s:rough} kaldı."
+
+#. Small text in a strip shown when a book is opened.
+#. Shown when: 2 chapters or more.
+#. {todo}: the chapters still to read. {left_s}: the time left.
+#. Example: 17 chapters and about 11 hours left.
+#: open.s1
+msgid "{todo} chapter and about {left_s:rough} left."
+msgid_plural "{todo} chapters and about {left_s:rough} left."
+msgstr[0] "{todo} bölüm ve yaklaşık {left_s:rough} kaldı."
+msgstr[1] "{todo} bölüm ve yaklaşık {left_s:rough} kaldı."
+
+#. Small text in a strip shown when a book is opened.
+#. Shown when: 1 to 99%.
+#. {percent}: 0 to 100. {left_s}: the time left.
+#. Example: You are at 55%, with about 11 hours left.
+#: open.s1
+msgid "You are at {percent}%, with about {left_s:rough} left."
+msgstr "%{percent} okundu, yaklaşık {left_s:rough} kaldı."
+
+#. Small text in a strip shown when a book is opened.
+#. Shown when: a usual sitting.
+#. {left_s}: the time left. {usual_s}: a usual length of time.
+#. Example: About 11 hours left. A usual sitting of yours lasts 34 minutes.
+#: open.s1
+msgid "About {left_s:rough} left. A usual sitting of yours lasts {usual_s:length_for}."
+msgstr "Yaklaşık {left_s:rough} kaldı. Olağan bir oturumunuz {usual_s:length_for} sürüyor."
+
+#. Small text in a strip shown when a book is opened.
+#. Shown when: in the last chapter.
+#. {left_s}: the time left.
+#. Example: The last chapter, and about 11 hours left.
+#: open.s1
+msgid "The last chapter, and about {left_s:rough} left."
+msgstr "Son bölüm, yaklaşık {left_s:rough} kaldı."
+
+#. Small text in a strip shown when a book is opened.
+#. {title}: the title of a book.
+#. Example: To the last page of “Made-up Book 1”.
+#: open.where
+msgid "To the last page of {title:of}."
+msgstr "{title:start}, son sayfaya kadar."
+
+#. Small text in a strip shown when a book is opened.
+#. Shown when: 2 chapters or more.
+#. {todo}: the chapters still to read.
+#. Example: 17 chapters to go.
+#: open.where
+msgid "{todo} chapter to go."
+msgid_plural "{todo} chapters to go."
+msgstr[0] "{todo} bölüm kaldı."
+msgstr[1] "{todo} bölüm kaldı."
+
+#. Small text in a strip shown when a book is opened.
+#. Shown when: 1 to 99%.
+#. {percent}: 0 to 100.
+#. Example: You are at 55%.
+#: open.where
+msgid "You are at {percent}%."
+msgstr "%{percent} okundu."
+
+#. Small text in a strip shown when a book is opened.
+#. Shown when: in the last chapter.
+#: open.where
+msgid "This is the last chapter."
+msgstr "Bu, son bölüm."
+
+#. On the left in a list, or the title of one: short.
+#. In place of a book's title.
+#. At the start of a sentence, in place of a title.
+#: details.book, title.start
+msgid "This book"
+msgstr "Bu kitap"
+
+#. On the left in a list, or the title of one: short.
+#: details.books
+msgid "Every book"
+msgstr "Tüm kitaplar"
+
+#. On the left in a list, or the title of one: short.
+#: details.months
+msgid "Month by month"
+msgstr "Ay ay"
+
+#. On the left in a list, or the title of one: short.
+#: details.days
+msgid "Day by day"
+msgstr "Gün gün"
+
+#. On the left in a list, or the title of one: short.
+#: details.total
+msgid "In total"
+msgstr "Toplam"
+
+#. On the left in a list, or the title of one: short.
+#: details.sitting
+msgid "This sitting"
+msgstr "Bu oturum"
+
+#. The value on the right in a list.
+#. {read_s}: a length of time read. {pages}: a number of pages.
+#. Example: 1 h 48 min, 49 pages
+#: details.time_pages
+msgid "{read_s:short}, {pages} page"
+msgid_plural "{read_s:short}, {pages} pages"
+msgstr[0] "{read_s:short}, {pages} sayfa"
+msgstr[1] "{read_s:short}, {pages} sayfa"
+
+#. On the left in a list, or the title of one: short.
+#: details.days_read
+msgid "Days read"
+msgstr "Okunan günler"
+
+#. On the left in a list, or the title of one: short.
+#. Average time on a day with reading.
+#: details.a_day
+msgid "A day"
+msgstr "Günlük ortalama"
+
+#. On the left in a list, or the title of one: short.
+#. Average time for a page.
+#: details.a_page
+msgid "A page"
+msgstr "Sayfa ortalaması"
+
+#. On the left in a list, or the title of one: short.
+#: details.pages
+msgid "Pages"
+msgstr "Sayfalar"
+
+#. On the left in a list, or the title of one: short.
+#: details.started
+msgid "Started"
+msgstr "Başlangıç"
+
+#. On the left in a list, or the title of one: short.
+#: details.last_read
+msgid "Last read"
+msgstr "Son okuma"
+
+#. On the left in a list, or the title of one: short.
+#. {day}: a day.
+#. Example: Sun, 6 December
+#: details.weekday_date
+msgid "{day:weekday_short}, {day:date}"
+msgstr "{day:date} {day:weekday_short}"
+
+#. On the left in a list, or the title of one: short.
+#. {month}: the name of the month. {year}: the year.
+#. Example: December 2026
+#. The name of a month, over its calendar.
+#: details.month
+msgid "{month:month} {year}"
+msgstr "{month:month} {year}"
+
+#. The value on the right in a list.
+#. All the time spent reading.
+#: details.time_read
+msgid "Time"
+msgstr "Süre"
+
+#. The value on the right in a list.
+#: details.time_left
+msgid "Time left"
+msgstr "Kalan süre"
+
+#. The value on the right in a list.
+#. {left_s}: the time left.
+#. Example: about 11 hours
+#: details.about
+msgid "about {left_s:rough}"
+msgstr "yaklaşık {left_s:rough}"
+
+#. On the left in a list, or the title of one: short.
+#. The value beside it is a date.
+#: details.done
+msgctxt "when the book will be finished"
+msgid "Done"
+msgstr "Tahmini bitiş"
+
+#. The value on the right in a list.
+#. {day}: a day.
+#. Example: around 6 December
+#: details.around
+msgid "around {day:date}"
+msgstr "{day:date} civarı"
+
+#. On the left in a list, or the title of one: short.
+#: details.finished
+msgid "Finished"
+msgstr "Bitirildi"
+
+#. On the left in a list, or the title of one: short.
+#: details.marks
+msgid "Highlights and notes"
+msgstr "Vurgular ve notlar"
+
+#. On the left in a list, or the title of one: short.
+#: details.lookups
+msgid "Words looked up"
+msgstr "Sözlükte aranan sözcükler"
+
+#. On the left in a list, or the title of one: short.
+#: details.books_read
+msgid "Books"
+msgstr "Kitaplar"
+
+#. On the left in a list, or the title of one: short.
+#: details.books_finished
+msgid "Books finished"
+msgstr "Biten kitaplar"
+
+#. Small text at the end of a page.
+#. {day}: a day. {minutes}: a number of minutes.
+#. Example: Counted since 6 December. A page counts for at most 41 minutes, so KOReader’s own statistics can differ.
+#: details.foot
+msgid "Counted since {day:date}. A page counts for at most {minutes} minute, so KOReader’s own statistics can differ."
+msgid_plural "Counted since {day:date}. A page counts for at most {minutes} minutes, so KOReader’s own statistics can differ."
+msgstr[0] "{day:date} gününden beri sayılıyor. Bir sayfa en çok {minutes} dakika sayılır, bu yüzden KOReader’ın kendi istatistikleri farklı olabilir."
+msgstr[1] "{day:date} gününden beri sayılıyor. Bir sayfa en çok {minutes} dakika sayılır, bu yüzden KOReader’ın kendi istatistikleri farklı olabilir."
+
+#. Small text at the end of a page.
+#: details.foot_books
+msgid "Tap a book for its details."
+msgstr "Ayrıntılar için bir kitaba dokunun."
+
+#. Small text at the end of a page.
+#: details.foot_month
+msgid "Tap a day to see its sittings."
+msgstr "Oturumlarını görmek için bir güne dokunun."
+
+#. Entry of a menu: short.
+#. Message or help text.
+#: menu.title, _meta.lua
+msgid "Reading profile"
+msgstr "Okuma profili"
+
+#. Entry of a menu: short.
+#: menu.open
+msgid "Open my profile"
+msgstr "Profilimi aç"
+
+#. Entry of a menu: short.
+#: menu.left_in_book
+msgid "Time left in this book"
+msgstr "Bu kitapta kalan süre"
+
+#. Entry of a menu: short.
+#: menu.line_left
+msgid "Time left in the chapter: left"
+msgstr "Bölümde kalan süre: solda"
+
+#. Entry of a menu: short.
+#: menu.line_center
+msgid "Time left in the chapter: center"
+msgstr "Bölümde kalan süre: ortada"
+
+#. Entry of a menu: short.
+#: menu.line_right
+msgid "Time left in the chapter: right"
+msgstr "Bölümde kalan süre: sağda"
+
+#. Entry of a menu: short.
+#: menu.line_bar
+msgid "Time left in the chapter: status bar"
+msgstr "Bölümde kalan süre: durum çubuğunda"
+
+#. Entry of a menu: short.
+#: menu.line_off
+msgid "Time left in the chapter: off"
+msgstr "Bölümde kalan süre: kapalı"
+
+#. Entry of a menu: short.
+#: menu.line_no_room
+msgid "Time left in the chapter: no room in this book"
+msgstr "Bölümde kalan süre: bu kitapta yer yok"
+
+#. Entry of a menu: short.
+#: menu.left
+msgid "Under the text, left"
+msgstr "Metnin altında, solda"
+
+#. Entry of a menu: short.
+#: menu.center
+msgid "Under the text, center"
+msgstr "Metnin altında, ortada"
+
+#. Entry of a menu: short.
+#: menu.right
+msgid "Under the text, right"
+msgstr "Metnin altında, sağda"
+
+#. Entry of a menu: short.
+#: menu.status_bar
+msgid "In KOReader’s status bar"
+msgstr "KOReader’ın durum çubuğunda"
+
+#. Entry of a menu: short.
+#: menu.off
+msgid "Off"
+msgstr "Kapalı"
+
+#. Entry of a menu: short.
+#: menu.opening
+msgid "Show when I’ll finish, when I open a book"
+msgstr "Kitap açınca ne zaman bitireceğimi göster"
+
+#. Entry of a menu: short.
+#: menu.history
+msgid "My reading history"
+msgstr "Okuma geçmişim"
+
+#. Entry of a menu: short.
+#: menu.record
+msgid "Record my reading"
+msgstr "Okumamı kaydet"
+
+#. Entry of a menu: short.
+#: menu.what
+msgid "What is recorded"
+msgstr "Neler kaydediliyor"
+
+#. Entry of a menu: short.
+#: menu.models_back
+msgid "Use the built-in models"
+msgstr "Yerleşik modelleri kullan"
+
+#. Entry of a menu: short.
+#: menu.copy_all
+msgid "Copy for backup"
+msgstr "Yedek için kopyala"
+
+#. Entry of a menu: short.
+#: menu.copy_safe
+msgid "Copy to share, without titles"
+msgstr "Paylaşmak için kopyala, adlar olmadan"
+
+#. Entry of a menu: short.
+#: menu.csv
+msgid "Save as a spreadsheet"
+msgstr "Hesap tablosu olarak kaydet"
+
+#. Entry of a menu: short.
+#: menu.import
+msgid "Bring back a saved copy…"
+msgstr "Kayıtlı bir kopyayı geri yükle…"
+
+#. Entry of a menu: short.
+#: menu.delete
+msgid "Delete a book’s history"
+msgstr "Bir kitabın geçmişini sil"
+
+#. Entry of a menu: short.
+#: menu.this_book
+msgid "Delete this book’s history…"
+msgstr "Bu kitabın geçmişini sil…"
+
+#. Entry of a menu: short.
+#: menu.other_book
+msgid "Delete another book’s history…"
+msgstr "Başka bir kitabın geçmişini sil…"
+
+#. Entry of a menu: short.
+#: menu.everything
+msgid "Delete all history…"
+msgstr "Tüm geçmişi sil…"
+
+#. Name of an action, in KOReader's list for gestures.
+#: action.open
+msgid "Reading profile: open my profile"
+msgstr "Okuma profili: profilimi aç"
+
+#. Name of an action, in KOReader's list for gestures.
+#: action.left
+msgid "Reading profile: time left in this book"
+msgstr "Okuma profili: bu kitapta kalan süre"
+
+#. Name of an action, in KOReader's list for gestures.
+#: action.bar
+msgid "Reading profile: time left in the chapter, on/off"
+msgstr "Okuma profili: bölümde kalan süreyi aç/kapat"
+
+#. Short message.
+#: bar.on
+msgid "Time left in the chapter: shown"
+msgstr "Bölümde kalan süre: gösteriliyor"
+
+#. Short message.
+#: bar.off
+msgid "Time left in the chapter: hidden"
+msgstr "Bölümde kalan süre: gizli"
+
+#. Message.
+#: left.early
+msgid "It’s too early to say how long this book will take. Read on for a few days."
+msgstr "Bu kitabın ne kadar süreceğini söylemek için henüz erken. Birkaç gün daha okuyun."
+
+#. Message.
+#: left.not_recorded
+msgid "Your reading isn’t being recorded, so the time left isn’t known."
+msgstr "Okumanız kaydedilmiyor, bu yüzden kalan süre bilinmiyor."
+
+#. Small text in a strip shown when a book is opened.
+#: open.early
+msgid "Getting to know you"
+msgstr "Tanışma aşaması"
+
+#. Small text in a strip shown when a book is opened.
+#: open.early_s
+msgid "After a few days of reading, you’ll see here when you’ll finish."
+msgstr "Birkaç gün okuduktan sonra, ne zaman bitireceğinizi burada göreceksiniz."
+
+#. On a home screen.
+#: home.learning
+msgid "Learning how you read"
+msgstr "Nasıl okuduğunuz öğreniliyor"
+
+#. On a home screen.
+#: home.learning_s
+msgid "Your first line will be here once you have read a little."
+msgstr "Biraz okuduğunuzda ilk satırınız burada olacak."
+
+#. On a home screen.
+#. Stands there after KOReader has started, until the history is loaded.
+#: home.open
+msgid "How do you read?"
+msgstr "Nasıl okuyorsunuz?"
+
+#. On a home screen.
+#: home.open_s
+msgid "Tap to open your profile."
+msgstr "Profilinizi açmak için dokunun."
+
+#. On a home screen.
+#. {score}: the number of the week, 0 to 100.
+#. Example: Your week: 71. 50 is your normal.
+#: home.week
+msgid "Your week: {score}. 50 is your normal."
+msgstr "Haftanız: {score}. Sizin normaliniz 50."
+
+#. On a home screen.
+#: home.show_week
+msgid "Show the number of your week"
+msgstr "Haftanızın sayısını göster"
+
+#. On a home screen.
+#: home.headline
+msgid "Headline"
+msgstr "Başlık"
+
+#. On a home screen.
+#: home.sentence
+msgid "Sentence"
+msgstr "Cümle"
+
+#. Button: one or two words.
+#: ask.cancel, import.cancel
+msgid "Cancel"
+msgstr "İptal"
+
+#. Button: one or two words.
+#. Copy the history to a file before deleting it.
+#: ask.copy_first
+msgid "Copy first"
+msgstr "Önce kopyala"
+
+#. Button: one or two words.
+#: ask.delete
+msgid "Delete"
+msgstr "Sil"
+
+#. Button: one or two words.
+#: ask.stop
+msgid "Stop"
+msgstr "Durdur"
+
+#. Button: one or two words.
+#: ask.ok
+msgid "OK"
+msgstr "Tamam"
+
+#. Button: one or two words.
+#: ask.not_now
+msgid "Not now"
+msgstr "Şimdi değil"
+
+#. Button: one or two words.
+#: ask.show
+msgid "Show"
+msgstr "Göster"
+
+#. Question before deleting.
+#: ask.delete_all
+msgid "Delete your whole reading history, and what was learned about your speed? Your profile starts again. This can’t be undone."
+msgstr "Tüm okuma geçmişiniz ve hızınızla ilgili öğrenilenler silinsin mi? Profiliniz baştan başlar. Bu işlem geri alınamaz."
+
+#. Question before deleting.
+#. Shown when: read on 1 day.
+#. {title}: the title of a book. {read_s}: a length of time read. {days}: a number of days.
+#. Example: Delete what was recorded about “Made-up Book 1”? 1 hour 48 minutes on 4 days. This can’t be undone.
+#. Some languages use the first form for 21, 31 and so on, too: keep the number there, as in the second.
+#: ask.delete_book
+msgid "Delete what was recorded about {title:in}? {read_s:length} on one day. This can’t be undone."
+msgid_plural "Delete what was recorded about {title:in}? {read_s:length} on {days} days. This can’t be undone."
+msgstr[0] "{title:start} hakkında kaydedilenler silinsin mi? {days} günde {read_s:length}. Bu işlem geri alınamaz."
+msgstr[1] "{title:start} hakkında kaydedilenler silinsin mi? {days} günde {read_s:length}. Bu işlem geri alınamaz."
+
+#. Question before deleting.
+#. Shown when: no reading day.
+#. {title}: the title of a book.
+#. Example: Delete what was recorded about “Made-up Book 1”? This can’t be undone.
+#: ask.delete_book
+msgid "Delete what was recorded about {title:in}? This can’t be undone."
+msgstr "{title:start} hakkında kaydedilenler silinsin mi? Bu işlem geri alınamaz."
+
+#. Question.
+#: ask.stop_recording
+msgid "Stop recording? The chapter time and your profile stop too. What was recorded so far is kept."
+msgstr "Kayıt durdurulsun mu? Bölümde kalan süre ve profiliniz de durur. Şimdiye kadar kaydedilenler saklanır."
+
+#. Message.
+#: ask.installed
+msgid "Reading profile is on. It notes when you read, which pages, and for how long. Never the text, the words you look up, or your notes. Everything stays on this device."
+msgstr "Okuma profili açık. Ne zaman, hangi sayfaları ve ne kadar süre okuduğunuzu not eder. Metni, sözlükte baktığınız sözcükleri ya da notlarınızı asla kaydetmez. Her şey bu aygıtta kalır."
+
+#. Message.
+#: ask.no_room
+msgid "No room under the text for your chapter time. Make the bottom margin a little larger, or show it in the status bar."
+msgstr "Metnin altında, bölümde kalan süre için yer yok. Alt kenar boşluğunu biraz büyütün ya da süreyi durum çubuğunda gösterin."
+
+#. Message.
+#: ask.no_margin
+msgid "This kind of book has no margin for your chapter time. Show it in the status bar?"
+msgstr "Bu tür kitaplarda, bölümde kalan süre için kenar boşluğu yok. Durum çubuğunda gösterilsin mi?"
+
+#. Message.
+#: ask.no_page
+msgid "In continuous view there is no margin for your chapter time. Show it in the status bar?"
+msgstr "Sürekli görünümde, bölümde kalan süre için kenar boşluğu yok. Durum çubuğunda gösterilsin mi?"
+
+#. Question or its button.
+#: ask.use_bar
+msgid "Status bar"
+msgstr "Durum çubuğu"
+
+#. Question or its button.
+#: ask.bar_is_off
+msgid "The status bar is off, so your chapter time can’t show. Turn it on?"
+msgstr "Durum çubuğu kapalı, bu yüzden bölümde kalan süre görünemiyor. Açılsın mı?"
+
+#. Button: one or two words.
+#: ask.turn_on
+msgid "Turn on"
+msgstr "Aç"
+
+#. Question or its button.
+#: ask.hidden_bar
+msgid "Your chapter time is ready, but the status bar is showing something else. Show it now?"
+msgstr "Bölümde kalan süre hazır, ancak durum çubuğu başka bir şey gösteriyor. Şimdi gösterilsin mi?"
+
+#. Message while a saved copy is brought back.
+#. {percent}: 0 to 100.
+#. Example: Looking at the copy: 55%
+#: import.looking
+msgid "Looking at the copy: {percent}%"
+msgstr "Kopyaya bakılıyor: %{percent}"
+
+#. Message while a saved copy is brought back.
+#: import.starting
+msgid "Bringing back your history. A long one takes some minutes."
+msgstr "Geçmişiniz geri yükleniyor. Uzun bir geçmiş birkaç dakika sürer."
+
+#. Message while a saved copy is brought back.
+#. {percent}: 0 to 100.
+#. Example: Bringing back your history: 55%. A long one takes some minutes.
+#: import.writing
+msgid "Bringing back your history: {percent}%. A long one takes some minutes."
+msgstr "Geçmişiniz geri yükleniyor: %{percent}. Uzun bir geçmiş birkaç dakika sürer."
+
+#. Message while a saved copy is brought back.
+#: import.saving
+msgid "Almost there."
+msgstr "Bitmek üzere."
+
+#. Message while a saved copy is brought back.
+#: import.ask
+msgid "Bring this copy back?"
+msgstr "Bu kopya geri yüklensin mi?"
+
+#. Message while a saved copy is brought back.
+#: import.replace
+msgid "Replace the history on this device with this copy?"
+msgstr "Bu aygıttaki geçmişin yerine bu kopya konsun mu?"
+
+#. Button: one word.
+#: import.replace_ok
+msgid "Replace"
+msgstr "Değiştir"
+
+#. Message while a saved copy is brought back.
+#. {read_s}: a length of time read. {days}: a number of days.
+#. Example: What was recorded here goes away: 1 hour 48 minutes, on 4 days. It is saved as a file first.
+#: import.gone
+msgid "What was recorded here goes away: {read_s:length}, on {days} day. It is saved as a file first."
+msgid_plural "What was recorded here goes away: {read_s:length}, on {days} days. It is saved as a file first."
+msgstr[0] "Burada kaydedilenler silinecek: {days} günde {read_s:length}. Önce bir dosyaya kaydedilecek."
+msgstr[1] "Burada kaydedilenler silinecek: {days} günde {read_s:length}. Önce bir dosyaya kaydedilecek."
+
+#. Message while a saved copy is brought back.
+#. Shown when: no reading day.
+#. {read_s}: a length of time read.
+#. Example: What was recorded here goes away: 2 minutes of reading. It is saved as a file first.
+#: import.gone
+msgid "What was recorded here goes away: {read_s:length} of reading. It is saved as a file first."
+msgstr "Burada kaydedilenler silinecek: {read_s:length} okuma. Önce bir dosyaya kaydedilecek."
+
+#. Message while a saved copy is brought back.
+#. Shown when: under a minute.
+#: import.gone
+msgid "What was recorded here goes away: less than a minute of reading. It is saved as a file first."
+msgstr "Burada kaydedilenler silinecek: bir dakikadan az okuma. Önce bir dosyaya kaydedilecek."
+
+#. Message while a saved copy is brought back.
+#: import.back
+msgid "Your history is back."
+msgstr "Geçmişiniz geri geldi."
+
+#. Message while a saved copy is brought back.
+#: import.kept
+msgid "What was here before is kept in this file:"
+msgstr "Burada daha önce olanlar şu dosyada saklanıyor:"
+
+#. Message while a saved copy is brought back.
+#. {books}: a number of books.
+#. Example: 1 book
+#: import.books
+msgid "{books} book"
+msgid_plural "{books} books"
+msgstr[0] "{books} kitap"
+msgstr[1] "{books} kitap"
+
+#. Message while a saved copy is brought back.
+#. {days}: a number of days.
+#. Example: 4 days with reading
+#: import.days
+msgid "{days} day with reading"
+msgid_plural "{days} days with reading"
+msgstr[0] "{days} okuma günü"
+msgstr[1] "{days} okuma günü"
+
+#. Message while a saved copy is brought back.
+#. {first_day}: the first day. {last_day}: the last day.
+#. Example: From 24 November to 6 December
+#: import.dates
+msgid "From {first_day:date} to {last_day:date}"
+msgstr "{first_day:date} ile {last_day:date} arası"
+
+#. Message while a saved copy is brought back.
+#. Shown when: only one day.
+#. {first_day}: the first day.
+#. Example: On 24 November
+#: import.dates
+msgid "On {first_day:date}"
+msgstr "{first_day:date} günü"
+
+#. Message while a saved copy is brought back.
+#: import.unsure
+msgid "An older version made this copy. If its last part is missing, that can’t be seen."
+msgstr "Bu kopyayı eski bir sürüm oluşturmuş. Son kısmı eksikse bu anlaşılamaz."
+
+#. Button: one or two words.
+#: import.ok
+msgid "Bring it back"
+msgstr "Geri yükle"
+
+#. Message while a saved copy is brought back.
+#. {days}: a number of days.
+#. Example: Your history is back, with 4 days of reading. Your profile catches up over the next minutes.
+#: import.done
+msgid "Your history is back, with {days} day of reading. Your profile catches up over the next minutes."
+msgid_plural "Your history is back, with {days} days of reading. Your profile catches up over the next minutes."
+msgstr[0] "Geçmişiniz {days} okuma günüyle geri geldi. Profiliniz önümüzdeki dakikalarda güncellenir."
+msgstr[1] "Geçmişiniz {days} okuma günüyle geri geldi. Profiliniz önümüzdeki dakikalarda güncellenir."
+
+#. Message while a saved copy is brought back.
+#: import.cancelled
+msgid "Cancelled. Nothing was brought back."
+msgstr "İptal edildi. Hiçbir şey geri yüklenmedi."
+
+#. Message while a saved copy is brought back.
+#: import.error.nothing
+msgid "There is no reading in this copy, so nothing was brought back."
+msgstr "Bu kopyada hiç okuma yok, bu yüzden hiçbir şey geri yüklenmedi."
+
+#. Message while a saved copy is brought back.
+#: import.error.share_safe
+msgid "This copy was made to share, without titles. Only a copy for backup can be brought back."
+msgstr "Bu kopya paylaşmak için, kitap adları olmadan oluşturulmuş. Yalnızca yedek kopyalar geri yüklenebilir."
+
+#. Message while a saved copy is brought back.
+#: import.error.not_a_backup
+msgid "This isn’t a saved copy of a reading history."
+msgstr "Bu, bir okuma geçmişinin kayıtlı kopyası değil."
+
+#. Message while a saved copy is brought back.
+#: import.error.newer_version
+msgid "This copy was made by a newer version of the plugin. Please update the plugin here first."
+msgstr "Bu kopya eklentinin daha yeni bir sürümüyle oluşturulmuş. Lütfen önce buradaki eklentiyi güncelleyin."
+
+#. Message while a saved copy is brought back.
+#: import.error.broken
+msgid "This copy is damaged. Nothing was brought back."
+msgstr "Bu kopya bozuk. Hiçbir şey geri yüklenmedi."
+
+#. Message while a saved copy is brought back.
+#: import.error.cut_off
+msgid "The last part of this copy is missing. Nothing was brought back."
+msgstr "Bu kopyanın son kısmı eksik. Hiçbir şey geri yüklenmedi."
+
+#. Message while a saved copy is brought back.
+#: import.error.cannot_read
+msgid "This copy can’t be read. Nothing was brought back."
+msgstr "Bu kopya okunamıyor. Hiçbir şey geri yüklenmedi."
+
+#. Message while a saved copy is brought back.
+#: import.error.changed
+msgid "This copy changed while it was read. Nothing was brought back."
+msgstr "Bu kopya okunurken değişti. Hiçbir şey geri yüklenmedi."
+
+#. Message while a saved copy is brought back.
+#: import.error.not_kept
+msgid "What was recorded here couldn’t be saved as a file, so nothing was replaced. Is there enough free space?"
+msgstr "Burada kaydedilenler bir dosyaya kaydedilemedi, bu yüzden hiçbir şey değiştirilmedi. Yeterli boş alan var mı?"
+
+#. Message while a saved copy is brought back.
+#: import.error.too_much
+msgid "There is too much reading here by now for a copy to take its place. To bring one back, delete all history first."
+msgstr "Burada artık bir kopyanın yerini alamayacağı kadar çok okuma var. Bir kopyayı geri yüklemek için önce tüm geçmişi silin."
+
+#. Message while a saved copy is brought back.
+#: import.error.meanwhile
+msgid "Something was recorded here in the meantime. Nothing was brought back. Please try again."
+msgstr "Bu sırada burada bir şey kaydedildi. Hiçbir şey geri yüklenmedi. Lütfen yeniden deneyin."
+
+#. Message while a saved copy is brought back.
+#: import.error.full
+msgid "There isn’t enough free space on this device. Nothing was brought back."
+msgstr "Bu aygıtta yeterli boş alan yok. Hiçbir şey geri yüklenmedi."
+
+#. Message while a saved copy is brought back.
+#. Message or help text.
+#: import.error.busy, main.lua
+msgid "The reading history is in use right now. Please try again in a moment."
+msgstr "Okuma geçmişi şu anda kullanılıyor. Lütfen birazdan yeniden deneyin."
+
+#. Message while a saved copy is brought back.
+#: import.error.other
+msgid "That didn’t work. Nothing was brought back."
+msgstr "Bu işe yaramadı. Hiçbir şey geri yüklenmedi."
+
+#. Heading.
+#: what.kept
+msgid "Kept, on this device only"
+msgstr "Yalnızca bu aygıtta saklananlar"
+
+#. Small text: what is recorded, exactly.
+#: what.kept1
+msgid "When you read, by this device’s clock and time zone, and how long each page was open."
+msgstr "Bu aygıtın saatine ve saat dilimine göre ne zaman okuduğunuz ve her sayfanın ne kadar açık kaldığı."
+
+#. Small text: what is recorded, exactly.
+#: what.kept2
+msgid "What a book says about itself: title, author, series, tags and list of chapters. Your rating, too."
+msgstr "Kitabın kendi bilgileri: ad, yazar, dizi, etiketler ve bölüm listesi. Verdiğiniz puan da."
+
+#. Small text: what is recorded, exactly.
+#: what.kept3
+msgid "Which page it was, and how many words, sentences and pictures are on it. Never the words."
+msgstr "Hangi sayfa olduğu ve üzerinde kaç sözcük, cümle ve resim bulunduğu. Sözcüklerin kendisi asla."
+
+#. Small text: what is recorded, exactly.
+#: what.kept4
+msgid "That you looked something up, highlighted or wrote a note. Never the word or the note."
+msgstr "Sözlüğe baktığınız, bir yeri vurguladığınız ya da not yazdığınız. Sözcük ya da notun kendisi asla."
+
+#. Small text: what is recorded, exactly.
+#: what.kept5
+msgid "Light, battery, Wi-Fi on or off, font and screen settings, and the model of the device."
+msgstr "Işık, pil, Wi-Fi’nin açık ya da kapalı olduğu, yazı tipi ve ekran ayarları, aygıtın modeli."
+
+#. Heading.
+#: what.never
+msgid "Never kept"
+msgstr "Asla saklanmayanlar"
+
+#. Small text: what is recorded, exactly.
+#: what.never1
+msgid "The book’s text. Pictures of pages. Where in the world you are."
+msgstr "Kitabın metni. Sayfaların görüntüsü. Dünyanın neresinde olduğunuz."
+
+#. Heading.
+#: what.sent
+msgid "Never sent"
+msgstr "Asla gönderilmez"
+
+#. Small text: what is recorded, exactly.
+#: what.sent1
+msgid "The plugin does not use the network."
+msgstr "Eklenti ağı kullanmaz."
+
+#. In place of a book's title.
+#. As the subject of a sentence, in place of the title of the open book.
+#: title.none
+msgid "this book"
+msgstr "bu kitap"
+
+#. In place of a book's title.
+#. After words such as “you finished”, “you began”, in place of the title of the open book.
+#: title.none_object
+msgctxt "what you read"
+msgid "this book"
+msgstr "bu kitap"
+
+#. In place of a book's title.
+#. After “of”, in place of the title of the open book.
+#: title.none_of
+msgctxt "of"
+msgid "this book"
+msgstr "bu kitap"
+
+#. In place of a book's title.
+#. After “with”, in place of the title of the open book.
+#: title.none_with
+msgctxt "with"
+msgid "this book"
+msgstr "bu kitap"
+
+#. In place of a book's title.
+#. After “in” and “about”, in place of the title of the open book.
+#: title.none_in
+msgctxt "in"
+msgid "this book"
+msgstr "bu kitap"
+
+#. In place of a book's title.
+#. As the subject of a sentence, for a book that isn’t open.
+#: title.unnamed
+msgid "a book without a title"
+msgstr "adsız bir kitap"
+
+#. In place of a book's title.
+#. After words such as “you finished”, “you began”, for a book that isn’t open.
+#: title.unnamed_object
+msgctxt "what you read"
+msgid "a book without a title"
+msgstr "adsız bir kitap"
+
+#. In place of a book's title.
+#. After “of”, for a book that isn’t open.
+#: title.unnamed_of
+msgctxt "of"
+msgid "a book without a title"
+msgstr "adsız bir kitap"
+
+#. In place of a book's title.
+#. After “with”, for a book that isn’t open.
+#: title.unnamed_with
+msgctxt "with"
+msgid "a book without a title"
+msgstr "adsız bir kitap"
+
+#. In place of a book's title.
+#. After “in” and “about”, for a book that isn’t open.
+#: title.unnamed_in
+msgctxt "in"
+msgid "a book without a title"
+msgstr "adsız bir kitap"
+
+#. In place of a book's title.
+#. At the start of a sentence, for a book that isn’t open.
+#: title.unnamed_start
+msgid "A book without a title"
+msgstr "Adsız bir kitap"
+
+#. In place of a book's title.
+#. In place of the second title of a sentence, and alone in a list.
+#: title.other
+msgid "another book"
+msgstr "başka bir kitap"
+
+#. Alone: “2 hours, on 4 days”.
+#. {n}: the number.
+#: words inside the sentences
+msgid "{n} minute"
+msgid_plural "{n} minutes"
+msgstr[0] "{n} dakika"
+msgstr[1] "{n} dakika"
+
+#. Alone: “2 hours, on 4 days”.
+#. {n}: the number.
+#: words inside the sentences
+msgid "{n} hour"
+msgid_plural "{n} hours"
+msgstr[0] "{n} saat"
+msgstr[1] "{n} saat"
+
+#. After “for” or “lasts”: “You read for 2 hours”.
+#. {n}: the number.
+#: words inside the sentences
+msgctxt "for how long"
+msgid "{n} minute"
+msgid_plural "{n} minutes"
+msgstr[0] "{n} dakika"
+msgstr[1] "{n} dakika"
+
+#. After “for” or “lasts”: “You read for 2 hours”.
+#. {n}: the number.
+#: words inside the sentences
+msgctxt "for how long"
+msgid "{n} hour"
+msgid_plural "{n} hours"
+msgstr[0] "{n} saat"
+msgstr[1] "{n} saat"
+
+#. After “about”: “About 2 hours left”.
+#. {n}: the number.
+#: words inside the sentences
+msgctxt "about"
+msgid "{n} minute"
+msgid_plural "{n} minutes"
+msgstr[0] "{n} dakika"
+msgstr[1] "{n} dakika"
+
+#. After “about”: “About 2 hours left”.
+#. {n}: the number.
+#: words inside the sentences
+msgctxt "about"
+msgid "{n} hour"
+msgid_plural "{n} hours"
+msgstr[0] "{n} saat"
+msgstr[1] "{n} saat"
+
+#. After “about”. {n} is the whole number before “and a half”, and the plural form is chosen by it.
+#. {n}: the number.
+#: words inside the sentences
+msgctxt "about"
+msgid "{n} and a half hours"
+msgid_plural "{n} and a half hours"
+msgstr[0] "{n} buçuk saat"
+msgstr[1] "{n} buçuk saat"
+
+#. “1 hour 48 minutes”. Both parts come with their words.
+#. {hours}: “1 hour”, with its word. {minutes}: a number of minutes.
+#: words inside the sentences
+msgid "{hours} {minutes}"
+msgstr "{hours} {minutes}"
+
+#. After “about”.
+#. {n}: the number.
+#: words inside the sentences
+msgctxt "about"
+msgid "{n} week"
+msgid_plural "{n} weeks"
+msgstr[0] "{n} hafta"
+msgstr[1] "{n} hafta"
+
+#. After “about”. {n} is the whole number before “and a half”, and the plural form is chosen by it.
+#. {n}: the number.
+#: words inside the sentences
+msgctxt "about"
+msgid "{n} and a half weeks"
+msgid_plural "{n} and a half weeks"
+msgstr[0] "{n} buçuk hafta"
+msgstr[1] "{n} buçuk hafta"
+
+#. At the start of “3 more weeks like your usual ones would finish it”.
+#. {n}: the number.
+#: words inside the sentences
+msgid "{n} more week"
+msgid_plural "{n} more weeks"
+msgstr[0] "{n} hafta daha"
+msgstr[1] "{n} hafta daha"
+
+#. {n} is the whole number before “and a half”, and the plural form is chosen by it.
+#. {n}: the number.
+#: words inside the sentences
+msgid "{n} and a half more weeks"
+msgid_plural "{n} and a half more weeks"
+msgstr[0] "{n} buçuk hafta daha"
+msgstr[1] "{n} buçuk hafta daha"
+
+#. Only used where a translation has {name:days}.
+#. {n}: the number.
+#: words inside the sentences
+msgid "{n} day"
+msgid_plural "{n} days"
+msgstr[0] "{n} gün"
+msgstr[1] "{n} gün"
+
+#. Only used where a translation has {name:chapters}.
+#. {n}: the number.
+#: words inside the sentences
+msgid "{n} chapter"
+msgid_plural "{n} chapters"
+msgstr[0] "{n} bölüm"
+msgstr[1] "{n} bölüm"
+
+#. Seconds. Beside a word in a list: short.
+#. {s}: seconds.
+#: words inside the sentences
+msgid "{s} s"
+msgstr "{s} sn"
+
+#. Minutes. Beside a word in a list: short.
+#. {m}: minutes.
+#: words inside the sentences
+msgid "{m} min"
+msgstr "{m} dk"
+
+#. Minutes and seconds. Beside a word in a list: short.
+#. {m}: minutes. {s}: seconds.
+#: words inside the sentences
+msgid "{m} min {s} s"
+msgstr "{m} dk {s} sn"
+
+#. Hours. Beside a word in a list: short.
+#. {h}: hours.
+#: words inside the sentences
+msgid "{h} h"
+msgstr "{h} sa"
+
+#. Hours and minutes. Beside a word in a list: short.
+#. {h}: hours. {m}: minutes.
+#: words inside the sentences
+msgid "{h} h {m} min"
+msgstr "{h} sa {m} dk"
+
+#. A date inside a sentence or alone, {d} is the day of the month, {month} its name.
+#. {d}: the day of the month, as a number. {month}: the name of the month.
+#: words inside the sentences
+msgid "{d} {month}"
+msgstr "{d} {month}"
+
+#. The same for the 1st of a month: “1er janvier” in French. Most languages write what they write for the other days.
+#. {d}: the day of the month, as a number. {month}: the name of the month.
+#: words inside the sentences
+msgctxt "first of the month"
+msgid "{d} {month}"
+msgstr "{d} {month}"
+
+#. A date inside a sentence or alone, {d} is the day of the month, {month} its name.
+#. {d}: the day of the month, as a number. {month}: the name of the month. {year}: the year.
+#: words inside the sentences
+msgid "{d} {month} {year}"
+msgstr "{d} {month} {year}"
+
+#. The same for the 1st of a month: “1er janvier” in French. Most languages write what they write for the other days.
+#. {d}: the day of the month, as a number. {month}: the name of the month. {year}: the year.
+#: words inside the sentences
+msgctxt "first of the month"
+msgid "{d} {month} {year}"
+msgstr "{d} {month} {year}"
+
+#. A time of the day in a sentence, with 24 hours. {m} always has two digits. Add a word if one belongs there: “{h}:{m} Uhr” in German.
+#. {h}: hours. {m}: minutes.
+#: words inside the sentences
+msgid "{h}:{m}"
+msgstr "{h}:{m}"
+
+#. A time before noon, with 12 hours: “9 am”, “9:40 am”.
+#. {time}: a time of the day, in digits.
+#: words inside the sentences
+msgid "{time} am"
+msgstr "ÖÖ {time}"
+
+#. A time after noon, with 12 hours: “9 pm”, “9:40 pm”.
+#. {time}: a time of the day, in digits.
+#: words inside the sentences
+msgid "{time} pm"
+msgstr "ÖS {time}"
+
+#. Change only the sign between the two.
+#. {thousands}: the digits before them. {rest}: the last three digits.
+#: words inside the sentences
+msgid "{thousands},{rest}"
+msgstr "{thousands}.{rest}"
+
+#. The quotation marks of your language, round the title of a book.
+#. {title}: the title of a book.
+#: words inside the sentences
+msgid "“{title}”"
+msgstr "“{title}”"
+
+#. A month in a date: “6 December”.
+#: words inside the sentences
+msgid "January"
+msgstr "Ocak"
+
+#. A month in a date: “6 December”.
+#: words inside the sentences
+msgid "February"
+msgstr "Şubat"
+
+#. A month in a date: “6 December”.
+#: words inside the sentences
+msgid "March"
+msgstr "Mart"
+
+#. A month in a date: “6 December”.
+#: words inside the sentences
+msgid "April"
+msgstr "Nisan"
+
+#. A month in a date: “6 December”.
+#: words inside the sentences
+msgid "May"
+msgstr "Mayıs"
+
+#. A month in a date: “6 December”.
+#: words inside the sentences
+msgid "June"
+msgstr "Haziran"
+
+#. A month in a date: “6 December”.
+#: words inside the sentences
+msgid "July"
+msgstr "Temmuz"
+
+#. A month in a date: “6 December”.
+#: words inside the sentences
+msgid "August"
+msgstr "Ağustos"
+
+#. A month in a date: “6 December”.
+#: words inside the sentences
+msgid "September"
+msgstr "Eylül"
+
+#. A month in a date: “6 December”.
+#: words inside the sentences
+msgid "October"
+msgstr "Ekim"
+
+#. A month in a date: “6 December”.
+#: words inside the sentences
+msgid "November"
+msgstr "Kasım"
+
+#. A month in a date: “6 December”.
+#: words inside the sentences
+msgid "December"
+msgstr "Aralık"
+
+#. A month over its calendar: “December 2026”.
+#: words inside the sentences
+msgctxt "alone"
+msgid "January"
+msgstr "Ocak"
+
+#. A month over its calendar: “December 2026”.
+#: words inside the sentences
+msgctxt "alone"
+msgid "February"
+msgstr "Şubat"
+
+#. A month over its calendar: “December 2026”.
+#: words inside the sentences
+msgctxt "alone"
+msgid "March"
+msgstr "Mart"
+
+#. A month over its calendar: “December 2026”.
+#: words inside the sentences
+msgctxt "alone"
+msgid "April"
+msgstr "Nisan"
+
+#. A month over its calendar: “December 2026”.
+#: words inside the sentences
+msgctxt "alone"
+msgid "May"
+msgstr "Mayıs"
+
+#. A month over its calendar: “December 2026”.
+#: words inside the sentences
+msgctxt "alone"
+msgid "June"
+msgstr "Haziran"
+
+#. A month over its calendar: “December 2026”.
+#: words inside the sentences
+msgctxt "alone"
+msgid "July"
+msgstr "Temmuz"
+
+#. A month over its calendar: “December 2026”.
+#: words inside the sentences
+msgctxt "alone"
+msgid "August"
+msgstr "Ağustos"
+
+#. A month over its calendar: “December 2026”.
+#: words inside the sentences
+msgctxt "alone"
+msgid "September"
+msgstr "Eylül"
+
+#. A month over its calendar: “December 2026”.
+#: words inside the sentences
+msgctxt "alone"
+msgid "October"
+msgstr "Ekim"
+
+#. A month over its calendar: “December 2026”.
+#: words inside the sentences
+msgctxt "alone"
+msgid "November"
+msgstr "Kasım"
+
+#. A month over its calendar: “December 2026”.
+#: words inside the sentences
+msgctxt "alone"
+msgid "December"
+msgstr "Aralık"
+
+#. In the middle of a sentence, or with a date: “Sunday, 6 December”.
+#: words inside the sentences
+msgid "Monday"
+msgstr "Pazartesi"
+
+#. “Sunday had the most.”
+#: words inside the sentences
+msgctxt "start of a sentence"
+msgid "Monday"
+msgstr "Pazartesi"
+
+#. In the middle or at the end of a sentence.
+#: words inside the sentences
+msgid "on Monday"
+msgstr "pazartesi günü"
+
+#. At the start of a sentence.
+#: words inside the sentences
+msgid "On Monday"
+msgstr "Pazartesi günü"
+
+#. In the middle of a sentence, or with a date: “Sunday, 6 December”.
+#: words inside the sentences
+msgid "Tuesday"
+msgstr "Salı"
+
+#. “Sunday had the most.”
+#: words inside the sentences
+msgctxt "start of a sentence"
+msgid "Tuesday"
+msgstr "Salı"
+
+#. In the middle or at the end of a sentence.
+#: words inside the sentences
+msgid "on Tuesday"
+msgstr "salı günü"
+
+#. At the start of a sentence.
+#: words inside the sentences
+msgid "On Tuesday"
+msgstr "Salı günü"
+
+#. In the middle of a sentence, or with a date: “Sunday, 6 December”.
+#: words inside the sentences
+msgid "Wednesday"
+msgstr "Çarşamba"
+
+#. “Sunday had the most.”
+#: words inside the sentences
+msgctxt "start of a sentence"
+msgid "Wednesday"
+msgstr "Çarşamba"
+
+#. In the middle or at the end of a sentence.
+#: words inside the sentences
+msgid "on Wednesday"
+msgstr "çarşamba günü"
+
+#. At the start of a sentence.
+#: words inside the sentences
+msgid "On Wednesday"
+msgstr "Çarşamba günü"
+
+#. In the middle of a sentence, or with a date: “Sunday, 6 December”.
+#: words inside the sentences
+msgid "Thursday"
+msgstr "Perşembe"
+
+#. “Sunday had the most.”
+#: words inside the sentences
+msgctxt "start of a sentence"
+msgid "Thursday"
+msgstr "Perşembe"
+
+#. In the middle or at the end of a sentence.
+#: words inside the sentences
+msgid "on Thursday"
+msgstr "perşembe günü"
+
+#. At the start of a sentence.
+#: words inside the sentences
+msgid "On Thursday"
+msgstr "Perşembe günü"
+
+#. In the middle of a sentence, or with a date: “Sunday, 6 December”.
+#: words inside the sentences
+msgid "Friday"
+msgstr "Cuma"
+
+#. “Sunday had the most.”
+#: words inside the sentences
+msgctxt "start of a sentence"
+msgid "Friday"
+msgstr "Cuma"
+
+#. In the middle or at the end of a sentence.
+#: words inside the sentences
+msgid "on Friday"
+msgstr "cuma günü"
+
+#. At the start of a sentence.
+#: words inside the sentences
+msgid "On Friday"
+msgstr "Cuma günü"
+
+#. In the middle of a sentence, or with a date: “Sunday, 6 December”.
+#: words inside the sentences
+msgid "Saturday"
+msgstr "Cumartesi"
+
+#. “Sunday had the most.”
+#: words inside the sentences
+msgctxt "start of a sentence"
+msgid "Saturday"
+msgstr "Cumartesi"
+
+#. In the middle or at the end of a sentence.
+#: words inside the sentences
+msgid "on Saturday"
+msgstr "cumartesi günü"
+
+#. At the start of a sentence.
+#: words inside the sentences
+msgid "On Saturday"
+msgstr "Cumartesi günü"
+
+#. In the middle of a sentence, or with a date: “Sunday, 6 December”.
+#: words inside the sentences
+msgid "Sunday"
+msgstr "Pazar"
+
+#. “Sunday had the most.”
+#: words inside the sentences
+msgctxt "start of a sentence"
+msgid "Sunday"
+msgstr "Pazar"
+
+#. In the middle or at the end of a sentence.
+#: words inside the sentences
+msgid "on Sunday"
+msgstr "pazar günü"
+
+#. At the start of a sentence.
+#: words inside the sentences
+msgid "On Sunday"
+msgstr "Pazar günü"
+
+#. Over a calendar and beside a chart: 2 or 3 letters, 4 at most.
+#: words inside the sentences
+msgid "Mon"
+msgstr "Pzt"
+
+#. Over a calendar and beside a chart: 2 or 3 letters, 4 at most.
+#: words inside the sentences
+msgid "Tue"
+msgstr "Sal"
+
+#. Over a calendar and beside a chart: 2 or 3 letters, 4 at most.
+#: words inside the sentences
+msgid "Wed"
+msgstr "Çar"
+
+#. Over a calendar and beside a chart: 2 or 3 letters, 4 at most.
+#: words inside the sentences
+msgid "Thu"
+msgstr "Per"
+
+#. Over a calendar and beside a chart: 2 or 3 letters, 4 at most.
+#: words inside the sentences
+msgid "Fri"
+msgstr "Cum"
+
+#. Over a calendar and beside a chart: 2 or 3 letters, 4 at most.
+#: words inside the sentences
+msgid "Sat"
+msgstr "Cmt"
+
+#. Over a calendar and beside a chart: 2 or 3 letters, 4 at most.
+#: words inside the sentences
+msgid "Sun"
+msgstr "Paz"
+
+#. The language of a book: “230 words a minute in Arabic”.
+#: words inside the sentences
+msgid "in Arabic"
+msgstr "Arapça"
+
+#. The language of a book: “230 words a minute in Czech”.
+#: words inside the sentences
+msgid "in Czech"
+msgstr "Çekçe"
+
+#. The language of a book: “230 words a minute in Danish”.
+#: words inside the sentences
+msgid "in Danish"
+msgstr "Danca"
+
+#. The language of a book: “230 words a minute in Dutch”.
+#: words inside the sentences
+msgid "in Dutch"
+msgstr "Felemenkçe"
+
+#. The language of a book: “230 words a minute in English”.
+#: words inside the sentences
+msgid "in English"
+msgstr "İngilizce"
+
+#. The language of a book: “230 words a minute in Finnish”.
+#: words inside the sentences
+msgid "in Finnish"
+msgstr "Fince"
+
+#. The language of a book: “230 words a minute in French”.
+#: words inside the sentences
+msgid "in French"
+msgstr "Fransızca"
+
+#. The language of a book: “230 words a minute in German”.
+#: words inside the sentences
+msgid "in German"
+msgstr "Almanca"
+
+#. The language of a book: “230 words a minute in Greek”.
+#: words inside the sentences
+msgid "in Greek"
+msgstr "Yunanca"
+
+#. The language of a book: “230 words a minute in Hebrew”.
+#: words inside the sentences
+msgid "in Hebrew"
+msgstr "İbranice"
+
+#. The language of a book: “230 words a minute in Hindi”.
+#: words inside the sentences
+msgid "in Hindi"
+msgstr "Hintçe"
+
+#. The language of a book: “230 words a minute in Hungarian”.
+#: words inside the sentences
+msgid "in Hungarian"
+msgstr "Macarca"
+
+#. The language of a book: “230 words a minute in Italian”.
+#: words inside the sentences
+msgid "in Italian"
+msgstr "İtalyanca"
+
+#. The language of a book: “230 words a minute in Korean”.
+#: words inside the sentences
+msgid "in Korean"
+msgstr "Korece"
+
+#. The language of a book: “230 words a minute in Norwegian”.
+#: words inside the sentences
+msgid "in Norwegian"
+msgstr "Norveççe"
+
+#. The language of a book: “230 words a minute in Polish”.
+#: words inside the sentences
+msgid "in Polish"
+msgstr "Lehçe"
+
+#. The language of a book: “230 words a minute in Portuguese”.
+#: words inside the sentences
+msgid "in Portuguese"
+msgstr "Portekizce"
+
+#. The language of a book: “230 words a minute in Russian”.
+#: words inside the sentences
+msgid "in Russian"
+msgstr "Rusça"
+
+#. The language of a book: “230 words a minute in Spanish”.
+#: words inside the sentences
+msgid "in Spanish"
+msgstr "İspanyolca"
+
+#. The language of a book: “230 words a minute in Swedish”.
+#: words inside the sentences
+msgid "in Swedish"
+msgstr "İsveççe"
+
+#. The language of a book: “230 words a minute in Turkish”.
+#: words inside the sentences
+msgid "in Turkish"
+msgstr "Türkçe"
+
+#. The language of a book: “230 words a minute in Ukrainian”.
+#: words inside the sentences
+msgid "in Ukrainian"
+msgstr "Ukraynaca"
+
+#. A well-known book, by the title it is known by in your language. Without quotation marks.
+#: words inside the sentences
+msgid "Alice’s Adventures in Wonderland"
+msgstr "Alice Harikalar Diyarında"
+
+#. A well-known book, by the title it is known by in your language. Without quotation marks.
+#: words inside the sentences
+msgid "The Time Machine"
+msgstr "Zaman Makinesi"
+
+#. A well-known book, by the title it is known by in your language. Without quotation marks.
+#: words inside the sentences
+msgid "The Wonderful Wizard of Oz"
+msgstr "Oz Büyücüsü"
+
+#. A well-known book, by the title it is known by in your language. Without quotation marks.
+#: words inside the sentences
+msgid "Peter Pan"
+msgstr "Peter Pan"
+
+#. A well-known book, by the title it is known by in your language. Without quotation marks.
+#: words inside the sentences
+msgid "The War of the Worlds"
+msgstr "Dünyalar Savaşı"
+
+#. A well-known book, by the title it is known by in your language. Without quotation marks.
+#: words inside the sentences
+msgid "Treasure Island"
+msgstr "Define Adası"
+
+#. A well-known book, by the title it is known by in your language. Without quotation marks.
+#: words inside the sentences
+msgid "The Picture of Dorian Gray"
+msgstr "Dorian Gray’in Portresi"
+
+#. A well-known book, by the title it is known by in your language. Without quotation marks.
+#: words inside the sentences
+msgid "Adventures of Huckleberry Finn"
+msgstr "Huckleberry Finn’in Maceraları"
+
+#. A well-known book, by the title it is known by in your language. Without quotation marks.
+#: words inside the sentences
+msgid "Pride and Prejudice"
+msgstr "Gurur ve Önyargı"
+
+#. A well-known book, by the title it is known by in your language. Without quotation marks.
+#: words inside the sentences
+msgid "A Tale of Two Cities"
+msgstr "İki Şehrin Hikâyesi"
+
+#. A well-known book, by the title it is known by in your language. Without quotation marks.
+#: words inside the sentences
+msgid "Dracula"
+msgstr "Drakula"
+
+#. A well-known book, by the title it is known by in your language. Without quotation marks.
+#: words inside the sentences
+msgid "Great Expectations"
+msgstr "Büyük Umutlar"
+
+#. Message or help text.
+#: _meta.lua
+msgid "Learns how you read, and quietly tells you when you'll finish. Your history stays on this device."
+msgstr "Nasıl okuduğunuzu öğrenir ve ne zaman bitireceğinizi sessizce söyler. Geçmişiniz bu aygıtta kalır."
+
+#. Message or help text.
+#: main.lua
+msgid "This reading history was made by a newer version of the plugin. Please update the plugin."
+msgstr "Bu okuma geçmişi, eklentinin daha yeni bir sürümüyle oluşturulmuş. Lütfen eklentiyi güncelleyin."
+
+#. Message or help text.
+#: main.lua
+msgid "The reading history file on this device isn't one this plugin can read. It was left as it is."
+msgstr "Bu aygıttaki okuma geçmişi dosyası, bu eklentinin okuyabildiği bir dosya değil. Olduğu gibi bırakıldı."
+
+#. Message or help text.
+#: main.lua
+msgid "Can't save your reading right now. It is tried again while you read."
+msgstr "Okumanız şu anda kaydedilemiyor. Siz okurken yeniden denenecek."
+
+#. Message or help text.
+#: main.lua
+msgid "The file couldn't be saved. Is there enough free space?"
+msgstr "Dosya kaydedilemedi. Yeterli boş alan var mı?"
+
+#. Message or help text.
+#: main.lua
+msgid "There isn't enough free space on this device. Nothing was changed."
+msgstr "Bu aygıtta yeterli boş alan yok. Hiçbir şey değiştirilmedi."
+
+#. Message or help text.
+#: main.lua
+msgid "Your reading history can't be opened right now. Please try again in a moment."
+msgstr "Okuma geçmişiniz şu anda açılamıyor. Lütfen birazdan yeniden deneyin."
+
+#. Message or help text.
+#: main.lua
+msgid "Saving your reading history…"
+msgstr "Okuma geçmişiniz kaydediliyor…"
+
+#. Message or help text.
+#: main.lua
+msgid "Your reading history was saved as:\n\n%1"
+msgstr "Okuma geçmişiniz şu dosyaya kaydedildi:\n\n%1"
+
+#. Message or help text.
+#: main.lua
+msgid "Your reading history couldn't be saved."
+msgstr "Okuma geçmişiniz kaydedilemedi."
+
+#. Message or help text.
+#: main.lua
+msgid "Nothing has been recorded yet."
+msgstr "Henüz hiçbir şey kaydedilmedi."
+
+#. Message or help text.
+#: main.lua
+msgid "Your reading was saved as two files, one with your days and one with your books:\n\n%1\n\n%2"
+msgstr "Okumanız biri günleriniz, biri kitaplarınız için iki dosyaya kaydedildi:\n\n%1\n\n%2"
+
+#. Message or help text.
+#: main.lua
+msgid "Deleting…"
+msgstr "Siliniyor…"
+
+#. Message or help text.
+#: main.lua
+msgid "It couldn't be deleted. Nothing was changed. Please try again in a moment."
+msgstr "Silinemedi. Hiçbir şey değiştirilmedi. Lütfen birazdan yeniden deneyin."
+
+#. Message or help text.
+#: main.lua
+msgid "It was deleted, but an old file couldn't be cleaned up. Please delete once more after restarting KOReader."
+msgstr "Silindi, ancak eski bir dosya temizlenemedi. Lütfen KOReader’ı yeniden başlattıktan sonra bir kez daha silin."
+
+#. Message or help text.
+#: main.lua
+msgid "Your reading history was deleted. Copies you saved yourself are still there."
+msgstr "Okuma geçmişiniz silindi. Kendi kaydettiğiniz kopyalar hâlâ duruyor."
+
+#. Message or help text.
+#: main.lua
+msgid "What was recorded about this book was deleted."
+msgstr "Bu kitap hakkında kaydedilenler silindi."
+
+#. Message or help text.
+#: main.lua
+msgid "Nothing has been recorded about this book."
+msgstr "Bu kitap hakkında hiçbir şey kaydedilmedi."
+
+#. Message or help text.
+#: main.lua
+msgid "Record my reading: can't save right now"
+msgstr "Okumamı kaydet: şu anda kaydedilemiyor"
+
+#. Message or help text.
+#: main.lua
+msgid "A file with your full reading history: books, pages and times. Keep it private."
+msgstr "Tüm okuma geçmişinizi içeren bir dosya: kitaplar, sayfalar ve saatler. Kimseyle paylaşmayın."
+
+#. Message or help text.
+#: main.lua
+msgid "The same file without titles, authors, chapter names and word counts, and with days instead of exact times."
+msgstr "Aynı dosya; kitap adları, yazarlar, bölüm adları ve sözcük sayıları olmadan, kesin saatler yerine yalnızca günlerle."
+
+#. Message or help text.
+#: main.lua
+msgid "One file with your last %1 days, one line for each, and one with your books and their titles. Keep them private. To move your history to another device, use the copy for backup."
+msgstr "Son %1 gününüzü her güne bir satırla içeren bir dosya ve kitaplarınızı adlarıyla içeren bir dosya. Kimseyle paylaşmayın. Geçmişinizi başka bir aygıta taşımak için yedek kopyayı kullanın."
+
+#. Message or help text.
+#: main.lua
+msgid "Puts a copy for backup, from this or another device, in the place of the history here. Only while there are fewer than 3 days of reading here."
+msgstr "Bu aygıttan ya da başka bir aygıttan alınmış yedek kopyayı buradaki geçmişin yerine koyar. Yalnızca burada 3 günden az okuma varken."
+
+#. Message or help text.
+#: main.lua
+msgid "You put a model file of your own into the plugin's folder. This goes back to what came with the plugin. Your history stays."
+msgstr "Eklentinin klasörüne kendi model dosyanızı koymuşsunuz. Bu seçenek, eklentiyle gelen modele döner. Geçmişiniz kalır."
+
+#. Message or help text.
+#: main.lua
+msgid "In the bottom margin of the page. Only books such as EPUB have one, not PDF files."
+msgstr "Sayfanın alt kenar boşluğunda. Yalnızca EPUB gibi kitaplarda bulunur, PDF dosyalarında yoktur."
+
+#. Message or help text.
+#: main.lua
+msgid "Shows how long the rest of the chapter will probably take you, from the speed you read at."
+msgstr "Okuma hızınıza göre bölümün kalanının muhtemelen ne kadar süreceğini gösterir."
+
+#. Message or help text.
+#: main.lua
+msgid "In KOReader's own status bar, in its font. The bar has to be visible, and to show this item. KOReader's Status bar menu has more settings for it: “External content” switches it on and off, and “Arrange items in status bar” moves it."
+msgstr "KOReader’ın kendi durum çubuğunda, onun yazı tipiyle. Çubuğun görünür olması ve bu öğeyi göstermesi gerekir. KOReader’ın Durum çubuğu menüsünde bunun için başka ayarlar da var: “Dış içerik” onu açıp kapatır, “Durum çubuğundaki öğeleri düzenle” yerini değiştirir."
+
+#. Message or help text.
+#: readingprofile_display.lua
+msgid "%1 min"
+msgstr "%1 dk"
+
+#. Message or help text.
+#: readingprofile_display.lua
+msgid "%1 h"
+msgstr "%1 sa"
+
+#. Message or help text.
+#: readingprofile_display.lua
+msgid "%1 h %2 min"
+msgstr "%1 sa %2 dk"
+
+#. Message or help text.
+#: readingprofile_display.lua
+msgid "Learning your reading speed"
+msgstr "Okuma hızınız öğreniliyor"
+
+#. Message or help text.
+#: readingprofile_display.lua
+msgid "Last page of the chapter"
+msgstr "Bölümün son sayfası"
+
+#. A rough time. %1 is one such as "45 min" or "1 h 30 min".
+#: readingprofile_display.lua
+msgid "About %1 left in book"
+msgstr "Kitabın sonuna yaklaşık %1 kaldı"
+
+#. A rough time. %1 is one such as "45 min" or "1 h 30 min".
+#: readingprofile_display.lua
+msgid "About %1 left in chapter"
+msgstr "Bölümün sonuna yaklaşık %1 kaldı"
+
+#. %1 is a time such as "13 min" or "1 h 25 min".
+#: readingprofile_display.lua
+msgid "%1 left in book"
+msgstr "Kitabın sonuna %1 kaldı"
+
+#. %1 is a time such as "13 min" or "1 h 25 min".
+#: readingprofile_display.lua
+msgid "%1 left in chapter"
+msgstr "Bölümün sonuna %1 kaldı"
+
+#. Message or help text.
+#: readingprofile_display.lua
+msgid "The status bar is too full for your chapter time. Take an item out in the Status bar menu."
+msgstr "Durum çubuğu, bölümde kalan süre için fazla dolu. Durum çubuğu menüsünden bir öğeyi kaldırın."
+
+#. Message or help text.
+#: readingprofile_display.lua
+msgid "The status bar is off, so your chapter time can't show. Turn the bar on, or choose “Under the text” in Reading profile > Time left in the chapter."
+msgstr "Durum çubuğu kapalı, bu yüzden bölümde kalan süre görünemiyor. Çubuğu açın ya da Okuma profili > Bölümde kalan süre altında “Metnin altında” seçeneğini seçin."
+
+#. Message or help text.
+#: readingprofile_profile.lua
+msgid "Opening your profile…"
+msgstr "Profiliniz açılıyor…"
+
+#. Message or help text.
+#: readingprofile_profile.lua
+msgid "Saving the pictures…"
+msgstr "Resimler kaydediliyor…"
+
+#. Message or help text.
+#: readingprofile_profile.lua
+msgid "The picture was saved in:\n\n%2"
+msgid_plural "%1 pictures were saved in:\n\n%2"
+msgstr[0] "Resim şuraya kaydedildi:\n\n%2"
+msgstr[1] "%1 resim şuraya kaydedildi:\n\n%2"
+
+#. Message or help text.
+#: readingprofile_profile.lua
+msgid "The pictures couldn't be saved. Is there enough free space?"
+msgstr "Resimler kaydedilemedi. Yeterli boş alan var mı?"
+
+#. Message or help text.
+#: readingprofile_screen.lua
+msgid "%1 of %2"
+msgstr "%1 / %2"
