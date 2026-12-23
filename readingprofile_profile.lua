@@ -196,10 +196,15 @@ function profile.add_texts(data)
     return data
 end
 
+-- With the places where a translation may break it.
+function profile.headline(item, env)
+    return profile.text(item, setmetatable({ breaks = true }, { __index = env }))
+end
+
 -- What story.screens gives, as readingprofile_screen wants it.
 function profile.spec(item, env)
     local function text(part) return profile.text(part, env) end
-    local spec = { big = text(item.big), size = item.size, label = text(item.label), caption = text(item.cap),
+    local spec = { big = profile.headline(item.big, env), size = item.size, label = text(item.label), caption = text(item.cap),
         says = {} }
     for i, part in ipairs(item.says) do spec.says[i] = text(part) end
     if item.rows then
@@ -332,7 +337,7 @@ function Window:last_spec(item, folio)
     for i, row in ipairs(item.rows) do
         rows[i] = { profile.text(row[1], env), go = true, open = function() return self[actions[i]](self) end }
     end
-    return { title = profile.text(item.big, env), rows = rows, say = profile.text(item.foot, env), folio = folio }
+    return { title = profile.headline(item.big, env), rows = rows, say = profile.text(item.foot, env), folio = folio }
 end
 
 function Window:details() return require("readingprofile_details").home(self.data) end

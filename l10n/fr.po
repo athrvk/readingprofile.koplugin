@@ -3268,17 +3268,78 @@ msgstr "{d}er {month} {year}"
 msgid "{h}:{m}"
 msgstr "{h} h {m}"
 
-#. A time before noon, with 12 hours: “9 am”, “9:40 am”.
+#. A time before noon, with 12 hours and minutes: “9:40 am”.
 #. {time}: a time of the day, in digits.
 #: words inside the sentences
 msgid "{time} am"
 msgstr "{time} am"
 
-#. A time after noon, with 12 hours: “9 pm”, “9:40 pm”.
+#. A time after noon, with 12 hours and minutes: “9:40 pm”.
 #. {time}: a time of the day, in digits.
 #: words inside the sentences
 msgid "{time} pm"
 msgstr "{time} pm"
+
+#. A whole hour, with 12 hours, after words such as “after” and “between”. Say it as people do: “9 Uhr abends” in German. Here: “3 am”.
+#. {h}: hours.
+#: words inside the sentences
+msgctxt "12-hour clock, 1 to 3 at night"
+msgid "{h} am"
+msgstr "{h} h du matin"
+
+#. A whole hour, with 12 hours, after words such as “after” and “between”. Say it as people do: “9 Uhr abends” in German. Here: “5 am”.
+#. {h}: hours.
+#: words inside the sentences
+msgctxt "12-hour clock, 4 and 5 in the morning"
+msgid "{h} am"
+msgstr "{h} h du matin"
+
+#. A whole hour, with 12 hours, after words such as “after” and “between”. Say it as people do: “9 Uhr abends” in German. Here: “9 am”.
+#. {h}: hours.
+#: words inside the sentences
+msgctxt "12-hour clock, 6 to 11 in the morning"
+msgid "{h} am"
+msgstr "{h} h du matin"
+
+#. A whole hour, with 12 hours, after words such as “after” and “between”. Say it as people do: “9 Uhr abends” in German. Here: “3 pm”.
+#. {h}: hours.
+#: words inside the sentences
+msgctxt "12-hour clock, 1 to 3 in the afternoon"
+msgid "{h} pm"
+msgstr "{h} h de l’après-midi"
+
+#. A whole hour, with 12 hours, after words such as “after” and “between”. Say it as people do: “9 Uhr abends” in German. Here: “5 pm”.
+#. {h}: hours.
+#: words inside the sentences
+msgctxt "12-hour clock, 4 and 5 in the afternoon"
+msgid "{h} pm"
+msgstr "{h} h de l’après-midi"
+
+#. A whole hour, with 12 hours, after words such as “after” and “between”. Say it as people do: “9 Uhr abends” in German. Here: “7 pm”.
+#. {h}: hours.
+#: words inside the sentences
+msgctxt "12-hour clock, 6 and 7 in the evening"
+msgid "{h} pm"
+msgstr "{h} h du soir"
+
+#. A whole hour, with 12 hours, after words such as “after” and “between”. Say it as people do: “9 Uhr abends” in German. Here: “9 pm”.
+#. {h}: hours.
+#: words inside the sentences
+msgctxt "12-hour clock, 8 to 11 in the evening"
+msgid "{h} pm"
+msgstr "{h} h du soir"
+
+#. A whole hour, with 12 hours, after words such as “after” and “between”. Say it as people do: “9 Uhr abends” in German. A word such as “midnight” is fine, too.
+#: words inside the sentences
+msgctxt "12-hour clock, midnight"
+msgid "12 am"
+msgstr "minuit"
+
+#. A whole hour, with 12 hours, after words such as “after” and “between”. Say it as people do: “9 Uhr abends” in German. A word such as “noon” is fine, too.
+#: words inside the sentences
+msgctxt "12-hour clock, noon"
+msgid "12 pm"
+msgstr "midi"
 
 #. Change only the sign between the two.
 #. {thousands}: the digits before them. {rest}: the last three digits.

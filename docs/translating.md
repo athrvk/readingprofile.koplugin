@@ -29,4 +29,6 @@ Copy the file into the folder `l10n` of the plugin on your device, `koreader/plu
 - **Plural forms:** fill in all of them. The rule stands at the top of the file; don't change it. A form that is only for 1 may leave the number out ("one day"). A form that is also for 21 or 0 must keep it.
 - **`msgctxt`** tells apart two uses of the same English word.
 - **A sentence has to be complete.** If the word for "minutes" is missing, every sentence with minutes stays English. So translate lengths, months and weekdays first.
-- Use normal spaces. The plugin keeps a number and its unit on one line by itself.
+- **`|` in Chinese and Japanese headlines** says where a line may end: `まめな|夜のふくろう`. It isn't shown. The line breaks there only if it has to; a part that is wider than the screen breaks anywhere. Only for the texts whose note begins with "Headline" or "What kind of reader", and for the words inside sentences; `--check` names the others. Korean needs no mark: its lines end at spaces.
+- **The 12-hour clock** has a text for each part of the day, so you can write "9 Uhr abends" or 晚上 9 点. Midnight and noon are texts of their own.
+- Use normal spaces, also before ":", "?", "»" and "%" in French: they never begin a line. The plugin keeps a number and its unit on one line by itself.

@@ -213,4 +213,28 @@ tests["what other languages need: cases, halves, the first of a month, 21 as 1, 
     end)
 end
 
+tests["12 hours: a word for each part of the day; where a headline breaks; spaces that hold"] = function()
+    local BREAK = "\u{200B}"
+    local function hour(part) return "12-hour clock, " .. part end
+    local chinese = make("zh_CN", { zh_CN = po("nplurals=1; plural=0;", {
+        ["{percent}% of your reading happens after {from:hour}."] = "你有 {percent} % 的阅读在 {from:hour} 之后。",
+        [hour("1 to 3 at night") .. "|{h} am"] = "凌晨 {h} 点", [hour("4 and 5 in the morning") .. "|{h} am"] = "清晨 {h} 点",
+        [hour("6 to 11 in the morning") .. "|{h} am"] = "上午 {h} 点",
+        [hour("1 to 3 in the afternoon") .. "|{h} pm"] = "午后 {h} 点", [hour("4 and 5 in the afternoon") .. "|{h} pm"] = "下午 {h} 点", [hour("6 and 7 in the evening") .. "|{h} pm"] = "傍晚 {h} 点",
+        [hour("8 to 11 in the evening") .. "|{h} pm"] = "晚上 {h} 点", [hour("midnight") .. "|12 am"] = "午夜",
+        [hour("noon") .. "|12 pm"] = "中午", ["Still reading at {at:clock}"] = "{at:clock} |还在读", ["{time} pm"] = "下午{time}",
+        ["You finished {title:object}"] = "你读完了 : |{title:object}", ["“{title}”"] = "« {title} »",
+    }) })
+    local function text(more, ...) return (phrases.text(select(1, ...), select(2, ...), chinese.env(more), select(3, ...))) end
+    each_case({ { 0, "午夜" }, { 3, "凌晨 3 点" }, { 4, "清晨 4 点" }, { 6, "上午 6 点" }, { 11, "上午 11 点" }, { 12, "中午" }, { 13, "午后 1 点" }, { 16, "下午 4 点" },
+        { 17, "下午 5 点" }, { 18, "傍晚 6 点" }, { 20, "晚上 8 点" }, { 23, "晚上 11 点" } }, function(row)
+        assert_eq((text({}, "noun.owl", { percent = 55, from = row[1] }, 1) or ""):gsub(N, " "),
+            "你有 55 % 的阅读在" .. row[2] .. "之后。")
+    end)
+    -- A title is never touched, and only a headline has the places where it may break.
+    assert_eq(text({ breaks = true }, "done.big", { title = "a | b ?" }), "你读完了" .. N .. ": " .. BREAK .. "«" .. N .. "a | b ?" .. N .. "»")
+    assert_eq(text({}, "tell.late.big", { at = 1300 }), "下午9:40 还在读")
+    assert_eq(phrases.text("tell.late.big", { at = 1300 }, {}):gsub(N, " "), "Still reading at 9:40 pm")
+end
+
 return tests

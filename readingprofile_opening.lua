@@ -113,7 +113,7 @@ local function early_words(data)
     for key, value in pairs(kept) do now_kept[key] = value end
     now_kept[EARLY] = snap.today
     local profile = require("readingprofile_profile")
-    return { big = profile.text({ "open.early" }, data.env), say = profile.text({ "open.early_s" }, data.env) }, now_kept
+    return { big = profile.headline({ "open.early" }, data.env), say = profile.text({ "open.early_s" }, data.env) }, now_kept
 end
 
 function opening.words(data, is_asked)
@@ -139,12 +139,12 @@ function opening.words(data, is_asked)
     values.soon = values.day ~= nil and values.day <= snap.today + 1
 
     local said = data.kept.said
-    local function say(key)
+    local function say(key, as_text)
         local variant
         variant, said = phrases.choose(key, values, snap.today, said)
-        return variant and profile.text({ key, values, variant }, data.env)
+        return variant and (as_text or profile.text)({ key, values, variant }, data.env)
     end
-    local big = say("open." .. line.key)
+    local big = say("open." .. line.key, profile.headline)
     if not big then return nil end
     local second = say(line.key == "left" and "open.where" or "open.s1")
 

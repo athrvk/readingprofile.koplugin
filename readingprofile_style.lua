@@ -191,8 +191,48 @@ end
 
 -- "2 minutes", "10 January", "55 %" as many languages write it: a number stays with
 -- what comes after it.
+-- French has a space before some signs.
 local function glue(text)
-    return (text:gsub("(%d) ([%a%%\128-\255])", "%1" .. NBSP .. "%2"))
+    return (text:gsub("(%d) ([%a%%\128-\255])", "%1" .. NBSP .. "%2")
+        :gsub(" ([:;?!])", NBSP .. "%1"):gsub(" (\194\187)", NBSP .. "%1"):gsub("(\194\171) ", "%1" .. NBSP))
+end
+
+-- KOReader breaks Chinese, Japanese and Korean between any two signs. A joiner, which has
+-- no width, keeps two of them together: "48分", a Korean word, and in a headline with places
+-- to break (BREAK, from phrases) everything but these. No line has one of them in the end.
+local JOINER, BREAK = "\u{2060}", "\u{200B}"
+
+local function script(char)
+    local first = char:byte()
+    if first < 0xE1 then return first >= 0x30 and first <= 0x39 and "digit" or (char == " " or char == NBSP) and "space" or nil end
+    local code = #char > 1 and utf8charcode(char) or 0
+    if code >= 0xAC00 and code <= 0xD7A3 or code >= 0x1100 and code <= 0x11FF then return "korean" end
+    if code >= 0x2E80 and code <= 0x9FFF or code >= 0xF900 and code <= 0xFAFF or code >= 0xFF00 and code <= 0xFFEF
+        or code >= 0x20000 and code <= 0x3FFFF then return "han" end
+end
+
+local function plain(text) return (text:gsub(JOINER, ""):gsub(BREAK, "")) end
+
+local function join(text, by_marks)
+    if not text:find("[\225-\240]") then return plain(text) end
+    local has_marks = by_marks and text:find(BREAK, 1, true)
+    local out, before, last = {}, nil, nil
+    for _i, char in ipairs(util.splitToChars(text)) do
+        if char == BREAK then
+            before, last = has_marks and "break" or before, nil
+        elseif char ~= JOINER then
+            local now = script(char)
+            if has_marks and now == "digit" and before == "space" and out[#out] == " " and script(out[#out - 1] or " ") == "han" then
+                out[#out] = NBSP
+            elseif last and before ~= "space" and now ~= "space" and (before == "digit" and now == "han"
+                    or before == "korean" or now == "korean" or has_marks and (before == "han" or now == "han")) then
+                out[#out + 1] = JOINER
+            end
+            out[#out + 1] = char
+            before, last = now, char
+        end
+    end
+    return table.concat(out)
 end
 
 local function width_of(text, face)
@@ -219,7 +259,7 @@ local function breaker(text, face, first_width)
                 part = box.use_xtext and box._xtext:getText(line.offset, line.end_offset)
                     or table.concat(box.charlist, "", line.offset, line.end_offset)
             end
-            lines[i] = part:gsub("%s+$", "")
+            lines[i] = plain(part):gsub("%s+$", "")
             lines.last = line.width
             lines.widest = math.max(lines.widest, line.width)
         end
@@ -296,13 +336,19 @@ function style.lines(text, face, width, options)
     options = options or {}
     width = floor(width)
     local glued = glue(text)
-    local break_at, free = breaker(glued, face, width)
+    local best = join(glued, true)
+    local break_at, free = breaker(best, face, width)
     local lines = break_at(width)
-    if lines.split and glued ~= text then
-        free()
-        break_at, free = breaker(text, face, width)
-        lines = break_at(width)
-        lines.loose = true
+    -- Too wide for a line: first without the places to break, then without anything.
+    for _i, other in ipairs({ join(glued), plain(text) }) do
+        if not lines.split then break end
+        if other ~= best then
+            free()
+            best = other
+            break_at, free = breaker(best, face, width)
+            lines = break_at(width)
+            lines.loose = true
+        end
     end
     local loose = lines.loose
     if options.max and #lines > options.max then

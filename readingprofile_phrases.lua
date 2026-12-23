@@ -19,7 +19,8 @@ Pure: no KOReader imports, no clock. The rules: docs/contracts-profile.md.
     phrases.pieces           the words that values are made of, for make_pot
     phrases.kinds_problem(text, translation) -> nil | what is wrong with its {name:kind}s
 
-    env = { gettext, ngettext, find, untranslated, is_24h, today, no_titles }, all optional
+    env = { gettext, ngettext, find, untranslated, is_24h, today, no_titles, breaks }, all optional
+        breaks: keep the places where a translated headline may break, for style.lines
         find(ctx, text, many, n) -> translation | nil, and untranslated(text): from
         readingprofile_l10n. With them a sentence is all in one language: if any part of
         it has no translation, all of it is English
@@ -1000,8 +1001,19 @@ piece("date_year", { "{d} {month} {year}", note = DATE })
 piece("date_year_first", { "{d} {month} {year}", ctx = "first of the month", note = FIRST })
 piece("time", { "{h}:{m}", note = "A time of the day in a sentence, with 24 hours. {m} always has two digits. "
     .. "Add a word if one belongs there: “{h}:{m} Uhr” in German." })
-piece("am", { "{time} am", note = "A time before noon, with 12 hours: “9 am”, “9:40 am”." })
-piece("pm", { "{time} pm", note = "A time after noon, with 12 hours: “9 pm”, “9:40 pm”." })
+piece("am", { "{time} am", note = "A time before noon, with 12 hours and minutes: “9:40 am”." })
+piece("pm", { "{time} pm", note = "A time after noon, with 12 hours and minutes: “9:40 pm”." })
+-- Whole hours, in the parts of the day that languages have words for.
+local HOURS = "A whole hour, with 12 hours, after words such as “after” and “between”. Say it as people do: “9 Uhr abends” in German. "
+for name, part in pairs({ night = { "am", "1 to 3 at night", "3 am" }, dawn = { "am", "4 and 5 in the morning", "5 am" },
+        morning = { "am", "6 to 11 in the morning", "9 am" },
+        afternoon = { "pm", "1 to 3 in the afternoon", "3 pm" }, late = { "pm", "4 and 5 in the afternoon", "5 pm" }, dusk = { "pm", "6 and 7 in the evening", "7 pm" },
+        evening = { "pm", "8 to 11 in the evening", "9 pm" } }) do
+    PIECES[name] = { "{h} " .. part[1], ctx = "12-hour clock, " .. part[2], note = HOURS .. "Here: “" .. part[3] .. "”." }
+end
+for _, name in ipairs({ "night", "dawn", "morning", "afternoon", "late", "dusk", "evening" }) do piece(name, PIECES[name]) end
+piece("midnight", { "12 am", ctx = "12-hour clock, midnight", note = HOURS .. "A word such as “midnight” is fine, too." })
+piece("noon", { "12 pm", ctx = "12-hour clock, noon", note = HOURS .. "A word such as “noon” is fine, too." })
 piece("thousands", { "{thousands},{rest}", note = "Change only the sign between the two." })
 piece("quoted", { "“{title}”", note = "The quotation marks of your language, round the title of a book." })
 for _, name in ipairs(MONTHS) do piece(name, { name, note = "A month in a date: “6 December”." }) end
@@ -1029,13 +1041,18 @@ for _, book in ipairs(phrases.known) do
     piece(book[1], { book[1], note = "A well-known book, by the title it is known by in your language. Without quotation marks." })
 end
 
+-- For readingprofile_style, which breaks the lines there.
+local BREAK = "\226\128\139"
+
 -- Set when a text had no translation. A sentence is then made again, all in English.
 local missed
 
 local function look_up(env, item, n)
     if env and env.find then
         local text = env.find(item.ctx, item[1], item.one, n)
-        if text then return text end
+        -- "|" is where a headline may break. It is a sign without width from here on, and
+        -- only for those who ask for it.
+        if text then return (text:gsub("|", env.breaks and BREAK or "")) end
         missed = true
     elseif item.one and env and env.ngettext then
         return env.ngettext(item.one, item[1], n)
@@ -1136,9 +1153,13 @@ function phrases.clock(min, env, whole, in_sentence)
         if not in_sentence then return h .. ":" .. digits end
         return put(all_firm(word(env, "time")), { h = h, m = digits })
     end
-    local text = tostring((h + 11) % 12 + 1)
-    if not whole then text = string.format("%s:%02d", text, m) end
-    return put(all_firm(word(env, h < 12 and "am" or "pm")), { time = text })
+    local hour = (h + 11) % 12 + 1
+    if whole then
+        local part = h == 0 and "midnight" or h < 4 and "night" or h < 6 and "dawn" or h < 12 and "morning" or h == 12 and "noon"
+            or h < 16 and "afternoon" or h < 18 and "late" or h < 20 and "dusk" or "evening"
+        return put(all_firm(word(env, part)), { h = hour })
+    end
+    return put(all_firm(word(env, h < 12 and "am" or "pm")), { time = string.format("%d:%02d", hour, m) })
 end
 
 function phrases.number(n, env)
@@ -1280,6 +1301,9 @@ end
 local function is_bare(text) return text:find("^{[^{}]*}$") ~= nil end
 phrases.is_bare = is_bare
 
+-- Chinese and Japanese signs, not Korean ones: Korean has spaces between words.
+local HAN = "[\227-\233][\128-\191][\128-\191]"
+
 local function fill(item, values, env)
     local n = item.count and math.floor(values[item.count])
     local template = is_bare(item[1]) and item[1] or look_up(env, item, n)
@@ -1303,7 +1327,13 @@ local function fill(item, values, env)
             at = at + #stop
             out[#out + 1] = a_title(value, kind, stop, env)
         elseif is_usable(value, kind) then
-            out[#out + 1] = FORMAT[kind] and FORMAT[kind](value, env) or tostring(value)
+            local text = FORMAT[kind] and FORMAT[kind](value, env) or tostring(value)
+            -- Chinese has spaces round "21:00", but not round "晚上 9 点".
+            if kind == "hour" or kind == "clock" then
+                if text:find("^" .. HAN) then out[#out] = out[#out]:gsub("(" .. HAN .. ") $", "%1") end
+                if text:find(HAN .. "$") and template:find("^ " .. HAN, at) then at = at + 1 end
+            end
+            out[#out + 1] = text
         end
     end
     out[#out + 1] = template:sub(at)

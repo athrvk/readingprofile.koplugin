@@ -118,6 +118,8 @@ local function add(entry)
     if old.one ~= entry.one or old.text ~= entry.text then
         fail("two texts begin the same, but have other plurals, give one a ctx: %s", entry.text)
     end
+    -- A text of another module may reach a window of KOReader, which would show the mark.
+    old.can_break = old.can_break ~= nil and entry.can_break ~= nil and (old.can_break or entry.can_break) or nil
     old.notes[#old.notes + 1], old.from[#old.from + 1] = entry.note, entry.where
 end
 
@@ -166,6 +168,7 @@ local function add_phrases()
                 end
                 note[#note + 1] = item.note
                 add({ text = item[1], one = item.one, count = item.count, ctx = item.ctx, where = entry.key,
+                    can_break = place:find("eadline") and not place:find("^S") or place:find("^What kind") and true or false,
                     note = table.concat(note, "\n") })
             end
         end
@@ -173,6 +176,7 @@ local function add_phrases()
     for _, item in ipairs(phrases.pieces) do
         local names = item[1]:find("{", 1, true) and names_note(item[1]) or nil
         add({ text = item[1], one = item.one, count = item.count, ctx = item.ctx, where = "words inside the sentences",
+            can_break = true,
             note = item.note .. (names and "\n" .. names or "") })
     end
 end
@@ -355,6 +359,11 @@ local function check_file(path, is_wordy)
                 end
                 if not what and select(2, text[1]:gsub("\n", "")) ~= select(2, entry.text:gsub("\n", "")) then
                     what = "the line breaks (\\n) differ"
+                end
+                if not what and text[1]:find("|", 1, true) then
+                    if not entry.can_break then what = "the mark | is only for large headlines"
+                    elseif text[1]:find("^|") or text[1]:find("|$") or text[1]:find("||", 1, true)
+                        or text[1]:find("{[^}]*|") then what = "a mark | in the wrong place" end
                 end
                 if not what and text[1]:find("^%s") or text[1]:find("%s$") then what = "a space at an end" end
                 if what then wrong(item.line, "%s, in: %s", what, text[1]) end

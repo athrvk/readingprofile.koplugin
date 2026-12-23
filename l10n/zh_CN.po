@@ -439,7 +439,7 @@ msgstr "每个标记代表全书的二十分之一。"
 #. Example: Done around 6 December
 #: book.big, open.around
 msgid "Done around {day:date}"
-msgstr "{day:date}前后读完"
+msgstr "{day:date}前后|读完"
 
 #. Headline: large letters, better short.
 #. Shown when: today or tomorrow.
@@ -447,7 +447,7 @@ msgstr "{day:date}前后读完"
 #. Shown when: today or tomorrow.
 #: book.big, open.around
 msgid "Done in a day or two"
-msgstr "一两天内读完"
+msgstr "一两天内|读完"
 
 #. Sentence under a headline.
 #. {left_s}: the time left.
@@ -457,7 +457,7 @@ msgstr "一两天内读完"
 #. Example: About 11 hours left
 #: book.left, open.left
 msgid "About {left_s:rough} left"
-msgstr "还剩约 {left_s:rough}"
+msgstr "还剩|约 {left_s:rough}"
 
 #. Sentence under the headline “Done around 6 December”.
 #. {title}: the title of a book. {left_s}: the time left.
@@ -571,7 +571,7 @@ msgstr "照平常的读法，{weeks:more_weeks}就能读完。"
 #. Example: You finished “Made-up Book 1”
 #: done.big
 msgid "You finished {title:object}"
-msgstr "你读完了{title:object}"
+msgstr "你读完了|{title:object}"
 
 #. Sentence under the headline “You finished “Made-up Book 1””.
 #. Shown when: seen from the start.
@@ -620,182 +620,182 @@ msgstr "{first_day:date}，在这里读了 {read_s:length}。"
 #. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
 #: type.steady_weekend
 msgid "The Steady Weekend Wanderer"
-msgstr "细水长流的周末漫游者"
+msgstr "细水长流的|周末漫游者"
 
 #. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
 #: type.steady_bird
 msgid "The Steady Early Bird"
-msgstr "细水长流的早起鸟"
+msgstr "细水长流的|早起鸟"
 
 #. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
 #: type.steady_tea
 msgid "The Steady Teatime Reader"
-msgstr "细水长流的午后读者"
+msgstr "细水长流的|午后读者"
 
 #. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
 #: type.steady_evening
 msgid "The Steady Evening Reader"
-msgstr "细水长流的傍晚读者"
+msgstr "细水长流的|傍晚读者"
 
 #. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
 #: type.steady_owl
 msgid "The Steady Night Owl"
-msgstr "细水长流的夜猫子"
+msgstr "细水长流的|夜猫子"
 
 #. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
 #: type.steady_reader
 msgid "The Steady Reader"
-msgstr "细水长流的读者"
+msgstr "细水长流的|读者"
 
 #. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
 #: type.patient_weekend
 msgid "The Patient Weekend Wanderer"
-msgstr "沉得住气的周末漫游者"
+msgstr "沉得住气的|周末漫游者"
 
 #. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
 #: type.patient_bird
 msgid "The Patient Early Bird"
-msgstr "沉得住气的早起鸟"
+msgstr "沉得住气的|早起鸟"
 
 #. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
 #: type.patient_tea
 msgid "The Patient Teatime Reader"
-msgstr "沉得住气的午后读者"
+msgstr "沉得住气的|午后读者"
 
 #. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
 #: type.patient_evening
 msgid "The Patient Evening Reader"
-msgstr "沉得住气的傍晚读者"
+msgstr "沉得住气的|傍晚读者"
 
 #. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
 #: type.patient_owl
 msgid "The Patient Night Owl"
-msgstr "沉得住气的夜猫子"
+msgstr "沉得住气的|夜猫子"
 
 #. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
 #: type.patient_reader
 msgid "The Patient Reader"
-msgstr "沉得住气的读者"
+msgstr "沉得住气的|读者"
 
 #. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
 #: type.nimble_weekend
 msgid "The Nimble Weekend Wanderer"
-msgstr "轻快的周末漫游者"
+msgstr "轻快的|周末漫游者"
 
 #. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
 #: type.nimble_bird
 msgid "The Nimble Early Bird"
-msgstr "轻快的早起鸟"
+msgstr "轻快的|早起鸟"
 
 #. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
 #: type.nimble_tea
 msgid "The Nimble Teatime Reader"
-msgstr "轻快的午后读者"
+msgstr "轻快的|午后读者"
 
 #. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
 #: type.nimble_evening
 msgid "The Nimble Evening Reader"
-msgstr "轻快的傍晚读者"
+msgstr "轻快的|傍晚读者"
 
 #. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
 #: type.nimble_owl
 msgid "The Nimble Night Owl"
-msgstr "轻快的夜猫子"
+msgstr "轻快的|夜猫子"
 
 #. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
 #: type.nimble_reader
 msgid "The Nimble Reader"
-msgstr "轻快的读者"
+msgstr "轻快的|读者"
 
 #. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
 #: type.hungry_weekend
 msgid "The Hungry Weekend Wanderer"
-msgstr "如饥似渴的周末漫游者"
+msgstr "如饥似渴的|周末漫游者"
 
 #. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
 #: type.hungry_bird
 msgid "The Hungry Early Bird"
-msgstr "如饥似渴的早起鸟"
+msgstr "如饥似渴的|早起鸟"
 
 #. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
 #: type.hungry_tea
 msgid "The Hungry Teatime Reader"
-msgstr "如饥似渴的午后读者"
+msgstr "如饥似渴的|午后读者"
 
 #. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
 #: type.hungry_evening
 msgid "The Hungry Evening Reader"
-msgstr "如饥似渴的傍晚读者"
+msgstr "如饥似渴的|傍晚读者"
 
 #. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
 #: type.hungry_owl
 msgid "The Hungry Night Owl"
-msgstr "如饥似渴的夜猫子"
+msgstr "如饥似渴的|夜猫子"
 
 #. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
 #: type.hungry_reader
 msgid "The Hungry Reader"
-msgstr "如饥似渴的读者"
+msgstr "如饥似渴的|读者"
 
 #. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
 #: type.loyal_weekend
 msgid "The Loyal Weekend Wanderer"
-msgstr "专一的周末漫游者"
+msgstr "专一的|周末漫游者"
 
 #. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
 #: type.loyal_bird
 msgid "The Loyal Early Bird"
-msgstr "专一的早起鸟"
+msgstr "专一的|早起鸟"
 
 #. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
 #: type.loyal_tea
 msgid "The Loyal Teatime Reader"
-msgstr "专一的午后读者"
+msgstr "专一的|午后读者"
 
 #. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
 #: type.loyal_evening
 msgid "The Loyal Evening Reader"
-msgstr "专一的傍晚读者"
+msgstr "专一的|傍晚读者"
 
 #. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
 #: type.loyal_owl
 msgid "The Loyal Night Owl"
-msgstr "专一的夜猫子"
+msgstr "专一的|夜猫子"
 
 #. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
 #: type.loyal_reader
 msgid "The Loyal Reader"
-msgstr "专一的读者"
+msgstr "专一的|读者"
 
 #. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
 #: type.curious_weekend
 msgid "The Curious Weekend Wanderer"
-msgstr "好奇的周末漫游者"
+msgstr "好奇的|周末漫游者"
 
 #. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
 #: type.curious_bird
 msgid "The Curious Early Bird"
-msgstr "好奇的早起鸟"
+msgstr "好奇的|早起鸟"
 
 #. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
 #: type.curious_tea
 msgid "The Curious Teatime Reader"
-msgstr "好奇的午后读者"
+msgstr "好奇的|午后读者"
 
 #. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
 #: type.curious_evening
 msgid "The Curious Evening Reader"
-msgstr "好奇的傍晚读者"
+msgstr "好奇的|傍晚读者"
 
 #. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
 #: type.curious_owl
 msgid "The Curious Night Owl"
-msgstr "好奇的夜猫子"
+msgstr "好奇的|夜猫子"
 
 #. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
 #: type.curious_reader
 msgid "The Curious Reader"
-msgstr "好奇的读者"
+msgstr "好奇的|读者"
 
 #. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
 #: type.weekend
@@ -1202,7 +1202,7 @@ msgstr[0] "读了 {pages} 页，不止一本书。"
 #: close.big
 msgid "Within {minutes} minute"
 msgid_plural "Within {minutes} minutes"
-msgstr[0] "误差在 {minutes} 分钟以内"
+msgstr[0] "误差在 |{minutes} 分钟以内"
 
 #. Sentence under the headline “Within 41 minutes”.
 #. {k}: how many of them. {n}: the number.
@@ -1264,7 +1264,7 @@ msgstr "{day:on_weekday}，你在{title:in}里读到了这里。"
 #. Headline: large letters, better short.
 #: tell.firstbook.big
 msgid "The first book finished here"
-msgstr "在这里读完的第一本书"
+msgstr "在这里|读完的|第一本书"
 
 #. Sentence under the headline “The first book finished here”.
 #. {title}: the title of a book. {day}: a day.
@@ -1282,7 +1282,7 @@ msgstr "{title}，{day:date}{day:on_weekday}。"
 #: tell.back.big, open.back
 msgid "Back after {days} day"
 msgid_plural "Back after {days} days"
-msgstr[0] "时隔 {days} 天再读"
+msgstr[0] "时隔 {days} 天|再读"
 
 #. Sentence under the headline “Back after 4 days”.
 #. {day}: a day.
@@ -1294,7 +1294,7 @@ msgstr "在那之前，你上次读书是{day:date}{day:on_weekday}。"
 #. Headline: large letters, better short.
 #: tell.month.big
 msgid "A month ago today"
-msgstr "一个月前的今天"
+msgstr "一个月前的|今天"
 
 #. Sentence under the headline “A month ago today”.
 #. {read_s}: a length of time read.
@@ -1332,13 +1332,13 @@ msgstr "一年前的今天"
 #. Example: 55% in one day
 #: tell.share.big
 msgid "{percent}% in one day"
-msgstr "一天读了 {percent}%"
+msgstr "一天|读了 {percent}%"
 
 #. Headline: large letters, better short.
 #. Shown when: 95% or more.
 #: tell.share.big
 msgid "A whole book in one day"
-msgstr "一天读完一整本书"
+msgstr "一天读完|一整本书"
 
 #. Sentence under the headline “55% in one day”.
 #. Shown when: under 95%.
@@ -1368,7 +1368,7 @@ msgstr "{title}，读于{day:date}{day:on_weekday}。"
 #. Example: 1 hour 48 minutes in one day
 #: tell.longday.big
 msgid "{read_s:length} in one day"
-msgstr "一天读了 {read_s:length}"
+msgstr "一天读了 |{read_s:length}"
 
 #. Sentence under the headline “1 hour 48 minutes in one day”.
 #. Shown when: to day 90.
@@ -1390,7 +1390,7 @@ msgstr "最近 90 天里读得最久的一天：{day:date}{day:weekday}。"
 #. Shown when: 2 books, in turn.
 #: tell.two.big
 msgid "Two books at once"
-msgstr "同时在读两本书"
+msgstr "同时在读|两本书"
 
 #. Headline: large letters, better short.
 #. Shown when: 3 books or more, in turn.
@@ -1399,13 +1399,13 @@ msgstr "同时在读两本书"
 #: tell.two.big
 msgid "{n} book at once"
 msgid_plural "{n} books at once"
-msgstr[0] "同时在读 {n} 本书"
+msgstr[0] "同时在读 |{n} 本书"
 
 #. Headline: large letters, better short.
 #. Shown when: 2 books, one after the other.
 #: tell.two.big
 msgid "Two books this week"
-msgstr "这周读了两本书"
+msgstr "这周读了|两本书"
 
 #. Headline: large letters, better short.
 #. Shown when: 3 books or more, not in turn.
@@ -1414,7 +1414,7 @@ msgstr "这周读了两本书"
 #: tell.two.big
 msgid "{n} book this week"
 msgid_plural "{n} books this week"
-msgstr[0] "这周读了 {n} 本书"
+msgstr[0] "这周读了 |{n} 本书"
 
 #. Sentence under the headline “Two books at once”.
 #. Shown when: 2 books.
@@ -1438,7 +1438,7 @@ msgstr "都是最近 7 天里读的，最近的一本是{title}。"
 #: tell.slept.big
 msgid "The screen slept {n} time mid-page"
 msgid_plural "The screen slept {n} times mid-page"
-msgstr[0] "读到一半，屏幕休眠了 {n} 次"
+msgstr[0] "读到一半，|屏幕休眠了 |{n} 次"
 
 #. Sentence under the headline “The screen slept 21 times mid-page”.
 #: tell.slept.s1
@@ -1463,7 +1463,7 @@ msgstr[0] "在分章节的书里，你最近 {n} 次阅读中有 {k} 次停在�
 #. Example: One page in 20, read again
 #: tell.again.big
 msgid "One page in {one_in}, read again"
-msgstr "每 {one_in} 页有一页是重读"
+msgstr "每 {one_in} 页|有一页|是重读"
 
 #. Sentence under the headline “One page in 20, read again”.
 #. {k}: how many of them. {n}: the number.
@@ -1478,7 +1478,7 @@ msgstr[0] "你最近读的 {n} 页中，有 {k} 页是以前读过的。"
 #. Example: Sunday comes first
 #: tell.weekday.big
 msgid "{day:weekday_start} comes first"
-msgstr "{day:weekday_start}读得最多"
+msgstr "{day:weekday_start}|读得最多"
 
 #. Sentence under the headline “Sunday comes first”.
 #. {percent}: 0 to 100. {weeks}: a number of weeks.
@@ -1491,7 +1491,7 @@ msgstr[0] "最近 {weeks} 周里，你有 {percent}% 的阅读在这一天。"
 #. Headline: large letters, better short.
 #: tell.begin.big
 msgid "Often at much the same time"
-msgstr "常在差不多的时间开始"
+msgstr "常在|差不多的时间|开始"
 
 #. Sentence under the headline “Often at much the same time”.
 #. {k}: how many of them. {n}: the number. {from}: a time of the day. {to}: a time of the day.
@@ -1513,13 +1513,13 @@ msgstr[0] "{from:hour} 到 {to:hour}：你最近 {n} 次阅读中，有 {k} 次�
 #. Shown when: those have more.
 #: tell.weekend.big
 msgid "More on Saturday and Sunday"
-msgstr "星期六和星期日读得更多"
+msgstr "星期六和星期日|读得更多"
 
 #. Headline: large letters, better short.
 #. Shown when: those have more.
 #: tell.weekend.big
 msgid "More from Monday to Friday"
-msgstr "星期一到星期五读得更多"
+msgstr "星期一到星期五|读得更多"
 
 #. Sentence under the headline “More on Saturday and Sunday”.
 #. {more_s}: a length of time. {less_s}: a length of time.
@@ -1531,7 +1531,7 @@ msgstr "那几天每天约读 {more_s:rough}，其他日子约 {less_s:rough}。
 #. Headline: large letters, better short.
 #: tell.pace.big
 msgid "Two languages, two paces"
-msgstr "两种语言，两种速度"
+msgstr "两种语言，|两种速度"
 
 #. Sentence under the headline “Two languages, two paces”.
 #. {wpm}: words a minute. {lang}: a language. {wpm2}: words a minute. {lang2}: another language.
@@ -1547,7 +1547,7 @@ msgstr[0] "{lang:in_lang}每分钟约 {wpm} 个词，{lang2:in_lang}约 {wpm2} �
 #: tell.words.big
 msgid "About {words:number} word so far"
 msgid_plural "About {words:number} words so far"
-msgstr[0] "到目前为止约 {words:number} 个词"
+msgstr[0] "到目前为止|约 {words:number} 个词"
 
 #. Sentence under the headline “About 98,000 words so far”.
 #. {day}: a day.
@@ -1567,13 +1567,13 @@ msgstr "从{day:date}起，按你在这里读过的页面计算。"
 #. Shown when: half as many again.
 #: tell.lookups.big
 msgid "More looked up than usual"
-msgstr "查词比平常多"
+msgstr "查词|比平常多"
 
 #. Headline: large letters, better short.
 #. Shown when: two thirds or fewer.
 #: tell.lookups.big
 msgid "Less looked up than usual"
-msgstr "查词比平常少"
+msgstr "查词|比平常少"
 
 #. Sentence under the headline “More looked up than usual”.
 #. {title}: the title of a book. {here}: lookups in this book. {usual}: lookups in the other books.
@@ -1589,7 +1589,7 @@ msgstr[0] "{title}：每一万字约查词 {here} 次。在你的其他书里约
 #: tell.chapters.big
 msgid "{n} chapter in 7 days"
 msgid_plural "{n} chapters in 7 days"
-msgstr[0] "7 天读了 {n} 章"
+msgstr[0] "7 天|读了 {n} 章"
 
 #. Sentence under the headline “21 chapters in 7 days”.
 #: tell.chapters.s1
@@ -1604,7 +1604,7 @@ msgstr "翻过一章的最后一页，就算读完一章。"
 #. Headline: large letters, better short.
 #: tell.long.big
 msgid "Most long sittings begin at much the same time"
-msgstr "较长的阅读大多在差不多的时间开始"
+msgstr "较长的阅读|大多在差不多的|时间开始"
 
 #. Sentence under the headline “Most long sittings begin at much the same time”.
 #. {k}: how many of them. {from}: a time of the day. {to}: a time of the day.
@@ -1620,7 +1620,7 @@ msgstr "最近 90 天里最长的 10 次阅读中，有 {k} 次在 {from:hour} �
 #: tell.finished.big
 msgid "{n} book finished"
 msgid_plural "{n} books finished"
-msgstr[0] "读完了 {n} 本书"
+msgstr[0] "读完了 |{n} 本书"
 
 #. Sentence under the headline “21 books finished”.
 #. {day}: a day. {title}: the title of a book.
@@ -1636,7 +1636,7 @@ msgstr "从{day:date}起。最近读完的一本是{title}。"
 #: tell.companion.big
 msgid "With you for {days} day"
 msgid_plural "With you for {days} days"
-msgstr[0] "陪伴你 {days} 天"
+msgstr[0] "陪伴你 |{days} 天"
 
 #. Headline: large letters, better short.
 #. Shown when: it lay for 2 weeks or more.
@@ -1684,7 +1684,7 @@ msgstr[0] "你在{day:date}开始读{title:object}，放下 {gap} 天后，又�
 #: tell.marks.big
 msgid "{n} passage marked"
 msgid_plural "{n} passages marked"
-msgstr[0] "标注了 {n} 处"
+msgstr[0] "标注了 |{n} 处"
 
 #. Sentence under the headline “21 passages marked”.
 #. {title}: the title of a book.
@@ -1698,7 +1698,7 @@ msgstr "在{title:in}里。标注的内容从不记录。"
 #. Example: 1 hour 48 minutes on a usual day
 #: tell.usual.big
 msgid "{read_s:length} on a usual day"
-msgstr "平常一天读 {read_s:length}"
+msgstr "平常一天读 |{read_s:length}"
 
 #. Sentence under the headline “1 hour 48 minutes on a usual day”.
 #: tell.usual.s1
@@ -1716,7 +1716,7 @@ msgstr "从最近 4 周来看，读书的日子通常就读这么久。"
 #: tell.hours.big
 msgid "{n:number} hour of reading"
 msgid_plural "{n:number} hours of reading"
-msgstr[0] "阅读满 {n:number} 小时"
+msgstr[0] "阅读满 |{n:number} 小时"
 
 #. Sentence under the headline “21 hours of reading”.
 #. {day}: a day. {first_day}: the first day.
@@ -1741,7 +1741,7 @@ msgstr "从{first_day:date}算起，在{day:on_weekday}达到。"
 #: tell.pages.big
 msgid "{n:number} page read"
 msgid_plural "{n:number} pages read"
-msgstr[0] "读了 {n:number} 页"
+msgstr[0] "读了 |{n:number} 页"
 
 #. Sentence under the headline “21 pages read”.
 #. {day}: a day. {first_day}: the first day.
@@ -1755,7 +1755,7 @@ msgstr "你在{day:on_weekday}达到了这个数。第一页读于{first_day:dat
 #. Example: Sitting number 21
 #: tell.nth.big
 msgid "Sitting number {n:number}"
-msgstr "第 {n:number} 次阅读"
+msgstr "第 {n:number} 次|阅读"
 
 #. Sentence under the headline “Sitting number 21”.
 #. {day}: a day. {read_s}: a length of time read.
@@ -1777,7 +1777,7 @@ msgstr "{day:on_weekday}，{title:with}读了 {read_s:length_for}。"
 #. Example: As many words as “Treasure Island”
 #: tell.classic.big
 msgid "As many words as {known:known}"
-msgstr "读过的词数相当于一部{known:known}"
+msgstr "读过的词数|相当于一部|{known:known}"
 
 #. Sentence under the headline “As many words as “Treasure Island””.
 #. {day}: a day. {words}: a number of words.
@@ -1792,7 +1792,7 @@ msgstr "{day:start_weekday}，你在这里读过的词数超过了这本书，�
 #. Example: More words than “Treasure Island”
 #: tell.asmany.big
 msgid "More words than {known:known}"
-msgstr "读过的词数超过一部{known:known}"
+msgstr "读过的词数|超过一部|{known:known}"
 
 #. Headline: large letters, better short.
 #. Shown when: twice as many or more.
@@ -1801,7 +1801,7 @@ msgstr "读过的词数超过一部{known:known}"
 #: tell.asmany.big
 msgid "More words than {times} copy of {known:known}"
 msgid_plural "More words than {times} copies of {known:known}"
-msgstr[0] "读过的词数超过 {times} 部{known:known}"
+msgstr[0] "读过的词数|超过 {times} 部|{known:known}"
 
 #. Sentence under the headline “More words than “Treasure Island””.
 #. {book_words}: the words of the well-known book. {words}: a number of words.
@@ -1822,7 +1822,7 @@ msgstr "你在这里读过的页面约有 {words:number} 个词，那本书约�
 #. Example: Still reading at 1:12 am
 #: tell.late.big
 msgid "Still reading at {at:clock}"
-msgstr "{at:clock} 还在读"
+msgstr "{at:clock} |还在读"
 
 #. Sentence under the headline “Still reading at 1:12 am”.
 #. {day}: a day.
@@ -1843,7 +1843,7 @@ msgstr "最近 4 周里，没有哪次阅读在夜里结束得更晚。那天是
 #. Example: Reading by 1:12 am
 #: tell.early.big
 msgid "Reading by {at:clock}"
-msgstr "{at:clock} 就开始读"
+msgstr "{at:clock} |就开始读"
 
 #. Sentence under the headline “Reading by 1:12 am”.
 #. {day}: a day.
@@ -1864,7 +1864,7 @@ msgstr "{day:date}{day:start_weekday}。最近 4 周里，没有哪次阅读在�
 #. Example: 21 of the last 30 days
 #: tell.days30.big
 msgid "{n} of the last 30 days"
-msgstr "最近 30 天里的 {n} 天"
+msgstr "最近 30 天里的 |{n} 天"
 
 #. Sentence under the headline “21 of the last 30 days”.
 #: tell.days30.s1
@@ -1883,7 +1883,7 @@ msgstr "这些天都读了书。再往前的 30 天里有 {before:days}。"
 #. Headline: large letters, better short.
 #: tell.quickest.big
 msgid "The shortest read so far"
-msgstr "到目前为止读得最快的一本"
+msgstr "到目前为止|读得最快的|一本"
 
 #. Sentence under the headline “The shortest read so far”.
 #. {title}: the title of a book. {read_s}: a length of time read. {n}: the number.
@@ -1946,7 +1946,7 @@ msgstr[0] "{title:in}读到这里，你用了 {days} 天。平常是一天。"
 #. Headline: large letters, better short.
 #: tell.longest.big
 msgid "The longest book finished here"
-msgstr "在这里读完的最长的一本书"
+msgstr "在这里读完的|最长的一本书"
 
 #. Sentence under the headline “The longest book finished here”.
 #. {title}: the title of a book. {words}: a number of words. {n}: the number.
@@ -1962,7 +1962,7 @@ msgstr[0] "{title}。约 {words:number} 字。在这里读完的 {n} 本书中�
 #: tell.sitpages.big
 msgid "{pages} page in a usual sitting"
 msgid_plural "{pages} pages in a usual sitting"
-msgstr[0] "平常一次读 {pages} 页"
+msgstr[0] "平常一次|读 {pages} 页"
 
 #. Sentence under the headline “49 pages in a usual sitting”.
 #: tell.sitpages.s1
@@ -1979,7 +1979,7 @@ msgstr "从最近 4 周来看，你坐下来一次大约能读这么多。"
 #. Example: 1 hour 48 minutes in one book
 #: tell.bookhours.big
 msgid "{read_s:length} in one book"
-msgstr "一本书读了 {read_s:length}"
+msgstr "一本书读了 |{read_s:length}"
 
 #. Sentence under the headline “1 hour 48 minutes in one book”.
 #. {title}: the title of a book. {days}: a number of days.
@@ -2025,7 +2025,7 @@ msgstr[0] "{read_s:length}，{pages:number} 页。"
 #: tell.rate.big
 msgid "About {n} page an hour"
 msgid_plural "About {n} pages an hour"
-msgstr[0] "每小时约 {n} 页"
+msgstr[0] "每小时|约 {n} 页"
 
 #. Sentence under the headline “About 21 pages an hour”.
 #. {title}: the title of a book.
@@ -2045,7 +2045,7 @@ msgstr[0] "在{title:in}里，到目前为止读了 {pages:number} 页。"
 #. Headline.
 #: more.big
 msgid "More to come"
-msgstr "还会有更多"
+msgstr "还会有|更多"
 
 #. Left column of a table: when. Short.
 #: more.week1
@@ -2084,7 +2084,7 @@ msgstr "你是哪一类读者"
 #. Headline.
 #: last.big
 msgid "That’s you, for now."
-msgstr "这就是现在的你。"
+msgstr "这就是|现在的你。"
 
 #. A line to tap.
 #. On the left in a list, or the title of one: short.
@@ -2116,12 +2116,12 @@ msgstr "请稍等，正在重新读取你的阅读历史。"
 #. Headline of a strip shown when a book is opened.
 #: open.today
 msgid "You could finish today"
-msgstr "今天就可能读完"
+msgstr "今天|就可能读完"
 
 #. Headline of a strip shown when a book is opened.
 #: open.tonight
 msgid "You could finish tonight"
-msgstr "今晚就可能读完"
+msgstr "今晚|就可能读完"
 
 #. Small text in a strip shown when a book is opened.
 #. {left_s}: the time left.
@@ -3175,17 +3175,78 @@ msgstr "{year}年{month}{d}日"
 msgid "{h}:{m}"
 msgstr "{h}:{m}"
 
-#. A time before noon, with 12 hours: “9 am”, “9:40 am”.
+#. A time before noon, with 12 hours and minutes: “9:40 am”.
 #. {time}: a time of the day, in digits.
 #: words inside the sentences
 msgid "{time} am"
-msgstr "{time} AM"
+msgstr "上午 {time}"
 
-#. A time after noon, with 12 hours: “9 pm”, “9:40 pm”.
+#. A time after noon, with 12 hours and minutes: “9:40 pm”.
 #. {time}: a time of the day, in digits.
 #: words inside the sentences
 msgid "{time} pm"
-msgstr "{time} PM"
+msgstr "下午 {time}"
+
+#. A whole hour, with 12 hours, after words such as “after” and “between”. Say it as people do: “9 Uhr abends” in German. Here: “3 am”.
+#. {h}: hours.
+#: words inside the sentences
+msgctxt "12-hour clock, 1 to 3 at night"
+msgid "{h} am"
+msgstr "凌晨 {h} 点"
+
+#. A whole hour, with 12 hours, after words such as “after” and “between”. Say it as people do: “9 Uhr abends” in German. Here: “5 am”.
+#. {h}: hours.
+#: words inside the sentences
+msgctxt "12-hour clock, 4 and 5 in the morning"
+msgid "{h} am"
+msgstr "凌晨 {h} 点"
+
+#. A whole hour, with 12 hours, after words such as “after” and “between”. Say it as people do: “9 Uhr abends” in German. Here: “9 am”.
+#. {h}: hours.
+#: words inside the sentences
+msgctxt "12-hour clock, 6 to 11 in the morning"
+msgid "{h} am"
+msgstr "上午 {h} 点"
+
+#. A whole hour, with 12 hours, after words such as “after” and “between”. Say it as people do: “9 Uhr abends” in German. Here: “3 pm”.
+#. {h}: hours.
+#: words inside the sentences
+msgctxt "12-hour clock, 1 to 3 in the afternoon"
+msgid "{h} pm"
+msgstr "下午 {h} 点"
+
+#. A whole hour, with 12 hours, after words such as “after” and “between”. Say it as people do: “9 Uhr abends” in German. Here: “5 pm”.
+#. {h}: hours.
+#: words inside the sentences
+msgctxt "12-hour clock, 4 and 5 in the afternoon"
+msgid "{h} pm"
+msgstr "下午 {h} 点"
+
+#. A whole hour, with 12 hours, after words such as “after” and “between”. Say it as people do: “9 Uhr abends” in German. Here: “7 pm”.
+#. {h}: hours.
+#: words inside the sentences
+msgctxt "12-hour clock, 6 and 7 in the evening"
+msgid "{h} pm"
+msgstr "晚上 {h} 点"
+
+#. A whole hour, with 12 hours, after words such as “after” and “between”. Say it as people do: “9 Uhr abends” in German. Here: “9 pm”.
+#. {h}: hours.
+#: words inside the sentences
+msgctxt "12-hour clock, 8 to 11 in the evening"
+msgid "{h} pm"
+msgstr "晚上 {h} 点"
+
+#. A whole hour, with 12 hours, after words such as “after” and “between”. Say it as people do: “9 Uhr abends” in German. A word such as “midnight” is fine, too.
+#: words inside the sentences
+msgctxt "12-hour clock, midnight"
+msgid "12 am"
+msgstr "午夜 12 点"
+
+#. A whole hour, with 12 hours, after words such as “after” and “between”. Say it as people do: “9 Uhr abends” in German. A word such as “noon” is fine, too.
+#: words inside the sentences
+msgctxt "12-hour clock, noon"
+msgid "12 pm"
+msgstr "中午 12 点"
 
 #. Change only the sign between the two.
 #. {thousands}: the digits before them. {rest}: the last three digits.

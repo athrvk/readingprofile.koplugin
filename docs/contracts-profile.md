@@ -411,7 +411,7 @@ phrases.fits(key, variant, values) -> boolean
 phrases.choose(key, values, today, said) -> variant|nil, said
 phrases.length(s, env)  phrases.rough(s, env)  phrases.short(s, env)
 phrases.date(day, env)  phrases.clock(min, env)  phrases.weekday_short(day, env)
--- env = { find, untranslated, is_24h, today, no_titles }: on the device readingprofile_l10n.env({ ... }),
+-- env = { find, untranslated, is_24h, today, no_titles, breaks }: on the device readingprofile_l10n.env({ ... }),
 --       on a PC nothing, or gettext and ngettext
 ```
 

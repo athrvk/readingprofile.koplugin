@@ -33,7 +33,7 @@ msgstr "印1つが1回の読書です。今日の分は、今日が終わると�
 #. Headline: large letters, better short.
 #: day0.big
 msgid "It starts with a page"
-msgstr "1ページから始まります"
+msgstr "1ページから|始まります"
 
 #. Sentence under the headline “It starts with a page”.
 #: day0.s1
@@ -106,7 +106,7 @@ msgstr[0] "ここまで{books}冊の本を読んだ時間です。"
 #. Headline: large letters, better short.
 #: firstweek.big
 msgid "Your first week"
-msgstr "最初の1週間"
+msgstr "最初の|1週間"
 
 #. Sentence under the headline “Your first week”.
 #. {read_s}: a length of time read. {days}: a number of days.
@@ -328,7 +328,7 @@ msgstr[0] "読んだ日は{days}日、時間は約{this_s:rough}です。"
 #. Headline: large letters, better short.
 #: quiet.big
 msgid "A quiet week"
-msgstr "静かな1週間"
+msgstr "静かな|1週間"
 
 #. Sentence under the headline “A quiet week”.
 #. Shown when: none, all 7 recorded.
@@ -439,7 +439,7 @@ msgstr "印1つが本の20分の1です。"
 #. Example: Done around 6 December
 #: book.big, open.around
 msgid "Done around {day:date}"
-msgstr "{day:date}ごろ読了"
+msgstr "{day:date}ごろ|読了"
 
 #. Headline: large letters, better short.
 #. Shown when: today or tomorrow.
@@ -447,7 +447,7 @@ msgstr "{day:date}ごろ読了"
 #. Shown when: today or tomorrow.
 #: book.big, open.around
 msgid "Done in a day or two"
-msgstr "あと1～2日で読了"
+msgstr "あと1～2日で|読了"
 
 #. Sentence under a headline.
 #. {left_s}: the time left.
@@ -457,7 +457,7 @@ msgstr "あと1～2日で読了"
 #. Example: About 11 hours left
 #: book.left, open.left
 msgid "About {left_s:rough} left"
-msgstr "残り約{left_s:rough}"
+msgstr "残り|約{left_s:rough}"
 
 #. Sentence under the headline “Done around 6 December”.
 #. {title}: the title of a book. {left_s}: the time left.
@@ -571,7 +571,7 @@ msgstr "ふだんのペースなら、{weeks:more_weeks}で読み終わります
 #. Example: You finished “Made-up Book 1”
 #: done.big
 msgid "You finished {title:object}"
-msgstr "{title:object}を読み終えました"
+msgstr "{title:object}を|読み終えました"
 
 #. Sentence under the headline “You finished “Made-up Book 1””.
 #. Shown when: seen from the start.
@@ -620,187 +620,187 @@ msgstr "{first_day:date}に、ここで{read_s:length}読みました。"
 #. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
 #: type.steady_weekend
 msgid "The Steady Weekend Wanderer"
-msgstr "週末のまめな旅人"
+msgstr "週末の|まめな|旅人"
 
 #. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
 #: type.steady_bird
 msgid "The Steady Early Bird"
-msgstr "まめな早起き鳥"
+msgstr "まめな|早起き鳥"
 
 #. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
 #: type.steady_tea
 msgid "The Steady Teatime Reader"
-msgstr "ティータイムのまめな読書家"
+msgstr "ティータイムの|まめな|読書家"
 
 #. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
 #: type.steady_evening
 msgid "The Steady Evening Reader"
-msgstr "宵のまめな読書家"
+msgstr "宵の|まめな|読書家"
 
 #. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
 #: type.steady_owl
 msgid "The Steady Night Owl"
-msgstr "まめな夜のふくろう"
+msgstr "まめな|夜のふくろう"
 
 #. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
 #: type.steady_reader
 msgid "The Steady Reader"
-msgstr "まめな読書家"
+msgstr "まめな|読書家"
 
 #. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
 #: type.patient_weekend
 msgid "The Patient Weekend Wanderer"
-msgstr "週末の気長な旅人"
+msgstr "週末の|気長な|旅人"
 
 #. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
 #: type.patient_bird
 msgid "The Patient Early Bird"
-msgstr "気長な早起き鳥"
+msgstr "気長な|早起き鳥"
 
 #. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
 #: type.patient_tea
 msgid "The Patient Teatime Reader"
-msgstr "ティータイムの気長な読書家"
+msgstr "ティータイムの|気長な|読書家"
 
 #. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
 #: type.patient_evening
 msgid "The Patient Evening Reader"
-msgstr "宵の気長な読書家"
+msgstr "宵の|気長な|読書家"
 
 #. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
 #: type.patient_owl
 msgid "The Patient Night Owl"
-msgstr "気長な夜のふくろう"
+msgstr "気長な|夜のふくろう"
 
 #. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
 #: type.patient_reader
 msgid "The Patient Reader"
-msgstr "気長な読書家"
+msgstr "気長な|読書家"
 
 #. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
 #: type.nimble_weekend
 msgid "The Nimble Weekend Wanderer"
-msgstr "週末の身軽な旅人"
+msgstr "週末の|身軽な|旅人"
 
 #. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
 #: type.nimble_bird
 msgid "The Nimble Early Bird"
-msgstr "身軽な早起き鳥"
+msgstr "身軽な|早起き鳥"
 
 #. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
 #: type.nimble_tea
 msgid "The Nimble Teatime Reader"
-msgstr "ティータイムの身軽な読書家"
+msgstr "ティータイムの|身軽な|読書家"
 
 #. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
 #: type.nimble_evening
 msgid "The Nimble Evening Reader"
-msgstr "宵の身軽な読書家"
+msgstr "宵の|身軽な|読書家"
 
 #. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
 #: type.nimble_owl
 msgid "The Nimble Night Owl"
-msgstr "身軽な夜のふくろう"
+msgstr "身軽な|夜のふくろう"
 
 #. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
 #: type.nimble_reader
 msgid "The Nimble Reader"
-msgstr "身軽な読書家"
+msgstr "身軽な|読書家"
 
 #. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
 #: type.hungry_weekend
 msgid "The Hungry Weekend Wanderer"
-msgstr "週末の読みざかりの旅人"
+msgstr "週末の|読みざかりの|旅人"
 
 #. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
 #: type.hungry_bird
 msgid "The Hungry Early Bird"
-msgstr "読みざかりの早起き鳥"
+msgstr "読みざかりの|早起き鳥"
 
 #. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
 #: type.hungry_tea
 msgid "The Hungry Teatime Reader"
-msgstr "ティータイムの読みざかりの読書家"
+msgstr "ティータイムの|読みざかりの|読書家"
 
 #. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
 #: type.hungry_evening
 msgid "The Hungry Evening Reader"
-msgstr "宵の読みざかりの読書家"
+msgstr "宵の|読みざかりの|読書家"
 
 #. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
 #: type.hungry_owl
 msgid "The Hungry Night Owl"
-msgstr "読みざかりの夜のふくろう"
+msgstr "読みざかりの|夜のふくろう"
 
 #. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
 #: type.hungry_reader
 msgid "The Hungry Reader"
-msgstr "読みざかりの読書家"
+msgstr "読みざかりの|読書家"
 
 #. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
 #: type.loyal_weekend
 msgid "The Loyal Weekend Wanderer"
-msgstr "週末の一途な旅人"
+msgstr "週末の|一途な|旅人"
 
 #. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
 #: type.loyal_bird
 msgid "The Loyal Early Bird"
-msgstr "一途な早起き鳥"
+msgstr "一途な|早起き鳥"
 
 #. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
 #: type.loyal_tea
 msgid "The Loyal Teatime Reader"
-msgstr "ティータイムの一途な読書家"
+msgstr "ティータイムの|一途な|読書家"
 
 #. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
 #: type.loyal_evening
 msgid "The Loyal Evening Reader"
-msgstr "宵の一途な読書家"
+msgstr "宵の|一途な|読書家"
 
 #. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
 #: type.loyal_owl
 msgid "The Loyal Night Owl"
-msgstr "一途な夜のふくろう"
+msgstr "一途な|夜のふくろう"
 
 #. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
 #: type.loyal_reader
 msgid "The Loyal Reader"
-msgstr "一途な読書家"
+msgstr "一途な|読書家"
 
 #. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
 #: type.curious_weekend
 msgid "The Curious Weekend Wanderer"
-msgstr "週末の好奇心旺盛な旅人"
+msgstr "週末の|好奇心旺盛な|旅人"
 
 #. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
 #: type.curious_bird
 msgid "The Curious Early Bird"
-msgstr "好奇心旺盛な早起き鳥"
+msgstr "好奇心旺盛な|早起き鳥"
 
 #. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
 #: type.curious_tea
 msgid "The Curious Teatime Reader"
-msgstr "ティータイムの好奇心旺盛な読書家"
+msgstr "ティータイムの|好奇心旺盛な|読書家"
 
 #. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
 #: type.curious_evening
 msgid "The Curious Evening Reader"
-msgstr "宵の好奇心旺盛な読書家"
+msgstr "宵の|好奇心旺盛な|読書家"
 
 #. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
 #: type.curious_owl
 msgid "The Curious Night Owl"
-msgstr "好奇心旺盛な夜のふくろう"
+msgstr "好奇心旺盛な|夜のふくろう"
 
 #. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
 #: type.curious_reader
 msgid "The Curious Reader"
-msgstr "好奇心旺盛な読書家"
+msgstr "好奇心旺盛な|読書家"
 
 #. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
 #: type.weekend
 msgid "The Weekend Wanderer"
-msgstr "週末の旅人"
+msgstr "週末の|旅人"
 
 #. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
 #: type.bird
@@ -810,12 +810,12 @@ msgstr "早起き鳥"
 #. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
 #: type.tea
 msgid "The Teatime Reader"
-msgstr "ティータイムの読書家"
+msgstr "ティータイムの|読書家"
 
 #. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
 #: type.evening
 msgid "The Evening Reader"
-msgstr "宵の読書家"
+msgstr "宵の|読書家"
 
 #. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
 #: type.owl
@@ -1202,7 +1202,7 @@ msgstr[0] "複数の本を合わせて{pages}ページです。"
 #: close.big
 msgid "Within {minutes} minute"
 msgid_plural "Within {minutes} minutes"
-msgstr[0] "誤差{minutes}分以内"
+msgstr[0] "誤差|{minutes}分以内"
 
 #. Sentence under the headline “Within 41 minutes”.
 #. {k}: how many of them. {n}: the number.
@@ -1264,7 +1264,7 @@ msgstr "{day:on_weekday}{title:in}の残り1割に入りました。"
 #. Headline: large letters, better short.
 #: tell.firstbook.big
 msgid "The first book finished here"
-msgstr "ここで最初に読み終えた本"
+msgstr "ここで最初に|読み終えた本"
 
 #. Sentence under the headline “The first book finished here”.
 #. {title}: the title of a book. {day}: a day.
@@ -1282,7 +1282,7 @@ msgstr "{title:start}を、{day:date}（{day:weekday_short}）に読み終えま
 #: tell.back.big, open.back
 msgid "Back after {days} day"
 msgid_plural "Back after {days} days"
-msgstr[0] "{days}日ぶりの読書"
+msgstr[0] "{days}日ぶりの|読書"
 
 #. Sentence under the headline “Back after 4 days”.
 #. {day}: a day.
@@ -1294,7 +1294,7 @@ msgstr "その前に読んだのは、{day:date}（{day:weekday_short}）です�
 #. Headline: large letters, better short.
 #: tell.month.big
 msgid "A month ago today"
-msgstr "1か月前の今日"
+msgstr "1か月前の|今日"
 
 #. Sentence under the headline “A month ago today”.
 #. {read_s}: a length of time read.
@@ -1368,7 +1368,7 @@ msgstr "{title:start}を{day:date}（{day:weekday_short}）に読みました。
 #. Example: 1 hour 48 minutes in one day
 #: tell.longday.big
 msgid "{read_s:length} in one day"
-msgstr "1日で{read_s:length}"
+msgstr "1日で|{read_s:length}"
 
 #. Sentence under the headline “1 hour 48 minutes in one day”.
 #. Shown when: to day 90.
@@ -1390,7 +1390,7 @@ msgstr "この90日間でいちばん長く読んだ日は、{day:date}（{day:w
 #. Shown when: 2 books, in turn.
 #: tell.two.big
 msgid "Two books at once"
-msgstr "2冊を並行読み"
+msgstr "2冊を|並行読み"
 
 #. Headline: large letters, better short.
 #. Shown when: 3 books or more, in turn.
@@ -1399,13 +1399,13 @@ msgstr "2冊を並行読み"
 #: tell.two.big
 msgid "{n} book at once"
 msgid_plural "{n} books at once"
-msgstr[0] "{n}冊を並行読み"
+msgstr[0] "{n}冊を|並行読み"
 
 #. Headline: large letters, better short.
 #. Shown when: 2 books, one after the other.
 #: tell.two.big
 msgid "Two books this week"
-msgstr "1週間に2冊"
+msgstr "1週間に|2冊"
 
 #. Headline: large letters, better short.
 #. Shown when: 3 books or more, not in turn.
@@ -1414,7 +1414,7 @@ msgstr "1週間に2冊"
 #: tell.two.big
 msgid "{n} book this week"
 msgid_plural "{n} books this week"
-msgstr[0] "1週間に{n}冊"
+msgstr[0] "1週間に|{n}冊"
 
 #. Sentence under the headline “Two books at once”.
 #. Shown when: 2 books.
@@ -1438,7 +1438,7 @@ msgstr "すべてこの7日間に読んだ本です。最後に読んだのは{t
 #: tell.slept.big
 msgid "The screen slept {n} time mid-page"
 msgid_plural "The screen slept {n} times mid-page"
-msgstr[0] "ページの途中でスリープ{n}回"
+msgstr[0] "ページの途中で|スリープ{n}回"
 
 #. Sentence under the headline “The screen slept 21 times mid-page”.
 #: tell.slept.s1
@@ -1448,7 +1448,7 @@ msgstr "この7日間の回数です。どの回も30秒以内に再開してい
 #. Headline: large letters, better short.
 #: tell.stop.big
 msgid "Chapter by chapter"
-msgstr "章ごとに一区切り"
+msgstr "章ごとに|一区切り"
 
 #. Sentence under the headline “Chapter by chapter”.
 #. {k}: how many of them. {n}: the number.
@@ -1463,7 +1463,7 @@ msgstr[0] "章のある本では、直近{n}回の読書のうち{k}回が章の
 #. Example: One page in 20, read again
 #: tell.again.big
 msgid "One page in {one_in}, read again"
-msgstr "{one_in}ページに1回は再読"
+msgstr "{one_in}ページに|1回は再読"
 
 #. Sentence under the headline “One page in 20, read again”.
 #. {k}: how many of them. {n}: the number.
@@ -1478,7 +1478,7 @@ msgstr[0] "直近{n}ページのうち{k}ページは、前にも読んだペー
 #. Example: Sunday comes first
 #: tell.weekday.big
 msgid "{day:weekday_start} comes first"
-msgstr "{day:weekday_start}がいちばん"
+msgstr "{day:weekday_start}が|いちばん"
 
 #. Sentence under the headline “Sunday comes first”.
 #. {percent}: 0 to 100. {weeks}: a number of weeks.
@@ -1491,7 +1491,7 @@ msgstr[0] "この{weeks}週間の読書の{percent}%が、この曜日でした�
 #. Headline: large letters, better short.
 #: tell.begin.big
 msgid "Often at much the same time"
-msgstr "読み始めるのは同じころが多い"
+msgstr "読み始めるのは|同じころが多い"
 
 #. Sentence under the headline “Often at much the same time”.
 #. {k}: how many of them. {n}: the number. {from}: a time of the day. {to}: a time of the day.
@@ -1513,13 +1513,13 @@ msgstr[0] "{from:hour}から{to:hour}の間に、直近{n}回の読書のうち{
 #. Shown when: those have more.
 #: tell.weekend.big
 msgid "More on Saturday and Sunday"
-msgstr "土曜と日曜は多めの読書"
+msgstr "土曜と日曜は|多めの読書"
 
 #. Headline: large letters, better short.
 #. Shown when: those have more.
 #: tell.weekend.big
 msgid "More from Monday to Friday"
-msgstr "月曜～金曜は多めの読書"
+msgstr "月曜～金曜は|多めの読書"
 
 #. Sentence under the headline “More on Saturday and Sunday”.
 #. {more_s}: a length of time. {less_s}: a length of time.
@@ -1531,7 +1531,7 @@ msgstr "これらの日は1日に約{more_s:rough}、ほかの日は約{less_s:r
 #. Headline: large letters, better short.
 #: tell.pace.big
 msgid "Two languages, two paces"
-msgstr "2つの言語、2つのペース"
+msgstr "2つの言語、|2つのペース"
 
 #. Sentence under the headline “Two languages, two paces”.
 #. {wpm}: words a minute. {lang}: a language. {wpm2}: words a minute. {lang2}: another language.
@@ -1547,7 +1547,7 @@ msgstr[0] "{lang:in_lang}は1分に約{wpm}語、{lang2:in_lang}は約{wpm2}語�
 #: tell.words.big
 msgid "About {words:number} word so far"
 msgid_plural "About {words:number} words so far"
-msgstr[0] "これまでに約{words:number}語"
+msgstr[0] "これまでに|約{words:number}語"
 
 #. Sentence under the headline “About 98,000 words so far”.
 #. {day}: a day.
@@ -1573,7 +1573,7 @@ msgstr "言葉調べは多め"
 #. Shown when: two thirds or fewer.
 #: tell.lookups.big
 msgid "Less looked up than usual"
-msgstr "言葉調べは少なめ"
+msgstr "言葉調べは|少なめ"
 
 #. Sentence under the headline “More looked up than usual”.
 #. {title}: the title of a book. {here}: lookups in this book. {usual}: lookups in the other books.
@@ -1589,7 +1589,7 @@ msgstr[0] "{title:start}では1万語あたり約{here}回調べています。�
 #: tell.chapters.big
 msgid "{n} chapter in 7 days"
 msgid_plural "{n} chapters in 7 days"
-msgstr[0] "7日間で{n}章"
+msgstr[0] "7日間で|{n}章"
 
 #. Sentence under the headline “21 chapters in 7 days”.
 #: tell.chapters.s1
@@ -1604,7 +1604,7 @@ msgstr "最後のページをめくると、1章と数えます。"
 #. Headline: large letters, better short.
 #: tell.long.big
 msgid "Most long sittings begin at much the same time"
-msgstr "長い読書はたいてい同じころに始まる"
+msgstr "長い読書は|たいてい|同じころに始まる"
 
 #. Sentence under the headline “Most long sittings begin at much the same time”.
 #. {k}: how many of them. {from}: a time of the day. {to}: a time of the day.
@@ -1620,7 +1620,7 @@ msgstr "この90日間で長かった10回の読書のうち、{k}回は{from:ho
 #: tell.finished.big
 msgid "{n} book finished"
 msgid_plural "{n} books finished"
-msgstr[0] "{n}冊を読了"
+msgstr[0] "{n}冊を|読了"
 
 #. Sentence under the headline “21 books finished”.
 #. {day}: a day. {title}: the title of a book.
@@ -1636,13 +1636,13 @@ msgstr "{day:date}からの冊数です。最後に読み終えたのは{title}�
 #: tell.companion.big
 msgid "With you for {days} day"
 msgid_plural "With you for {days} days"
-msgstr[0] "{days}日のおつきあい"
+msgstr[0] "{days}日の|おつきあい"
 
 #. Headline: large letters, better short.
 #. Shown when: it lay for 2 weeks or more.
 #: tell.companion.big
 msgid "A long companion"
-msgstr "長いおつきあい"
+msgstr "長い|おつきあい"
 
 #. Sentence under the headline “With you for 4 days”.
 #. Shown when: no long gap.
@@ -1684,7 +1684,7 @@ msgstr[0] "{day:date}に{title:object}を読み始め、{gap}日あいだをお�
 #: tell.marks.big
 msgid "{n} passage marked"
 msgid_plural "{n} passages marked"
-msgstr[0] "{n}か所にハイライト"
+msgstr[0] "{n}か所に|ハイライト"
 
 #. Sentence under the headline “21 passages marked”.
 #. {title}: the title of a book.
@@ -1698,7 +1698,7 @@ msgstr "{title:in}での数です。ハイライトした内容は記録しま�
 #. Example: 1 hour 48 minutes on a usual day
 #: tell.usual.big
 msgid "{read_s:length} on a usual day"
-msgstr "ふだんの日は{read_s:length}"
+msgstr "ふだんの日は|{read_s:length}"
 
 #. Sentence under the headline “1 hour 48 minutes on a usual day”.
 #: tell.usual.s1
@@ -1716,7 +1716,7 @@ msgstr "この4週間をもとにした、読書をする日のふだんの時�
 #: tell.hours.big
 msgid "{n:number} hour of reading"
 msgid_plural "{n:number} hours of reading"
-msgstr[0] "読書{n:number}時間"
+msgstr[0] "読書|{n:number}時間"
 
 #. Sentence under the headline “21 hours of reading”.
 #. {day}: a day. {first_day}: the first day.
@@ -1741,7 +1741,7 @@ msgstr "{first_day:date}から数えて、{day:on_weekday}到達しました。"
 #: tell.pages.big
 msgid "{n:number} page read"
 msgid_plural "{n:number} pages read"
-msgstr[0] "{n:number}ページ読了"
+msgstr[0] "{n:number}ページ|読了"
 
 #. Sentence under the headline “21 pages read”.
 #. {day}: a day. {first_day}: the first day.
@@ -1755,7 +1755,7 @@ msgstr "{day:on_weekday}到達しました。最初の1ページは{first_day:da
 #. Example: Sitting number 21
 #: tell.nth.big
 msgid "Sitting number {n:number}"
-msgstr "{n:number}回目の読書"
+msgstr "{n:number}回目の|読書"
 
 #. Sentence under the headline “Sitting number 21”.
 #. {day}: a day. {read_s}: a length of time read.
@@ -1777,7 +1777,7 @@ msgstr "{day:on_weekday}{title:with}を{read_s:length_for}読みました。"
 #. Example: As many words as “Treasure Island”
 #: tell.classic.big
 msgid "As many words as {known:known}"
-msgstr "{known:known}と同じくらいの語数"
+msgstr "{known:known}と|同じくらいの|語数"
 
 #. Sentence under the headline “As many words as “Treasure Island””.
 #. {day}: a day. {words}: a number of words.
@@ -1792,7 +1792,7 @@ msgstr "{day:start_weekday}、ここで読んだページの語数が、この�
 #. Example: More words than “Treasure Island”
 #: tell.asmany.big
 msgid "More words than {known:known}"
-msgstr "{known:known}より多い語数"
+msgstr "{known:known}より|多い語数"
 
 #. Headline: large letters, better short.
 #. Shown when: twice as many or more.
@@ -1801,7 +1801,7 @@ msgstr "{known:known}より多い語数"
 #: tell.asmany.big
 msgid "More words than {times} copy of {known:known}"
 msgid_plural "More words than {times} copies of {known:known}"
-msgstr[0] "{known:known}{times}冊分より多い語数"
+msgstr[0] "{known:known}|{times}冊分より|多い語数"
 
 #. Sentence under the headline “More words than “Treasure Island””.
 #. {book_words}: the words of the well-known book. {words}: a number of words.
@@ -1822,7 +1822,7 @@ msgstr "ここで読んだページは約{words:number}語、この本は約{boo
 #. Example: Still reading at 1:12 am
 #: tell.late.big
 msgid "Still reading at {at:clock}"
-msgstr "{at:clock}も読書中"
+msgstr "{at:clock}も|読書中"
 
 #. Sentence under the headline “Still reading at 1:12 am”.
 #. {day}: a day.
@@ -1843,7 +1843,7 @@ msgstr "この4週間に、これより夜遅く終わった読書はありま�
 #. Example: Reading by 1:12 am
 #: tell.early.big
 msgid "Reading by {at:clock}"
-msgstr "{at:clock}から読書"
+msgstr "{at:clock}から|読書"
 
 #. Sentence under the headline “Reading by 1:12 am”.
 #. {day}: a day.
@@ -1864,7 +1864,7 @@ msgstr "{day:date}（{day:weekday_short}）です。この4週間に、これよ
 #. Example: 21 of the last 30 days
 #: tell.days30.big
 msgid "{n} of the last 30 days"
-msgstr "30日中{n}日"
+msgstr "30日中|{n}日"
 
 #. Sentence under the headline “21 of the last 30 days”.
 #: tell.days30.s1
@@ -1883,7 +1883,7 @@ msgstr "読書をした日の数です。その前の30日間は{before:days}で
 #. Headline: large letters, better short.
 #: tell.quickest.big
 msgid "The shortest read so far"
-msgstr "いちばん早く読み終えた本"
+msgstr "いちばん早く|読み終えた本"
 
 #. Sentence under the headline “The shortest read so far”.
 #. {title}: the title of a book. {read_s}: a length of time read. {n}: the number.
@@ -1897,13 +1897,13 @@ msgstr[0] "{title:start}は{read_s:length}でした。ここで読み終えた{n
 #. Shown when: up to 15,000 words.
 #: tell.slowstart.big
 msgid "A slow start"
-msgstr "ゆるやかなはじまり"
+msgstr "ゆるやかな|はじまり"
 
 #. Headline: large letters, better short.
 #. Shown when: after 15,000 words.
 #: tell.slowstart.big
 msgid "Taking your time"
-msgstr "ゆっくり読書中"
+msgstr "ゆっくり|読書中"
 
 #. Sentence under the headline “A slow start”.
 #. Shown when: the first chapter, usually 2 days or more.
@@ -1946,7 +1946,7 @@ msgstr[0] "{title:in}をここまで読むのに{days}日かかりました。�
 #. Headline: large letters, better short.
 #: tell.longest.big
 msgid "The longest book finished here"
-msgstr "ここで読み終えたいちばん長い本"
+msgstr "ここで読み終えた|いちばん長い本"
 
 #. Sentence under the headline “The longest book finished here”.
 #. {title}: the title of a book. {words}: a number of words. {n}: the number.
@@ -1979,7 +1979,7 @@ msgstr "この4週間をもとにした、1回に読むページ数の目安で�
 #. Example: 1 hour 48 minutes in one book
 #: tell.bookhours.big
 msgid "{read_s:length} in one book"
-msgstr "1冊に{read_s:length}"
+msgstr "1冊に|{read_s:length}"
 
 #. Sentence under the headline “1 hour 48 minutes in one book”.
 #. {title}: the title of a book. {days}: a number of days.
@@ -2008,7 +2008,7 @@ msgstr "{title:start}をここまで読んだ時間です。ふだんの週の�
 #. Headline: large letters, better short.
 #: tell.weekago.big
 msgid "A week ago today"
-msgstr "1週間前の今日"
+msgstr "1週間前の|今日"
 
 #. Sentence under the headline “A week ago today”.
 #. Shown when: 2 pages or more.
@@ -2025,7 +2025,7 @@ msgstr[0] "{read_s:length}、{pages:number}ページです。"
 #: tell.rate.big
 msgid "About {n} page an hour"
 msgid_plural "About {n} pages an hour"
-msgstr[0] "1時間に約{n}ページ"
+msgstr[0] "1時間に|約{n}ページ"
 
 #. Sentence under the headline “About 21 pages an hour”.
 #. {title}: the title of a book.
@@ -2045,7 +2045,7 @@ msgstr[0] "{title:in}をこれまで{pages:number}ページ読んだときの速
 #. Headline.
 #: more.big
 msgid "More to come"
-msgstr "これからのお楽しみ"
+msgstr "これからの|お楽しみ"
 
 #. Left column of a table: when. Short.
 #: more.week1
@@ -2084,7 +2084,7 @@ msgstr "どんな読み手か"
 #. Headline.
 #: last.big
 msgid "That’s you, for now."
-msgstr "いまはこんな読み手です。"
+msgstr "いまは|こんな|読み手です。"
 
 #. A line to tap.
 #. On the left in a list, or the title of one: short.
@@ -2116,12 +2116,12 @@ msgstr "お待ちください。履歴を読み直しています。"
 #. Headline of a strip shown when a book is opened.
 #: open.today
 msgid "You could finish today"
-msgstr "今日読み終わりそうです"
+msgstr "今日|読み終わりそうです"
 
 #. Headline of a strip shown when a book is opened.
 #: open.tonight
 msgid "You could finish tonight"
-msgstr "今夜読み終わりそうです"
+msgstr "今夜|読み終わりそうです"
 
 #. Small text in a strip shown when a book is opened.
 #. {left_s}: the time left.
@@ -3067,7 +3067,7 @@ msgstr[0] "{n}時間半"
 #. {hours}: “1 hour”, with its word. {minutes}: a number of minutes.
 #: words inside the sentences
 msgid "{hours} {minutes}"
-msgstr "{hours}{minutes}"
+msgstr "{hours}|{minutes}"
 
 #. After “about”.
 #. {n}: the number.
@@ -3175,17 +3175,78 @@ msgstr "{year}年{month}{d}日"
 msgid "{h}:{m}"
 msgstr "{h}:{m}"
 
-#. A time before noon, with 12 hours: “9 am”, “9:40 am”.
+#. A time before noon, with 12 hours and minutes: “9:40 am”.
 #. {time}: a time of the day, in digits.
 #: words inside the sentences
 msgid "{time} am"
-msgstr "AM {time}"
+msgstr "午前{time}"
 
-#. A time after noon, with 12 hours: “9 pm”, “9:40 pm”.
+#. A time after noon, with 12 hours and minutes: “9:40 pm”.
 #. {time}: a time of the day, in digits.
 #: words inside the sentences
 msgid "{time} pm"
-msgstr "PM {time}"
+msgstr "午後{time}"
+
+#. A whole hour, with 12 hours, after words such as “after” and “between”. Say it as people do: “9 Uhr abends” in German. Here: “3 am”.
+#. {h}: hours.
+#: words inside the sentences
+msgctxt "12-hour clock, 1 to 3 at night"
+msgid "{h} am"
+msgstr "午前{h}時"
+
+#. A whole hour, with 12 hours, after words such as “after” and “between”. Say it as people do: “9 Uhr abends” in German. Here: “5 am”.
+#. {h}: hours.
+#: words inside the sentences
+msgctxt "12-hour clock, 4 and 5 in the morning"
+msgid "{h} am"
+msgstr "午前{h}時"
+
+#. A whole hour, with 12 hours, after words such as “after” and “between”. Say it as people do: “9 Uhr abends” in German. Here: “9 am”.
+#. {h}: hours.
+#: words inside the sentences
+msgctxt "12-hour clock, 6 to 11 in the morning"
+msgid "{h} am"
+msgstr "午前{h}時"
+
+#. A whole hour, with 12 hours, after words such as “after” and “between”. Say it as people do: “9 Uhr abends” in German. Here: “3 pm”.
+#. {h}: hours.
+#: words inside the sentences
+msgctxt "12-hour clock, 1 to 3 in the afternoon"
+msgid "{h} pm"
+msgstr "午後{h}時"
+
+#. A whole hour, with 12 hours, after words such as “after” and “between”. Say it as people do: “9 Uhr abends” in German. Here: “5 pm”.
+#. {h}: hours.
+#: words inside the sentences
+msgctxt "12-hour clock, 4 and 5 in the afternoon"
+msgid "{h} pm"
+msgstr "午後{h}時"
+
+#. A whole hour, with 12 hours, after words such as “after” and “between”. Say it as people do: “9 Uhr abends” in German. Here: “7 pm”.
+#. {h}: hours.
+#: words inside the sentences
+msgctxt "12-hour clock, 6 and 7 in the evening"
+msgid "{h} pm"
+msgstr "午後{h}時"
+
+#. A whole hour, with 12 hours, after words such as “after” and “between”. Say it as people do: “9 Uhr abends” in German. Here: “9 pm”.
+#. {h}: hours.
+#: words inside the sentences
+msgctxt "12-hour clock, 8 to 11 in the evening"
+msgid "{h} pm"
+msgstr "午後{h}時"
+
+#. A whole hour, with 12 hours, after words such as “after” and “between”. Say it as people do: “9 Uhr abends” in German. A word such as “midnight” is fine, too.
+#: words inside the sentences
+msgctxt "12-hour clock, midnight"
+msgid "12 am"
+msgstr "午前0時"
+
+#. A whole hour, with 12 hours, after words such as “after” and “between”. Say it as people do: “9 Uhr abends” in German. A word such as “noon” is fine, too.
+#: words inside the sentences
+msgctxt "12-hour clock, noon"
+msgid "12 pm"
+msgstr "正午"
 
 #. Change only the sign between the two.
 #. {thousands}: the digits before them. {rest}: the last three digits.

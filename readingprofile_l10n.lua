@@ -26,6 +26,7 @@ translated. It is only ever read as text, its plural rule too.
 local l10n = {}
 
 local DIR = (debug.getinfo(1, "S").source:match("^@(.*)/[^/]*$") or ".") .. "/l10n"
+local NBSP = "\194\160"
 local BOM = "\239\187\191"
 -- The largest there could be is a tenth of it.
 local MOST_BYTES = 2000000
@@ -330,6 +331,13 @@ function l10n.new(options)
         return out
     end
 
+    -- Translators write plain spaces. Those that French has before ":", "?" and "»" and many
+    -- languages before "%" must not end a line; KOReader's own windows show these texts, too.
+    local function bound(out)
+        return (out:gsub(" ([:;?!])", NBSP .. "%1"):gsub(" (\194\187)", NBSP .. "%1"):gsub("(\194\171) ", "%1" .. NBSP)
+            :gsub("([%d}]) %%$", "%1" .. NBSP .. "%%"):gsub("([%d}]) %%([^%w{])", "%1" .. NBSP .. "%%%2"))
+    end
+
     -- text: of a plural, the form for many. nil without a translation. In English every
     -- text has one: itself.
     function self.find(ctx, text, one, n)
@@ -338,7 +346,7 @@ function l10n.new(options)
         if now ~= language then load(now) end
         if now == "C" then return one and n == 1 and one or text end
         local out = catalog and in_catalog(ctx, text, one, n)
-        if out then return out end
+        if out then return bound(out) end
         -- KOReader doesn't know which of two uses is meant.
         if not ctx then out = in_koreader(text, one, n) end
         if not out and now:match("^en%f[^%a]") then return one and n == 1 and one or text end

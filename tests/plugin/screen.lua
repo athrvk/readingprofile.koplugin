@@ -488,6 +488,27 @@ tests["headlines: balanced, smaller for a long word, and what goes when the text
             assert_eq(lines[1], "mmmmmmmm")
         end
     end
+    -- Signs that only stay together because nothing was put between them. No line shows a mark.
+    do
+        local face = style.face("plain", "big", 60)
+        local BREAK = "\u{200B}"
+        -- A little more, because kana move closer together where nothing is between them.
+        local function room(text) return style.lines(text, face, 9000, {}).widest + 10 end
+        -- { text, as wide as this, the lines }
+        for _, row in ipairs({
+            { "ティータイムの" .. BREAK .. "好奇心旺盛な" .. BREAK .. "読書家", "ティータイムの好", { "ティータイムの", "好奇心旺盛な", "読書家" } },
+            { "ティータイムの" .. BREAK .. "読書家", "ティータイムの読書家", { "ティータイムの読書家" } },
+            { "ティータイムの" .. BREAK .. "読書家", "ティータ", { "ティータ", "イムの読", "書家" } },
+            { "1時間" .. BREAK .. "48分", "1時間48", { "1時間", "48分" } },
+            { "1時間あ48分", "1時間あ48", { "1時間あ", "48分" } },
+            { "호기심 많은 독서가", "호기심 많", { "호기심", "많은", "독서가" } },
+            { "Lire encore ?", "Lire encore", { "Lire", "encore\u{00A0}?" } },
+            { "Lire « tout »", "Lire « tout", { "Lire", "«\u{00A0}tout\u{00A0}»" } },
+        }) do
+            local lines = style.lines(row[1], face, room(row[2]), {})
+            assert_eq({ unpack(lines) }, row[3])
+        end
+    end
     -- A long word makes the headline smaller, not broken.
     do
         local widget = screen.story({ big = "Der geduldige Wochenendwanderer", says = {} }, 1236, 1648)
