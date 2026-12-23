@@ -184,7 +184,7 @@ The picture has one mark per band, as long as its share. For `weekend` it has on
 ## Time left and finish day
 
 ```lua
-finish.settled(snap, speed, C) -> boolean              -- speed = { lang|nil, wpm, low, high, learning }
+finish.settled(snap, speed, C) -> boolean              -- speed = { lang|nil, wpm, low, high, learning, units|nil }; without lang, units are the book's own words
 finish.left(live, snap, predict) -> nil | { left_s, chapters_done, chapters_left, units_left }
 finish.day(snap, book_id, units_left, C) -> nil, why | { around_day, by_day, first_guess = bool }
 finish.weeks(left, form) -> nil | weeks                -- 1, 1.5, 2, 2.5, 3, 4 ... 12

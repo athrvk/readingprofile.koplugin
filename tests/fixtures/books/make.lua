@@ -27,6 +27,7 @@ For single questions:
     hidden_inside a hidden part inside a chapter
     flowing       three chapters that begin in the middle of a page
     many          eight chapters: a short one, a long one, one of a page
+    unsaid        the novel, but the file doesn't say its language
     djvu          one empty page whose hidden text is broken
     scanned_pdf   one page with text, five without
     part_scanned  24 pages of a PDF, every third one without text
@@ -310,7 +311,7 @@ local function told(first, count)
     return table.concat(out, "\n")
 end
 
-function make.novel(path)
+function make.novel(path, language)
     local items = {}
     for i, name in ipairs({ "The Lock", "Ice", "A Letter from the North", "Low Lamps", "The Pilot's Daughter",
         "Nine Fathoms", "What the Tide Kept", "Home" }) do
@@ -320,10 +321,12 @@ function make.novel(path)
     for i, name in ipairs({ "Notes", "Index" }) do
         items[#items + 1] = { id = "b" .. i, title = name, html = "<h2>" .. name .. "</h2>" .. paragraphs(90 * i, 70) }
     end
-    write_epub(path, { title = "The Estuary", author = "Bo Beispiel", language = "en-US",
+    write_epub(path, { title = "The Estuary", author = "Bo Beispiel", language = language or "en-US",
         series = '<meta name="calibre:series" content="The Lock Keepers"/><meta name="calibre:series_index" content="1"/>',
         items = items })
 end
+
+function make.unsaid(path) make.novel(path, "") end
 
 -- DjVu is made of named pieces with their length in front. The text says that a paragraph of
 -- the kind 255 follows, which there isn't.

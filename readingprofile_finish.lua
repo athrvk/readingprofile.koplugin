@@ -51,6 +51,8 @@ function finish.settled(snap, speed, C)
     if not positive(speed.low) or not positive(speed.high) then return false end
     -- The tally's name for books that don't say their language.
     local lang = snap.langs[speed.lang or "none"]
+    -- Those have little in common, and one may be all pictures: such a book needs words of its own.
+    if not speed.lang and (speed.units or 0) < C.PROFILE_SPEED_MIN_UNITS then return false end
     return lang ~= nil and lang.units >= C.PROFILE_SPEED_MIN_UNITS and lang.reading_days >= 2
         and (speed.high - speed.low) / speed.wpm <= C.PROFILE_SPEED_SPREAD
 end

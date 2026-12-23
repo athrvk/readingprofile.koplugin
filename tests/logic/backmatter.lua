@@ -22,6 +22,9 @@ return {
             { "Russian", { "Один", "ПРИМЕЧАНИЯ", "Содержание" }, 2 }, { "Polish", { "Raz", "PRZYPISY", "Źródła" }, 2 },
             { "Turkish", { "Bir", "TEŞEKKÜR", "İÇİNDEKİLER" }, 2 }, { "Hindi", { "एक", "टिप्पणियाँ", "शब्दावली" }, 2 },
             { "Ukrainian", { "Один", "Примітки", "Про автора" }, 2 }, { "Hungarian", { "Egy", "Jegyzetek", "A szerzőről" }, 2 },
+            { "a licence one level down, as the notes of a volume", { "One", "-Two", "-Notes", "-The Full Project Gutenberg License" }, 4 },
+            { "a volunteers' edition", { "One", "Endnotes", "List of Illustrations", "Colophon", "Uncopyright" }, 2 },
+            { "with a trade mark", { "One", "Notes", "THE FULL PROJECT GUTENBERG™ LICENSE" }, 2 },
             { "broken titles", { "One", "\255\128\195", "" } },
         }, function(row)
             local items = {}

@@ -68,7 +68,11 @@ return {
         local unknown = speed()
         unknown.lang = nil
         assert_eq(finish.settled(snap, unknown, C), false)
-        assert_eq(finish.settled({ langs = { none = { units = 10000, reading_days = 2 } } }, unknown, C), true)
+        local others = { langs = { none = { units = 90000, reading_days = 9 } } }
+        for units, answer in pairs({ [9999] = false, [10000] = true }) do -- its own words count, not those of others
+            unknown.units = units
+            assert_eq(finish.settled(others, unknown, C), answer)
+        end
         snap.langs.en.units = 9999
         assert_eq(finish.settled(snap, speed(), C), false)
         snap.langs.en = { units = 10000, reading_days = 1 }

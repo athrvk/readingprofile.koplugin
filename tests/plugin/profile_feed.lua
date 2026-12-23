@@ -679,26 +679,31 @@ return {
     end,
 
     ["the speeds, and a forecast once the speed is settled"] = function()
-        reader.start_plugin()
         local C = require("readingprofile_constants").defaults
-        open("novel")
-        read(10)
-        local early = profile()
-        assert_eq({ #early.speeds, early.speeds[1].lang, early.predict }, { 1, "en", nil })
-        for _ = 1, 3 do
-            read(50, 25)
-            reader.wait(86400)
-        end
-        read(1)
-        local answer = profile()
-        local speed = answer.speeds[1]
-        assert_eq(answer.snap.langs.en.units > C.PROFILE_SPEED_MIN_UNITS, true)
-        assert_eq({ speed.learning, speed.low < speed.wpm, speed.wpm < speed.high }, { false, true, true })
-        local s = answer.predict(2000, 10)
-        assert_eq(s > 2000 / speed.high * 60 and s < 3 * 2000 / speed.low * 60, true)
-        reader.close()
-        assert_eq(profile().predict, nil, "no book is open")
-        reader.stop_plugin()
+        local speed -- the same book at the same pace, so for both
+        -- { what, book, the language of its sums, how many speeds are told }
+        each_case({ { "a novel", "novel", "en", 1 }, { "one that doesn't say its language", "unsaid", "none", 0 } }, function(row)
+            reader.start_plugin()
+            open(row[2])
+            read(10)
+            local early = profile()
+            assert_eq({ #early.speeds, early.predict }, { row[4], nil })
+            if early.speeds[1] then assert_eq(early.speeds[1].lang, row[3]) end
+            for _ = 1, 3 do
+                read(50, 25)
+                reader.wait(86400)
+            end
+            read(1)
+            local answer = profile()
+            assert_eq({ #answer.speeds, answer.snap.langs[row[3]].units > C.PROFILE_SPEED_MIN_UNITS }, { row[4], true })
+            speed = answer.speeds[1] or speed
+            assert_eq({ speed.learning, speed.low < speed.wpm, speed.wpm < speed.high }, { false, true, true })
+            local s = answer.predict(2000, 10)
+            assert_eq(s > 2000 / speed.high * 60 and s < 3 * 2000 / speed.low * 60, true)
+            reader.close()
+            assert_eq(profile().predict, nil, "no book is open")
+            reader.stop_plugin()
+        end)
     end,
 
     ["what the page keeps is there the next time, and is a copy"] = function()

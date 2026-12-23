@@ -33,7 +33,8 @@ local TITLES = {
         .. "about the type|a note on the type|copyright|copyright page|copyright notice|credits|photo credits|"
         .. "picture credits|image credits|illustration credits|permissions|colophon|discussion questions|"
         .. "questions for discussion|reading group guide|reading group questions|transcriber's note|"
-        .. "transcriber's notes|advertisements|newsletter|preview",
+        .. "transcriber's notes|advertisements|newsletter|preview|list of illustrations|uncopyright|"
+        .. "license|licence",
     es = "índice|índice alfabético|índice analítico|índice onomástico|índice de nombres|notas|notas finales|"
         .. "notas al pie|referencias|fuentes|bibliografía|glosario|agradecimientos|sobre el autor|sobre la autora|"
         .. "acerca del autor|acerca de la autora|créditos|derechos de autor|colofón|lecturas recomendadas",
@@ -82,10 +83,13 @@ local TITLES = {
         .. "ग्रंथ सूची|शब्दावली|शब्दार्थ|आभार|लेखक परिचय|लेखक के बारे में",
 }
 
+-- These end a file at whatever level they are; notes at a deeper one may be those of a chapter.
+local LICENCES = "the full project gutenberg license|project gutenberg license|pg license|pg licence"
+
 -- Phrases a title may begin with; something follows, such as a name or another title.
 local BEGINNINGS = "also by|other books by|more books by|about the author|praise for|excerpt from|"
     .. "an excerpt from|a preview of|preview of|a sneak peek|sneak peek|"
-    .. "the full project gutenberg license|project gutenberg license|otros libros de|otras obras de|du même auteur|"
+    .. LICENCES .. "|otros libros de|otras obras de|du même auteur|"
     .. "leseprobe aus|leseprobe zu|weitere bücher von|weitere titel von|dello stesso autore|outros livros de|"
     .. "andere boeken van|другие книги|інші книги"
 
@@ -130,6 +134,7 @@ for cp = 0x300, 0x36F do SMALL[utf8(cp)] = "" end
 
 local function plainly(title)
     local text = title:gsub("\226\128[\152\153]", "'"):gsub("\194\160", " "):gsub("\194\173", "")
+        :gsub("\226\132\162", "")
         :gsub("\226\128[\147\148\156-\158]", " "):gsub("\194[\171\187]", " "):lower()
     text = text:gsub("[\195-\212][\128-\191]", function(letter)
         letter = SMALL[letter] or letter
@@ -140,17 +145,18 @@ local function plainly(title)
     return text
 end
 
-local is_title, beginnings = {}, {}
+local is_title, beginnings, licences = {}, {}, {}
 for _, list in pairs(TITLES) do
     for title in list:gmatch("[^|]+") do is_title[plainly(title)] = true end
 end
 for phrase in BEGINNINGS:gmatch("[^|]+") do beginnings[#beginnings + 1] = plainly(phrase) end
+for phrase in LICENCES:gmatch("[^|]+") do licences[#licences + 1] = plainly(phrase) end
 
-local function is_back(title)
+local function is_back(title, phrases)
     if type(title) ~= "string" or #title > LONGEST_TITLE then return false end
     local text = plainly(title)
-    if is_title[text] then return true end
-    for _, phrase in ipairs(beginnings) do
+    if not phrases and is_title[text] then return true end
+    for _, phrase in ipairs(phrases or beginnings) do
         if text:sub(1, #phrase) == phrase and (#text == #phrase or text:find("^[%s%p]", #phrase + 1)) then
             return true
         end
@@ -168,6 +174,8 @@ function backmatter.page(items)
         top = math.min(top, tonumber(item.depth) or 1)
     end
     local page
+    local last = items[#items]
+    if last and (tonumber(last.depth) or 1) > top and is_back(last.title, licences) then page = tonumber(last.page) end
     for i = #items, 1, -1 do
         local item = items[i]
         if (tonumber(item.depth) or 1) == top then

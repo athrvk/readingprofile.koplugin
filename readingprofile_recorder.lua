@@ -2522,7 +2522,13 @@ end
 
 -- The profile ---------------------------------------------------------------------------------------------------
 
--- One per language, by the book read last in it.
+function history:speed_in(id, lang, units)
+    local wpm, low, high = self.model:clean_wpm(id)
+    return { lang = lang, wpm = wpm, low = low, high = high, units = units, learning = self.model:learning(id) }
+end
+
+-- One per language, by the book read last in it. Second result: that of the open book, which
+-- may not say its language.
 function history:speeds(snap, open_book)
     local model, newest, list = self.model, {}, {}
     for id, book in pairs(model and snap.books or {}) do
@@ -2533,12 +2539,10 @@ function history:speeds(snap, open_book)
             newest[book.lang] = id
         end
     end
-    for lang, id in pairs(newest) do
-        local wpm, low, high = model:clean_wpm(id)
-        list[#list + 1] = { lang = lang, wpm = wpm, low = low, high = high, learning = model:learning(id) }
-    end
+    for lang, id in pairs(newest) do list[#list + 1] = self:speed_in(id, lang) end
     table.sort(list, function(a, b) return a.lang < b.lang end)
-    return list
+    local book = model and open_book and snap.books[open_book]
+    return list, book and self:speed_in(open_book, book.lang, book.units) or nil
 end
 
 -- True if the tally and the model know the whole history now. Else why not.
@@ -2579,19 +2583,16 @@ function history:profile()
     local book_id = active and active.pv and active.book_id or nil
     local snap = self.tally:snapshot(recorder.wall())
     -- They are only read: an error here must not cost the chapter line its model.
-    local ok, speeds = pcall(self.speeds, self, snap, book_id)
+    local ok, speeds, speed = pcall(self.speeds, self, snap, book_id)
     if not ok then
         report("profile", speeds)
         speeds = {}
     end
     local predict
-    local book = book_id and snap.books[book_id]
-    for _, speed in ipairs(book and speeds or {}) do
-        if speed.lang == book.lang and finish.settled(snap, speed, C) then
-            local model = self.model
-            predict = function(units, turns)
-                return model:predict(book_id, { words = units, pages = turns }).all.mid_s
-            end
+    if speed and finish.settled(snap, speed, C) then
+        local model = self.model
+        predict = function(units, turns)
+            return model:predict(book_id, { words = units, pages = turns }).all.mid_s
         end
     end
     return { snap = snap, kept = kept or {}, speeds = speeds, predict = predict, book_id = book_id,
