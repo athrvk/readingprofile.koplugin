@@ -7,6 +7,12 @@ The line when a book is opened: "Done around 9 January", for four seconds.
                                   was turning pages then, or a window was open, it comes
                                   at the next rest, but only within the first pages.
         -> waiting                waiting:turned() at every PageUpdate, waiting:stop()
+                                  Before all that it looks whether the reader drifted
+                                  off the last time, see "Drifted off" below
+    opening.wait(ui, recorder, slept)
+                                  after a sleep with the book open, on the page view `slept`:
+                                  only that, nothing else is said
+    opening.is_long(asleep_s)     whether a sleep is long enough for it
     opening.show_now(ui) -> shown, why
                                   when asked for, as often as wanted. why: "busy",
                                   "error" or "early"
@@ -21,6 +27,7 @@ a day, that it is too early. If anything else is unknown or fails there is no li
 ]]
 
 local Device = require("device")
+local Event = require("ui/event")
 local InputContainer = require("ui/widget/container/inputcontainer")
 local UIManager = require("ui/uimanager")
 local constants = require("readingprofile_constants")
@@ -29,6 +36,8 @@ local C = constants.defaults
 local Screen = Device.screen
 
 local SHOWN_S = 4
+-- With something to tap: it must be read, and then decided upon.
+local SHOWN_WITH_TAP_S = 10
 -- "A usual sitting" is the median of this many days, as in finish.opening.
 local USUAL_DAYS = 28
 -- Seconds of rest before it comes, and how many page turns it waits for them.
@@ -42,6 +51,8 @@ local SHORT_S, LONG_S = 300, 3 * 3600
 local SEEN = "opened"
 -- The last day on which it said that nothing is known yet.
 local EARLY = "early"
+-- The beginning of the last page view about which "drifted off" was said.
+local DOZED = "dozed"
 
 local opening = {}
 
@@ -67,7 +78,7 @@ function Band:onShow()
         self.timeout = nil
         self:leave()
     end
-    UIManager:scheduleIn(SHOWN_S, self.timeout)
+    UIManager:scheduleIn(self.on_tap and SHOWN_WITH_TAP_S or SHOWN_S, self.timeout)
 end
 
 function Band:leave()
@@ -79,6 +90,25 @@ function Band:onCloseWidget()
     if self.sheet then self.sheet:free() end
     self.timeout, self.sheet = nil, nil
     UIManager:setDirty(nil, "ui", self.dimen)
+end
+
+--[[
+With on_tap a tap on the band is ours alone. KOReader gives every event to the window
+below a toast, whatever we return, so this one gets a name that nobody listens to.
+A finger is first a "touch" and then the "tap": the first must not close the band.
+]]
+function Band:handleEvent(event)
+    local ges = self.on_tap and self.sheet and event.handler == "onGesture" and event.args[1]
+    if ges and ges.pos and ges.pos:intersectWith(self.dimen) then
+        if ges.ges == "touch" then return end
+        if ges.ges == "tap" then
+            event.handler = "onReadingProfileBandTapped"
+            self:leave()
+            UIManager:nextTick(self.on_tap)
+            return
+        end
+    end
+    return InputContainer.handleEvent(self, event)
 end
 
 -- Nothing is returned, so the book gets the event, too.
@@ -211,6 +241,13 @@ local function chapter_left(ui)
     return display and display:chapter_left()
 end
 
+local function show_band(ui, spec, on_tap)
+    local footer = ui.view.footer
+    spec.bottom = ui.view.footer_visible and footer and footer:getHeight() or 0
+    local screen = require("readingprofile_screen")
+    UIManager:show(Band:new{ sheet = screen.band(spec, Screen:getWidth(), Screen:getHeight()), on_tap = on_tap })
+end
+
 local function show(ui, is_asked, data)
     if not data then
         local why
@@ -220,10 +257,7 @@ local function show(ui, is_asked, data)
     if not data.parts.left then data.chapter = chapter_left(ui) end
     local spec, kept = opening.words(data, is_asked)
     if not spec then return false, "early" end
-    local footer = ui.view.footer
-    spec.bottom = ui.view.footer_visible and footer and footer:getHeight() or 0
-    local screen = require("readingprofile_screen")
-    UIManager:show(Band:new{ sheet = screen.band(spec, Screen:getWidth(), Screen:getHeight()) })
+    show_band(ui, spec)
     require("readingprofile_recorder").keep(kept)
     return true
 end
@@ -237,6 +271,54 @@ function opening.show_now(ui)
         end
     end
     return show(ui, true)
+end
+
+-- Drifted off --------------------------------------------------------------------------
+
+function opening.is_long(asleep_s) return asleep_s >= C.DOZE_AWAY_S end
+
+-- Where the found page is now, or nil if it can't be told: its number, and that number as
+-- KOReader's status bar has it.
+local function place_now(ui, found)
+    local doc, xp, page = ui.document, found.start_xp, found.page
+    if ui.rolling then
+        if not xp or not doc:isXPointerInDocument(xp) then return nil end
+        page = doc:getPageFromXPointer(xp)
+    elseif found.page_count ~= doc:getPageCount() then
+        return nil
+    end
+    if not page or page < 1 or page >= ui:getCurrentPage() then return nil end
+    if ui.rolling and ui.pagemap and ui.pagemap:wantsPageLabels() then
+        return page, ui.pagemap:getXPointerPageLabel(xp, true)
+    elseif doc:hasHiddenFlows() then
+        return page, doc:getPageNumberInFlow(page)
+    end
+    return page, page
+end
+
+-- KOReader's own "go back" leads to where the reader was.
+local function go_to(ui, page, xp)
+    if not ui.document then return end
+    ui.link:addCurrentLocationToStack()
+    ui:handleEvent(xp and ui.rolling and Event:new("GotoXPointer", xp) or Event:new("GotoPage", page))
+end
+
+-- Says it, once for each sleep. slept: the page view on which the device fell asleep.
+local function show_doze(ui, slept)
+    local recorder = require("readingprofile_recorder")
+    local rows, kept = recorder.last_views(C.DOZE_VIEWS + MOST_TURNS + 1)
+    local found = rows and require("readingprofile_doze").find(slept, rows, (recorder.wall()), C)
+    if not found then return false end
+    local page, label = place_now(ui, found)
+    if not page then return false end
+    local profile = require("readingprofile_profile")
+    local env, can_tap = profile.env(), Device:isTouchDevice()
+    show_band(ui, { big = profile.headline({ "doze.big", { page = label } }, env),
+        say = can_tap and profile.text({ "doze.s1" }, env) or nil },
+        can_tap and function() go_to(ui, page, found.start_xp) end or nil)
+    kept[DOZED] = slept.start_ts
+    recorder.keep(kept)
+    return true
 end
 
 local Waiting = {}
@@ -253,6 +335,15 @@ function Waiting:try()
         self.is_put_off = true
         return
     end
+    if self.slept then
+        local slept = self.slept
+        self.slept = nil
+        if show_doze(ui, slept) then return self:stop() end
+        self.is_moving = true
+        UIManager:nextTick(self.on_rest)
+        return
+    end
+    if self.is_wake then return self:stop() end
     -- Two steps with a pause between them, so that a touch never waits for both.
     local profile = require("readingprofile_profile")
     if not self.data then
@@ -289,21 +380,34 @@ function Waiting:rest()
     UIManager:scheduleIn(REST_S, self.on_rest)
 end
 
+-- The page view before this opening, or the one the device has just slept on, if it is
+-- about this book, the device fell asleep over it, and nothing was said about it yet.
+function Waiting:look_for_sleep(slept)
+    local recorder = require("readingprofile_recorder")
+    local rows, kept = recorder.last_views(1)
+    if not rows then return end
+    slept = slept or rows[1]
+    if slept and slept.book_id == self.recorder.book_id and kept[DOZED] ~= slept.start_ts
+            and require("readingprofile_doze").is_asleep(slept, (recorder.wall()), C) then
+        self.slept = slept
+    end
+end
+
 function Waiting:stop()
     self.is_over = true
     if self.ui.view.view_modules then self.ui.view.view_modules.readingprofile_opening = nil end
     UIManager:unschedule(self.on_rest)
 end
 
-function opening.wait(ui, recorder)
-    local self = setmetatable({ ui = ui, recorder = recorder, turns = 0, waits = 0 }, Waiting)
-    self.on_rest = function()
-        local ok, err = pcall(self.try, self)
-        if not ok then
-            self:stop()
-            require("readingprofile_profile").report("the opening line", err)
-        end
+function opening.wait(ui, recorder, slept)
+    local self = setmetatable({ ui = ui, recorder = recorder, turns = 0, waits = 0, is_wake = slept ~= nil }, Waiting)
+    local function safely(step, ...)
+        local ok, err = pcall(step, self, ...)
+        if ok then return end
+        self:stop()
+        require("readingprofile_profile").report("the opening line", err)
     end
+    self.on_rest = function() safely(self.try) end
     -- Drawn with every page, also when a window goes away.
     if ui.view.view_modules then
         ui.view:registerViewModule("readingprofile_opening", { paintTo = function()
@@ -315,6 +419,13 @@ function opening.wait(ui, recorder)
         UIManager:tickAfterNext(function()
             if self.is_over or not ui.document then return end
             self.page = ui:getCurrentPage()
+            safely(self.look_for_sleep, slept)
+            if self.is_wake then
+                -- The sums aren't needed for this.
+                if not self.slept then return self:stop() end
+                self.is_ready = true
+                return self.on_rest()
+            end
             -- Loading the sums takes a slow device a second, in which a tap would have
             -- to wait. So it isn't done for this line: after KOReader's start it comes
             -- when they were loaded in a moment of rest.

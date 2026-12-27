@@ -815,6 +815,10 @@ add("left.not_recorded", 0, { "Your reading isn’t being recorded, so the time 
 add("open.early", 0, { "Getting to know you" })
 add("open.early_s", 0, { "After a few days of reading, you’ll see here when you’ll finish." })
 
+-- After the device fell asleep by itself over pages that had become slow. A guess, so "may".
+add("doze.big", 0, { "You may have drifted off around page {page}", note = "The reader seems to have fallen asleep while reading." })
+add("doze.s1", 0, { "Tap here to go back to it." })
+
 -- On a home screen of another plugin.
 add("home.learning", 0, { "Learning how you read" })
 add("home.learning_s", 0, { "Your first line will be here once you have read a little." })

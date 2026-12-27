@@ -12,6 +12,9 @@ KOReader's documents, windows and events; main.lua forwards the events.
     recorder.profile() -> what the profile page is made from | nil, "busy" | "error"
     recorder.when_ready(callback)      once it can answer without a long wait
     recorder.keep(kept) -> ok, err     what the page wants to remember
+    recorder.last_views(count) -> rows, kept    the page views written last
+    r:slept_view() -> row | nil        the open page, if the device has slept on it
+    r.after_sleep = function(asleep_s) called at every wake with the book open
     recorder.forget(book_id) -> ok, err    deletes a book; nil: everything
                                        The last four: docs/contracts-profile.md
 
@@ -2170,6 +2173,7 @@ function Recorder:wake_up()
     self.just_woken = true
     self:tell("woke")
     self:after_paint()
+    if self.after_sleep and wake then protect("after_sleep", self.after_sleep, wake.asleep_s) end
 end
 
 -- Another plugin, such as a clock, may take the screensaver's place, and then
@@ -2451,6 +2455,15 @@ function Recorder:now()
         sitting_elapsed_s = self:sitting(elapsed) }
 end
 
+-- A copy: the page goes on, and may see another sleep.
+function Recorder:slept_view()
+    local view = self.pv and self.pv.view
+    if not view or view.row.sleep_count == 0 then return nil end
+    local copy = {}
+    for name, value in pairs(view.row) do copy[name] = value end
+    return copy
+end
+
 -- left: from the predictor. nil without a working model.
 function Recorder:ask_model(left)
     if not history.model or history.relearn then return nil end
@@ -2691,6 +2704,16 @@ function recorder.when_ready(callback)
     return true
 end
 
+-- nil if the history isn't open or can't be read.
+function recorder.last_views(count)
+    if not history.store then return nil end
+    local rows, err = history.store:last_rows("page_view", count)
+    if not rows then return nil, err end
+    local kept, kept_err = history.store:get_state(KEPT_KEY)
+    if kept_err then return nil, kept_err end
+    return rows, kept or {}
+end
+
 function recorder.keep(kept)
     if not history.store then return false, "error" end
     local ok, err = history.store:set_state(KEPT_KEY, kept)
@@ -2702,7 +2725,7 @@ end
 -- the tellings about it have it after the colon. `still` goes as a whole: the longest
 -- sitting in it may have been in that book.
 local function without_book(kept, book_id)
-    kept.still = nil
+    kept.still, kept.dozed = nil, nil
     if type(kept.opened) == "table" then kept.opened[tostring(book_id)] = nil end
     local told = kept.told
     if type(told) ~= "table" then return kept end

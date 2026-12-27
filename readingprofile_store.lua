@@ -1275,6 +1275,17 @@ local function rows(self, table_name, after_id, limit, is_saved_only)
     return list
 end
 
+-- The newest ones, in the same order. Only what is in the file.
+local function last_rows(self, table_name, count)
+    self:check_table(table_name)
+    local list = {}
+    self:read(function(conn)
+        run(conn, "SELECT " .. column_list[table_name] .. " FROM " .. table_name .. " ORDER BY id DESC LIMIT ?", { count }, 1,
+            function(raw) table.insert(list, 1, from_row(table_name, raw)) end)
+    end)
+    return list
+end
+
 local function get_state(self, key)
     if type(key) ~= "string" then fail("bad_value") end
     local text = self.states[key] and self.states[key][4]
@@ -1442,6 +1453,7 @@ Handle.add = guard(nil, add)
 Handle.update = guard(false, update)
 Handle.last_book_event = guard(nil, last_book_event)
 Handle.rows = guard(nil, rows)
+Handle.last_rows = guard(nil, last_rows)
 Handle.flush = guard(false, flush)
 Handle.set_state = guard(false, set_state)
 Handle.get_state = guard(nil, get_state)

@@ -136,6 +136,24 @@ local defaults = {
     -- A full line of sittings: the longest day in this many days, at least this.
     SCALE_DAYS = 63,
     SCALE_MIN_S = 1800,
+    -- "You may have drifted off": the last page views that are looked at, how near the time
+    -- untouched must be to the sleep timer, how long ago the device must have fallen asleep.
+    DOZE_VIEWS = 150,
+    DOZE_TIMER_OFF_S = 15,
+    DOZE_AWAY_S = 3600,
+    -- Pages of this book needed to know the reader's pace; words a page needs to count.
+    DOZE_KNOWN_PAGES = 20,
+    DOZE_PAGE_UNITS = 60,
+    -- The slow pages: how many, and so many of the same sitting before them. How many times
+    -- slower on average, the most that one page can add, and how far beyond the usual
+    -- differences (standard errors, of a spread of at least so much).
+    DOZE_LEAST_PAGES = 3,
+    DOZE_MOST_PAGES = 15,
+    DOZE_PAGES_BEFORE = 3,
+    DOZE_TIMES = 1.5,
+    DOZE_MOST_TIMES = 3,
+    DOZE_SURE = 4,
+    DOZE_LEAST_SPREAD = 0.15,
 }
 
 local function unknown(_, name)

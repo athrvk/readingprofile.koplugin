@@ -120,8 +120,21 @@ function ReadingProfile:init()
             self.opening = safely("the opening line", function()
                 return require("readingprofile_opening").wait(self.ui, self.recorder)
             end)
+            self.recorder.after_sleep = function(asleep_s) self:afterSleep(asleep_s) end
         end)
     end
+end
+
+-- After a long sleep with the book open, only the line about drifting off may come.
+function ReadingProfile:afterSleep(asleep_s)
+    if settings().opening == false then return end
+    safely("the opening line", function()
+        local opening = require("readingprofile_opening")
+        local slept = opening.is_long(asleep_s) and self.recorder:slept_view()
+        if not slept then return end
+        if self.opening then self.opening:stop() end
+        self.opening = opening.wait(self.ui, self.recorder, slept)
+    end)
 end
 
 -- In Tools, below KOReader's own reading statistics. KOReader's order is a table that
