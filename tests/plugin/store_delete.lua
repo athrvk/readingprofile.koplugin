@@ -367,7 +367,7 @@ spec["a closed book: the profile and the speed are those of the other one"] = fu
     read(15)
     reader.close()
     profile()
-    reader.recorder.keep({ noun = "owl", said = { ["best.big"] = { 9, 1 } },
+    reader.recorder.keep({ noun = "owl", dozed = 1767225600, said = { ["best.big"] = { 9, 1 } },
         still = { day = 9, now = { best = 42, close = 3 }, before = { best = 40 }, shown = { best = 9 } }, opened = { day = 9, ["1"] = true, ["2"] = true }, told = { day = 9, id = "share:1",
         seen = { ["share:1"] = 9, ["half:11"] = 8, ["share:2"] = 7, begin = 6 } } })
     assert_eq({ reader.recorder.forget(1) }, { true })

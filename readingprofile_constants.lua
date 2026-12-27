@@ -154,6 +154,28 @@ local defaults = {
     DOZE_MOST_TIMES = 3,
     DOZE_SURE = 4,
     DOZE_LEAST_SPREAD = 0.15,
+    -- The heartbeat of a book, in 40 parts. A part is known with so many words, and this share
+    -- of what a usual one has; the picture needs so many known parts, and pages.
+    BEAT_PART_UNITS = 60,
+    BEAT_PART_SHARE = 0.25,
+    BEAT_LEAST_KNOWN = 20,
+    BEAT_LEAST_PAGES = 10,
+    -- Of a page that took this many times longer or shorter than usual the time says nothing.
+    BEAT_FAR_OFF = 3,
+    -- The fastest stretch: parts and pages that must be known, its length in parts, how many
+    -- times faster than the rest, and how far beyond chance (standard errors, of a spread of
+    -- at least so much). High, as it is the best of some 300 stretches.
+    BEAT_FAST_KNOWN = 24,
+    BEAT_FAST_PAGES = 80,
+    BEAT_FAST_LEAST = 3,
+    BEAT_FAST_MOST = 10,
+    BEAT_FAST_TIMES = 1.2,
+    BEAT_SURE = 5,
+    BEAT_LEAST_NOISE = 0.05,
+    -- The longest sitting: seconds at least, and the share of the book it went through.
+    BEAT_LONG_S = 1800,
+    BEAT_LONG_LEAST = 0.05,
+    BEAT_LONG_MOST = 0.7,
 }
 
 local function unknown(_, name)

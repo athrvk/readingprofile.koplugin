@@ -66,9 +66,9 @@ spec["slower and slower, then nothing: back to the last page at the usual pace"]
 end
 
 spec["a reader whose pages always differ much needs more proof"] = function()
-    local function uneven(list) for i = 1, 40 do list[i].awake_s = i % 2 == 0 and 80 or 31 end end
-    assert_eq(found(evening(40, { 1.7, 1.7, 1.7 }, uneven)), nil)
-    assert_eq(found(evening(40, { 1.7, 1.7, 1.7 })), 40)
+    local function uneven(list) for i = 1, 40 do list[i].awake_s = 30 + i * 17 % 41 * 1.5 end end
+    assert_eq(found(evening(40, { 2.1, 2.1, 2.1 }, uneven)), nil)
+    assert_eq(found(evening(40, { 2.1, 2.1, 2.1 })), 40)
 end
 
 spec["only if the device fell asleep by itself, an hour ago or more"] = function()

@@ -47,6 +47,7 @@ local PLURALS = {
 
 -- What the {names} are. A new one belongs in here, or the template can't be made.
 local NAMES = {
+    page = "a page number, or another label of a page",
     at = "a time of the day", before = "a number of days", best_day = "the day with the most reading",
     best_s = "how long that was", book_words = "the words of the well-known book", books = "a number of books",
     d = "the day of the month, as a number", day = "a day", day_no = "the days since the start",

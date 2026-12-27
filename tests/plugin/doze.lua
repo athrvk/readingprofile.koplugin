@@ -36,9 +36,9 @@ local function line()
     return band() and words and words:gsub("\194\160", " "):gsub("\226\129[\166-\169]", "") or nil
 end
 
-local function start(settings)
+local function start()
     reader.start_plugin()
-    G_reader_settings:saveSetting("readingprofile", settings or { line_hint = true, line_no_page = true, installed = true })
+    G_reader_settings:saveSetting("readingprofile", { line_hint = true, line_no_page = true, installed = true })
     G_reader_settings:saveSetting("auto_suspend_timeout_seconds", 900)
 end
 
@@ -98,6 +98,7 @@ return {
         assert_eq(band() ~= nil, true, "the finger is only down")
         touch("tap", 300, at.y + 20)
         assert_eq({ ui:getCurrentPage(), band() }, { own, nil })
+        assert_eq(UIManager:getTopmostVisibleWidget(), ui, "the book's own menu down there stays shut")
         ui.link:onGoBackLink()
         assert_eq(ui:getCurrentPage(), slept_on)
         clean_up()
@@ -161,10 +162,11 @@ return {
         each_case({
             { "the button", true, 7 },
             { "half an hour", false, 0.5 },
-            { "switched off", false, 7, { line_hint = true, line_no_page = true, installed = true, opening = false } },
+            { "switched off while the book is open", false, 7, true },
         }, function(row)
-            start(row[4])
+            start()
             doze_off(reader.open_new(BOOK), row[2])
+            if row[4] then G_reader_settings:saveSetting("readingprofile", { installed = true, opening = false }) end
             wake(row[3])
             local said = line()
             clean_up()

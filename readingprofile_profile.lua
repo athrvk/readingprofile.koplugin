@@ -245,7 +245,8 @@ end
 -- The window ------------------------------------------------------------------------
 
 --[[
-    views     the way to the view in front, which is the last
+    views     the way to the view in front, which is the last: { at } a screen of the story,
+              { story } a single one, { spec } a list
     sheet     its drawing, a widget of readingprofile_screen
     begin     begin(data) -> the first view
     data      from profile.load; nil while the history is being read
@@ -301,9 +302,9 @@ function Window:build()
     if self.sheet then self.sheet:free() end
     self.sheet, self.focus = nil, nil
     self.dimen.w, self.dimen.h = w, h
-    if view.at then
-        local item = self.data.screens[view.at]
-        local folio = { view.at, #self.data.screens }
+    if view.at or view.story then
+        local item = view.story or self.data.screens[view.at]
+        local folio = view.at and { view.at, #self.data.screens }
         if item.id == "last" then
             self.sheet = screen.list(self:last_spec(item, folio), w, h)
         else
@@ -383,6 +384,7 @@ function Window:start()
     self:try("opening the page", function()
         local why
         if self.needs_data ~= false then self.data, why = profile.load(self.ui) end
+        if self.data then self.data.save_pictures = function(items) self:save_pictures(items) end end
         if self.data or self.needs_data == false then
             self.views = { self.begin(self, self.data) }
             self:build()
@@ -589,12 +591,8 @@ function Window:save_picture(item, path)
 end
 
 -- One after the other, with time for KOReader in between: each takes a moment.
-function Window:pictures()
+function Window:save_pictures(items)
     if self.is_saving then return end
-    local items = {}
-    for _i, item in ipairs(self.data.screens) do
-        if item.id ~= "more" and item.id ~= "last" then items[#items + 1] = item end
-    end
     self.is_saving = true
     local folder, name = picture_folder(), os.date("reading-profile_%Y-%m-%d_%H%M%S_")
     local wait = InfoMessage:new{ text = _("Saving the pictures…"), dismissable = false }
@@ -624,6 +622,14 @@ function Window:pictures()
         UIManager:scheduleIn(0.05, step)
     end
     UIManager:scheduleIn(0.1, step)
+end
+
+function Window:pictures()
+    local items = {}
+    for _i, item in ipairs(self.data.screens) do
+        if item.id ~= "more" and item.id ~= "last" then items[#items + 1] = item end
+    end
+    self:save_pictures(items)
 end
 
 -- Ways in --------------------------------------------------------------------------------------

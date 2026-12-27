@@ -20,11 +20,13 @@ Works on a snapshot of the tally. Pure: no KOReader imports, no clock.
                 l = { key } or { weekday = day }
             | { kind = "book", marks = { n, ... }, done, part }
             | { kind = "line", from, to }     minutes after midnight
+            | { kind = "beat", parts }        see readingprofile_heartbeat
 
 It never writes text itself. The rules: docs/contracts-profile.md, "The story".
 ]]
 
 local constants = require("readingprofile_constants")
+local heartbeat = require("readingprofile_heartbeat")
 local phrases = require("readingprofile_phrases")
 local tells = require("readingprofile_tells")
 
@@ -376,6 +378,11 @@ local function done_screen(page, snap, live, id)
     return screen("done", "big", page:say("done.big", v), { page:say("done.s1", v) }, more)
 end
 
+local function beat_screen(page, snap, id, C)
+    return heartbeat.screen(snap.books[id].beat, tells.title(snap, id, page.open_id),
+        function(key, values) return page:say(key, values) end, C)
+end
+
 local function book_screen(page, snap, parts, live)
     local left, book = parts.left, live and snap.books[live.book_id]
     -- A finished one has no end ahead.
@@ -558,8 +565,11 @@ function story.screens(snap, parts, live, memory, C)
     local finished = done_today(snap)
     local week = week_screen(page, snap, parts, C)
     local done = finished and done_screen(page, snap, live, finished)
+    local beat = finished and beat_screen(page, snap, finished, C) or nil
     local book = not finished and book_screen(page, snap, parts, live) or nil
-    local longest, promises = best_sitting(page, snap), close_values(snap, C)
+    -- These two can wait a day: there is one screen more, and its longest sitting is news enough.
+    local longest = not beat and best_sitting(page, snap) or nil
+    local promises = not beat and close_values(snap, C) or nil
     local visible, still = take_turns(memory.still, { best = longest and round(longest.read_s / 60),
         type = parts.type and type_name(parts.type), close = promises and promises.minutes }, snap.today)
     local type_ = visible.type and type_screen(page, parts, C) or nil
@@ -570,7 +580,7 @@ function story.screens(snap, parts, live, memory, C)
     -- Last, when it is known what the others show.
     local tell, told = tell_screen(page, "tell", tells.pick, snap, parts, memory.told, C)
     local count = 1
-    for _, item in pairs({ done or nil, week, book, type_, best, close, more, last }) do
+    for _, item in pairs({ done or nil, beat, week, book, type_, best, close, more, last }) do
         count = count + (item and 1 or 0)
     end
     local second
@@ -584,6 +594,7 @@ function story.screens(snap, parts, live, memory, C)
         if item then list[#list + 1] = item end
     end
     put(done)
+    put(beat)
     if is_new then put(type_) end
     put(week)
     put(book)

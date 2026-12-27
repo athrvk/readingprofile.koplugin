@@ -22,6 +22,14 @@ In `readingprofile_constants.lua`, all *(tune)*. The `ramp` limits of the types 
 | `TYPE_MIN_DAYS`, `TYPE_MIN_READING_DAYS`, `TYPE_MIN`, `TYPE_LEAD`, `TYPE_HOLD_DAYS` | 28, 10, 0.3, 0.15, 30 | The reader type |
 | `TELL_REPEAT_DAYS` | 14 | Days before a telling may come again |
 | `SCALE_DAYS`, `SCALE_MIN_S` | 63, 1800 | One scale for all sittings |
+| `DOZE_VIEWS`, `DOZE_TIMER_OFF_S`, `DOZE_AWAY_S` | 150, 15, 3600 | [Drifted off](#drifted-off): page views looked at, how near the sleep must be to the timer, how long ago |
+| `DOZE_KNOWN_PAGES`, `DOZE_PAGE_UNITS` | 20, 60 | Pages needed to know the pace, units a page needs |
+| `DOZE_LEAST_PAGES`, `DOZE_MOST_PAGES`, `DOZE_PAGES_BEFORE` | 3, 15, 3 | Slow pages, and pages of the sitting before them |
+| `DOZE_TIMES`, `DOZE_MOST_TIMES`, `DOZE_SURE`, `DOZE_LEAST_SPREAD` | 1.5, 3, 4, 0.15 | How slow, the most one page adds, standard errors, least spread |
+| `BEAT_PART_UNITS`, `BEAT_PART_SHARE`, `BEAT_LEAST_KNOWN`, `BEAT_LEAST_PAGES`, `BEAT_FAR_OFF` | 60, 0.25, 20, 10, 3 | [The heartbeat](#the-heartbeat-of-a-book): what a part and the picture need, pages left out |
+| `BEAT_FAST_KNOWN`, `BEAT_FAST_PAGES`, `BEAT_FAST_LEAST`, `BEAT_FAST_MOST` | 24, 80, 3, 10 | The fastest stretch: parts and pages known, its length in parts |
+| `BEAT_FAST_TIMES`, `BEAT_SURE`, `BEAT_LEAST_NOISE` | 1.2, 5, 0.05 | How fast, standard errors, least spread |
+| `BEAT_LONG_S`, `BEAT_LONG_LEAST`, `BEAT_LONG_MOST` | 1800, 0.05, 0.7 | The longest sitting: its length, and its share of the book |
 
 ## The column
 
@@ -62,7 +70,7 @@ Nothing in the profile may rely on `book.total_words`, `page_view.word_offset` o
 The screens never read the history. A pure module, `readingprofile_tally.lua`, keeps running sums, fed one row at a time.
 
 ```lua
-tally.NAME = "profile"   tally.VERSION = "profile-6"
+tally.NAME = "profile"   tally.VERSION = "profile-7"
 t, discarded = tally.new(state, C)
 t:add(table_name, row)        -- page_view, book, book_event, reader_event, prediction, coverage, toc_snapshot, layout. Others are ignored
 t:forget_book(book_id)        -- nothing of it stays
@@ -91,6 +99,7 @@ t:snapshot(now_ts, utc_offset_min) -> snap
                      first_seen_progress, file_mtime, units_per_page,
                      half_day, tenth_day, first_seen_day,                  -- new: these three
                      first_chapter = { units, day }|nil,                   -- new
+                     beat|nil,                        -- for heartbeat.of; finished books only
                      layout_pages,                    -- new: pages read in the latest layout
                      sizes = { { size, pages } ... } } }, -- font sizes, the one of most pages first
   langs = { [lang] = { units, pages, reading_days } },
@@ -123,6 +132,31 @@ t:snapshot(now_ts, utc_offset_min) -> snap
 Sums that P1 keeps besides these (hours of the day, weekdays, longest day) are welcome but nothing here needs them: weekdays and the longest day follow from `days`.
 
 **A promise** is the first `chapter_eta` row with `visible = 1`, a `target_xp` and one of the keys `ends_at`, `long_ends_at` (a clock time) or `left`, `long_left`, `short` (minutes), per sitting and target. Its end is `shown_value`, or `ts + 60 × shown_value` for minutes. It is kept when the page after that end appears: `pages_left` forward turns later, all in the same sitting, same book, no jump, no layout change, no page under `fastest_s`. `err_s` = that page's `start_ts` minus the promised end. Otherwise it is dropped without a score. `pages_left` includes the page in view, so with 1 the next page is the one.
+
+## The heartbeat of a book
+
+`readingprofile_heartbeat.lua`, pure. The reader's pace along a book, against their own average in it.
+
+- **Sums.** The book is cut into 40 parts by `progress`, so a new layout changes nothing. Each part has whole milliseconds and units; a page is shared out over the parts it covers. The tally keeps them for the 24 books read last; what was read before a book fell out of these stays unknown.
+- **Which pages:** read pages, a second taken off for the turn. Not with a sleep or a new layout on them, turned without a touch, longer than `PAUSE_CAP_MAX_S`, or more than 3 times off the book's pace once that is known (3,000 units).
+- **A part is known** with 60 units and a quarter of what the parts of this book usually have. The picture needs 20 known parts and 10 pages. Parts that aren't known are empty.
+- **What is said,** the first of these that holds:
+  1. `beat.fast`: 3 to 10 parts in a row, 1.2 times as fast as all the rest and 5 standard errors above it. The spread comes from the differences between neighbours, and is 0.05 at least. Needs 24 known parts and 80 pages. Parts behind the story are left out. A longer fast stretch isn't one that stands out.
+  2. `beat.long`: the longest sitting with the book, from 30 minutes, if it went through 5 to 70% of it. A page that doesn't go on from where the sitting was isn't on its way.
+  3. `beat.plain`: nothing but the picture.
+- **Measured** on the made-up readers, 416 finished books with a picture: 56 have a fastest stretch. With the pages of the same books shuffled, 13 of 4,160 do. `tools/heartbeat_people.lua`.
+
+## Drifted off
+
+`readingprofile_doze.lua`, pure: `doze.is_asleep(last, now_ts, C)` and `doze.find(last, rows, now_ts, C) -> { page, page_count, start_xp } | nil`. `last` is the page view on which the device fell asleep, `rows` the newest ones of the history.
+
+- **The device fell asleep by itself:** `sleep_cause` is `software` or `unknown`, there was one sleep on the page, and `idle_before_sleep_s` is within 15 s of `suspend_setting_s`. Never after `button` or `cover`. A Kindle's own timer looks like the button, so where that is the one that runs, nothing is said.
+- **An hour ago or more,** and nothing was read since.
+- **The pages had become slower:** the last 3 to 15 pages before it took 1.5 times the reader's median pace in this book or more, on average, and 4 standard errors above it. One page counts for at most 3 times. At least 3 pages of the same sitting come before them, and 20 pages of the book are among the last 150 views.
+- **The way back** leads to the last page before the slow ones, by its `start_xp`; in a PDF by its number, if the page count is the same.
+- **Shown** at the next opening in place of the opening line, or at a wake with the book open, where no other line comes. Once for each sleep: `kept.dozed`. For 10 seconds. A tap on the band goes back, and the book doesn't get it; KOReader's own "go back" then returns. Any other touch closes it and is the book's. It is switched off together with the opening line.
+- It isn't counted, and is in neither the tally nor the profile.
+- **Measured** on the made-up readers, `tools/doze_people.lua`. Those for tuning: 10 false alarms in 8,451 ordinary sittings, of which 804 ended by the timer; 69 of 75 dozes found. The others, looked at once: 2 in 3,682, of which 312; 9 of 24, where 13 were by a reader without a sleep timer. Half of the ways back lead to the very page. How real people drift off may differ from how they were made up.
 
 ## Reading form
 
@@ -229,6 +263,7 @@ screen.band({ big, say, bottom }, w, h)           -- the opening line; screen.bo
 | `rows` | `rows = { { label =, n, ... , gap = true|nil }, ... }`, `full` = the n of a full line | A label and marks per line. `gap`: a line of extra space before it |
 | `book` | `marks = { n, ... }`, `done` = how many are black, `part` = black share of the next one | A paragraph of marks |
 | `line` | `from`, `to`: clock times as text | One mark across the line, a time under each end |
+| `beat` | `parts = { times|false, ... }` | A bar for each part, up from a thin line if above 1, else down |
 
 In `story.screens` the label of a row is `{ key, values }`, or `{ weekday = day }` for a short weekday, and `from`, `to` are minutes after midnight. All else is the same.
 
@@ -246,7 +281,7 @@ In `story.screens` the label of a row is `{ key, values }`, or `{ weekday = day 
 | 8 | `last` | Always |
 
 - **The week screen** is the first of these that fits: no counting sitting ever → `day0`. Day 1 → `first`. Days 2 to 7 → `sofar`. Days 8 to 14 → `firstweek`, but on days 9, 11 and 13 `seven`, if the last seven days have a reading day. A form with another band than `quiet` → `form`. No reading day in the last seven → `quiet`. Band `quiet`, and all seven days recorded → `quiet`. Else → `seven`: there is reading, but not enough to compare, or some of the seven days weren't recorded and nobody knows how quiet the week was. So a reader with little history never gets a stale or an empty page.
-- **On its day, first:** a book finished today → `done`, before everything, in place of the screen `book`. If several were finished today, the last one. Then a type with `is_new`, before the week. All others keep their order.
+- **On its day, first:** a book finished today → `done`, before everything, in place of the screen `book`. If several were finished today, the last one. After it `beat`, the heartbeat of that book, if there is a picture; then `best` and `close` wait for another day. Then a type with `is_new`, before the week. All others keep their order.
 - **At most 7 screens.** Without `tell2` the table gives no more than 7; `tell2` comes only if there are fewer.
 - **In turn.** `best`, `type` and `close` stay the same for weeks. One whose headline differs from that on the last day the page was open is shown. Of the others only one is, the one that waited longest. If it is the only one of the three that there is, it comes every third day. "Headline" is the length of `best` in minutes, the name of the type, the minutes of `close`. One that couldn't be shown in between isn't new when it comes back.
 - **No two screens of one visit give the same figure.** `best` is left out if its length equals the headline of the week screen in whole minutes. `best.s1` doesn't name a usual sitting if another screen does: they look at other days and would differ. For the same reason `form.S` becomes `form.none` beside a type that names one. A telling is passed over if its `figure` is on another screen, see [Tellings](#tellings).
@@ -258,6 +293,7 @@ In `story.screens` the label of a row is `{ key, values }`, or `{ weekday = day 
 
 - `week` screens: `rows`. `first`: today. `sofar`: day 1 to today. `firstweek`: the first seven days, without today. `form`, `quiet`, `seven`, `day0`: the last seven complete days and, after a gap, today as an eighth line. The label is the short weekday, or "Today". One mark per counting sitting, in order of start. **One scale per reader:** `full` = the longest day in the last `SCALE_DAYS` days, today included, as the sum of its marks, and at least `SCALE_MIN_S`.
 - `book`, `done`: `book`. Up to 80 chapters: one mark each. More: the parts of depth 1 if there are 8 to 80. Else k chapters to a mark, k the first of 2, 5, 10, 20, 50, 100 … that gives at most 80 marks. Without chapters: 20 equal marks. The caption says which. On `done` all marks are black, and without `live` for that book there is no picture.
+- `beat`: `beat`. Also from the details of any finished book that has one, where it can be saved, too.
 - `type`: `rows`, one per band, or one per day of the week for `weekend`; `full` = 1.
 - `best`: `line`. `tell`, `close`, `more`, `last`: no picture; the space stays empty.
 
@@ -269,9 +305,10 @@ kept.said  = { [key] = { day, variant } }            -- wordings
 kept.still = { day, now = { best, type, close }, before = { the same }, shown = { [screen] = day } }
                                                      -- headlines on this day, on the one before, last shown
 kept.opened = { day, [book_id as text] = true }      -- books whose opening line was shown on this day
+kept.dozed = start_ts                                -- of the page view about which "drifted off" was said last
 ```
 
-The caller saves it with `recorder.keep(kept)` once the page has been drawn. If that fails nothing is lost but the variety. It holds no title, only keys, book ids, day numbers and, in `still`, two numbers of minutes. Deleting a book removes the ids whose part after the colon is its number, its entry in `opened`, and `still`, because the longest sitting may have been in that book; deleting everything removes all of `kept`.
+The caller saves it with `recorder.keep(kept)` once the page has been drawn. If that fails nothing is lost but the variety. It holds no title, only keys, book ids, day numbers and, in `still`, two numbers of minutes. Deleting a book removes the ids whose part after the colon is its number, its entry in `opened`, `dozed`, and `still`, because the longest sitting may have been in that book; deleting everything removes all of `kept`.
 
 ## Tellings
 
@@ -485,6 +522,9 @@ recorder.profile() -> { snap, kept, speeds = { { lang, wpm, low, high, learning 
                         predict = function(units, turns), book_id|nil, is_recording } | nil, why
 recorder.when_ready(callback) -> true | nil   -- calls back once: at once if the saved sums are loaded or there is no history yet, else after the idle load, with or without a book. Several may wait; the same function waits once. Told apart by the book open in KOReader when it asked: closing that book ends those only, recording off ends all. nil if recording is off
 recorder.keep(kept) -> ok, err                -- saves model_state "profile_type"
+recorder.last_views(count) -> rows, kept | nil, err   -- the newest page views in the file
+r:slept_view() -> row | nil                   -- a copy of the open page view, if the device slept on it
+r.after_sleep = function(asleep_s)            -- called at every wake with the book open
 recorder.forget(book_id|nil) -> ok, err       -- nil: everything
 recorder.is_little() -> boolean               -- a saved copy may take the place of what is here. Also with recording off
 recorder.file() -> path | nil, err            -- the history's file, made if there is none, with everything in it
@@ -636,6 +676,13 @@ Made by `luajit tools/phrase_table.lua` from the module; the tests compare the t
 |  | 3 | {read_s:length} and {pages} pages. / *pages = 1:* {read_s:length} and {pages} page. | seen from the start, 1 page or more | 1 |
 |  | 4 | {read_s:length} here since {first_day:date}, on {days} days. / *days = 1:* {read_s:length} here since {first_day:date}, on {days} day. | not seen from the start, read on 2 days | 1 |
 |  | 5 | {read_s:length} here on {first_day:date}. | not seen from the start, read on 1 day | 1 |
+| `cap.beat` |  | Above the line: quicker than your average here. Below it: slower. |  | 0 |
+| `beat.fast.big` |  | It flew by from {from}% to {to}% |  | 1 |
+| `beat.fast.s1` |  | A page there took you about {percent}% less time than elsewhere in {title:in}. |  | 1 |
+| `beat.long.big` |  | {read_s:length} in one sitting |  | 1 |
+| `beat.long.s1` |  | Your longest with {title:with}, from {from}% to {to}%. |  | 1 |
+| `beat.plain.big` |  | From start to finish |  | 1 |
+| `beat.plain.s1` |  | How your pace went in {title:in}. |  | 1 |
 | `type.<adjective>_<noun>`, `type.<noun>` | | The Steady Weekend Wanderer · The Steady Early Bird · The Steady Teatime Reader · The Steady Evening Reader · The Steady Night Owl · The Steady Reader · The Patient Weekend Wanderer · The Patient Early Bird · The Patient Teatime Reader · The Patient Evening Reader · The Patient Night Owl · The Patient Reader · The Nimble Weekend Wanderer · The Nimble Early Bird · The Nimble Teatime Reader · The Nimble Evening Reader · The Nimble Night Owl · The Nimble Reader · The Hungry Weekend Wanderer · The Hungry Early Bird · The Hungry Teatime Reader · The Hungry Evening Reader · The Hungry Night Owl · The Hungry Reader · The Loyal Weekend Wanderer · The Loyal Early Bird · The Loyal Teatime Reader · The Loyal Evening Reader · The Loyal Night Owl · The Loyal Reader · The Curious Weekend Wanderer · The Curious Early Bird · The Curious Teatime Reader · The Curious Evening Reader · The Curious Night Owl · The Curious Reader · The Weekend Wanderer · The Early Bird · The Teatime Reader · The Evening Reader · The Night Owl · The Reader | | 29 |
 | `band.m` |  | Morning |  | 29 |
 | `band.d` |  | Midday |  | 29 |
@@ -887,6 +934,8 @@ Made by `luajit tools/phrase_table.lua` from the module; the tests compare the t
 | `details.done` |  | Done |  | 0 |
 | `details.around` |  | around {day:date} |  | 0 |
 | `details.finished` |  | Finished |  | 0 |
+| `details.beat` |  | Your pace through the book |  | 0 |
+| `details.beat_save` |  | Save it as a picture |  | 0 |
 | `details.marks` |  | Highlights and notes |  | 0 |
 | `details.lookups` |  | Words looked up |  | 0 |
 | `details.books_read` |  | Books |  | 0 |
@@ -935,6 +984,8 @@ Made by `luajit tools/phrase_table.lua` from the module; the tests compare the t
 | `left.not_recorded` |  | Your reading isn’t being recorded, so the time left isn’t known. |  | 0 |
 | `open.early` |  | Getting to know you |  | 0 |
 | `open.early_s` |  | After a few days of reading, you’ll see here when you’ll finish. |  | 0 |
+| `doze.big` |  | You may have drifted off around page {page} |  | 0 |
+| `doze.s1` |  | Tap here to go back to it. |  | 0 |
 | `home.learning` |  | Learning how you read |  | 0 |
 | `home.learning_s` |  | Your first line will be here once you have read a little. |  | 0 |
 | `home.open` |  | How do you read? |  | 0 |

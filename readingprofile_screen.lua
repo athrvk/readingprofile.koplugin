@@ -29,6 +29,9 @@ Story spec
                   a mark per chapter, 80 at most to look well (160 still fit):
                   `done` ones black, the next one for `part`
               { kind = "line", from = "9:40 pm", to = "11:28 pm" }
+              { kind = "beat", parts = { 1.2, false, .9, ... } }
+                  a bar per part, up from a thin line if above 1, down if below; none
+                  for false
     folio     { n, of }
     no_close  true leaves out the "×" and the folio's arrows, for a saved picture
 
@@ -459,6 +462,31 @@ function pictures.book(plan, pic, width, room)
                 local dark = mark.index <= pic.done and mark.w
                     or mark.index == pic.done + 1 and mark.w * (pic.part or 0) or 0
                 plan:mark(x + mark.x, y + (i - 1) * pitch, mark.w, dark)
+            end
+        end
+    end
+end
+
+-- What reaches the edge: twice as fast or as slow, or more if there is more.
+local BEAT_HEIGHT, BEAT_LEAST_ROOM, BEAT_FULL, BEAT_BAR = 11, 6, math.log(2), .56
+
+function pictures.beat(plan, pic, width, room)
+    local height = min(room, BEAT_HEIGHT * plan.em)
+    if height < BEAT_LEAST_ROOM * plan.em then return end
+    local step = width / #pic.parts
+    local bar, full = max(2, round(step * BEAT_BAR)), BEAT_FULL
+    for _i, times in ipairs(pic.parts) do
+        if times then full = max(full, math.abs(math.log(times))) end
+    end
+    return height, function(x, y)
+        local middle, rule = y + height / 2, max(1, plan:px(.07))
+        plan.items[#plan.items + 1] = { x = round(x), y = round(middle - rule / 2), w = round(width), h = rule }
+        for i, times in ipairs(pic.parts) do
+            if times then
+                -- A bar of no height is a dot on the line.
+                local up = math.log(times) / full * (height - bar) / 2
+                plan.items[#plan.items + 1] = { mark = true, x = round(x + (i - .5) * step - bar / 2),
+                    y = round(middle - bar / 2 - max(0, up)), w = bar, h = round(bar + math.abs(up)), dark = bar }
             end
         end
     end

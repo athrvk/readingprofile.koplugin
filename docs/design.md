@@ -49,6 +49,8 @@ One line that closes by itself, with a second, smaller one under it:
 
 The first that fits is shown, at most once a day for each book. Books of pages without text, such as scans and comics, get none.
 
+**Drifted off.** If the device fell asleep by itself over pages that had become clearly slower than usual, the next opening or wake after an hour says so, once: "You may have drifted off around page 212". A tap on the line leads back there; any other touch closes it. It is a guess and says "may". It is never counted, and never said after the button or the cover. In doubt nothing is said. The rules: [contracts-profile.md](contracts-profile.md#drifted-off).
+
 ### The profile: a story, not a dashboard
 
 One idea per screen: a huge number or phrase, one short sentence, lots of empty space. Turn the page to go on, as in a book. At most 7 screens:
@@ -62,6 +64,7 @@ One idea per screen: a huge number or phrase, one short sentence, lots of empty 
 7. **Last page:** all details, pictures, a copy of the history
 
 - A new type, or a book finished today, comes first on that day.
+- **The heartbeat of a book:** on the day it is finished, one picture of your pace along it, against your own average in that book. It names the stretch that flew by only if that is more than chance, else the longest sitting. Later it is in the book's details.
 - **Every bold line has its proof under it**, from the reader's own data: the figure the rule itself used. No proof, no line.
 - Screens without enough data are skipped. Until the number and the type exist, "More to come" says when they will.
 - **It should feel written for you.** What you meet often has several wordings, and the one that says more goes first: a weekday, a title, your own usual. They are chosen by fixed rules. The same day always gives the same page.

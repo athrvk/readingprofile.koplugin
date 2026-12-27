@@ -637,6 +637,54 @@ msgstr[1] ""
 msgid "{read_s:length} here on {first_day:date}."
 msgstr ""
 
+#. Small text under a picture.
+#. Under a picture of the pace along a book. “Here” is this book.
+#: cap.beat
+msgid "Above the line: quicker than your average here. Below it: slower."
+msgstr ""
+
+#. Headline: large letters, better short.
+#. {from}: a time of the day. {to}: a time of the day.
+#. Example: It flew by from 21% to 23%
+#. Two places in a book that was finished.
+#: beat.fast.big
+msgid "It flew by from {from}% to {to}%"
+msgstr ""
+
+#. Sentence under the headline “It flew by from 21% to 23%”.
+#. {percent}: 0 to 100. {title}: the title of a book.
+#. Example: A page there took you about 55% less time than elsewhere in “Made-up Book 1”.
+#: beat.fast.s1
+msgid "A page there took you about {percent}% less time than elsewhere in {title:in}."
+msgstr ""
+
+#. Headline: large letters, better short.
+#. {read_s}: a length of time read.
+#. Example: 1 hour 48 minutes in one sitting
+#: beat.long.big
+msgid "{read_s:length} in one sitting"
+msgstr ""
+
+#. Sentence under the headline “1 hour 48 minutes in one sitting”.
+#. {title}: the title of a book. {from}: a time of the day. {to}: a time of the day.
+#. Example: Your longest with “Made-up Book 1”, from 21% to 23%.
+#. The longest sitting with this book, and the two places in it.
+#: beat.long.s1
+msgid "Your longest with {title:with}, from {from}% to {to}%."
+msgstr ""
+
+#. Headline: large letters, better short.
+#: beat.plain.big
+msgid "From start to finish"
+msgstr ""
+
+#. Sentence under the headline “From start to finish”.
+#. {title}: the title of a book.
+#. Example: How your pace went in “Made-up Book 1”.
+#: beat.plain.s1
+msgid "How your pace went in {title:in}."
+msgstr ""
+
 #. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
 #: type.steady_weekend
 msgid "The Steady Weekend Wanderer"
@@ -2575,6 +2623,16 @@ msgid "Finished"
 msgstr ""
 
 #. On the left in a list, or the title of one: short.
+#: details.beat
+msgid "Your pace through the book"
+msgstr ""
+
+#. On the left in a list, or the title of one: short.
+#: details.beat_save
+msgid "Save it as a picture"
+msgstr ""
+
+#. On the left in a list, or the title of one: short.
 #: details.marks
 msgid "Highlights and notes"
 msgstr ""
@@ -2813,6 +2871,19 @@ msgstr ""
 #. Small text in a strip shown when a book is opened.
 #: open.early_s
 msgid "After a few days of reading, you’ll see here when you’ll finish."
+msgstr ""
+
+#. Headline: large letters, better short.
+#. {page}: a page number, or another label of a page.
+#. Example: You may have drifted off around page 212
+#. The reader seems to have fallen asleep while reading.
+#: doze.big
+msgid "You may have drifted off around page {page}"
+msgstr ""
+
+#. Sentence under the headline “You may have drifted off around page 212”.
+#: doze.s1
+msgid "Tap here to go back to it."
 msgstr ""
 
 #. On a home screen.

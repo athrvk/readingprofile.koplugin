@@ -266,6 +266,16 @@ add("done.s1", 1,
     { "{read_s:length} here on {first_day:date}.", when = "not seen from the start, read on 1 day",
         test = function(v) return not v.whole and v.days < 2 end })
 
+-- The heartbeat of a finished book. `from` and `to` are places in it, in percent.
+add("cap.beat", 0, { "Above the line: quicker than your average here. Below it: slower.", note = "Under a picture of the pace along a book. “Here” is this book." })
+add("beat.fast.big", 1, { "It flew by from {from}% to {to}%", note = "Two places in a book that was finished." })
+add("beat.fast.s1", 1, { "A page there took you about {percent}% less time than elsewhere in {title:in}." })
+add("beat.long.big", 1, { "{read_s:length} in one sitting" })
+add("beat.long.s1", 1, { "Your longest with {title:with}, from {from}% to {to}%.",
+    note = "The longest sitting with this book, and the two places in it." })
+add("beat.plain.big", 1, { "From start to finish" })
+add("beat.plain.s1", 1, { "How your pace went in {title:in}." })
+
 -- The type --------------------------------------------------------------------------
 
 add("type.steady_weekend", 29, { "The Steady Weekend Wanderer" })
@@ -756,6 +766,8 @@ add("details.about", 0, { "about {left_s:rough}" })
 add("details.done", 0, { "Done", ctx = "when the book will be finished", note = "The value beside it is a date." })
 add("details.around", 0, { "around {day:date}" })
 add("details.finished", 0, { "Finished" })
+add("details.beat", 0, { "Your pace through the book" })
+add("details.beat_save", 0, { "Save it as a picture" })
 add("details.marks", 0, { "Highlights and notes" })
 add("details.lookups", 0, { "Words looked up" })
 add("details.books_read", 0, { "Books" })

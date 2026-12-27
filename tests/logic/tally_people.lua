@@ -469,6 +469,13 @@ local function reopened(t)
     return again
 end
 
+-- The heartbeat has a spec of its own, which works it out in another way.
+local function snapshot(t, ...)
+    local snap = t:snapshot(...)
+    for _, book in pairs(snap.books) do book.beat = nil end
+    return snap
+end
+
 -- Everything up to the view at `last`: the rows of the other tables by their time.
 local function until_view(data, last)
     local view = data.page_view[last]
@@ -602,9 +609,9 @@ spec["odd rows, against the slow calculation"] = function()
             for _, later in ipairs({ 0, 600, 601, 7200, 86400 * 101 }) do
                 local now = view.start_ts + view.total_s + later
                 local want = slow(part, now, view.utc_offset_min)
-                compare(feed(tally.new(nil, C), part, "before"):snapshot(now, view.utc_offset_min), want,
+                compare(snapshot(feed(tally.new(nil, C), part, "before"), now, view.utc_offset_min), want,
                     "seed " .. seed)
-                compare(feed(tally.new(nil, C), part, "after"):snapshot(now, view.utc_offset_min), want,
+                compare(snapshot(feed(tally.new(nil, C), part, "after"), now, view.utc_offset_min), want,
                     "seed " .. seed)
             end
         end
@@ -620,7 +627,7 @@ spec["clocks before and after 2026"] = function()
             local last = #data.page_view * part / 6
             local rows, now = until_view(data, last), data.page_view[last].start_ts + 50
             local t = feed(tally.new(nil, C), rows, "before")
-            compare(reopened(t):snapshot(now, 0), slow(rows, now, 0), "seed " .. seed)
+            compare(snapshot(reopened(t), now, 0), slow(rows, now, 0), "seed " .. seed)
         end
     end
 end
@@ -633,8 +640,8 @@ spec["two and a half years, folded on the way"] = function()
         local t = tally.new(nil, C)
         feed(t, data, "before")
         local now = last.start_ts + 50
-        compare(t:snapshot(now, 0), slow(data, now, 0), "seed " .. seed)
-        compare(reopened(t):snapshot(now, 0), slow(data, now, 0), "seed " .. seed)
+        compare(snapshot(t, now, 0), slow(data, now, 0), "seed " .. seed)
+        compare(snapshot(reopened(t), now, 0), slow(data, now, 0), "seed " .. seed)
     end
 end
 
@@ -659,7 +666,7 @@ spec["saved and opened again after every row"] = function()
         end
         both("page_view", view)
         if i % 60 == 0 then both("book", data.book[i / 60]) end
-        assert_eq(stop_and_go:snapshot(view.start_ts, 60), straight:snapshot(view.start_ts, 60))
+        assert_eq(snapshot(stop_and_go, view.start_ts, 60), snapshot(straight, view.start_ts, 60))
     end
     assert_eq(stop_and_go:upto(), straight:upto())
 end
@@ -750,7 +757,7 @@ if folder then
                         feed(t, fresh, share == 0.64 and "before" or "after")
                         local now = views[last].start_ts + views[last].total_s + 1800
                         local want, scored = slow(so_far, now, views[last].utc_offset_min)
-                        local got = t:snapshot(now, views[last].utc_offset_min)
+                        local got = snapshot(t, now, views[last].utc_offset_min)
                         compare(got, want, name)
                         local met = 0
                         for _, promise in ipairs(scored) do met = met + (promise.meets_target and 1 or 0) end

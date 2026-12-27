@@ -47,8 +47,9 @@ local backmatter = require("readingprofile_backmatter")
 local classify = require("readingprofile_classify")
 local compare = require("readingprofile_compare")
 local constants = require("readingprofile_constants")
+local heartbeat = require("readingprofile_heartbeat")
 
-local tally = { NAME = "profile", VERSION = "profile-6" }
+local tally = { NAME = "profile", VERSION = "profile-7" }
 
 local Tally = {}
 Tally.__index = Tally
@@ -96,6 +97,9 @@ local OPENING_UNITS = 3000
 local SIZE_STEP = 0.5
 -- Books whose pace is kept. One that comes back later is learned again.
 local MOST_AT_HAND = 8
+-- Books whose heartbeat is kept, those read last. Of one that comes back later, what was read
+-- before stays unknown.
+local MOST_BEATS = 24
 -- After waking, the battery is looked at once the page is drawn: not sooner than this, nor
 -- later than that. Awake for longer than half a day without a sleep: the clock was set.
 local PAINT_S, LOOK_S, LONGEST_AWAKE_S = 5, 60, 12 * 3600
@@ -185,6 +189,9 @@ local SITTING = { list = "number", least = 11 }
 
 local SHAPE = {
     at_hand = { whole = true, map = { view = "number", pace = { optional = true, list = "number", least = 4 } } },
+    beats = { whole = true, map = { view = "number", pages = "number", ms = { list = "number", least = heartbeat.PARTS },
+        units = { list = "number", least = heartbeat.PARTS }, now = { optional = true, list = "number", least = 4 },
+        best = { optional = true, list = "number", least = 3 } } },
     size_day = { optional = true, day = "number", books = { whole = true, map = { list = "number", least = 4 } } },
     layout_sizes = { whole = true, map = "number" }, size_days = { list = "number", least = 3 },
     first_pages = { optional = true, list = "number", least = 3 },
@@ -275,7 +282,7 @@ end
 local function empty()
     local s = { upto = zeros({ "page_view", "book_event", "reader_event", "prediction", "coverage",
             "toc_snapshot", "layout" }),
-        at_hand = {}, layout_sizes = {}, size_days = { 0, 0, 0 }, days = {}, old = { reading_days = 0, early_days = 0, months = {}, langs = {}, longest = {} },
+        at_hand = {}, beats = {}, layout_sizes = {}, size_days = { 0, 0, 0 }, days = {}, old = { reading_days = 0, early_days = 0, months = {}, langs = {}, longest = {} },
         totals = zeros({ "ms", "pages", "units", "sittings" }), weekdays = {}, hours = {}, books = {},
         pending = {}, promises = {}, scored = {}, off = {} }
     for i = 1, 7 do s.weekdays[i] = 0 end
@@ -451,22 +458,38 @@ end
 
 -- How it was read -----------------------------------------------------------------------
 
--- What is only kept for the books being read. The one not read for longest goes first.
-function Tally:hand(key, id)
-    local at_hand = self.s.at_hand
-    local own = at_hand[key]
+-- What is only kept for the `most` books read last. The one not read for longest goes first.
+local function own_entry(entries, key, id, most, new)
+    local own = entries[key]
     if not own then
         local count, oldest = 0, nil
-        for other, entry in pairs(at_hand) do
+        for other, entry in pairs(entries) do
             count = count + 1
-            if not oldest or entry.view < at_hand[oldest].view then oldest = other end
+            if not oldest or entry.view < entries[oldest].view then oldest = other end
         end
-        if count >= MOST_AT_HAND then at_hand[oldest] = nil end
-        own = {}
-        at_hand[key] = own
+        if count >= most then entries[oldest] = nil end
+        own = new()
+        entries[key] = own
     end
     own.view = id
     return own
+end
+
+function Tally:hand(key, id)
+    return own_entry(self.s.at_hand, key, id, MOST_AT_HAND, function() return {} end)
+end
+
+-- Along the book. Not the time of a page on which somebody was away, or that turned by itself.
+function Tally:note_beat(row, key, id, from, to, ms, page_s, units)
+    local C, pace = self.C, self.s.at_hand[key].pace
+    local beat = own_entry(self.s.beats, key, id, MOST_BEATS, heartbeat.new)
+    local seconds = page_s - C.TURN_COST_S
+    heartbeat.add_to_sitting(beat, self.s.sitting.view, from, to, ms, 3 * (to - from))
+    if seconds <= 0 or page_s > C.PAUSE_CAP_MAX_S or (amount(row.sleep_count) or 0) > 0 or row.touched == 0
+            or row.layout_changed == 1 then return end
+    local times = pace and pace[2] >= OPENING_UNITS and seconds / units / (pace[1] / pace[2]) or 1
+    if times > C.BEAT_FAR_OFF or times < 1 / C.BEAT_FAR_OFF then return end
+    heartbeat.add(beat, from, to, math.floor(seconds * 1000 + 0.5), units)
 end
 
 -- For the pace within a sitting. Pages with a menu, a word looked up or a sleep on them
@@ -821,6 +844,8 @@ function rows.page_view(self, row, id)
                 + add_range(book.ranges, place(progress), place(progress + page),
                     JOIN_PAGES * page * WHOLE + SAME_PLACE)
             note_places(book, progress, page, day, start_ts)
+            self:note_beat(row, key, id, progress, math.min(1, progress + page * (share or 1)), ms,
+                page_s, units)
             if chapter_left then note_first_chapter(book, progress, page, chapter_left, day, units) end
             -- The last page of the story was read and left. Not a page of the notes: those are
             -- looked up from anywhere in the book.
@@ -1099,6 +1124,14 @@ local function sizes_out(sizes)
     return list
 end
 
+-- For heartbeat.of.
+function Tally:beat_out(key, book)
+    local beat = self.s.beats[key]
+    if not beat then return nil end
+    return { pages = beat.pages, ms = { unpack(beat.ms) }, units = { unpack(beat.units) },
+        best = beat.best and { unpack(beat.best) }, story_end = book.story_end }
+end
+
 function Tally:books_out(days_read)
     local out, langs, count, finished = {}, {}, 0, 0
     for key, book in pairs(self.s.books) do
@@ -1112,7 +1145,7 @@ function Tally:books_out(days_read)
                 pages = book.pages, units = book.units,
                     reading_days = (book.folded_days or 0) + (days_read[key] or 0),
                 lookups = book.lookups or 0, highlights = book.highlights or 0, notes = book.notes or 0,
-                finished_day = finished_on, furthest = book.furthest,
+                finished_day = finished_on, beat = finished_on and self:beat_out(key, book) or nil, furthest = book.furthest,
                 half_day = seen_at < 0.5 and book.half_day or nil,
                     tenth_day = seen_at < 0.9 and book.tenth_day or nil,
                 first_chapter = chapter and chapter[1] > 0 and { units = chapter[1], day = chapter[2] } or nil,

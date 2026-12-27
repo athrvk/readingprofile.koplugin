@@ -9,9 +9,10 @@ They only say what stands in a list; readingprofile_profile draws and turns them
     details.copy(data, copy)           which copy of the history; copy(share_safe)
     details.recorded(data)             what is recorded
 
-    data = { snap, book_id|nil, parts, now_ts, say = function(key, values, variant) -> text }
+    data = { snap, book_id|nil, parts, now_ts, say = function(key, values, variant) -> text,
+             save_pictures = function(screens) }
 
-    view = { spec, ... } for screen.list, and
+    view = { story } for one screen of the story, or { spec, ... } for screen.list, and
         rows[i].open()   what a tap on the row leads to: a view, or nil if it did
                          something by itself
         days[d]()        the same for the days of a month
@@ -21,6 +22,7 @@ Every figure is one of the snapshot, or a sum or average of those.
 ]]
 
 local constants = require("readingprofile_constants")
+local heartbeat = require("readingprofile_heartbeat")
 local phrases = require("readingprofile_phrases")
 local tells = require("readingprofile_tells")
 
@@ -81,6 +83,15 @@ local function present_sitting(data)
     return nil
 end
 
+-- Its pace, once it is finished: to look at, and to save.
+local function beat_rows(data, book, book_id)
+    local item = book.finished_day and heartbeat.screen(book.beat, tells.title(data.snap, book_id, data.book_id),
+        function(key, values) return { key, values, 1 } end, C)
+    if not item then return {} end
+    return { { data.say("details.beat"), go = true, open = function() return { story = item } end },
+        { data.say("details.beat_save"), go = true, open = function() data.save_pictures({ item }) end } }
+end
+
 function details.book(data, book_id)
     local snap, say = data.snap, data.say
     local book, is_open = snap.books[book_id], book_id == data.book_id
@@ -110,6 +121,7 @@ function details.book(data, book_id)
     row(4, "font_size", book.sizes and book.sizes[1] and tostring(book.sizes[1].size))
     row(4, "marks", tostring((book.highlights or 0) + (book.notes or 0)))
     row(4, "lookups", tostring(book.lookups or 0))
+    groups[5] = beat_rows(data, book, book_id)
     return { spec = { title = title_of(data, book), rows = grouped(groups), foot = foot(data) } }
 end
 
