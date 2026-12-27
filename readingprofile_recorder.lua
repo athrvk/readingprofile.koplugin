@@ -2602,6 +2602,26 @@ function history:speeds(snap, open_book)
     return list, book and self:speed_in(open_book, book.lang, book.units) or nil
 end
 
+-- For a book that is new here: what it is written in, and seconds for so many units and turns, by
+-- the pace of the book before it in that language. nil as long as either isn't sure.
+function history:new_book(snap, book_id)
+    local lang = active and active.language_is_sure and active.language or nil
+    if not lang or not self.model then return nil end
+    local newest
+    for id, book in pairs(snap.books) do
+        if id ~= book_id and book.lang == lang and book.last_day and (not newest
+                or book.last_day > snap.books[newest].last_day
+                or book.last_day == snap.books[newest].last_day and id > newest) then
+            newest = id
+        end
+    end
+    if not newest or not finish.settled(snap, self:speed_in(newest, lang), C) then return nil end
+    local model = self.model
+    return { lang = lang, predict = function(units, turns)
+        return model:predict(book_id, { words = units, pages = turns }).all.mid_s
+    end }
+end
+
 -- True if the tally and the model know the whole history now. Else why not.
 function history:is_ready()
     if not self.model_loaded then with_model(self.load_model, self, true) end
@@ -2653,7 +2673,7 @@ function history:profile()
         end
     end
     return { snap = snap, kept = kept or {}, speeds = speeds, predict = predict, book_id = book_id,
-        is_recording = is_recording }
+        new_book = book_id and function() return self:new_book(snap, book_id) end or nil, is_recording = is_recording }
 end
 
 function recorder.profile()

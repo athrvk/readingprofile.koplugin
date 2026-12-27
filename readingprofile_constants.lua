@@ -176,6 +176,42 @@ local defaults = {
     BEAT_LONG_S = 1800,
     BEAT_LONG_LEAST = 0.05,
     BEAT_LONG_MOST = 0.7,
+
+    -- A book that is new here (docs/contracts-profile.md) --------------------------
+
+    -- Pages of it that are counted, spread over its story.
+    FIT_PAGES = 32,
+    -- Days looked at for a usual evening, and reading days needed among them.
+    FIT_DAYS = 28,
+    FIT_READING_DAYS = 7,
+    -- From this share of the reading time on, a reading day is called an evening.
+    FIT_EVENING_SHARE = 0.67,
+    -- Earlier books in its language to compare with: at least, at most, and the units read in each.
+    FIT_BOOKS = 3,
+    FIT_MOST_BOOKS = 5,
+    FIT_BOOK_UNITS = 5000,
+    -- Longer sentences, or more uncommon words: than each of them, and by this factor than the
+    -- one in the middle.
+    FIT_LONGER = 1.2,
+    FIT_RARER = 1.25,
+    FIT_OVER_EACH = 1.05,
+    -- More evenings than this are not worth a number.
+    FIT_MOST_DAYS = 100,
+
+    -- Tonight ------------------------------------------------------------------------
+
+    -- Days looked at, evenings needed among them, and the most minutes that the middle half of
+    -- their ends may be apart.
+    TONIGHT_DAYS = 28,
+    TONIGHT_EVENINGS = 10,
+    TONIGHT_SPREAD_MIN = 60,
+    -- Further from the usual end than this, nothing is said yet.
+    TONIGHT_AHEAD_MIN = 240,
+    -- A chapter fits if it would still fit when it took so many times longer, on this share of
+    -- the evenings that lasted at least until now, and there have to be so many of those.
+    TONIGHT_LONGER = 1.35,
+    TONIGHT_SHARE = 0.85,
+    TONIGHT_LASTING = 5,
 }
 
 local function unknown(_, name)

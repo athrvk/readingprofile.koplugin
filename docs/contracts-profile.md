@@ -30,6 +30,12 @@ In `readingprofile_constants.lua`, all *(tune)*. The `ramp` limits of the types 
 | `BEAT_FAST_KNOWN`, `BEAT_FAST_PAGES`, `BEAT_FAST_LEAST`, `BEAT_FAST_MOST` | 24, 80, 3, 10 | The fastest stretch: parts and pages known, its length in parts |
 | `BEAT_FAST_TIMES`, `BEAT_SURE`, `BEAT_LEAST_NOISE` | 1.2, 5, 0.05 | How fast, standard errors, least spread |
 | `BEAT_LONG_S`, `BEAT_LONG_LEAST`, `BEAT_LONG_MOST` | 1800, 0.05, 0.7 | The longest sitting: its length, and its share of the book |
+| `FIT_PAGES` | 32 | Pages counted of a book that is new here |
+| `FIT_DAYS`, `FIT_READING_DAYS`, `FIT_EVENING_SHARE`, `FIT_MOST_DAYS` | 28, 7, 0.67, 100 | How many evenings it takes, and when they are called evenings |
+| `FIT_BOOKS`, `FIT_MOST_BOOKS`, `FIT_BOOK_UNITS` | 3, 5, 5000 | Earlier books it is compared with |
+| `FIT_LONGER`, `FIT_RARER`, `FIT_OVER_EACH` | 1.2, 1.25, 1.05 | Longer sentences or more uncommon words than the middle one of these, and than each of them |
+| `TONIGHT_DAYS`, `TONIGHT_EVENINGS`, `TONIGHT_SPREAD_MIN`, `TONIGHT_AHEAD_MIN` | 28, 10, 60, 240 | When there is a usual end of an evening |
+| `TONIGHT_LONGER`, `TONIGHT_SHARE`, `TONIGHT_LASTING` | 1.35, 0.85, 5 | When a chapter fits before it |
 
 ## The column
 
@@ -100,6 +106,7 @@ t:snapshot(now_ts, utc_offset_min) -> snap
                      half_day, tenth_day, first_seen_day,                  -- new: these three
                      first_chapter = { units, day }|nil,                   -- new
                      beat|nil,                        -- for heartbeat.of; finished books only
+                     text = { pages, units, sentences, words, uncommon }|nil,
                      layout_pages,                    -- new: pages read in the latest layout
                      sizes = { { size, pages } ... } } }, -- font sizes, the one of most pages first
   langs = { [lang] = { units, pages, reading_days } },
@@ -112,6 +119,7 @@ t:snapshot(now_ts, utc_offset_min) -> snap
 ```
 
 - `end_pages` counts pages read with `chapter_pages_left = 0`, `text_pages` those where it isn't NULL. A view with `page_share` counts as so many pages; `pages` goes up when one is complete. `units_per_page` is the mean over pages read in the book's latest layout; the layout before it is remembered too, older ones aren't. `book_id` of a sitting is the book with most reading time in it, `books` how many had a page view.
+- `text` of a book sums up its pages read whose sentences were counted; `words` and `uncommon` only of those with a count of uncommon words.
 - `sittings`, `langs` and `totals` count from the first page view on; only `snap.sittings` is cut at 100 days. `totals.sittings` counts the counting ones.
 - `lookups` counts `dictionary`, `wikipedia` and `translate` events.
 - `layout` rows come before the page views that use them; `id` and `font_size` are enough. A page without its row has no size.
@@ -239,6 +247,38 @@ finish.opening(live, snap, left, day, now) -> nil | { key, values }
 - Needs 7 recorded days with 3 reading days: `first_guess = true`. From 14 with 5: false. `why`: `early` before that, `far` if `around_day` is more than `FINISH_SHOW_DAYS` after today. Then there is no date anywhere, only the time left.
 - **In weeks,** for `far`: `left_s` over `usual.read_s` of the form. nil without a form, with `n` under 28, under 0.75 or over 12. Under 1.5 it is 1; under 3 it is rounded to halves, else to whole weeks. The caller puts it into `parts.weeks`.
 - **Opening line**, first that fits: no `left` → nil. Last read in this book 7 or more days ago → `back`. `left_s` at most the median sitting of 28 days → `tonight` from 6 pm to 4 am, else `today`. A day → `around`, the first guess too. Else `left`.
+
+## A book that is new here
+
+```lua
+fit.start(items, page_count) -> page                   -- where the story begins; items as KOReader's list of chapters
+fit.is_new(snap, book_id, at) -> boolean               -- at: where it is open, 0 to 1
+fit.size(sample) -> nil | { units, screens }
+fit.time(snap, seconds, C) -> nil | { days, is_evening }
+fit.compare(snap, text, lang, book_id, C) -> { longer|nil, rarer|nil }   -- each { this, others, books, factor }
+fit.of(snap, sample, predict, lang, book_id, C) -> nil | { days, is_evening, longer, rarer }
+fit.told(more) -> nil | "longer" | "rarer"
+```
+
+- **New:** without a page read in the history, and open in the first 2 % of the book. Or first read today, first seen in the first 2 %, and not finished.
+- **Sample** (`readingprofile_sampler`): the middle page of each of `FIT_PAGES` equal parts of the story, from `fit.start` to `backmatter.page`, without hidden sections and without the last page of the book. A page a slice, 0.1 s apart, once the chapter in view is counted and the language is sure; 1 s after a page turn. Its counts are kept apart from the predictor's, whose average is one of the present chapter. Nothing in a PDF, in scroll mode, while KOReader lays the book out in parts, or once the middle one of the pages counted took longer than `COUNT_BUDGET_MS`. The line waits for it as long as no more than 15 pages were turned. Made only for a new book and a reader with enough reading days, and not if the line for opening a book is switched off.
+- `fit.start`: the first chapter of at least 1 % of the book and 3 pages, if it begins in the first tenth; else page 1.
+- **Size:** mean units of the sample × pages of the story. On the 13 long books of `tests/long`, in two sizes of letters: off by 2.5 % and 1.4 % (median), 18.5 % at most, in a book of songs. The mark was 10 %.
+- **Speed:** that of the book read before it in its language, which has to be settled; the new one says nothing about itself yet. `recorder.profile().new_book()` gives `{ lang, predict }`.
+- **Evenings:** seconds over the mean `read_s` of the reading days in the last `FIT_DAYS`, at least `FIT_READING_DAYS`; from 20 on to fives, above `FIT_MOST_DAYS` nothing. Evenings if `FIT_EVENING_SHARE` of the time is after 6 pm, else days. Other open books take no share: for 376 books of made-up readers (the ones for tuning) the number was right in the median compared with the days on which the book was read, 1.8 times too high with an even share. Single books are far less sure: 41 % within a quarter, 86 % within a factor of two. Hence "about".
+- **Compared** with the last `FIT_MOST_BOOKS`, at least `FIT_BOOKS`, begun no later than it, in the same language, with `FIT_BOOK_UNITS` read in each. Words in a sentence are `units / (sentences - pages)`, as each page cuts one sentence in two; uncommon words are a share of the words. Said if above the middle one by `FIT_LONGER` or `FIT_RARER`, above each by `FIT_OVER_EACH`, and different in whole numbers.
+
+## Tonight
+
+```lua
+tonight.of(snap, now, left_s, C) -> nil | { at, fits }  -- at: minutes after midnight
+```
+
+- The end of an evening is the `end_ts` of the last sitting of a day, if that is after 6 pm; days begin at 4 am. Today doesn't count.
+- nil before 6 pm, under `TONIGHT_EVENINGS`, with more than `TONIGHT_SPREAD_MIN` between the first and the last quarter of the ends, more than `TONIGHT_AHEAD_MIN` before the median, and from the median on.
+- `fits`: now + `TONIGHT_LONGER` × `left_s` is no later than the median, and `TONIGHT_SHARE` of the evenings that lasted until now also lasted until then, of at least `TONIGHT_LASTING`.
+- **Measured** at each chapter start and each start of a sitting in the evening, with a chapter under way. On 26 made-up readers looked at once: finished that evening in 87 % (437 times), where "less left than a usual sitting" is right in 85 % of the same evenings (610 times) and in 81 % of all. A thin lead: on those evenings any chapter was finished in 78 %. The mark was 75 %, and better than that rule. On the readers for tuning 84 % against 80 %, and still 83 % if the time left is taken a quarter too short.
+- **Left out:** whether the next chapter fits, too. 67 % and 71 %, under the mark.
 
 ## Screens as data
 
@@ -519,7 +559,8 @@ phrases.date(day, env)  phrases.clock(min, env)  phrases.weekday_short(day, env)
 
 ```lua
 recorder.profile() -> { snap, kept, speeds = { { lang, wpm, low, high, learning }, ... },
-                        predict = function(units, turns), book_id|nil, is_recording } | nil, why
+                        predict = function(units, turns), book_id|nil,
+                        new_book = function() -> { lang, predict }|nil, is_recording } | nil, why
 recorder.when_ready(callback) -> true | nil   -- calls back once: at once if the saved sums are loaded or there is no history yet, else after the idle load, with or without a book. Several may wait; the same function waits once. Told apart by the book open in KOReader when it asked: closing that book ends those only, recording off ends all. nil if recording is off
 recorder.keep(kept) -> ok, err                -- saves model_state "profile_type"
 recorder.last_views(count) -> rows, kept | nil, err   -- the newest page views in the file
@@ -898,10 +939,18 @@ Made by `luajit tools/phrase_table.lua` from the module; the tests compare the t
 |  | 2 | {todo} chapters to go. / *todo = 1:* {todo} chapter to go. | 2 chapters or more | 2 |
 |  | 3 | You are at {percent}%. | 1 to 99% | 2 |
 |  | 4 | This is the last chapter. | in the last chapter | 2 |
+| `open.evenings` |  | About {days} of your usual evenings / *days = 1:* About one of your usual evenings |  | 15 |
+| `open.days` |  | About {days} of your usual reading days / *days = 1:* About one of your usual reading days |  | 15 |
+| `open.s_longer` |  | Longer sentences than in your last books: about {this} words, not {others}. / *this = 1:* Longer sentences than in your last books: about {this} word, not {others}. |  | 15 |
+| `open.s_rarer` |  | More uncommon words than in your last books: about {this} in 100, not {others}. |  | 15 |
 | `road.finish` |  | You’ll finish this chapter around {at:clock} |  | 2 |
 | `road.finish_book` |  | You’ll reach the end around {at:clock} |  | 2 |
 | `road.next` |  | Next chapter |  | 2 |
 | `road.today` |  | today |  | 2 |
+| `road.usual_stop` |  | You usually stop |  | 15 |
+| `road.around` |  | around {at:clock} |  | 15 |
+| `road.this_chapter` |  | This chapter |  | 15 |
+| `road.fits` |  | fits before that |  | 15 |
 | `until.title` |  | Read until… |  | 0 |
 | `until.stop` |  | The next good place to stop |  | 0 |
 | `until.chapter` |  | The end of this chapter |  | 0 |
@@ -933,6 +982,12 @@ Made by `luajit tools/phrase_table.lua` from the module; the tests compare the t
 | `details.about` |  | about {left_s:rough} |  | 0 |
 | `details.done` |  | Done |  | 0 |
 | `details.around` |  | around {day:date} |  | 0 |
+| `details.fit` |  | For you |  | 15 |
+| `details.evenings` |  | about {days} evenings / *days = 1:* about one evening |  | 15 |
+| `details.some_days` |  | about {days} days / *days = 1:* about one day |  | 15 |
+| `details.sentence` |  | Words in a sentence |  | 15 |
+| `details.uncommon` |  | Uncommon words in 100 |  | 15 |
+| `details.than` |  | {this}, in your last books {others} |  | 15 |
 | `details.finished` |  | Finished |  | 0 |
 | `details.beat` |  | Your pace through the book |  | 0 |
 | `details.beat_save` |  | Save it as a picture |  | 0 |

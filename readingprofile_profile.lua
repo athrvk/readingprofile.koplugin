@@ -11,6 +11,8 @@ The profile page: one full-screen window that turns like a book.
     profile.read(ui, is_day_later) -> data | nil, why
                                            the history, and what is left of the open book
     profile.add_day(data)                  the finish day, if it was left for later
+    profile.add_fit(data, ui)              what a new book is like for this reader, once a sample of it
+                                           is counted
     profile.load(ui) -> data | nil, why    the same with all that the page is made of
     profile.live(ui, book_id)              the open book, for finish and story
     profile.report(place, err)             one line in the log, without titles or paths
@@ -179,6 +181,8 @@ function profile.read(ui, is_day_later)
         parts.left = finish.left(data.live, snap, history.predict)
         if not is_day_later then profile.add_day(data) end
     end
+    data.new_book = history.new_book
+    if not is_day_later then profile.add_fit(data, ui) end
     return profile.add_texts(data)
 end
 
@@ -186,6 +190,21 @@ function profile.add_day(data)
     local parts = data.parts
     if not parts.left then return end
     parts.day, parts.day_why = finish.day(data.snap, data.book_id, parts.left.units_left, C)
+end
+
+-- Where the book is open, 0 to 1.
+function profile.place(ui) return (ui:getCurrentPage() - 1) / math.max(1, ui.document:getPageCount()) end
+
+function profile.add_fit(data, ui)
+    local opening = ui.document and ui.readingprofile and ui.readingprofile.opening
+    local sample = opening and opening.sampler and opening.sampler:sample()
+    if not sample or not data.new_book then return end
+    local ok, err = pcall(function()
+        local fit = require("readingprofile_fit")
+        local new = fit.is_new(data.snap, data.book_id, profile.place(ui)) and data.new_book()
+        if new then data.parts.fit = fit.of(data.snap, sample, new.predict, new.lang, data.book_id, C) end
+    end)
+    if not ok then profile.report("a new book", err) end
 end
 
 function profile.load(ui)

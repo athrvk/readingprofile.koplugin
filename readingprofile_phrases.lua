@@ -725,12 +725,23 @@ add("open.where", 2,
     { "You are at {percent}%.", when = "1 to 99%", test = under_way },
     { "This is the last chapter.", when = "in the last chapter", test = in_last_chapter })
 
+-- A book that is new here: how long it will take, and how it compares.
+add("open.evenings", 15, { "About {days} of your usual evenings", one = "About one of your usual evenings", count = "days" })
+add("open.days", 15, { "About {days} of your usual reading days", one = "About one of your usual reading days", count = "days" })
+add("open.s_longer", 15, { "Longer sentences than in your last books: about {this} words, not {others}.",
+    one = "Longer sentences than in your last books: about {this} word, not {others}.", count = "this" })
+add("open.s_rarer", 15, { "More uncommon words than in your last books: about {this} in 100, not {others}." })
+
 -- The cards that the line under the text opens -------------------------------------------------
 
 add("road.finish", 2, { "You’ll finish this chapter around {at:clock}" })
 add("road.finish_book", 2, { "You’ll reach the end around {at:clock}" })
 add("road.next", 2, { "Next chapter" })
 add("road.today", 2, { "today" })
+add("road.usual_stop", 15, { "You usually stop", note = "In the evening. The value beside it is a time: “around 11:30 pm”." })
+add("road.around", 15, { "around {at:clock}" })
+add("road.this_chapter", 15, { "This chapter" })
+add("road.fits", 15, { "fits before that", note = "Beside “This chapter”, under the time at which the reader usually stops." })
 add("until.title", 0, { "Read until…" })
 add("until.stop", 0, { "The next good place to stop" })
 add("until.chapter", 0, { "The end of this chapter" })
@@ -765,6 +776,12 @@ add("details.time_left", 0, { "Time left" })
 add("details.about", 0, { "about {left_s:rough}" })
 add("details.done", 0, { "Done", ctx = "when the book will be finished", note = "The value beside it is a date." })
 add("details.around", 0, { "around {day:date}" })
+add("details.fit", 15, { "For you", note = "Beside it: about how many evenings a new book will take this reader." })
+add("details.evenings", 15, { "about {days} evenings", one = "about one evening", count = "days" })
+add("details.some_days", 15, { "about {days} days", one = "about one day", count = "days" })
+add("details.sentence", 15, { "Words in a sentence" })
+add("details.uncommon", 15, { "Uncommon words in 100" })
+add("details.than", 15, { "{this}, in your last books {others}" })
 add("details.finished", 0, { "Finished" })
 add("details.beat", 0, { "Your pace through the book" })
 add("details.beat_save", 0, { "Save it as a picture" })

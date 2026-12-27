@@ -6,7 +6,8 @@ The line when a book is opened: "Done around 9 January", for four seconds.
                                   and the sums of the history are loaded. If the reader
                                   was turning pages then, or a window was open, it comes
                                   at the next rest, but only within the first pages.
-        -> waiting                waiting:turned() at every PageUpdate, waiting:stop()
+        -> waiting                waiting:turned() at every PageUpdate, waiting:close();
+                                  waiting.sampler counts a few pages of a book that is new here
                                   Before all that it looks whether the reader drifted
                                   off the last time, see "Drifted off" below
     opening.wait(ui, recorder, slept)
@@ -22,7 +23,8 @@ The line when a book is opened: "Done around 9 January", for four seconds.
 It lies above the status bar like KOReader's notifications: any touch or key closes
 it and still reaches the book. At most once per book and day, and not when the
 reader has only looked elsewhere for a moment. While the end of the book isn't known, it says
-when the chapter will be finished. Before the first real line it says, once
+when the chapter will be finished. A book that is new here has a line of its own on its first
+day: how many evenings it will take this reader. Before the first real line it says, once
 a day, that it is too early. If anything else is unknown or fails there is no line, and nobody notices.
 ]]
 
@@ -45,6 +47,8 @@ local REST_S = 2
 local MOST_TURNS = 5
 -- How often it rests again while the chapter is being counted.
 local MOST_WAITS = 4
+-- In a book that is new here, which begins with a title and a list of contents, and is counted first.
+local MOST_NEW_TURNS, NEW_SHARE = 15, 0.02
 -- A chapter that is over sooner than this isn't worth a time, and nobody reads on for longer than this.
 local SHORT_S, LONG_S = 300, 3 * 3600
 -- The day of the open days in `kept`: { day = 20800, [book_id as text] = true }.
@@ -173,6 +177,19 @@ local function chapter_words(data, is_asked)
         keep_said(data, seen, is_asked)
 end
 
+-- A book that is new here: how long it will take, and how it compares with the last ones.
+local function new_words(data, is_asked)
+    local new = data.parts.fit
+    if not new then return nil end
+    local is_over, seen = is_said(data, is_asked)
+    if is_over then return nil end
+    local profile = require("readingprofile_profile")
+    local told = require("readingprofile_fit").told(new)
+    return { big = profile.headline({ new.is_evening and "open.evenings" or "open.days", { days = new.days } }, data.env),
+        say = told and profile.text({ "open.s_" .. told, new[told] }, data.env) or nil },
+        keep_said(data, seen, is_asked)
+end
+
 -- For a reader about whom too little is known. Once a day, and never after a real line.
 local function early_words(data)
     local snap, kept = data.snap, data.kept
@@ -196,7 +213,8 @@ function opening.words(data, is_asked)
     local snap, live, left = data.snap, data.live, data.parts.left
     local book = live and snap.books[live.book_id]
     if not left then
-        local spec, kept = chapter_words(data, is_asked)
+        local spec, kept = new_words(data, is_asked)
+        if not spec then spec, kept = chapter_words(data, is_asked) end
         if spec or is_asked then return spec, kept end
         return early_words(data)
     end
@@ -346,31 +364,67 @@ function Waiting:try()
     if self.is_wake then return self:stop() end
     -- Two steps with a pause between them, so that a touch never waits for both.
     local profile = require("readingprofile_profile")
+    -- The pages of a new book are still being counted: a long first chapter goes before them. The
+    -- history is read once they are.
+    if self.sampler and self.sampler:is_working() then return self:wait_more() end
     if not self.data then
-        self.data = profile.read(ui, true)
+        local why
+        self.data, why = profile.read(ui, true)
+        -- The last pages of the book before may not be added up yet.
+        if why == "busy" and self.waits < MOST_WAITS then
+            self.waits = self.waits + 1
+            return self:wait_more()
+        end
         if not self.data then return self:stop() end
         self.is_moving = true
         UIManager:nextTick(self.on_rest)
         return
     end
+    local is_waiting = self:waits_for_sample()
+    -- It wasn't a new book after all, and the first pages are over.
+    if not self.may_be_new and self.turns > MOST_TURNS then return self:stop() end
+    if is_waiting then return self:wait_more() end
     -- The chapter is still being counted. What was read of the history holds until a page is turned.
     if self.waits < MOST_WAITS and may_say_chapter(self.data) and chapter_left(ui) == true then
-        self.waits, self.is_moving = self.waits + 1, true
-        UIManager:scheduleIn(REST_S, self.on_rest)
-        return
+        self.waits = self.waits + 1
+        return self:wait_more()
     end
     self:stop()
     profile.add_day(self.data)
+    profile.add_fit(self.data, ui)
     show(ui, false, self.data)
+end
+
+function Waiting:wait_more()
+    self.is_moving = true
+    UIManager:unschedule(self.on_rest)
+    UIManager:scheduleIn(REST_S, self.on_rest)
+end
+
+-- A new book, and enough known of the reader: a few of its pages are counted first.
+function Waiting:waits_for_sample()
+    local fit, data = require("readingprofile_fit"), self.data
+    if not data.book_id or not data.parts.recording or not self.ui.rolling
+            or not fit.is_new(data.snap, data.book_id, require("readingprofile_profile").place(self.ui))
+            or not fit.time(data.snap, 1) then
+        self.may_be_new = false
+        return false
+    end
+    if not self.sampler then
+        self.sampler = require("readingprofile_sampler").new(self.ui, self.recorder)
+        self.sampler:start()
+    end
+    return self.sampler:is_working()
 end
 
 -- Every turn begins the rest anew. It is ours only at the start of the reading.
 function Waiting:turned()
+    if self.sampler then self.sampler:turned() end
     if self.is_over or not self.page then return end
     local page = self.ui:getCurrentPage()
     if page == self.page then return end
     self.page, self.turns = page, self.turns + 1
-    if self.turns > MOST_TURNS then return self:stop() end
+    if self.turns > (self.may_be_new and MOST_NEW_TURNS or MOST_TURNS) then return self:stop() end
     self:rest()
 end
 
@@ -399,6 +453,11 @@ function Waiting:stop()
     UIManager:unschedule(self.on_rest)
 end
 
+function Waiting:close()
+    if self.sampler then self.sampler:stop() end
+    self:stop()
+end
+
 function opening.wait(ui, recorder, slept)
     local self = setmetatable({ ui = ui, recorder = recorder, turns = 0, waits = 0, is_wake = slept ~= nil }, Waiting)
     local function safely(step, ...)
@@ -419,6 +478,7 @@ function opening.wait(ui, recorder, slept)
         UIManager:tickAfterNext(function()
             if self.is_over or not ui.document then return end
             self.page = ui:getCurrentPage()
+            self.may_be_new = ui.rolling ~= nil and self.page <= 1 + NEW_SHARE * ui.document:getPageCount()
             safely(self.look_for_sleep, slept)
             if self.is_wake then
                 -- The sums aren't needed for this.

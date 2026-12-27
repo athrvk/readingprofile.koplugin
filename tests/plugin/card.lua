@@ -91,6 +91,33 @@ return {
         end)
     end,
 
+    ["in the evening the card says when it usually ends, and that the chapter fits"] = function()
+        local ui, d = open("many")
+        for _ = 1, 12 do
+            turn()
+            if d.line.key == "left" then break end
+        end
+        local snap = { today = math.floor((reader.wall + 330 * 60 - 4 * 3600) / 86400), sittings = {}, books = {}, days = {},
+            langs = {} }
+        local midnight = snap.today * 86400 - 330 * 60
+        for day = snap.today - 12, snap.today - 1 do
+            snap.sittings[#snap.sittings + 1] = { day = day, utc_offset_min = 330, read_s = 3600,
+                end_ts = (day * 86400 - 330 * 60) + 23.5 * 3600 + (day % 3) * 60 }
+        end
+        reader.recorder.profile = function() return { snap = snap, kept = {}, speeds = {}, is_recording = true } end
+        each_case({ { "at eight", 20, true }, { "at noon", 12, false } }, function(row)
+            reader.wall = midnight + row[2] * 3600
+            touch(d, "tap")
+            local said = {}
+            for _, one in ipairs(card().sheet.areas.rows) do said[one.row[1]] = one.row[2] end
+            reader.tap(5, 5)
+            assert_eq({ said["You usually stop"], said["This chapter"] },
+                row[3] and { "around 23:30", "fits before that" } or {})
+        end)
+        ui:handleEvent(Event:new("Suspend"))
+        reader.stop_plugin()
+    end,
+
     ["the line counts down to the chosen place, names its page, and is the chapter's again"] = function()
         each_case({
             { "The next good place to stop", "printed" },
