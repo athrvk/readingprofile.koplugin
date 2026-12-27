@@ -608,6 +608,13 @@ function ReadingProfile:addToMainMenu(menu_items)
                     _("In KOReader's own status bar, in its font. The bar has to be visible, and to show this item. KOReader's Status bar menu has more settings for it: “External content” switches it on and off, and “Arrange items in status bar” moves it.")),
                 self:lineItem("menu.off", "off", nil, nil, true),
                 {
+                    text = say("menu.touch"),
+                    help_text = _("Only under the text. A tap on the words shows what lies ahead: when you'll finish the chapter, the next good place to stop, the next chapter and the book. A long press lets you choose where to stop, and the line counts down to it."),
+                    enabled_func = function() return display.place() == "page" end,
+                    checked_func = function() return settings().touch ~= false end,
+                    callback = function() save("touch", settings().touch == false) end,
+                },
+                {
                     text = say("menu.stops"),
                     help_text = _("Only under the text, and only in a long chapter: a break that is printed in the book, or in English books the end of a scene. To find it, the plugin reads ahead in the chapter. Nothing of the text is saved."),
                     enabled_func = function() return display.place() == "page" end,

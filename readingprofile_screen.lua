@@ -7,6 +7,7 @@ where things are; turning pages, taps and menus are the caller's.
     screen.story(spec, w, h)     one page of the story
     screen.list(spec, w, h)      a page of rows, or a month
     screen.band(spec, w, h)      a strip over the bottom of the book's page
+    screen.card(spec, w, h)      a small one in a frame, above the line under the text
     screen.box                   the same as screen.band
 
 w, h: the size to draw for; without them, the screen's. All texts come ready for
@@ -46,6 +47,13 @@ List spec
 
 Band spec
     big, say, bottom = height of the status bar under it
+
+Card spec
+    big       the headline
+    ribbon    { done, to, mark, label }: a bar, black up to `done`, with `to` at its end and a
+              tick with its label at `mark`; both from 0 to 1
+    rows      { label, value | nil, is_on = true for the one that is chosen }, ...
+    bottom    how far its lower edge is from that of the screen
 
 The widget has
     dimen     what it covers. The caller shows it at 0, 0 in any case
@@ -90,6 +98,8 @@ local MAX_SAY_LINES = 4
 -- German and Russian are a third longer. Rather more lines than a sentence less, if the
 -- page has the room anyway.
 local MOST_SAY_LINES = 6
+-- The card above the line: its width at most, and the room around the words of a row.
+local CARD_WIDTH, CARD_ROW = 36, 1.7
 local NOTE_LINE, SAY_LINE, ROW_LINE = 1.3, 1.42, 1.45
 
 local function round(x) return floor(x + .5) end
@@ -151,6 +161,8 @@ end
 function Sheet:paint_item(bb, item, x, y)
     if item.text then
         text_widget(item):paintTo(bb, x + item.x, y + item.glyph_y)
+    elseif item.frame then
+        bb:paintBorder(x + item.x, y + item.y, item.w, item.h, item.frame, BLACK, item.radius)
     elseif item.mark then
         paint_mark(bb, item, x + item.x, y + item.y)
     else
@@ -958,6 +970,74 @@ function screen.band(spec, w, h)
     local y = plan:put(big, left, top + rule + 1.5 * em)
     if say then plan:put(say, left, y + .75 * em) end
     return plan:finish(Geom:new{ x = 0, y = top, w = plan.w, h = height })
+end
+
+-- Card ----------------------------------------------------------------------------
+
+function screen.card(spec, w, h)
+    local big_texts, small = all_texts(spec)
+    if spec.ribbon then
+        small[#small + 1] = spec.ribbon.to
+        small[#small + 1] = spec.ribbon.label
+    end
+    local plan = new_plan(spec, w, h, big_texts, small)
+    local em = plan.em
+    local outer = min(plan.w - 2 * plan:px(1.6), plan:px(CARD_WIDTH))
+    local left, inside = floor((plan.w - outer) / 2), plan:px(1.8)
+    local x, width = left + inside, outer - 2 * inside
+    local big
+    for step = 1, #SIZE.band do
+        big = plan:block(spec.big, "big", SIZE.band[step], 1.15, width, { how = "balance", max = step == #SIZE.band and 3 or nil })
+        if #big == 1 then break end
+    end
+    -- All from the top of the card; it is moved to its place at the end.
+    local y = plan:put(big, x, 1.5 * em)
+    if spec.ribbon then
+        local r = spec.ribbon
+        y = y + 1.5 * em
+        plan:mark(x, y, width, width * r.done)
+        local below = y + 1.35 * em
+        local to = plan:block(r.to, "small", SIZE.note, NOTE_LINE, width * .45, { max = 1 })
+        plan:put(to, 0, below, x + width)
+        if r.mark then
+            local tick, reach = max(2, plan:px(.2)), .45 * em
+            local at = x + width * r.mark
+            plan.items[#plan.items + 1] = { x = round(at - tick / 2), y = round(y - reach), w = tick,
+                h = round(MARK.height * em + 2 * reach) }
+            local label = plan:block(r.label, "small", SIZE.note, NOTE_LINE, width * .45, { max = 1 })
+            local from = max(x, min(at - label.widest / 2, x + width - to.widest - em - label.widest))
+            -- Not under another place than its own.
+            if at - from <= label.widest + em then plan:put(label, from, below) end
+        end
+        y = below + to.height
+    end
+    if #spec.rows > 0 then y = y + .8 * em end
+    local rows = {}
+    for i, row in ipairs(spec.rows) do
+        local value = row[2] and plan:block(row[2], "small", SIZE.row, NOTE_LINE, width * .5, { max = 2, how = "avoid_orphan" })
+        local label = plan:block(row[1], "small", SIZE.row, NOTE_LINE, width - (value and value.widest + em or 0),
+            { max = 3, how = "avoid_orphan" })
+        local height = max(label.height, value and value.height or 0) + CARD_ROW * em
+        plan.items[#plan.items + 1] = { x = round(x), y = round(y), w = round(width), h = max(1, plan:px(.05)) }
+        plan:put(label, x, y + (height - label.height) / 2)
+        if value then plan:put(value, 0, y + (height - value.height) / 2, x + width) end
+        -- What is chosen now has a bar beside it.
+        if row.is_on then
+            plan.items[#plan.items + 1] = { x = round(x - .8 * em), y = round(y + .5 * em), w = plan:px(.3), h = round(height - em) }
+        end
+        rows[i] = { dimen = plan:area(left, y, outer, height), row = row, index = i }
+        y = y + height
+    end
+    plan.areas.rows = rows
+    local height = round(y + (#rows > 0 and .5 or 1.3) * em)
+    local top = max(0, plan.h - (spec.bottom or 0) - height - plan:px(.3))
+    for _i, item in ipairs(plan.items) do
+        item.y = item.y + top
+        item.glyph_y = item.glyph_y and item.glyph_y + top
+    end
+    for _i, row in ipairs(rows) do row.dimen.y = row.dimen.y + top end
+    table.insert(plan.items, 1, { frame = max(1, plan:px(.08)), radius = plan:px(.8), x = left, y = top, w = outer, h = height })
+    return plan:finish(Geom:new{ x = left, y = top, w = outer, h = height })
 end
 
 -- Another name for the same, see docs/contracts-profile.md.

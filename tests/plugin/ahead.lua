@@ -145,6 +145,11 @@ return {
             ui.document.configurable.font_size = 30
             ui:handleEvent(require("ui/event"):new("SetFontSize", 30))
         end)
+        -- KOReader lays out the rest behind the page in view: until then the pages move.
+        function ui.document.getPartialRerenderingsCount() return 1 end
+        settle()
+        assert_eq({ d.ahead.is_off, d.ahead:stop(ui:getCurrentPage(), d.recorder.signature) }, {}, "it waits")
+        ui.document.getPartialRerenderingsCount = nil
         settle()
         there = page_with(ui, LAST_WORDS)
         go(there - 1)

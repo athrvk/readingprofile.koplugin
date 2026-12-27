@@ -148,6 +148,9 @@ local function short(language) return language and language:match("^%a+"):lower(
 function Ahead:chain(page)
     local p = self.predictor
     if self.is_off or not self.ui.rolling or p.is_dear or page >= self.doc:getPageCount() then return nil end
+    -- After its look was changed, KOReader lays out only the chapters it needs until it opens the
+    -- book again by itself. Until then the pages move while they are read.
+    if self.doc.getPartialRerenderingsCount and self.doc:getPartialRerenderingsCount() > 0 then return nil end
     local chain = p.chains[p:target(page) or "end"]
     return chain and chain.suffix and chain.index[page] and chain or nil
 end

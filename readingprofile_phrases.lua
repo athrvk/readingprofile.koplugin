@@ -715,6 +715,20 @@ add("open.where", 2,
     { "You are at {percent}%.", when = "1 to 99%", test = under_way },
     { "This is the last chapter.", when = "in the last chapter", test = in_last_chapter })
 
+-- The cards that the line under the text opens -------------------------------------------------
+
+add("road.finish", 2, { "You’ll finish this chapter around {at:clock}" })
+add("road.finish_book", 2, { "You’ll reach the end around {at:clock}" })
+add("road.next", 2, { "Next chapter" })
+add("road.today", 2, { "today" })
+add("until.title", 0, { "Read until…" })
+add("until.stop", 0, { "The next good place to stop" })
+add("until.chapter", 0, { "The end of this chapter" })
+add("until.book", 0, { "The end" })
+add("until.next", 0, { "The end of the next chapter" })
+add("until.minutes", 0, { "About 20 minutes from now" })
+add("until.none", 0, { "No stop, just the chapter" })
+
 -- All details -------------------------------------------------------------------------------
 
 add("details.title", 0, { "All details" })
@@ -772,6 +786,7 @@ add("menu.right", 0, { "Under the text, right" })
 add("menu.status_bar", 0, { "In KOReader’s status bar" })
 add("menu.off", 0, { "Off" })
 add("menu.stops", 0, { "Also show good places to stop" })
+add("menu.touch", 0, { "Tap or long-press it for more" })
 add("menu.opening", 0, { "Show when I’ll finish, when I open a book" })
 add("menu.history", 0, { "My reading history" })
 add("menu.record", 0, { "Record my reading" })

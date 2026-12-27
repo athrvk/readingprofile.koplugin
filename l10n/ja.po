@@ -2307,6 +2307,65 @@ msgstr "{percent}%まで読みました。"
 msgid "This is the last chapter."
 msgstr "最後の章です。"
 
+#. Headline of a small card.
+#. {at}: a time of the day.
+#. Example: You’ll finish this chapter around 1:12 am
+#: road.finish
+msgid "You’ll finish this chapter around {at:clock}"
+msgstr "この章は{at:clock}ごろに読み終わります"
+
+#. Headline of a small card.
+#. {at}: a time of the day.
+#. Example: You’ll reach the end around 1:12 am
+#: road.finish_book
+msgid "You’ll reach the end around {at:clock}"
+msgstr "{at:clock}ごろに最後まで読み終わります"
+
+#. In a small card, short.
+#: road.next
+msgid "Next chapter"
+msgstr "次の章"
+
+#. In a small card, short.
+#: road.today
+msgid "today"
+msgstr "今日"
+
+#. Headline of a small card. The lines below it are places in the book.
+#: until.title
+msgid "Read until…"
+msgstr "どこまで読みますか"
+
+#. Under the headline “Read until…”: a line to tap, short.
+#: until.stop
+msgid "The next good place to stop"
+msgstr "次の区切りのよい所"
+
+#. Under the headline “Read until…”: a line to tap, short.
+#: until.chapter
+msgid "The end of this chapter"
+msgstr "この章の終わり"
+
+#. Under the headline “Read until…”: a line to tap, short.
+#: until.book
+msgid "The end"
+msgstr "最後"
+
+#. Under the headline “Read until…”: a line to tap, short.
+#: until.next
+msgid "The end of the next chapter"
+msgstr "次の章の終わり"
+
+#. Under the headline “Read until…”: a line to tap, short.
+#: until.minutes
+msgid "About 20 minutes from now"
+msgstr "今から約20分"
+
+#. Under the headline “Read until…”: a line to tap, short.
+#: until.none
+msgid "No stop, just the chapter"
+msgstr "目標なし、章の残り時間だけ"
+
 #. On the left in a list, or the title of one: short.
 #. In place of a book's title.
 #. At the start of a sentence, in place of a title.
@@ -4095,12 +4154,37 @@ msgstr "%1、このページに区切りのよい所"
 msgid "%1, good place to stop in %2"
 msgstr "%1、%2後に区切りのよい所"
 
+#. Message or help text.
+#: readingprofile_display.lua
+msgid "Your stop is on this page"
+msgstr "このページが目標の所です"
+
+#. A rough time to the place where the reader wants to stop. %1 is one such as "45 min".
+#: readingprofile_display.lua
+msgid "About %1 to your stop"
+msgstr "目標まで約%1"
+
+#. The time to the place where the reader wants to stop. %1 is one such as "13 min".
+#: readingprofile_display.lua
+msgid "%1 to your stop"
+msgstr "目標まで%1"
+
 #. Entry of a menu: short.
 #: menu.stops
 msgid "Also show good places to stop"
 msgstr "区切りのよい所も表示"
 
+#. Entry of a menu: short.
+#: menu.touch
+msgid "Tap or long-press it for more"
+msgstr "タップか長押しで詳しく表示"
+
 #. Message or help text.
 #: main.lua
 msgid "Only under the text, and only in a long chapter: a break that is printed in the book, or in English books the end of a scene. To find it, the plugin reads ahead in the chapter. Nothing of the text is saved."
 msgstr "本文の下に、長い章でのみ表示します。本に印刷された区切り、または英語の本では場面の終わりです。見つけるために、プラグインが章の先を読みます。本文は一切保存されません。"
+
+#. Message or help text.
+#: main.lua
+msgid "Only under the text. A tap on the words shows what lies ahead: when you'll finish the chapter, the next good place to stop, the next chapter and the book. A long press lets you choose where to stop, and the line counts down to it."
+msgstr "本文の下に表示するときだけ使えます。文字をタップすると、この先のことがわかります。章を読み終わる時刻、次の区切りのよい所、次の章、本全体です。長押しすると、どこまで読むかを選べ、そこまでの残り時間が表示されます。"

@@ -38,6 +38,7 @@ local _ = require("readingprofile_l10n")
 local T = require("ffi/util").template
 local constants = require("readingprofile_constants")
 local eta = require("readingprofile_eta")
+local goal = require("readingprofile_goal")
 local page_line = require("readingprofile_line")
 local predictor = require("readingprofile_predictor")
 local scroll = require("readingprofile_scroll")
@@ -107,7 +108,7 @@ end
 
 -- With a file of translations that isn't finished: all of the line or nothing.
 local PARTS = { "%1 min", "%1 h", "%1 h %2 min", "%1 left in chapter", "%1 left in book", "About %1 left in chapter",
-    "About %1 left in book" }
+    "About %1 left in book", "%1 to your stop", "About %1 to your stop" }
 
 local function duration(minutes)
     local _ = _.whole(PARTS)
@@ -139,6 +140,18 @@ local function words_with_stop(text, stop)
     end
     -- @translators %1 is the time left in the chapter, such as "32 min left in chapter", %2 a time such as "6 min".
     return T(_("%1, good place to stop in %2"), text, duration(stop.minutes))
+end
+
+-- For who has chosen where to stop.
+local function words_for_goal(line)
+    if line.is_here then return _("Your stop is on this page") end
+    local _ = _.whole(PARTS)
+    if line.about then
+        -- @translators A rough time to the place where the reader wants to stop. %1 is one such as "45 min".
+        return T(_("About %1 to your stop"), duration(line.minutes))
+    end
+    -- @translators The time to the place where the reader wants to stop. %1 is one such as "13 min".
+    return T(_("%1 to your stop"), duration(line.minutes))
 end
 
 -- KOReader's compact status bar makes every space as thin as a hair, which leaves no
@@ -175,6 +188,10 @@ function display.new(ui, recorder)
     local ok, ahead = pcall(require, "readingprofile_ahead")
     self.ahead = ok and ahead.new(ui, self.predictor) or nil
     self.logged_stops = {}
+    if ui.document and ui.registerTouchZones then
+        local is_there, card = pcall(require, "readingprofile_card")
+        if is_there then card.touch(self, ui) end
+    end
     -- One function each, so that they can be found again to be removed.
     self.content = function() return self:current_text() end
     self.on_count = function() recorder:tell("count") end
@@ -237,18 +254,21 @@ function Display:current_text()
     return self.recorder.pv and self.text and with_firm_spaces(self.text) or nil
 end
 
--- Sets text and line. True if the text is another one.
-function Display:show(line, is_book, facts)
-    local text = words_for(line, is_book)
+-- Sets text and line. True if the text is another one. to_goal: what is said instead of the
+-- chapter's time, which goes into the log all the same, as one that nobody saw.
+function Display:show(line, is_book, facts, to_goal)
+    local chapter_text = words_for(line, is_book)
+    local text = to_goal and words_for_goal(to_goal) or chapter_text
     self.line, self.is_book = line, is_book
     if text == self.text then return false end
     self.text = text
     self:set_page_line()
     facts = facts or {}
     facts.kind = "chapter_eta"
-    facts.shown_key, facts.shown_text = line.key, text
+    facts.shown_key, facts.shown_text = line.key, chapter_text
     facts.shown_value = line.key == "left" and line.minutes or nil
     self.unlogged = self.recorder:stamp(facts)
+    self.is_unseen = to_goal ~= nil
     self.awaits_paint = true
     return true
 end
@@ -375,7 +395,7 @@ function Display:next_stop(now, facts)
     local is_here = place.page < now.page + step
     local line = eta.chapter_line({ mid_s = math.max(1, mid_s) })
     if not is_here and line.key ~= "left" then return nil end
-    return { id = place.id, is_here = is_here, minutes = not is_here and line.minutes or nil, row = { kind = "stop",
+    return { id = place.id, page = place.page, share = place.share, is_here = is_here, minutes = not is_here and line.minutes or nil, row = { kind = "stop",
         model_version = place.version, weights_version = place.weights_version,
         words_left = math.floor(words + 0.5), pages_left = math.ceil(pages), mid_s = math.max(1, mid_s),
         shown_key = is_here and "here" or "left", shown_value = not is_here and line.minutes or nil } }
@@ -400,13 +420,16 @@ function Display:work_out_chapter(why)
         return self:show({ key = "none" })
     end
     self.predictor:layout(now.signature)
+    goal.settle(self, now, why == "forward")
     local facts, left, learning = self:estimate(now)
     if facts then
         local line = eta.chapter_line({ mid_s = facts.mid_s, low_s = facts.low_s, high_s = facts.high_s,
             learning = learning, is_last_page = left.is_last_page })
-        self.stop = line.key == "left" and self:next_stop(now, facts) or nil
-        return self:show(line, left.is_book, facts)
+        local to_goal = not learning and display.place() == "page" and goal.line(self, now, facts) or nil
+        self.stop = not to_goal and line.key == "left" and self:next_stop(now, facts) or nil
+        return self:show(line, left.is_book, facts, to_goal)
     end
+    if why == "rerender" and self.text and self.goal then return false end
     if why == "rerender" and self.text then
         -- Laid out again: the words are the same, they only need counting anew. But
         -- this may not be the last page any more.
@@ -461,7 +484,7 @@ function Display:log_shown()
     self.unlogged = nil
     if not row then return end
     -- Someone may turn on, or close the book, before the page was drawn.
-    row.visible = not self.awaits_paint and self:is_visible()
+    row.visible = not self.awaits_paint and not self.is_unseen and self:is_visible()
     self.recorder:add_prediction(row)
 end
 
@@ -925,6 +948,15 @@ function Display:set_align(align)
     display.save_align(align)
     self:set_page_line()
     if display.place() == "page" then self:draw() end
+end
+
+-- Where the reader wants to stop, from goal.ahead; nil: nowhere.
+function Display:set_goal(place)
+    local now = self.recorder:now()
+    if not now then return end
+    goal.keep(self, now, place)
+    if self:work_out() then self:draw() end
+    self:log_shown()
 end
 
 function Display:set_stops(is_on)

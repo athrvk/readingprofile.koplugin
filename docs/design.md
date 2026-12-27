@@ -30,6 +30,9 @@ How the plugin works, and why. Numbers marked *(tune)* are starting guesses that
 - Whole minutes up to an hour, steps of 5 minutes up to three hours, half hours above. It updates on page turns and on wake, and once on the page a book opens on, as soon as there is something to say. Drawn with the page, it costs no refresh of its own.
 - If it isn't certain that a page is the last one, the time is shown.
 - **A good place to stop,** in a long chapter: `32 min left in chapter, good place to stop in 6 min`, then `… good place to stop on this page`. Only under the text, not in the status bar, and only if the chapter goes on for 10 minutes or more after it: else its end is the better place. If it doesn't fit beside the time in letters of the same size, it isn't said. On by default, one tick in the menu. See *Good places to stop*.
+- **A tap on the line** opens a small card right above it: when the chapter ends by the clock, the way there with one good place to stop on it, how long the next chapter is, and when the book is finished. What isn’t known is left out. Any touch closes it.
+- **A long press** asks “Read until…”: the next good place to stop, the end of this chapter, the end of the next, or about 20 minutes from now (left out if one of the others is within 5 minutes of that). The line then counts down, `12 min to your stop`, says `Your stop is on this page` there, and is the chapter’s again after it. No alarm and no window. The choice holds for this book until the reading day ends at 4 in the morning, also when the letters change or the book is opened again.
+- **Only the words** and a little around them can be touched, and only under the text. What the reader has set for a corner of the screen in KOReader comes first.
 
 ### When you open a book
 
@@ -184,6 +187,7 @@ The history is one SQLite file in KOReader's settings folder, written in batches
   - Under the text, left / center / right
   - In KOReader's status bar
   - Off
+  - Tap or long-press it for more
   - Also show good places to stop
 - Show when I'll finish, when I open a book
 - My reading history

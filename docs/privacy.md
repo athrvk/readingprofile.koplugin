@@ -27,7 +27,7 @@ The text of a book, pictures of its pages, the words you look up or search for, 
 |---|---|
 | `readingprofile.sqlite3` in KOReader's settings folder, and beside it the same name ending in `-wal`, `-shm` or `-journal` while it is in use | The history |
 | The same name with `.corrupt-` and a date | A damaged history that was put aside. Rare |
-| `settings.reader.lua`, KOReader's own settings, under `readingprofile` | The plugin's settings, such as where the line stands, and the last line it showed, with that book's fingerprint and page |
+| `settings.reader.lua`, KOReader's own settings, under `readingprofile` | The plugin's settings, such as where the line stands, and the last line it showed, with that book's fingerprint and page. The same for the place where you chose to stop, until you pass it or choose none |
 | Files named `reading-…`, in your books folder | Copies and spreadsheets you saved. Also `reading-history-replaced-…`: what was here before you brought a copy back |
 | `reading-profile_….png`, in KOReader's folder for screenshots | Pictures you saved |
 

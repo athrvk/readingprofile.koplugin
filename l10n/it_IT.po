@@ -2390,6 +2390,65 @@ msgstr "{percent}% già letto."
 msgid "This is the last chapter."
 msgstr "Questo è l’ultimo capitolo."
 
+#. Headline of a small card.
+#. {at}: a time of the day.
+#. Example: You’ll finish this chapter around 1:12 am
+#: road.finish
+msgid "You’ll finish this chapter around {at:clock}"
+msgstr "Finirà questo capitolo verso {at:clock}"
+
+#. Headline of a small card.
+#. {at}: a time of the day.
+#. Example: You’ll reach the end around 1:12 am
+#: road.finish_book
+msgid "You’ll reach the end around {at:clock}"
+msgstr "Arriverà alla fine verso {at:clock}"
+
+#. In a small card, short.
+#: road.next
+msgid "Next chapter"
+msgstr "Capitolo successivo"
+
+#. In a small card, short.
+#: road.today
+msgid "today"
+msgstr "oggi"
+
+#. Headline of a small card. The lines below it are places in the book.
+#: until.title
+msgid "Read until…"
+msgstr "Leggere fino a…"
+
+#. Under the headline “Read until…”: a line to tap, short.
+#: until.stop
+msgid "The next good place to stop"
+msgstr "Il prossimo buon punto per fermarsi"
+
+#. Under the headline “Read until…”: a line to tap, short.
+#: until.chapter
+msgid "The end of this chapter"
+msgstr "La fine di questo capitolo"
+
+#. Under the headline “Read until…”: a line to tap, short.
+#: until.book
+msgid "The end"
+msgstr "La fine"
+
+#. Under the headline “Read until…”: a line to tap, short.
+#: until.next
+msgid "The end of the next chapter"
+msgstr "La fine del capitolo successivo"
+
+#. Under the headline “Read until…”: a line to tap, short.
+#: until.minutes
+msgid "About 20 minutes from now"
+msgstr "Tra circa 20 minuti"
+
+#. Under the headline “Read until…”: a line to tap, short.
+#: until.none
+msgid "No stop, just the chapter"
+msgstr "Nessuna sosta, solo il capitolo"
+
 #. On the left in a list, or the title of one: short.
 #. In place of a book's title.
 #. At the start of a sentence, in place of a title.
@@ -4199,12 +4258,37 @@ msgstr "%1, buon punto per fermarsi in questa pagina"
 msgid "%1, good place to stop in %2"
 msgstr "%1, buon punto per fermarsi tra %2"
 
+#. Message or help text.
+#: readingprofile_display.lua
+msgid "Your stop is on this page"
+msgstr "La sua sosta è in questa pagina"
+
+#. A rough time to the place where the reader wants to stop. %1 is one such as "45 min".
+#: readingprofile_display.lua
+msgid "About %1 to your stop"
+msgstr "Circa %1 alla sua sosta"
+
+#. The time to the place where the reader wants to stop. %1 is one such as "13 min".
+#: readingprofile_display.lua
+msgid "%1 to your stop"
+msgstr "%1 alla sua sosta"
+
 #. Entry of a menu: short.
 #: menu.stops
 msgid "Also show good places to stop"
 msgstr "Mostra anche i punti buoni per fermarsi"
 
+#. Entry of a menu: short.
+#: menu.touch
+msgid "Tap or long-press it for more"
+msgstr "Toccare o tenere premuto per saperne di più"
+
 #. Message or help text.
 #: main.lua
 msgid "Only under the text, and only in a long chapter: a break that is printed in the book, or in English books the end of a scene. To find it, the plugin reads ahead in the chapter. Nothing of the text is saved."
 msgstr "Solo sotto il testo e solo in un capitolo lungo: uno stacco stampato nel libro o, nei libri in inglese, la fine di una scena. Per trovarlo, il plugin legge in anticipo il capitolo. Del testo non viene conservato nulla."
+
+#. Message or help text.
+#: main.lua
+msgid "Only under the text. A tap on the words shows what lies ahead: when you'll finish the chapter, the next good place to stop, the next chapter and the book. A long press lets you choose where to stop, and the line counts down to it."
+msgstr "Solo sotto il testo. Toccando le parole si vede che cosa c’è più avanti: quando finirà il capitolo, il prossimo buon punto per fermarsi, il capitolo successivo e il libro. Tenendole premute si sceglie dove fermarsi, e la riga conta il tempo fino a lì."

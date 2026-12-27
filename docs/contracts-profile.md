@@ -851,6 +851,17 @@ Made by `luajit tools/phrase_table.lua` from the module; the tests compare the t
 |  | 2 | {todo} chapters to go. / *todo = 1:* {todo} chapter to go. | 2 chapters or more | 2 |
 |  | 3 | You are at {percent}%. | 1 to 99% | 2 |
 |  | 4 | This is the last chapter. | in the last chapter | 2 |
+| `road.finish` |  | You’ll finish this chapter around {at:clock} |  | 2 |
+| `road.finish_book` |  | You’ll reach the end around {at:clock} |  | 2 |
+| `road.next` |  | Next chapter |  | 2 |
+| `road.today` |  | today |  | 2 |
+| `until.title` |  | Read until… |  | 0 |
+| `until.stop` |  | The next good place to stop |  | 0 |
+| `until.chapter` |  | The end of this chapter |  | 0 |
+| `until.book` |  | The end |  | 0 |
+| `until.next` |  | The end of the next chapter |  | 0 |
+| `until.minutes` |  | About 20 minutes from now |  | 0 |
+| `until.none` |  | No stop, just the chapter |  | 0 |
 | `details.title` |  | All details |  | 0 |
 | `details.book` |  | This book |  | 0 |
 | `details.books` |  | Every book |  | 0 |
@@ -900,6 +911,7 @@ Made by `luajit tools/phrase_table.lua` from the module; the tests compare the t
 | `menu.status_bar` |  | In KOReader’s status bar |  | 0 |
 | `menu.off` |  | Off |  | 0 |
 | `menu.stops` |  | Also show good places to stop |  | 0 |
+| `menu.touch` |  | Tap or long-press it for more |  | 0 |
 | `menu.opening` |  | Show when I’ll finish, when I open a book |  | 0 |
 | `menu.history` |  | My reading history |  | 0 |
 | `menu.record` |  | Record my reading |  | 0 |

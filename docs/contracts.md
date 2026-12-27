@@ -637,9 +637,13 @@ The chance that the sitting ends before a stretch of time is over, from the leng
 
 See "Model files" above, and their headers. `models` never raises for what is in a file, and only `slice()` reads one. `nn` runs small nets from the tensors of a file; nothing uses it.
 
+### `readingprofile_goal.lua`, `readingprofile_card.lua`
+
+`card` is what a tap and a long press on the line open; `goal` is the place chosen there. Their calls stand at the top of the files. Settings: `touch` (false: the line can’t be touched) and `goal` (`kind`, `xp`, `share`, `is_start`, `book`, `day`). While the line counts down to a place, the chapter’s time is still worked out and logged, with `visible` = 0: nobody saw it. The countdown itself isn’t logged.
+
 ### `readingprofile_stops.lua`, `readingprofile_ahead.lua`
 
-`stops` is pure: paragraphs in, a score for each gap out. `NAME` = `stops`, `VERSION` = `stops-1`. Its facts are part of what the net was trained with; `tests/logic/stops.lua` holds scores from the training code. The list of words is a tensor of bytes, one word a line, a dash as byte 1. `ahead` reads the chapter's text from KOReader, a slice at a time, and gives the next place with its page. An error in it switches it off for the book and is no error of the line.
+`stops` is pure: paragraphs in, a score for each gap out. `NAME` = `stops`, `VERSION` = `stops-1`. Its facts are part of what the net was trained with; `tests/logic/stops.lua` holds scores from the training code. The list of words is a tensor of bytes, one word a line, a dash as byte 1. `ahead` reads the chapter's text from KOReader, a slice at a time, and gives the next place with its page. An error in it switches it off for the book and is no error of the line. While KOReader lays a book out in parts after a change of its look, `ahead` waits.
 
 A `stop` row has `model_version`, `weights_version` (NULL for a printed break), `words_left` and `pages_left` to the place, `mid_s`, and what was shown. Older versions of the plugin pass over it.
 
