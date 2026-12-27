@@ -198,8 +198,16 @@ return {
     ["a book that is new here: how many evenings it takes, on its first day"] = function()
         start()
         -- In the first rest its pages begin to be counted, one after the other.
-        local function count_pages()
+        local function count_pages(ui)
             rest()
+            -- As long as its first chapter is being counted, that line isn't lost to another one.
+            local sampler = ui.readingprofile.opening.sampler
+            if sampler then
+                sampler.has_to_wait = function() return true end
+                for _ = 1, 20 do reader.run_timers(2.5) end
+                assert_eq(band(), nil)
+                sampler.has_to_wait = nil
+            end
             for _ = 1, 80 do reader.run_timers(1) end
         end
         local function plain(snap)

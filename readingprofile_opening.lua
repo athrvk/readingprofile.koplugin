@@ -39,7 +39,7 @@ local MOST_TURNS = 5
 -- How often it rests again while the chapter is being counted.
 local MOST_WAITS = 4
 -- In a book that is new here, which begins with a title and a list of contents, and is counted first.
-local MOST_NEW_TURNS, MOST_NEW_WAITS, NEW_SHARE = 15, 10, 0.02
+local MOST_NEW_TURNS, NEW_SHARE = 15, 0.02
 -- A chapter that is over sooner than this isn't worth a time, and nobody reads on for longer than this.
 local SHORT_S, LONG_S = 300, 3 * 3600
 -- The day of the open days in `kept`: { day = 20800, [book_id as text] = true }.
@@ -273,8 +273,17 @@ function Waiting:try()
     end
     -- Two steps with a pause between them, so that a touch never waits for both.
     local profile = require("readingprofile_profile")
+    -- The pages of a new book are still being counted: a long first chapter goes before them. The
+    -- history is read once they are.
+    if self.sampler and self.sampler:is_working() then return self:wait_more() end
     if not self.data then
-        self.data = profile.read(ui, true)
+        local why
+        self.data, why = profile.read(ui, true)
+        -- The last pages of the book before may not be added up yet.
+        if why == "busy" and self.waits < MOST_WAITS then
+            self.waits = self.waits + 1
+            return self:wait_more()
+        end
         if not self.data then return self:stop() end
         self.is_moving = true
         UIManager:nextTick(self.on_rest)
@@ -283,21 +292,22 @@ function Waiting:try()
     local is_waiting = self:waits_for_sample()
     -- It wasn't a new book after all, and the first pages are over.
     if not self.may_be_new and self.turns > MOST_TURNS then return self:stop() end
-    if is_waiting then
-        self.waits, self.is_moving = self.waits + 1, true
-        UIManager:scheduleIn(REST_S, self.on_rest)
-        return
-    end
+    if is_waiting then return self:wait_more() end
     -- The chapter is still being counted. What was read of the history holds until a page is turned.
     if self.waits < MOST_WAITS and may_say_chapter(self.data) and chapter_left(ui) == true then
-        self.waits, self.is_moving = self.waits + 1, true
-        UIManager:scheduleIn(REST_S, self.on_rest)
-        return
+        self.waits = self.waits + 1
+        return self:wait_more()
     end
     self:stop()
     profile.add_day(self.data)
     profile.add_fit(self.data, ui)
     show(ui, false, self.data)
+end
+
+function Waiting:wait_more()
+    self.is_moving = true
+    UIManager:unschedule(self.on_rest)
+    UIManager:scheduleIn(REST_S, self.on_rest)
 end
 
 -- A new book, and enough known of the reader: a few of its pages are counted first.
@@ -313,7 +323,7 @@ function Waiting:waits_for_sample()
         self.sampler = require("readingprofile_sampler").new(self.ui, self.recorder)
         self.sampler:start()
     end
-    return self.waits < MOST_NEW_WAITS and self.sampler:is_working()
+    return self.sampler:is_working()
 end
 
 -- Every turn begins the rest anew. It is ours only at the start of the reading.

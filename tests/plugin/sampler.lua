@@ -48,8 +48,14 @@ return {
             { "a page that scrolls", "novel", function(ui) ui.view.view_mode = "scroll" end },
             { "laid out in parts", "novel", function(ui) ui.document.getPartialRerenderingsCount = function() return 1 end end },
             { "the chapter isn't counted yet", "novel", function(ui)
-                ui.readingprofile.display.predictor.has_work = function() return true end
-            end },
+                local predictor = ui.readingprofile.display.predictor
+                local chain = predictor.chain
+                predictor.chain = function(...)
+                    local found = chain(...)
+                    found.suffix = nil
+                    return found
+                end
+            end, true },
             { "asleep", "novel", function(ui) ui.readingprofile.recorder.asleep_at = 1 end },
             { "it takes long here", "novel", function(_ui, sampler)
                 local count = sampler.count
@@ -60,7 +66,7 @@ return {
             end },
         }, function(row)
             local _, sampler = sampled(row[2], row[3])
-            assert_eq({ sampler:sample(), sampler:is_working() }, { nil, false })
+            assert_eq({ sampler:sample(), sampler:is_working() }, { nil, row[4] or false })
             reader.stop_plugin()
         end)
     end,

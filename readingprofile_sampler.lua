@@ -25,7 +25,7 @@ local textstats = require("readingprofile_textstats")
 local C = constants.defaults
 
 -- Between two pages, and after a page turn. How often it waits for something on one page.
-local BREAK_S, REST_S, MOST_WAITS = 0.1, 1, 60
+local BREAK_S, REST_S, MOST_WAITS = 0.1, 1, 300
 -- The middle one of the first so many pages says whether counting takes long here.
 local COST_PAGES = 5
 
@@ -94,11 +94,14 @@ function Sampler:is_in_parts()
         or (self.ui.rolling.nb_partial_rerenderings or 0) > 0
 end
 
--- The chapter's time comes first.
+-- The time of the chapter in view comes first, but not those of the ones around it.
 function Sampler:has_to_wait(now)
     local display = self.ui.readingprofile and self.ui.readingprofile.display
     if not display or not display.predictor or display:is_off() then return false end
-    return display.predictor.signature == now.signature and display.predictor:has_work(now.page)
+    local predictor = display.predictor
+    if predictor.signature ~= now.signature or predictor:is_too_slow() then return false end
+    local chain = predictor:chain(now.page)
+    return chain ~= nil and not chain.suffix
 end
 
 function Sampler:slice()
