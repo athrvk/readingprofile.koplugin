@@ -102,10 +102,11 @@ spec["one evening, every figure"] = function()
     h.now = MONDAY + 20 * HOUR_S + 58 * 60
     h.add("book", { id = 1, title = "Made-up", text_language = "en", first_seen_ts = 5, first_seen_progress = 0,
         first_seen_utc_offset_min = 0, file_mtime = 4 })
-    h.view({ entered_by = "open", chapter_pages_left = 2 })
-    h.view({ awake_s = 400, covered_s = 40, chapter_pages_left = 1 })     -- 300 s at most, starts at 20:59
+    h.view({ entered_by = "open", chapter_pages_left = 2, sentences = 10, uncommon_words = 8 })
+    -- 300 s at most, starts at 20:59. The language isn't known yet.
+    h.view({ awake_s = 400, covered_s = 40, chapter_pages_left = 1, sentences = 20 })
     h.view({ words = 100, cjk_chars = 50, chapter_pages_left = 0 })       -- starts after 21:00
-    h.view({ awake_s = 5 })                                               -- flipped: time, but no page
+    h.view({ awake_s = 5, sentences = 10, uncommon_words = 8 })           -- flipped: time, but no page
     h.view({ words = 0, awake_s = 10 })                                   -- a picture
     h.view({ awake_s = 30, left_by = "close", chapter_pages_left = 4 })   -- not finished
     local snap = h.snap()
@@ -123,7 +124,7 @@ spec["one evening, every figure"] = function()
     assert_eq(snap.books, { [1] = { title = "Made-up", lang = "en", first_day = MONDAY_NO, last_day = MONDAY_NO,
         first_sitting_day = MONDAY_NO, read_s = 465, pages = 3, units = 550, reading_days = 1, lookups = 0,
         highlights = 0, notes = 0, furthest = 0.02, first_seen_ts = 5, first_seen_day = 0, first_seen_progress = 0,
-            file_mtime = 4, first_chapter = { units = 550, day = MONDAY_NO },
+            file_mtime = 4, text = { pages = 2, units = 400, sentences = 30, words = 200, uncommon = 8 }, first_chapter = { units = 550, day = MONDAY_NO },
         units_per_page = 550 / 3, layout_pages = 3 } })
     assert_eq(snap.langs, { en = { units = 550, pages = 3, reading_days = 1 } })
     assert_eq(snap.totals, { read_s = 465, pages = 3, units = 550, reading_days = 1, sittings = 1, books = 1,

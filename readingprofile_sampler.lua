@@ -24,8 +24,8 @@ local textstats = require("readingprofile_textstats")
 
 local C = constants.defaults
 
--- Between two pages, and after a page turn. How long it waits for the chapter in all.
-local BREAK_S, REST_S = 0.1, 1
+-- Between two pages, and after a page turn. How often it waits for something on one page.
+local BREAK_S, REST_S, MOST_WAITS = 0.1, 1, 60
 -- The middle one of the first so many pages says whether counting takes long here.
 local COST_PAGES = 5
 
@@ -112,7 +112,12 @@ function Sampler:slice()
     end
     local display = self.ui.readingprofile and self.ui.readingprofile.display
     if display and display.predictor and display.predictor.is_stopped then return self:stop() end
-    if not now.model or not self.recorder.language_is_sure or self:has_to_wait(now) then return self:later(REST_S) end
+    if not now.model or not self.recorder.language_is_sure or self:has_to_wait(now) then
+        self.waits = (self.waits or 0) + 1
+        if self.waits <= MOST_WAITS then return self:later(REST_S) end
+        self.is_waiting = true
+        return
+    end
     if not self.recorder.language then return self:stop() end
     if require("readingprofile_recorder").load_common_words(self.recorder.language) then return self:later(BREAK_S) end
     if not self.work or self.work.signature ~= now.signature then self.work = self:plan(now.signature) end
@@ -139,6 +144,7 @@ function Sampler:start()
 end
 
 function Sampler:turned()
+    self.waits = 0
     -- Another look of the book has other pages.
     local now = self.is_done and self.recorder:now()
     if now and now.signature ~= self.work.signature then self.is_done = false end

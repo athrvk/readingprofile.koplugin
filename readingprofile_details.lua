@@ -21,6 +21,7 @@ Every figure is one of the snapshot, or a sum or average of those.
 ]]
 
 local constants = require("readingprofile_constants")
+local fit = require("readingprofile_fit")
 local phrases = require("readingprofile_phrases")
 local tells = require("readingprofile_tells")
 
@@ -81,10 +82,19 @@ local function present_sitting(data)
     return nil
 end
 
+-- How its text compares with the books before it, and how long a new one will take.
+local function add_fit(data, book_id, row)
+    local book, new = data.snap.books[book_id], book_id == data.book_id and data.parts.fit or nil
+    if new then row(2, "fit", data.say(new.is_evening and "details.evenings" or "details.some_days", { days = new.days })) end
+    local more = new or fit.compare(data.snap, book.text, book.lang, book_id, C)
+    row(2, "sentence", more.longer and data.say("details.than", more.longer))
+    row(2, "uncommon", more.rarer and data.say("details.than", more.rarer))
+end
+
 function details.book(data, book_id)
     local snap, say = data.snap, data.say
     local book, is_open = snap.books[book_id], book_id == data.book_id
-    local groups = { {}, {}, {}, {} }
+    local groups = { {}, {}, {}, {}, {} }
     local function row(group, key, value)
         if value then table.insert(groups[group], { say("details." .. key), value = value }) end
     end
@@ -93,23 +103,25 @@ function details.book(data, book_id)
     row(1, "today", today and time_pages(data, today))
     row(1, "total", time_pages(data, book))
 
-    row(2, "days_read", tostring(book.reading_days))
-    row(2, "a_day", book.reading_days > 0 and time(data, book.read_s / book.reading_days))
-    row(2, "a_page", book.pages > 0 and time(data, book.read_s / book.pages))
+    add_fit(data, book_id, row)
 
-    row(3, "started", book.first_day and date(data, book.first_day))
-    row(3, "last_read", book.last_day and date(data, book.last_day))
+    row(3, "days_read", tostring(book.reading_days))
+    row(3, "a_day", book.reading_days > 0 and time(data, book.read_s / book.reading_days))
+    row(3, "a_page", book.pages > 0 and time(data, book.read_s / book.pages))
+
+    row(4, "started", book.first_day and date(data, book.first_day))
+    row(4, "last_read", book.last_day and date(data, book.last_day))
     if book.finished_day then
-        row(3, "finished", date(data, book.finished_day))
+        row(4, "finished", date(data, book.finished_day))
     elseif is_open and data.parts.left then
-        row(3, "time_left", say("details.about", { left_s = data.parts.left.left_s }))
-        row(3, "done", data.parts.day and say("details.around", { day = data.parts.day.around_day }))
+        row(4, "time_left", say("details.about", { left_s = data.parts.left.left_s }))
+        row(4, "done", data.parts.day and say("details.around", { day = data.parts.day.around_day }))
     end
 
     -- The one of most pages.
-    row(4, "font_size", book.sizes and book.sizes[1] and tostring(book.sizes[1].size))
-    row(4, "marks", tostring((book.highlights or 0) + (book.notes or 0)))
-    row(4, "lookups", tostring(book.lookups or 0))
+    row(5, "font_size", book.sizes and book.sizes[1] and tostring(book.sizes[1].size))
+    row(5, "marks", tostring((book.highlights or 0) + (book.notes or 0)))
+    row(5, "lookups", tostring(book.lookups or 0))
     return { spec = { title = title_of(data, book), rows = grouped(groups), foot = foot(data) } }
 end
 

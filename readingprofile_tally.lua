@@ -48,7 +48,7 @@ local classify = require("readingprofile_classify")
 local compare = require("readingprofile_compare")
 local constants = require("readingprofile_constants")
 
-local tally = { NAME = "profile", VERSION = "profile-6" }
+local tally = { NAME = "profile", VERSION = "profile-7" }
 
 local Tally = {}
 Tally.__index = Tally
@@ -208,7 +208,7 @@ local SHAPE = {
         tenth_day = "number?", near_end_ts = "number?", whole_ts = "number?", complete_day = "number?",
         was_complete = "yes?",
         chapter_ends = "number?", first_chapter = { optional = true, list = "number", least = 2 },
-        story_end = "number?", sizes = { optional = true, map = "number" },
+        story_end = "number?", text = { optional = true, list = "number", least = 5 }, sizes = { optional = true, map = "number" },
         contents = { optional = true, list = { ts = "number", page = "number", count = "number?" } },
         ends = { list = { list = "number", least = 2 } }, ranges = { list = { list = "number", least = 2 } },
         first_seen_ts = "number?", first_seen_day = "number?", first_seen_progress = "number?",
@@ -355,6 +355,16 @@ function Tally:book(book_id)
         self.s.books[key] = book
     end
     return book, key
+end
+
+-- How the text of a book is written, for readingprofile_fit: pages, units, sentences, and of the pages
+-- of which they are known, words and uncommon words. A language may have no list of common ones.
+local function note_text(book, row, units)
+    local sentences, uncommon = amount(row.sentences), amount(row.uncommon_words)
+    if not sentences then return end
+    local sums = book.text or { 0, 0, 0, 0, 0 }
+    book.text = { sums[1] + 1, sums[2] + units, sums[3] + sentences,
+        sums[4] + (uncommon and amount(row.words) or 0), sums[5] + (uncommon or 0) }
 end
 
 function Tally:is_reading_day(ms)
@@ -809,6 +819,7 @@ function rows.page_view(self, row, id)
             plus(sums, "pages", pages)
             plus(sums, "units", units)
         end
+        note_text(book, row, units)
         in_day[2], in_day[3] = in_day[2] + pages, in_day[3] + units
         local layout = book.layouts[book.layout] or { 0, 0 }
         book.layouts[book.layout] = { layout[1] + units, layout[2] + (share or 1) }
@@ -1119,6 +1130,8 @@ function Tally:books_out(days_read)
                 first_seen_ts = book.first_seen_ts, first_seen_day = book.first_seen_day,
                 first_seen_progress = book.first_seen_progress, file_mtime = book.file_mtime,
                 sizes = book.sizes and sizes_out(book.sizes),
+                text = book.text and { pages = book.text[1], units = book.text[2], sentences = book.text[3],
+                    words = book.text[4], uncommon = book.text[5] } or nil,
                 units_per_page = layout[2] > 0 and layout[1] / layout[2] or nil, layout_pages = layout[2] }
             count = count + 1
             if finished_on then finished = finished + 1 end

@@ -4,17 +4,21 @@ Will a new book suit this reader: how many evenings it takes, and how its text c
 books read before. Works on a snapshot of the tally. Pure: no KOReader imports, no clock.
 
     fit.start(items, page_count) -> page   where the story begins: items as in backmatter.page
-    fit.is_new(snap, book_id) -> boolean   never read here before today, and begun at its start
+    fit.is_new(snap, book_id, at) -> boolean
+                                           never read here before today, and begun at its start. at:
+                                           where it is open, 0 to 1
     fit.size(sample) -> nil | { units, screens }
         sample = { sizes = { units of a page ... }, pages = pages of the story, at_once = pages in
                    view, text = { units, sentences, pages, words, uncommon } }
     fit.time(snap, seconds, C) -> nil | { days, is_evening }
-                                           in reading days of this reader, with what the other
-                                           open books take from them
+                                           in usual reading days of this reader. Other open books
+                                           take nothing from them: a new book mostly got its days to
+                                           itself (docs/contracts-profile.md)
     fit.compare(snap, text, lang, book_id, C) -> { longer = one|nil, rarer = one|nil }
         one = { this, others, books, factor }: words in a sentence, or uncommon words in a hundred,
         here and in the middle one of so many earlier books
     fit.of(snap, sample, predict, lang, book_id, C) -> nil | { days, is_evening, longer, rarer }
+    fit.told(more) -> nil | "longer"|"rarer"   the clearer one of the two
 
 Every doubt gives nil. The rules: docs/contracts-profile.md, "A book that is new here".
 ]]
@@ -27,10 +31,10 @@ local fit = {}
 local PART, LEAST_PART_PAGES, LATEST_START = 0.01, 3, 0.1
 -- "Begun at its start", as a share of the book.
 local START = 0.02
--- Open books: those with a sitting in so many days.
-local OTHERS_DAYS = 7
 -- With fewer sentences their length says nothing: a page of verse, a list.
 local MIN_SENTENCES = 100
+-- From so many days on, to so many.
+local ROUND_FROM, ROUND_TO = 20, 5
 
 local function amount(value)
     return type(value) == "number" and value > 0 and value < math.huge and value or 0
@@ -56,10 +60,11 @@ function fit.start(items, page_count)
     return 1
 end
 
-function fit.is_new(snap, book_id)
+function fit.is_new(snap, book_id, at)
     local book = snap.books[book_id]
-    if not book then return true end
-    return book.first_day == snap.today and not book.finished_day and (book.first_seen_progress or 0) <= START
+    -- One without a page read isn't in there: it may have been read elsewhere before.
+    if not book then return at <= START end
+    return book.first_day == snap.today and not book.finished_day and (book.first_seen_progress or at) <= START
 end
 
 function fit.size(sample)
@@ -83,17 +88,11 @@ function fit.time(snap, seconds, C)
         end
     end
     if days < C.FIT_READING_DAYS or read_s <= 0 or amount(seconds) == 0 then return nil end
-    local open, seen = 1, {}
-    for _, sitting in ipairs(snap.sittings) do
-        local book = snap.books[sitting.book_id]
-        if sitting.day >= snap.today - OTHERS_DAYS and sitting.day < snap.today and book
-                and not book.finished_day and not seen[sitting.book_id] then
-            seen[sitting.book_id], open = true, open + 1
-        end
-    end
-    local count = seconds / (read_s / days / open)
+    local count = seconds / (read_s / days)
     if count > C.FIT_MOST_DAYS then return nil end
-    return { days = math.max(1, math.floor(count + 0.5)), is_evening = dark_s / read_s >= C.FIT_EVENING_SHARE }
+    -- Nobody knows it to the day so far ahead.
+    local step = count >= ROUND_FROM and ROUND_TO or 1
+    return { days = math.max(1, math.floor(count / step + 0.5) * step), is_evening = dark_s / read_s >= C.FIT_EVENING_SHARE }
 end
 
 -- Words in a sentence, uncommon words in a hundred. Where a page ends a sentence is cut in two:
@@ -109,7 +108,10 @@ local function clearly_more(this, others, factor, C)
     if not this or #others < C.FIT_BOOKS then return nil end
     local usual = middle(others)
     if usual <= 0 or this < usual * factor or this < others[#others] * C.FIT_OVER_EACH then return nil end
-    return { this = this, others = usual, books = #others, factor = this / usual }
+    -- As they are shown: "3, not 3" would be no difference.
+    local shown, shown_usual = math.floor(this + 0.5), math.floor(usual + 0.5)
+    if shown <= shown_usual then return nil end
+    return { this = shown, others = shown_usual, books = #others, factor = this / usual }
 end
 
 function fit.compare(snap, text, lang, book_id, C)
@@ -134,6 +136,12 @@ function fit.compare(snap, text, lang, book_id, C)
     local length, share = manner(text)
     return { longer = clearly_more(length, lengths, C.FIT_LONGER, C),
         rarer = clearly_more(share, shares, C.FIT_RARER, C) }
+end
+
+function fit.told(more)
+    local longer, rarer = more.longer, more.rarer
+    if longer and rarer then return longer.factor >= rarer.factor and "longer" or "rarer" end
+    return longer and "longer" or rarer and "rarer" or nil
 end
 
 function fit.of(snap, sample, predict, lang, book_id, C)

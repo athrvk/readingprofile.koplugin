@@ -5,7 +5,7 @@ local DAY = 20793 -- 6 December 2026, a Sunday
 return {
     common = { title = "Made-up Book 1", title2 = "Made-up Book 2", read_s = 6480, days = 4, books = 1, pages = 49,
         day = DAY, best_day = DAY, best_s = 6480, first_day = DAY - 12, last_day = DAY, left_s = 39000,
-        done = 21, todo = 17, percent = 55, sittings = 3, day_no = 13, score = 71, this_s = 17760, usual_s = 2040,
+        done = 21, todo = 17, this = 21, others = 16, percent = 55, sittings = 3, day_no = 13, score = 71, this_s = 17760, usual_s = 2040,
         usual_days = 5, minutes = 41, usual_sitting_s = 2040, at_once = true, k = 14, n = 21, soon = false, whole = true, so_far = true,
         tenths = 7, from = 21, to = 23, recorded = 28, no_gap = true, per_week = 5, times = 3,
         sitting_s = 900, one_in = 20, weeks = 4, more_s = 5400, less_s = 1800, wpm = 230, wpm2 = 120, lang = "en",

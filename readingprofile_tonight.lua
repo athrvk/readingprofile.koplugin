@@ -3,16 +3,18 @@
 When this reader usually stops in the evening, and whether the chapter fits before it. Works on a
 snapshot of the tally. Pure: no KOReader imports, no clock.
 
-    tonight.of(snap, now, left, C) -> nil | { at, fits = "chapter"|"both"|nil }
-        now   { ts, utc_offset_min }
-        left  nil | { chapter = seconds|nil, both = seconds|nil }: until the chapter ends, and the
-              one after it
-        at    minutes after midnight, 0 to 1439: the middle of the ends
+    tonight.of(snap, now, left_s, C) -> nil | { at, fits }
+        now     { ts, utc_offset_min }
+        left_s  seconds until the chapter ends, nil if that isn't known
+        at      minutes after midnight, 0 to 1439: the middle of the ends
     tonight.ends(snap, C) -> list          minutes after 4 am, one for each evening, sorted
 
 An evening belongs to the day on which it began: days begin at 4 am. Its end is when the last
 sitting of the day ended, if that was in the evening or at night. nil without enough evenings, if
 their ends lie far apart, long before the usual end, or once it is past.
+
+The chapter after this one is left out: on the made-up readers it was finished too seldom when
+this said that it fits (docs/contracts-profile.md, "Tonight").
 ]]
 
 local constants = require("readingprofile_constants")
@@ -62,7 +64,7 @@ local function fits(ends, minute, usual, left_s, C)
     return lasting >= C.TONIGHT_LASTING and enough >= C.TONIGHT_SHARE * lasting
 end
 
-function tonight.of(snap, now, left, C)
+function tonight.of(snap, now, left_s, C)
     C = C or constants.defaults
     local minute = minute_of(now.ts, now.utc_offset_min, snap.today)
     if minute < C.BAND_EVENING_H * 60 - DAY_START_MIN or minute >= DAY_MIN then return nil end
@@ -72,12 +74,7 @@ function tonight.of(snap, now, left, C)
     end
     local usual = at_share(ends, 0.5)
     if minute >= usual or usual - minute > C.TONIGHT_AHEAD_MIN then return nil end
-    left = left or {}
-    local found = { at = math.floor(usual + DAY_START_MIN + 0.5) % DAY_MIN }
-    if fits(ends, minute, usual, left.chapter, C) then
-        found.fits = fits(ends, minute, usual, left.both, C) and "both" or "chapter"
-    end
-    return found
+    return { at = math.floor(usual + DAY_START_MIN + 0.5) % DAY_MIN, fits = fits(ends, minute, usual, left_s, C) }
 end
 
 return tonight

@@ -641,6 +641,10 @@ See "Model files" above, and their headers. `models` never raises for what is in
 
 `card` is what a tap and a long press on the line open; `goal` is the place chosen there. Their calls stand at the top of the files. Settings: `touch` (false: the line can’t be touched) and `goal` (`kind`, `xp` of what comes right behind it, `is_start`, `book`, `day`). While the line counts down to a place, the chapter’s time is still worked out and logged, with `visible` = 0: nobody saw it. The countdown itself isn’t logged.
 
+### `readingprofile_fit.lua`, `readingprofile_sampler.lua`, `readingprofile_tonight.lua`
+
+`fit` and `tonight` are pure and work on the snapshot of the tally; `sampler` counts a few pages of a new book for `fit`. The rules: `docs/contracts-profile.md`. `opening` owns the sampler of the open book (`waiting.sampler`), and `profile.read` puts what `fit` makes of it into `parts.fit`.
+
 ### `readingprofile_stops.lua`, `readingprofile_ahead.lua`
 
 `stops` is pure: paragraphs in, a score for each gap out. `NAME` = `stops`, `VERSION` = `stops-1`. Its facts are part of what the net was trained with; `tests/logic/stops.lua` holds scores from the training code. The list of words is a tensor of bytes, one word a line, a dash as byte 1. `ahead` reads the chapter's text from KOReader, a slice at a time, and gives the next place with its page. An error in it switches it off for the book and is no error of the line. While KOReader lays a book out in parts after a change of its look, `ahead` waits.

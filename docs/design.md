@@ -30,7 +30,7 @@ How the plugin works, and why. Numbers marked *(tune)* are starting guesses that
 - Whole minutes up to an hour, steps of 5 minutes up to three hours, half hours above. It updates on page turns and on wake, and once on the page a book opens on, as soon as there is something to say. Drawn with the page, it costs no refresh of its own.
 - If it isn't certain that a page is the last one, the time is shown.
 - **A good place to stop,** in a long chapter: `32 min left in chapter, good place to stop in 6 min`, then `… good place to stop on this page`. Only under the text, not in the status bar, and only if the chapter goes on for 10 minutes or more after it: else its end is the better place. If it doesn't fit beside the time in letters of the same size, it isn't said. On by default, one tick in the menu. See *Good places to stop*.
-- **A tap on the line** opens a small card right above it: when the chapter ends by the clock, the way there with one good place to stop on it, how long the next chapter is, and when the book is finished. What isn’t known is left out. Any touch closes it.
+- **A tap on the line** opens a small card right above it: when the chapter ends by the clock, the way there with one good place to stop on it, how long the next chapter is, and when the book is finished. In the evening also when the reader usually stops, and whether the chapter fits before that. What isn’t known is left out. Any touch closes it.
 - **A long press** asks “Read until…”: the next good place to stop, the end of this chapter, the end of the next, or about 20 minutes from now (left out if one of the others is within 5 minutes of that). The line then counts down, `12 min to your stop`, says `Your stop is on this page` there, and is the chapter’s again after it. No alarm and no window. The choice holds for this book until the reading day ends at 4 in the morning, also when the letters change or the book is opened again.
 - **Only the words** and a little around them can be touched, and only under the text. What the reader has set for a corner of the screen in KOReader comes first.
 
@@ -40,6 +40,7 @@ One line that closes by itself, with a second, smaller one under it:
 
 | Situation | Text |
 |---|---|
+| A book that is new here, on its first day | About 9 evenings for you. Under it, only if it is clearly so: Longer sentences than in your last books: about 29 words, not 17. Or: More uncommon words … |
 | The end of the book isn’t known yet, but that of the chapter is | You’ll finish this chapter around 9:35 |
 | Too little is known about the reader | Getting to know you. Once a day, until there is a first real line |
 | Not opened for a week or more | Back after 12 days |
@@ -48,6 +49,8 @@ One line that closes by itself, with a second, smaller one under it:
 | Otherwise | About 3 hours left |
 
 The first that fits is shown, at most once a day for each book. Books of pages without text, such as scans and comics, get none.
+
+**A new book** was never read here before today, and is open at its start. Its size comes from 32 of its pages, spread over the story and counted one at a time while the page is still, after the chapter's time; so the line can take some seconds longer. Evenings, or days for who reads by day, are this reader's usual reading days: there have to be 7 of them in the last 4 weeks, and a settled speed. The text is only compared with the reader's own last 3 to 5 books in the same language. No grade, and never "too hard". The next day the usual line comes.
 
 ### The profile: a story, not a dashboard
 
@@ -73,6 +76,7 @@ One idea per screen: a huge number or phrase, one short sentence, lots of empty 
 A reader should rarely have to open two places:
 
 - **This book:** time and pages this session, today and in total; days read; average time per day and per page; start date, last read date, estimated time left and finish date; highlights and notes together; words looked up.
+- **A new book** also has how many evenings it will take. Every book says so if its sentences are longer than in the books before it, or its uncommon words more.
 - **Any book:** the same, for every book in the history. Only the open book has a time left and a finish date.
 - **Over time:** by day and month, with a calendar, and the sittings of each of the last 100 days.
 - **Totals** across all books.
@@ -221,6 +225,7 @@ The history is one SQLite file in KOReader's settings folder, written in batches
 - **Comparisons stay within a language.** Reading form, slow start, dense pages, fastest hour and the like measure a book against the usual speed in its own language.
 - **The language is checked against the text.** Many files state the wrong one, so if the script of the text doesn't fit the stated language, the script decides.
 - **Finish day:** many simulated futures drawn from your own past days, with days off counted and time shared between open books. Needs a week and 3 reading days; until 2 weeks and 5 reading days it is called a first guess. Shown only up to 7 days ahead, because dates further off are mostly wrong. Beyond that the page says how many of your usual weeks of reading are left.
+- **The usual end of an evening:** the middle of when the last sitting ended, on the evenings of the last 4 weeks. Needs 10 of them, and half of the ends within an hour. The chapter fits if it would still do so when it takes a third longer than thought, on nearly all evenings that lasted at least until now. For the next chapter that was right too seldom, so nothing is said about it.
 - **Slow start:** days taken to read this many words, against your median book at the same word count. Needs 5 other books that got that far, dropped ones included. Slow means at least twice as long and at least a day more. After 15,000 words it says "slower than usual".
 - **Back matter** (index, notes, glossary, previews) is spotted by title, in the languages of our word lists: the last entries of the first level, as many in a row as have such a title as a whole. A licence at the very end counts at any level. An epilogue, an afterword or an appendix stays in the book. It isn't left to read, and whoever read the story to its end has finished the book. Reading on there goes on as usual.
 - **Other letters and back:** what was counted for a layout is kept, for the last six (the text ahead for the last three), and found again when the pages begin at the same places as before. The number of pages read is kept for eight layouts a book, for good.

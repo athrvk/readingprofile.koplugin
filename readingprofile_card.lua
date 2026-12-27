@@ -97,10 +97,18 @@ local function writer()
     return { say = say, at = at, short = short, clock = clock, profile = profile }
 end
 
+-- When the evening usually ends, and whether the chapter fits before it.
+local function add_tonight(spec, data, left_s, write)
+    local plan = require("readingprofile_tonight").of(data.snap, { ts = data.now_ts, utc_offset_min = data.offset }, left_s)
+    if not plan then return end
+    local say, rows = write.say, spec.rows
+    rows[#rows + 1] = { say("road.usual_stop"), say("road.around", { at = math.floor(plan.at / 5 + .5) * 5 % 1440 }) }
+    if plan.fits then rows[#rows + 1] = { say("road.this_chapter"), say("road.fits") } end
+end
+
 -- When the book will be finished, as the strip says it when a book is opened.
-local function book_end(ui, write)
-    local data = write.profile.read(ui)
-    local left = data and data.parts.left
+local function book_end(data, write)
+    local left = data.parts.left
     if not left then return nil end
     local line = require("readingprofile_finish").opening(data.live, data.snap, left, data.parts.day,
         { ts = data.now_ts, utc_offset_min = data.offset })
@@ -144,9 +152,14 @@ local function road(d, ui, now, facts, left)
             spec.rows[1] = { say("road.next"), say("details.about", { left_s = length_s }) }
         end
     end
-    local ok, text = pcall(book_end, ui, write)
-    if ok and text then spec.rows[#spec.rows + 1] = { say("details.book"), text } end
-    if not ok then write.profile.report("the card", text) end
+    local ok, err = pcall(function()
+        local data = write.profile.read(ui)
+        if not data then return end
+        local text = book_end(data, write)
+        if text then spec.rows[#spec.rows + 1] = { say("details.book"), text } end
+        add_tonight(spec, data, not left.is_book and facts.mid_s or nil, write)
+    end)
+    if not ok then write.profile.report("the card", err) end
     return spec
 end
 

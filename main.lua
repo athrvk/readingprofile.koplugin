@@ -195,7 +195,7 @@ for _i, event in ipairs(recorder.events) do
         if self.recorder then self.recorder:handle(event, ...) end
         if self.opening then
             if event == "PageUpdate" then self.opening:turned() end
-            if event == "CloseDocument" then self.opening:stop() end
+            if event == "CloseDocument" then self.opening:close() end
         end
         if event == "ReaderFooterVisibilityChange" and self.recorder then self.recorder:tell("bar_changed") end
         if event == "CloseDocument" then self:giveBarsBack(true) end

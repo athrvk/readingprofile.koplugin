@@ -39,6 +39,9 @@ local function history_of(changes)
     book.finished_day = changes.finished_day
     if changes.snap then changes.snap(snap) end
     return { snap = snap, kept = changes.kept or {}, speeds = {}, book_id = 1, is_recording = true,
+        new_book = changes.new_book and function()
+            return { lang = "en", predict = function(units) return units / 4 end }
+        end,
         predict = not changes.unknown and function() return changes.left_s or 5 * 3600 end or nil }
 end
 
@@ -55,7 +58,7 @@ local function open(changes)
     local screen = require("readingprofile_screen")
     local real_band, real_profile, real_keep = screen.band, recorder.profile, recorder.keep
     screen.band = function(spec, ...)
-        words = ((spec.big .. "\n" .. spec.say):gsub("\194\160", " ")
+        words = ((spec.big .. "\n" .. (spec.say or "")):gsub("\194\160", " ")
             :gsub("\226\128[\142-\143]", ""):gsub("\226\129[\166-\169]", ""))
         return real_band(spec, ...)
     end
@@ -189,6 +192,39 @@ return {
         assert_eq(said({ mid_s = 2100 }, kept) ~= "nil", true, "the next day")
         said(true, nil, 9)
         assert_eq(asked, 5, "it doesn't wait for ever")
+        reader.stop_plugin()
+    end,
+
+    ["a book that is new here: how many evenings it takes, on its first day"] = function()
+        start()
+        -- In the first rest its pages begin to be counted, one after the other.
+        local function count_pages()
+            rest()
+            for _ = 1, 80 do reader.run_timers(1) end
+        end
+        local function plain(snap)
+            for id, book in pairs(snap.books) do book.text = nil end
+            for id = 31, 33 do
+                snap.books[id] = { lang = "en", first_day = 1, last_day = 2, finished_day = 2,
+                    text = { units = 9000, sentences = 5000, pages = 40, words = 9000, uncommon = 1e4 } }
+            end
+        end
+        local function new(snap) plain(snap) snap.books[1] = nil end
+        local kept
+        each_case({
+            { "new", { new_book = true, unknown = true, snap = new },
+                "^About %S+ evenings? for you\nLonger sentences than in your last books: about %d+ words, not 2%.$" },
+            { "read before", { new_book = true, unknown = true, snap = plain }, "^Getting to know you" },
+            { "said today", { new_book = true, unknown = true, snap = new, again = true }, "^nil$" },
+        }, function(row)
+            row[2].at_first = count_pages
+            row[2].rests = 3
+            if row[2].again then row[2].kept = kept end
+            local _, words, now_kept = open(row[2])
+            kept = kept or now_kept
+            assert_eq(tostring(words):find(row[3]) ~= nil, true, tostring(words))
+            reader.close()
+        end)
         reader.stop_plugin()
     end,
 
