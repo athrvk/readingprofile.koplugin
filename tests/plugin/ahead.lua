@@ -183,14 +183,21 @@ return {
             return letters, d.predictor.units, d.ahead:stop(ui:getCurrentPage(), d.recorder.signature)
         end
         local first = ui.document.configurable.font_size
-        local _, units, stop = size(first)
+        local _, units_then, stop = size(first)
+        local units = {}
+        for page, count in pairs(units_then) do units[page] = count end
         assert_eq(stop ~= nil and next(units) ~= nil, true)
         local new = size(30)
         size(26)
         local again, units_again, stop_again = size(first)
-        assert_eq({ units_again, stop_again }, { units, stop })
+        for page, count in pairs(units) do assert_eq(units_again[page], count, page) end
+        assert_eq(stop_again, stop)
         -- The page in view is counted by the recorder as ever.
         assert_eq(again < new / 5, true, again .. " letters, " .. new .. " in a new size")
+        -- While KOReader lays the book out in parts its pages move: nothing old fits them.
+        ui.rolling.nb_partial_rerenderings = 1
+        d.predictor:layout("in parts")
+        assert_eq({ d.predictor.memory, d.predictor.units }, { nil, {} })
         credocument.getTextFromXPointers = real
         reader.stop_plugin()
     end,

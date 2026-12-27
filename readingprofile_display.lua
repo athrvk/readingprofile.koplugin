@@ -361,12 +361,15 @@ function Display:say_first()
 end
 
 -- For who asks when the book is opened: the time to the end of the chapter, or true if it isn't
--- known yet but will be in a moment.
+-- known yet but will be in a moment. No time where the line on the page wouldn't say one either.
 function Display:chapter_left()
     local now = not self:is_off() and self.recorder:now()
     if not now or not now.model or is_lost(now) then return nil end
     local facts, left, learning = self:estimate(now)
-    if facts and not learning then return { left_s = facts.mid_s, is_book = left.is_book } end
+    if facts and not learning then
+        local line = eta.chapter_line({ mid_s = facts.mid_s, low_s = facts.low_s, high_s = facts.high_s })
+        return line.key == "left" and { left_s = facts.mid_s, is_book = left.is_book } or nil
+    end
     return not facts and not self:is_learning_first(now) and self.predictor:has_work(now.page) or nil
 end
 

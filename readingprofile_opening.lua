@@ -36,8 +36,8 @@ local REST_S = 2
 local MOST_TURNS = 5
 -- How often it rests again while the chapter is being counted.
 local MOST_WAITS = 4
--- A chapter that is over sooner than this isn't worth a time.
-local SHORT_S = 300
+-- A chapter that is over sooner than this isn't worth a time, and nobody reads on for longer than this.
+local SHORT_S, LONG_S = 300, 3 * 3600
 -- The day of the open days in `kept`: { day = 20800, [book_id as text] = true }.
 local SEEN = "opened"
 -- The last day on which it said that nothing is known yet.
@@ -124,12 +124,18 @@ local function keep_said(data, seen, is_asked)
     return now_kept
 end
 
+-- Whether the end of the chapter may be said: what was said today, or nil.
+local function may_say_chapter(data, is_asked)
+    local book = data.snap.books[data.book_id]
+    if data.parts.left or not data.book_id or book and book.finished_day then return nil end
+    local is_over, seen = is_said(data, is_asked)
+    return not is_over and seen or nil
+end
+
 -- While too little is known for the end of the book: the end of the chapter.
 local function chapter_words(data, is_asked)
-    local chapter, book = data.chapter, data.snap.books[data.book_id]
-    if type(chapter) ~= "table" or chapter.left_s < SHORT_S or not data.book_id or book and book.finished_day then return nil end
-    local is_over, seen = is_said(data, is_asked)
-    if is_over then return nil end
+    local chapter, seen = data.chapter, may_say_chapter(data, is_asked)
+    if not seen or type(chapter) ~= "table" or chapter.left_s < SHORT_S or chapter.left_s > LONG_S then return nil end
     local profile = require("readingprofile_profile")
     return { big = profile.headline({ chapter.is_book and "road.finish_book" or "road.finish",
             { at = profile.at(chapter.left_s) } }, data.env),
@@ -256,10 +262,11 @@ function Waiting:try()
         UIManager:nextTick(self.on_rest)
         return
     end
-    -- The chapter is still being counted.
-    if not self.data.parts.left and self.waits < MOST_WAITS and chapter_left(ui) == true then
-        self.waits = self.waits + 1
-        return self:rest()
+    -- The chapter is still being counted. What was read of the history holds until a page is turned.
+    if self.waits < MOST_WAITS and may_say_chapter(self.data) and chapter_left(ui) == true then
+        self.waits, self.is_moving = self.waits + 1, true
+        UIManager:scheduleIn(REST_S, self.on_rest)
+        return
     end
     self:stop()
     profile.add_day(self.data)

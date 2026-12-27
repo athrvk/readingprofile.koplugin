@@ -65,6 +65,8 @@ local PAGES_BACK = 10
 
 -- Layouts to remember, of all books.
 local MOST_KEPT = 6
+-- Of so many the text of a chapter, too: that is what takes room.
+local MOST_PARTS = 3
 -- Two layouts with as many pages are the same if all these begin at the same places.
 local LOOKED_AT = 12
 
@@ -93,6 +95,7 @@ local function remembered(key)
     entry = entry or { key = key, units = {} }
     table.insert(kept, 1, entry)
     kept[MOST_KEPT + 1] = nil
+    for i = MOST_PARTS + 1, #kept do kept[i].part = nil end
     return entry
 end
 

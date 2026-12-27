@@ -149,30 +149,46 @@ return {
         start()
         local class = getmetatable(open({ unknown = true }).readingprofile.display).__index
         reader.close()
-        local function said(chapter, kept)
-            local asked = 0
-            function class.chapter_left()
+        local real_left, real_estimate = class.chapter_left, class.estimate
+        local asked, reads
+        -- facts: of the chapter, or true while it is being counted.
+        local function said(facts, kept, rests)
+            asked, reads = 0, 0
+            function class.chapter_left(self)
                 asked = asked + 1
                 -- It is still being counted when it is asked first.
-                return asked == 1 or chapter
+                if asked == 1 or facts == true then return true end
+                if not facts then return nil end
+                class.estimate = function() return facts, facts, false end
+                local left = real_left(self)
+                class.estimate = real_estimate
+                return left
             end
-            local _, words, now_kept = open({ unknown = true, kept = kept, rests = 3 })
+            local _, words, now_kept = open({ rests = rests or 3, profile = function()
+                reads = reads + 1
+                return history_of({ unknown = true, kept = kept })
+            end })
             reader.close()
             return tostring(words), now_kept
         end
         each_case({
-            { "a chapter", { left_s = 35 * 60 }, "^You’ll finish this chapter around 21:35.*\nAbout 35 minutes left%.$" },
-            { "a book without chapters", { left_s = 35 * 60, is_book = true }, "^You’ll reach the end around 21:35" },
-            { "nearly over", { left_s = 299 }, "^Getting to know you" },
+            { "a chapter", { mid_s = 35 * 60 }, "^You’ll finish this chapter around 21:35.*\nAbout 35 minutes left%.$" },
+            { "a book without chapters", { mid_s = 35 * 60, is_book = true }, "^You’ll reach the end around 21:35" },
+            { "nearly over", { mid_s = 299 }, "^Getting to know you" },
+            { "longer than anyone reads on", { mid_s = 9 * 3600, is_book = true }, "^Getting to know you" },
+            { "too unsure for the line on the page", { low_s = 900, mid_s = 2100, high_s = 3000 }, "^Getting to know you" },
             { "not known", nil, "^Getting to know you" },
         }, function(row)
             local words = said(row[2])
             assert_eq(words:find(row[3]) ~= nil, true, words)
         end)
-        local _, kept = said({ left_s = 2100 })
-        assert_eq(said({ left_s = 2100 }, kept), "nil", "again on the same day")
+        local _, kept = said({ mid_s = 2100 })
+        assert_eq(reads, 1, "the history is read once, also after waiting")
+        assert_eq({ said({ mid_s = 2100 }, kept), asked }, { "nil", 1 }, "again on the same day, without waiting")
         kept.opened.day = kept.opened.day - 1
-        assert_eq(said({ left_s = 2100 }, kept) ~= "nil", true, "the next day")
+        assert_eq(said({ mid_s = 2100 }, kept) ~= "nil", true, "the next day")
+        said(true, nil, 9)
+        assert_eq(asked, 5, "it doesn't wait for ever")
         reader.stop_plugin()
     end,
 
