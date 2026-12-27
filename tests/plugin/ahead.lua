@@ -159,6 +159,42 @@ return {
         reader.stop_plugin()
     end,
 
+    ["going back to an earlier size reads nothing again, not even after the book was opened anew"] = function()
+        local ui, d = open("printed")
+        local credocument, letters = require("document/credocument"), 0
+        local real = credocument.getTextFromXPointers
+        credocument.getTextFromXPointers = function(...)
+            local text = real(...)
+            letters = letters + #(text or "")
+            return text
+        end
+        read(ui, d, 4)
+        local function size(points)
+            letters = 0
+            reader.input(function()
+                ui.document.configurable.font_size = points
+                ui:handleEvent(require("ui/event"):new("SetFontSize", points))
+            end)
+            settle()
+            reader.close()
+            ui = reader.open(books.path(DIR, "printed"))
+            d = ui.readingprofile.display
+            settle()
+            return letters, d.predictor.units, d.ahead:stop(ui:getCurrentPage(), d.recorder.signature)
+        end
+        local first = ui.document.configurable.font_size
+        local _, units, stop = size(first)
+        assert_eq(stop ~= nil and next(units) ~= nil, true)
+        local new = size(30)
+        size(26)
+        local again, units_again, stop_again = size(first)
+        assert_eq({ units_again, stop_again }, { units, stop })
+        -- The page in view is counted by the recorder as ever.
+        assert_eq(again < new / 5, true, again .. " letters, " .. new .. " in a new size")
+        credocument.getTextFromXPointers = real
+        reader.stop_plugin()
+    end,
+
     -- Slices as on a slow device: a few steps for each page turn.
     ["a long chapter is read in parts, and the place stays named while the next one comes"] = function()
         local ui, d = open("printed")

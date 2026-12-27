@@ -5,7 +5,8 @@ Counts the pages ahead and a few before, some at a time, and answers at once fro
 what it has counted.
 
     p = predictor.new(ui, recorder)      recorder: gives the text of PDF pages
-    p:layout(signature)                  another one: every page is counted anew
+    p:layout(signature)                  another one: every page is counted anew, unless these
+                                         pages were counted before: see `kept`
     p:left(page, from, to) -> nil | { words, pages, words_after, pages_after, target_xp, is_book, is_last_page,
                             blank, blank_after, blank_share, is_rough }
     p:turned()                           a page was turned: a rest from counting gets shorter
@@ -62,7 +63,38 @@ local FEW_PAGES = 5
 -- Turning back this many pages finds them counted.
 local PAGES_BACK = 10
 
+-- Layouts to remember, of all books.
+local MOST_KEPT = 6
+-- Two layouts with as many pages are the same if all these begin at the same places.
+local LOOKED_AT = 12
+
 local predictor = {}
+
+--[[
+What was worked out for the last layouts, the newest first: { key, units, part, broken, has_breaks },
+the last three from readingprofile_ahead. It outlives the document, because KOReader opens a book
+again by itself after a change of its look, and who tries another size often goes back. Not
+KOReader's hash of a layout: it depends on the ones before.
+]]
+local kept = {}
+
+local function key_of(doc, checksum)
+    local count = doc:getPageCount()
+    local parts = { checksum, count }
+    for i = 1, LOOKED_AT do parts[#parts + 1] = doc:getPageXPointer(math.max(1, math.floor(count * i / LOOKED_AT))) end
+    return table.concat(parts, " ")
+end
+
+local function remembered(key)
+    local entry
+    for i, one in ipairs(kept) do
+        if one.key == key then entry = table.remove(kept, i) break end
+    end
+    entry = entry or { key = key, units = {} }
+    table.insert(kept, 1, entry)
+    kept[MOST_KEPT + 1] = nil
+    return entry
+end
 
 local Predictor = {}
 Predictor.__index = Predictor
@@ -95,7 +127,15 @@ end
 
 function Predictor:layout(signature)
     if self.signature == signature and self.units then return end
-    self.signature, self.units, self.spills, self.chains, self.open = signature, {}, {}, {}, {}
+    self.memory = nil
+    local rolling = signature and self.is_rolling and self.ui.rolling
+    -- While KOReader lays a book out in parts, its pages don't stay where they are.
+    if rolling and self.recorder.checksum and (rolling.nb_partial_rerenderings or 0) == 0 then
+        self.memory = remembered(key_of(self.doc, self.recorder.checksum))
+    end
+    -- The chapters are put together anew: the reader may have changed what counts as one.
+    self.units = self.memory and self.memory.units or {}
+    self.signature, self.spills, self.chains, self.open = signature, {}, {}, {}
     -- Other pages, other costs.
     self.costs, self.rest, self.is_dear, self.next_xp = {}, nil, self.is_stopped or false, nil
     self.is_cold = true

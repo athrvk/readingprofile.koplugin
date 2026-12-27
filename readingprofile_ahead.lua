@@ -134,12 +134,18 @@ end
 
 function Ahead:use_layout(signature)
     if self.signature ~= signature then
-        self.signature, self.broken = signature, {}
-        self:forget()
+        self.signature = signature
+        -- The predictor knows whether these pages were there before.
+        local p = self.predictor
+        self.memory = p.signature == signature and p.memory or {}
+        self.memory.broken = self.memory.broken or {}
+        self.part, self.coming, self.broken = self.memory.part, nil, self.memory.broken
+        self.has_breaks = self.has_breaks or self.memory.has_breaks
     end
 end
 
-function Ahead:forget() self.part, self.coming = nil, nil end
+-- What is remembered for a layout stays, for when it is wanted again.
+function Ahead:forget() self.part, self.coming, self.signature = nil, nil, nil end
 
 local function short(language) return language and language:match("^%a+"):lower() or nil end
 
@@ -269,9 +275,10 @@ function Ahead:step(page, language)
             local count = 0
             for _key in pairs(self.broken) do count = count + 1 end
             self.has_breaks = count >= CHAPTERS_WITH_BREAKS
+            self.memory.has_breaks = self.has_breaks
         end
         part.done = limit
-        if part == self.coming then self.part, self.coming = part, nil end
+        if part == self.coming then self.part, self.coming, self.memory.part = part, nil, part end
         return false
     end
     return true
@@ -327,6 +334,7 @@ local function guarded(name)
         if ok then return result end
         logger.info("ReadingProfile: no places to stop in this book", tostring(result):match("[%w_]+%.lua:%d+") or "")
         self.is_off = true
+        if self.memory then self.memory.part = nil end
         self:forget()
         return nil
     end

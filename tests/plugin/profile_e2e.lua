@@ -387,6 +387,18 @@ local function open(book, key)
                 { ts = reader.wall, utc_offset_min = OFFSET })
         end
     end
+    -- The end of the book isn't known, but the line on the page has that of the chapter.
+    local text = ui.readingprofile.display.page_line.text or ""
+    local minutes = 60 * tonumber(text:match("(%d+) h") or 0) + tonumber(text:match("(%d+) min left in") or 0)
+    -- Not a chapter that is nearly over: under five minutes.
+    if all and not line and (minutes > 5 or minutes == 5 and shown and shown.big:find("^You’ll finish"))
+            and not (all.snap.books[all.book_id] or {}).finished_day then
+        assert_eq(shown and shown.big:gsub("\u{00A0}", " "):find("^You’ll [%a%s]+ around %d") ~= nil, true, where .. ": " .. text)
+        assert_eq(window("readingprofile_opening") ~= nil, true, where)
+        assert_eq(key or false, false, where)
+        opened[book.name] = today()
+        return
+    end
     -- Before any line has come: once a day, that it is too early.
     if all and not line and not next(opened) and early_day ~= today() then
         local lang = all.snap.langs.en

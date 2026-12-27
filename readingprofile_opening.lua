@@ -15,7 +15,8 @@ The line when a book is opened: "Done around 9 January", for four seconds.
 
 It lies above the status bar like KOReader's notifications: any touch or key closes
 it and still reaches the book. At most once per book and day, and not when the
-reader has only looked elsewhere for a moment. Before the first real line it says, once
+reader has only looked elsewhere for a moment. While the end of the book isn't known, it says
+when the chapter will be finished. Before the first real line it says, once
 a day, that it is too early. If anything else is unknown or fails there is no line, and nobody notices.
 ]]
 
@@ -33,6 +34,10 @@ local USUAL_DAYS = 28
 -- Seconds of rest before it comes, and how many page turns it waits for them.
 local REST_S = 2
 local MOST_TURNS = 5
+-- How often it rests again while the chapter is being counted.
+local MOST_WAITS = 4
+-- A chapter that is over sooner than this isn't worth a time.
+local SHORT_S = 300
 -- The day of the open days in `kept`: { day = 20800, [book_id as text] = true }.
 local SEEN = "opened"
 -- The last day on which it said that nothing is known yet.
@@ -100,6 +105,38 @@ local function usual_sitting(snap)
     return lengths[math.floor((#lengths + 1) / 2)]
 end
 
+-- Said today, or the book was only closed for a moment. Second result: what was said today.
+local function is_said(data, is_asked)
+    local snap, name = data.snap, tostring(data.book_id)
+    local seen = data.kept[SEEN]
+    if type(seen) ~= "table" or seen.day ~= snap.today then seen = { day = snap.today } end
+    local last = snap.sittings[#snap.sittings]
+    return not is_asked and (seen[name] or last and last.book_id == data.book_id
+        and data.now_ts - last.end_ts < C.SITTING_GAP_S), seen
+end
+
+local function keep_said(data, seen, is_asked)
+    local now_kept, now_seen = {}, { [tostring(data.book_id)] = true }
+    for key, value in pairs(data.kept) do now_kept[key] = value end
+    for key, value in pairs(seen) do now_seen[key] = value end
+    -- Asked for, it doesn't take the place of the one that comes by itself.
+    if not is_asked then now_kept[SEEN] = now_seen end
+    return now_kept
+end
+
+-- While too little is known for the end of the book: the end of the chapter.
+local function chapter_words(data, is_asked)
+    local chapter, book = data.chapter, data.snap.books[data.book_id]
+    if type(chapter) ~= "table" or chapter.left_s < SHORT_S or not data.book_id or book and book.finished_day then return nil end
+    local is_over, seen = is_said(data, is_asked)
+    if is_over then return nil end
+    local profile = require("readingprofile_profile")
+    return { big = profile.headline({ chapter.is_book and "road.finish_book" or "road.finish",
+            { at = profile.at(chapter.left_s) } }, data.env),
+        say = profile.text({ "open.s1", { left_s = math.max(60, chapter.left_s) }, 1 }, data.env) },
+        keep_said(data, seen, is_asked)
+end
+
 -- For a reader about whom too little is known. Once a day, and never after a real line.
 local function early_words(data)
     local snap, kept = data.snap, data.kept
@@ -122,14 +159,15 @@ function opening.words(data, is_asked)
     local profile = require("readingprofile_profile")
     local snap, live, left = data.snap, data.live, data.parts.left
     local book = live and snap.books[live.book_id]
-    if not left and not is_asked then return early_words(data) end
-    if not left or not book or book.finished_day and not is_asked then return nil end
+    if not left then
+        local spec, kept = chapter_words(data, is_asked)
+        if spec or is_asked then return spec, kept end
+        return early_words(data)
+    end
+    if not book or book.finished_day and not is_asked then return nil end
 
-    local seen, name = data.kept[SEEN], tostring(live.book_id)
-    if type(seen) ~= "table" or seen.day ~= snap.today then seen = { day = snap.today } end
-    if seen[name] and not is_asked then return nil end
-    local last = snap.sittings[#snap.sittings]
-    if not is_asked and last and last.book_id == live.book_id and data.now_ts - last.end_ts < C.SITTING_GAP_S then return nil end
+    local is_over, seen = is_said(data, is_asked)
+    if is_over then return nil end
 
     local line = finish.opening(live, snap, left, data.parts.day, { ts = data.now_ts, utc_offset_min = data.offset })
     if not line then return nil end
@@ -148,12 +186,8 @@ function opening.words(data, is_asked)
     if not big then return nil end
     local second = say(line.key == "left" and "open.where" or "open.s1")
 
-    local kept, now_seen = {}, { [name] = true }
-    for key, value in pairs(data.kept) do kept[key] = value end
-    for key, value in pairs(seen) do now_seen[key] = value end
-    kept.said, kept[SEEN] = said, now_seen
-    -- Asked for, it doesn't take the place of the one that comes by itself.
-    if is_asked then kept[SEEN] = data.kept[SEEN] end
+    local kept = keep_said(data, seen, is_asked)
+    kept.said = said
     return { big = big, say = second }, kept
 end
 
@@ -166,12 +200,18 @@ local function is_covered(ui, recorder)
     return top ~= ui and top ~= ui.dialog
 end
 
+local function chapter_left(ui)
+    local display = ui.readingprofile and ui.readingprofile.display
+    return display and display:chapter_left()
+end
+
 local function show(ui, is_asked, data)
     if not data then
         local why
         data, why = require("readingprofile_profile").read(ui)
         if not data then return false, why end
     end
+    if not data.parts.left then data.chapter = chapter_left(ui) end
     local spec, kept = opening.words(data, is_asked)
     if not spec then return false, "early" end
     local footer = ui.view.footer
@@ -216,6 +256,11 @@ function Waiting:try()
         UIManager:nextTick(self.on_rest)
         return
     end
+    -- The chapter is still being counted.
+    if not self.data.parts.left and self.waits < MOST_WAITS and chapter_left(ui) == true then
+        self.waits = self.waits + 1
+        return self:rest()
+    end
     self:stop()
     profile.add_day(self.data)
     show(ui, false, self.data)
@@ -244,7 +289,7 @@ function Waiting:stop()
 end
 
 function opening.wait(ui, recorder)
-    local self = setmetatable({ ui = ui, recorder = recorder, turns = 0 }, Waiting)
+    local self = setmetatable({ ui = ui, recorder = recorder, turns = 0, waits = 0 }, Waiting)
     self.on_rest = function()
         local ok, err = pcall(self.try, self)
         if not ok then

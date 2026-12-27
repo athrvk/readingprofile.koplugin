@@ -158,6 +158,14 @@ function profile.live(ui, book_id)
     return live
 end
 
+-- The time of the day in so many seconds, in minutes. Nobody finishes at 9:43: to five
+-- minutes, unless it is soon.
+function profile.at(seconds)
+    local ts, offset = recorder.wall()
+    local step = seconds >= 600 and 5 or 1
+    return math.floor(((ts + seconds) / 60 + offset) / step + .5) * step % 1440
+end
+
 function profile.read(ui, is_day_later)
     local history, why = recorder.profile()
     if not history then return nil, why end

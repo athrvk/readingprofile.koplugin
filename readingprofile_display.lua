@@ -360,6 +360,16 @@ function Display:say_first()
     end
 end
 
+-- For who asks when the book is opened: the time to the end of the chapter, or true if it isn't
+-- known yet but will be in a moment.
+function Display:chapter_left()
+    local now = not self:is_off() and self.recorder:now()
+    if not now or not now.model or is_lost(now) then return nil end
+    local facts, left, learning = self:estimate(now)
+    if facts and not learning then return { left_s = facts.mid_s, is_book = left.is_book } end
+    return not facts and not self:is_learning_first(now) and self.predictor:has_work(now.page) or nil
+end
+
 function Display:looks_for_stops()
     return self.ahead ~= nil and display.place() == "page" and display.wants_stops() and not self:is_off()
 end

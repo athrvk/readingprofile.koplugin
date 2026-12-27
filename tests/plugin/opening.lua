@@ -64,7 +64,7 @@ local function open(changes)
     if changes and changes.before then changes.before() end
     local ui = reader.open_new(BOOK)
     if changes and changes.at_first then changes.at_first(ui) end
-    rest()
+    for _ = 1, changes and changes.rests or 1 do rest() end
     screen.band, recorder.profile, recorder.keep = real_band, real_profile, real_keep
     return ui, words, kept
 end
@@ -142,6 +142,37 @@ return {
         reader.close()
         _, words = open({ unknown = true, kept = kept })
         assert_eq(words, nil)
+        reader.stop_plugin()
+    end,
+
+    ["until the end of the book is known, the end of the chapter, once a day"] = function()
+        start()
+        local class = getmetatable(open({ unknown = true }).readingprofile.display).__index
+        reader.close()
+        local function said(chapter, kept)
+            local asked = 0
+            function class.chapter_left()
+                asked = asked + 1
+                -- It is still being counted when it is asked first.
+                return asked == 1 or chapter
+            end
+            local _, words, now_kept = open({ unknown = true, kept = kept, rests = 3 })
+            reader.close()
+            return tostring(words), now_kept
+        end
+        each_case({
+            { "a chapter", { left_s = 35 * 60 }, "^You’ll finish this chapter around 21:35.*\nAbout 35 minutes left%.$" },
+            { "a book without chapters", { left_s = 35 * 60, is_book = true }, "^You’ll reach the end around 21:35" },
+            { "nearly over", { left_s = 299 }, "^Getting to know you" },
+            { "not known", nil, "^Getting to know you" },
+        }, function(row)
+            local words = said(row[2])
+            assert_eq(words:find(row[3]) ~= nil, true, words)
+        end)
+        local _, kept = said({ left_s = 2100 })
+        assert_eq(said({ left_s = 2100 }, kept), "nil", "again on the same day")
+        kept.opened.day = kept.opened.day - 1
+        assert_eq(said({ left_s = 2100 }, kept) ~= "nil", true, "the next day")
         reader.stop_plugin()
     end,
 

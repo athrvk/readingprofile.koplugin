@@ -361,14 +361,17 @@ spec["units per page follow the latest layout"] = function()
     assert_eq({ h.snap().books[1].units_per_page, h.snap().books[1].layout_pages }, { 220, 3 })
     h.view({ words = 200, layout_id = 3, left_by = "close" })
     assert_eq({ h.snap().books[1].units_per_page, h.snap().books[1].layout_pages }, { nil, 0 })
-    -- Two are kept: 1 is still known, 2 is new again.
-    local kept = 0
-    for _ in pairs(h.t:state().books["1"].layouts) do kept = kept + 1 end
-    assert_eq(kept <= 2, true)
+    -- Whoever goes back finds them, until there are too many: then the least read are gone.
     h.view({ words = 220, layout_id = 1 })
     assert_eq(h.snap().books[1].layout_pages, 4)
     h.view({ words = 100, layout_id = 2 })
-    assert_eq(h.snap().books[1].layout_pages, 1)
+    assert_eq(h.snap().books[1].layout_pages, 2)
+    for id = 4, 12 do h.view({ words = 100, layout_id = id }) end
+    local kept = 0
+    for _ in pairs(h.t:state().books["1"].layouts) do kept = kept + 1 end
+    assert_eq(kept <= 8, true)
+    h.view({ words = 220, layout_id = 1 })
+    assert_eq(h.snap().books[1].layout_pages, 5)
     -- Scrolled: { what, share of a page in each view, words in it, pages by then }
     each_case({
         { "half pages", { 0.5, 0.5, 0.5, 0.5 }, 100, 2 },

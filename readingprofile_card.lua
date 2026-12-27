@@ -86,14 +86,8 @@ end
 local function writer()
     local profile = require("readingprofile_profile")
     local env = profile.env()
-    local ts, offset = require("readingprofile_recorder").wall()
     local function say(key, values) return profile.text({ key, values }, env) end
-    -- Nobody finishes at 9:43: to five minutes, unless it is soon.
-    local function at(seconds)
-        local minutes = (ts + seconds) / 60 + offset
-        local step = seconds >= 600 and 5 or 1
-        return math.floor(minutes / step + .5) * step % 1440
-    end
+    local at = profile.at
     -- As the line says it.
     local function short(left)
         local line = eta.chapter_line({ mid_s = left.s or left.mid_s, low_s = left.low_s, high_s = left.high_s })

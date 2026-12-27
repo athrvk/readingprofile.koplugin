@@ -40,7 +40,7 @@ local SHELF = {
     { "textbook", title = "Statics for Beginners", author = "C. Muster", lang = "en", chapters = 4,
         line = "chapter", opens = true, secret = "2 Arches" },
     { "poems", title = "Tide Tables", author = "Dee Przykład", lang = "en", chapters = 24, line = "chapter",
-        opens = false }, -- pages of a few words are no reading time to go by
+        opens = false, is_brief = true }, -- pages of a few words are no reading time to go by
     { "nested", title = "A History of Ropes", author = "Ada Example", lang = "en", chapters = 48,
         line = "chapter", opens = true, secret = "Part 2" },
     { "long_title", title = books.LONG_TITLE, author = ("Ada Example, "):rep(12) .. "and others", lang = "en",
@@ -246,7 +246,11 @@ return {
             assert_eq(last.end_page < last.pages, b.back ~= nil, name .. ": what is behind the story")
             assert_eq({ last.columns, last.screens_left }, { not b.in_bar and (b.columns or 1), last.end_page - last.last_page + 1 },
                 name .. ": turns to the end")
-            assert_eq({ last.is_shown, last.opened_at }, { b.opens, 1 }, name .. ": opening line")
+            -- Of the others the end isn't known, but where there is a line on the page the chapter's is. The poems are over too soon.
+            assert_eq({ last.is_shown, last.opened_at }, { b.opens or not b.in_bar and not b.is_brief, 1 }, name .. ": opening line")
+            if last.is_shown and not b.opens then
+                assert_eq(last.opening:gsub("\u{00A0}", " "):find("^You’ll [%a%s]+ around %d") ~= nil, true, name .. ": " .. last.opening)
+            end
             if b.opens then
                 assert_eq(last.opening:find("^Done around %d+ %a+\n") ~= nil or last.opening:find("^Back after 12 days\n")
                     ~= nil or last.opening:find("^You could finish t") ~= nil, true, name .. ": " .. last.opening)

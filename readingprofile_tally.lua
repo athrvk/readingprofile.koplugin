@@ -48,7 +48,7 @@ local classify = require("readingprofile_classify")
 local compare = require("readingprofile_compare")
 local constants = require("readingprofile_constants")
 
-local tally = { NAME = "profile", VERSION = "profile-5" }
+local tally = { NAME = "profile", VERSION = "profile-6" }
 
 local Tally = {}
 Tally.__index = Tally
@@ -516,6 +516,22 @@ function Tally:note_size(row, book, key, day, hour)
     sums[at], sums[at + 1] = sums[at] + 1, sums[at + 1] + size
 end
 
+local MOST_LAYOUTS = 8
+
+-- Of too many layouts the one with the fewest pages read goes, but not the last nor the new one.
+local function forget_layouts(book, new_key)
+    local count, least = 0, nil
+    for key, layout in pairs(book.layouts) do
+        count = count + 1
+        if key ~= new_key and key ~= book.layout then
+            local best = least and book.layouts[least]
+            -- By name if equal: the order of pairs isn't one.
+            if not best or layout[2] < best[2] or layout[2] == best[2] and key < least then least = key end
+        end
+    end
+    if count >= MOST_LAYOUTS and least and not book.layouts[new_key] then book.layouts[least] = nil end
+end
+
 -- What was read of a book ---------------------------------------------------------------
 
 -- Adds a stretch and returns by how much the ranges grew.
@@ -775,8 +791,8 @@ function rows.page_view(self, row, id)
     book.last_day = day
     local layout_key = tostring(id_of(row.layout_id) or 0)
     if book.layout and book.layout ~= layout_key then
-        -- Only the last two are kept: turning the device and back loses nothing.
-        book.layouts = { [layout_key] = book.layouts[layout_key], [book.layout] = book.layouts[book.layout] }
+        -- Turning the device or trying other letters and going back loses nothing.
+        forget_layouts(book, layout_key)
     end
     book.layout = layout_key
 

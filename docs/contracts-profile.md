@@ -62,7 +62,7 @@ Nothing in the profile may rely on `book.total_words`, `page_view.word_offset` o
 The screens never read the history. A pure module, `readingprofile_tally.lua`, keeps running sums, fed one row at a time.
 
 ```lua
-tally.NAME = "profile"   tally.VERSION = "profile-5"
+tally.NAME = "profile"   tally.VERSION = "profile-6"
 t, discarded = tally.new(state, C)
 t:add(table_name, row)        -- page_view, book, book_event, reader_event, prediction, coverage, toc_snapshot, layout. Others are ignored
 t:forget_book(book_id)        -- nothing of it stays
