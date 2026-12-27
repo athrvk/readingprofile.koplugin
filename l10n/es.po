@@ -637,6 +637,54 @@ msgstr[1] "{read_s:length} aquí desde el {first_day:date}, en {days} días."
 msgid "{read_s:length} here on {first_day:date}."
 msgstr "{read_s:length} aquí el {first_day:date}."
 
+#. Small text under a picture.
+#. Under a picture of the pace along a book. “Here” is this book.
+#: cap.beat
+msgid "Above the line: quicker than your average here. Below it: slower."
+msgstr "Por encima de la línea: más rápido que su media aquí. Por debajo: más lento."
+
+#. Headline: large letters, better short.
+#. {from}: a place in the book, 0 to 100. {to}: a place in the book, 0 to 100.
+#. Example: It flew by from 21% to 23%
+#. Two places in a book that was finished.
+#: beat.fast.big
+msgid "It flew by from {from}% to {to}%"
+msgstr "Se pasó volando del {from} % al {to} %"
+
+#. Sentence under the headline “It flew by from 21% to 23%”.
+#. {percent}: 0 to 100. {title}: the title of a book.
+#. Example: As much text took you about 55% less time there than elsewhere in “Made-up Book 1”.
+#: beat.fast.s1
+msgid "As much text took you about {percent}% less time there than elsewhere in {title:in}."
+msgstr "Ahí, la misma cantidad de texto le llevó cerca de un {percent} % menos de tiempo que en el resto de {title:in}."
+
+#. Headline: large letters, better short.
+#. {read_s}: a length of time read.
+#. Example: 1 hour 48 minutes in one sitting
+#: beat.long.big
+msgid "{read_s:length} in one sitting"
+msgstr "{read_s:length} en una sesión"
+
+#. Sentence under the headline “1 hour 48 minutes in one sitting”.
+#. {title}: the title of a book. {from}: a place in the book, 0 to 100. {to}: a place in the book, 0 to 100.
+#. Example: Your longest with “Made-up Book 1”, from 21% to 23%.
+#. The longest sitting with this book, and the two places in it.
+#: beat.long.s1
+msgid "Your longest with {title:with}, from {from}% to {to}%."
+msgstr "Su sesión más larga con {title:with}, del {from} % al {to} %."
+
+#. Headline: large letters, better short.
+#: beat.plain.big
+msgid "From start to finish"
+msgstr "De principio a fin"
+
+#. Sentence under the headline “From start to finish”.
+#. {title}: the title of a book.
+#. Example: How your pace went in “Made-up Book 1”.
+#: beat.plain.s1
+msgid "How your pace went in {title:in}."
+msgstr "Así fue su ritmo en {title:in}."
+
 #. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
 #: type.steady_weekend
 msgid "The Steady Weekend Wanderer"
@@ -2390,6 +2438,42 @@ msgstr "Va por el {percent} %."
 msgid "This is the last chapter."
 msgstr "Este es el último capítulo."
 
+#. Headline of a strip shown when a book is opened.
+#. {days}: a number of days.
+#. Example: About 4 of your usual evenings
+#. Some languages use the first form for 21, 31 and so on, too: keep the number there, as in the second.
+#: open.evenings
+msgid "About one of your usual evenings"
+msgid_plural "About {days} of your usual evenings"
+msgstr[0] "Alrededor de una de sus noches de lectura"
+msgstr[1] "Alrededor de {days} de sus noches de lectura"
+
+#. Headline of a strip shown when a book is opened.
+#. {days}: a number of days.
+#. Example: About 4 of your usual reading days
+#. Some languages use the first form for 21, 31 and so on, too: keep the number there, as in the second.
+#: open.days
+msgid "About one of your usual reading days"
+msgid_plural "About {days} of your usual reading days"
+msgstr[0] "Alrededor de uno de sus días de lectura"
+msgstr[1] "Alrededor de {days} de sus días de lectura"
+
+#. Small text in a strip shown when a book is opened.
+#. {this}: a number in this book. {others}: the same number in the books before.
+#. Example: Longer sentences than in your last books: about 21 words, not 16.
+#: open.s_longer
+msgid "Longer sentences than in your last books: about {this} word, not {others}."
+msgid_plural "Longer sentences than in your last books: about {this} words, not {others}."
+msgstr[0] "Frases más largas que en sus últimos libros: cerca de {this} palabra, no {others}."
+msgstr[1] "Frases más largas que en sus últimos libros: cerca de {this} palabras, no {others}."
+
+#. Small text in a strip shown when a book is opened.
+#. {this}: a number in this book. {others}: the same number in the books before.
+#. Example: More uncommon words than in your last books: about 21 in 100, not 16.
+#: open.s_rarer
+msgid "More uncommon words than in your last books: about {this} in 100, not {others}."
+msgstr "Más palabras poco comunes que en sus últimos libros: cerca de {this} de cada 100, no {others}."
+
 #. Headline of a small card.
 #. {at}: a time of the day.
 #. Example: You’ll finish this chapter around 1:12 am
@@ -2413,6 +2497,30 @@ msgstr "Siguiente capítulo"
 #: road.today
 msgid "today"
 msgstr "hoy"
+
+#. In a small card, short.
+#. In the evening. The value beside it is a time: “around 11:30 pm”.
+#: road.usual_stop
+msgid "You usually stop"
+msgstr "Suele parar"
+
+#. In a small card, short.
+#. {at}: a time of the day.
+#. Example: around 1:12 am
+#: road.around
+msgid "around {at:clock}"
+msgstr "hacia {at:clock}"
+
+#. In a small card, short.
+#: road.this_chapter
+msgid "This chapter"
+msgstr "Este capítulo"
+
+#. In a small card, short.
+#. Beside “This chapter”, under the time at which the reader usually stops.
+#: road.fits
+msgid "fits before that"
+msgstr "cabe antes"
 
 #. Headline of a small card. The lines below it are places in the book.
 #: until.title
@@ -2570,9 +2678,62 @@ msgid "around {day:date}"
 msgstr "hacia el {day:date}"
 
 #. On the left in a list, or the title of one: short.
+#. Beside it: about how many evenings a new book will take this reader.
+#: details.fit
+msgid "For you"
+msgstr "Para usted"
+
+#. The value on the right in a list.
+#. {days}: a number of days.
+#. Example: about 4 evenings
+#. Some languages use the first form for 21, 31 and so on, too: keep the number there, as in the second.
+#: details.evenings
+msgid "about one evening"
+msgid_plural "about {days} evenings"
+msgstr[0] "una noche, más o menos"
+msgstr[1] "unas {days} noches"
+
+#. The value on the right in a list.
+#. {days}: a number of days.
+#. Example: about 4 days
+#. Some languages use the first form for 21, 31 and so on, too: keep the number there, as in the second.
+#: details.some_days
+msgid "about one day"
+msgid_plural "about {days} days"
+msgstr[0] "un día, más o menos"
+msgstr[1] "unos {days} días"
+
+#. On the left in a list, or the title of one: short.
+#: details.sentence
+msgid "Words in a sentence"
+msgstr "Palabras por frase"
+
+#. On the left in a list, or the title of one: short.
+#: details.uncommon
+msgid "Uncommon words in 100"
+msgstr "Palabras poco comunes por cada 100"
+
+#. The value on the right in a list: a number, and the same number for other books.
+#. {this}: a number in this book. {others}: the same number in the books before.
+#. Example: 21, in your last books 16
+#: details.than
+msgid "{this}, in your last books {others}"
+msgstr "{this}; en sus últimos libros, {others}"
+
+#. On the left in a list, or the title of one: short.
 #: details.finished
 msgid "Finished"
 msgstr "Terminado"
+
+#. On the left in a list, or the title of one: short.
+#: details.beat
+msgid "Your pace through the book"
+msgstr "Su ritmo a lo largo del libro"
+
+#. On the left in a list, or the title of one: short.
+#: details.beat_save
+msgid "Save it as a picture"
+msgstr "Guardarlo como imagen"
 
 #. On the left in a list, or the title of one: short.
 #: details.marks
@@ -2804,6 +2965,19 @@ msgstr "Conociendo su forma de leer"
 #: open.early_s
 msgid "After a few days of reading, you’ll see here when you’ll finish."
 msgstr "Tras unos días de lectura, verá aquí cuándo terminará."
+
+#. Headline: large letters, better short.
+#. {page}: a page number, or another label of a page.
+#. Example: You may have drifted off around page 212
+#. The reader seems to have fallen asleep while reading.
+#: doze.big
+msgid "You may have drifted off around page {page:label}"
+msgstr "Quizá le venció el sueño hacia la página {page:label}"
+
+#. Sentence under the headline “You may have drifted off around page 212”.
+#: doze.s1
+msgid "Tap here to go back to it."
+msgstr "Toque aquí para volver a ella."
 
 #. On a home screen.
 #: home.learning

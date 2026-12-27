@@ -845,7 +845,7 @@ add("open.early", 0, { "Getting to know you" })
 add("open.early_s", 0, { "After a few days of reading, you’ll see here when you’ll finish." })
 
 -- After the device fell asleep by itself over pages that had become slow. A guess, so "may".
-add("doze.big", 0, { "You may have drifted off around page {page}", note = "The reader seems to have fallen asleep while reading." })
+add("doze.big", 0, { "You may have drifted off around page {page:label}", note = "The reader seems to have fallen asleep while reading." })
 add("doze.s1", 0, { "Tap here to go back to it." })
 
 -- On a home screen of another plugin.
@@ -1259,6 +1259,8 @@ local FORMAT = {
     start_weekday = day_as(START_WEEKDAYS), weekday_short = phrases.weekday_short,
     in_lang = function(lang, env) return word(env, "in " .. LANGUAGES[lang]) end,
     known = function(title, env) return quoted(word(env, title), env) end,
+    -- A page of a printed book may be “xiv”.
+    label = function(label) return title_text(tostring(label)) end,
     weeks = function(n, env) return halves(env, "weeks", "half_weeks", n) end,
     more_weeks = function(n, env) return halves(env, "more_weeks", "half_more_weeks", n) end,
     days = counted_as("days"), chapters = counted_as("chapters"), hours = counted_as("hours"),
@@ -1268,7 +1270,7 @@ local FORMAT = {
 local FAMILY = { plain = "number", number = "number", days = "number", chapters = "number", hours = "number",
     weeks = "weeks", more_weeks = "weeks", length = "length", length_for = "length", length_about = "length",
     rough = "rough", short = "short", date = "day", clock = "clock", hour = "hour", month = "month",
-    in_lang = "in_lang", known = "known", other = "other" }
+    in_lang = "in_lang", known = "known", other = "other", label = "label" }
 for _, kind in ipairs({ "weekday", "weekday_start", "on_weekday", "start_weekday", "weekday_short" }) do
     FAMILY[kind] = "day"
 end
@@ -1284,6 +1286,7 @@ local function is_usable(value, kind)
     if kind == "in_lang" then return LANGUAGES[value] ~= nil end
     if kind == "known" then return value ~= nil and KNOWN[value] == true end
     if kind == "month" then return MONTHS[value] ~= nil end
+    if kind == "label" and type(value) == "string" then return value ~= "" end
     return type(value) == "number" and value == value and math.abs(value) < math.huge
 end
 

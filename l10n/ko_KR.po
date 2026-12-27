@@ -617,6 +617,54 @@ msgstr[0] "{first_day:date}부터 여기에서 {days}일 동안 {read_s:length} 
 msgid "{read_s:length} here on {first_day:date}."
 msgstr "{first_day:date}에 여기에서 {read_s:length} 읽었습니다."
 
+#. Small text under a picture.
+#. Under a picture of the pace along a book. “Here” is this book.
+#: cap.beat
+msgid "Above the line: quicker than your average here. Below it: slower."
+msgstr "선 위는 이 책의 평균보다 빠른 곳, 아래는 느린 곳입니다."
+
+#. Headline: large letters, better short.
+#. {from}: a place in the book, 0 to 100. {to}: a place in the book, 0 to 100.
+#. Example: It flew by from 21% to 23%
+#. Two places in a book that was finished.
+#: beat.fast.big
+msgid "It flew by from {from}% to {to}%"
+msgstr "{from}%에서 {to}%까지 술술 읽음"
+
+#. Sentence under the headline “It flew by from 21% to 23%”.
+#. {percent}: 0 to 100. {title}: the title of a book.
+#. Example: As much text took you about 55% less time there than elsewhere in “Made-up Book 1”.
+#: beat.fast.s1
+msgid "As much text took you about {percent}% less time there than elsewhere in {title:in}."
+msgstr "그곳에서는 같은 분량을 {title:in}의 다른 부분보다 약 {percent}% 짧은 시간에 읽었습니다."
+
+#. Headline: large letters, better short.
+#. {read_s}: a length of time read.
+#. Example: 1 hour 48 minutes in one sitting
+#: beat.long.big
+msgid "{read_s:length} in one sitting"
+msgstr "한 번에 {read_s:length}"
+
+#. Sentence under the headline “1 hour 48 minutes in one sitting”.
+#. {title}: the title of a book. {from}: a place in the book, 0 to 100. {to}: a place in the book, 0 to 100.
+#. Example: Your longest with “Made-up Book 1”, from 21% to 23%.
+#. The longest sitting with this book, and the two places in it.
+#: beat.long.s1
+msgid "Your longest with {title:with}, from {from}% to {to}%."
+msgstr "{title:with}, 한 번에 가장 오래 읽은 때입니다. {from}%에서 {to}%까지."
+
+#. Headline: large letters, better short.
+#: beat.plain.big
+msgid "From start to finish"
+msgstr "처음부터 끝까지"
+
+#. Sentence under the headline “From start to finish”.
+#. {title}: the title of a book.
+#. Example: How your pace went in “Made-up Book 1”.
+#: beat.plain.s1
+msgid "How your pace went in {title:in}."
+msgstr "{title:in}에서 읽는 속도가 어떻게 바뀌었는지입니다."
+
 #. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
 #: type.steady_weekend
 msgid "The Steady Weekend Wanderer"
@@ -2307,6 +2355,39 @@ msgstr "{percent}%를 읽었습니다."
 msgid "This is the last chapter."
 msgstr "마지막 장입니다."
 
+#. Headline of a strip shown when a book is opened.
+#. {days}: a number of days.
+#. Example: About 4 of your usual evenings
+#. Some languages use the first form for 21, 31 and so on, too: keep the number there, as in the second.
+#: open.evenings
+msgid "About one of your usual evenings"
+msgid_plural "About {days} of your usual evenings"
+msgstr[0] "평소 저녁 독서로 약 {days}일"
+
+#. Headline of a strip shown when a book is opened.
+#. {days}: a number of days.
+#. Example: About 4 of your usual reading days
+#. Some languages use the first form for 21, 31 and so on, too: keep the number there, as in the second.
+#: open.days
+msgid "About one of your usual reading days"
+msgid_plural "About {days} of your usual reading days"
+msgstr[0] "평소 독서로 약 {days}일"
+
+#. Small text in a strip shown when a book is opened.
+#. {this}: a number in this book. {others}: the same number in the books before.
+#. Example: Longer sentences than in your last books: about 21 words, not 16.
+#: open.s_longer
+msgid "Longer sentences than in your last books: about {this} word, not {others}."
+msgid_plural "Longer sentences than in your last books: about {this} words, not {others}."
+msgstr[0] "최근에 읽은 책보다 문장이 깁니다. 약 {this}단어, 이전에는 {others}단어."
+
+#. Small text in a strip shown when a book is opened.
+#. {this}: a number in this book. {others}: the same number in the books before.
+#. Example: More uncommon words than in your last books: about 21 in 100, not 16.
+#: open.s_rarer
+msgid "More uncommon words than in your last books: about {this} in 100, not {others}."
+msgstr "최근에 읽은 책보다 드문 단어가 많습니다. 100개 중 약 {this}개, 이전에는 {others}개."
+
 #. Headline of a small card.
 #. {at}: a time of the day.
 #. Example: You’ll finish this chapter around 1:12 am
@@ -2330,6 +2411,30 @@ msgstr "다음 장"
 #: road.today
 msgid "today"
 msgstr "오늘"
+
+#. In a small card, short.
+#. In the evening. The value beside it is a time: “around 11:30 pm”.
+#: road.usual_stop
+msgid "You usually stop"
+msgstr "평소 멈추는 시각"
+
+#. In a small card, short.
+#. {at}: a time of the day.
+#. Example: around 1:12 am
+#: road.around
+msgid "around {at:clock}"
+msgstr "{at:clock}쯤"
+
+#. In a small card, short.
+#: road.this_chapter
+msgid "This chapter"
+msgstr "이 장"
+
+#. In a small card, short.
+#. Beside “This chapter”, under the time at which the reader usually stops.
+#: road.fits
+msgid "fits before that"
+msgstr "그 전에 읽을 수 있음"
 
 #. Headline of a small card. The lines below it are places in the book.
 #: until.title
@@ -2486,9 +2591,60 @@ msgid "around {day:date}"
 msgstr "{day:date}쯤"
 
 #. On the left in a list, or the title of one: short.
+#. Beside it: about how many evenings a new book will take this reader.
+#: details.fit
+msgid "For you"
+msgstr "나에게는"
+
+#. The value on the right in a list.
+#. {days}: a number of days.
+#. Example: about 4 evenings
+#. Some languages use the first form for 21, 31 and so on, too: keep the number there, as in the second.
+#: details.evenings
+msgid "about one evening"
+msgid_plural "about {days} evenings"
+msgstr[0] "저녁 약 {days}번"
+
+#. The value on the right in a list.
+#. {days}: a number of days.
+#. Example: about 4 days
+#. Some languages use the first form for 21, 31 and so on, too: keep the number there, as in the second.
+#: details.some_days
+msgid "about one day"
+msgid_plural "about {days} days"
+msgstr[0] "약 {days}일"
+
+#. On the left in a list, or the title of one: short.
+#: details.sentence
+msgid "Words in a sentence"
+msgstr "문장당 단어 수"
+
+#. On the left in a list, or the title of one: short.
+#: details.uncommon
+msgid "Uncommon words in 100"
+msgstr "단어 100개 중 드문 단어"
+
+#. The value on the right in a list: a number, and the same number for other books.
+#. {this}: a number in this book. {others}: the same number in the books before.
+#. Example: 21, in your last books 16
+#: details.than
+msgid "{this}, in your last books {others}"
+msgstr "{this}, 최근 책은 {others}"
+
+#. On the left in a list, or the title of one: short.
 #: details.finished
 msgid "Finished"
 msgstr "완독"
+
+#. On the left in a list, or the title of one: short.
+#: details.beat
+msgid "Your pace through the book"
+msgstr "책을 읽은 속도의 흐름"
+
+#. On the left in a list, or the title of one: short.
+#: details.beat_save
+msgid "Save it as a picture"
+msgstr "그림으로 저장"
 
 #. On the left in a list, or the title of one: short.
 #: details.marks
@@ -2719,6 +2875,19 @@ msgstr "알아 가는 중"
 #: open.early_s
 msgid "After a few days of reading, you’ll see here when you’ll finish."
 msgstr "며칠 읽고 나면 언제 다 읽을지 여기에 표시됩니다."
+
+#. Headline: large letters, better short.
+#. {page}: a page number, or another label of a page.
+#. Example: You may have drifted off around page 212
+#. The reader seems to have fallen asleep while reading.
+#: doze.big
+msgid "You may have drifted off around page {page:label}"
+msgstr "{page:label}쪽쯤에서 깜빡 조셨을지도 모릅니다"
+
+#. Sentence under the headline “You may have drifted off around page 212”.
+#: doze.s1
+msgid "Tap here to go back to it."
+msgstr "여기를 탭하면 그곳으로 돌아갑니다."
 
 #. On a home screen.
 #: home.learning

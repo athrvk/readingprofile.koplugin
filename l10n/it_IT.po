@@ -637,6 +637,54 @@ msgstr[1] "{read_s:length} qui da {first_day:weekday} {first_day:date}, in {days
 msgid "{read_s:length} here on {first_day:date}."
 msgstr "{read_s:length} qui, {first_day:weekday} {first_day:date}."
 
+#. Small text under a picture.
+#. Under a picture of the pace along a book. “Here” is this book.
+#: cap.beat
+msgid "Above the line: quicker than your average here. Below it: slower."
+msgstr "Sopra la linea: più veloce della tua media qui. Sotto: più lento."
+
+#. Headline: large letters, better short.
+#. {from}: a place in the book, 0 to 100. {to}: a place in the book, 0 to 100.
+#. Example: It flew by from 21% to 23%
+#. Two places in a book that was finished.
+#: beat.fast.big
+msgid "It flew by from {from}% to {to}%"
+msgstr "Volato via dal {from}% al {to}%"
+
+#. Sentence under the headline “It flew by from 21% to 23%”.
+#. {percent}: 0 to 100. {title}: the title of a book.
+#. Example: As much text took you about 55% less time there than elsewhere in “Made-up Book 1”.
+#: beat.fast.s1
+msgid "As much text took you about {percent}% less time there than elsewhere in {title:in}."
+msgstr "Lì la stessa quantità di testo ti ha preso circa il {percent}% di tempo in meno che nel resto di {title:in}."
+
+#. Headline: large letters, better short.
+#. {read_s}: a length of time read.
+#. Example: 1 hour 48 minutes in one sitting
+#: beat.long.big
+msgid "{read_s:length} in one sitting"
+msgstr "{read_s:length} in una sessione"
+
+#. Sentence under the headline “1 hour 48 minutes in one sitting”.
+#. {title}: the title of a book. {from}: a place in the book, 0 to 100. {to}: a place in the book, 0 to 100.
+#. Example: Your longest with “Made-up Book 1”, from 21% to 23%.
+#. The longest sitting with this book, and the two places in it.
+#: beat.long.s1
+msgid "Your longest with {title:with}, from {from}% to {to}%."
+msgstr "La tua sessione più lunga con {title:with}, dal {from}% al {to}%."
+
+#. Headline: large letters, better short.
+#: beat.plain.big
+msgid "From start to finish"
+msgstr "Dall’inizio alla fine"
+
+#. Sentence under the headline “From start to finish”.
+#. {title}: the title of a book.
+#. Example: How your pace went in “Made-up Book 1”.
+#: beat.plain.s1
+msgid "How your pace went in {title:in}."
+msgstr "Com’è andato il tuo ritmo in {title:in}."
+
 #. What kind of reader this is: a large headline. An adjective and a kind of reader, friendly, a little playful. The reader can be a woman or a man: a word that suits both, if your language has one.
 #: type.steady_weekend
 msgid "The Steady Weekend Wanderer"
@@ -2390,19 +2438,55 @@ msgstr "{percent}% già letto."
 msgid "This is the last chapter."
 msgstr "Questo è l’ultimo capitolo."
 
+#. Headline of a strip shown when a book is opened.
+#. {days}: a number of days.
+#. Example: About 4 of your usual evenings
+#. Some languages use the first form for 21, 31 and so on, too: keep the number there, as in the second.
+#: open.evenings
+msgid "About one of your usual evenings"
+msgid_plural "About {days} of your usual evenings"
+msgstr[0] "Circa una delle tue solite serate"
+msgstr[1] "Circa {days} delle tue solite serate"
+
+#. Headline of a strip shown when a book is opened.
+#. {days}: a number of days.
+#. Example: About 4 of your usual reading days
+#. Some languages use the first form for 21, 31 and so on, too: keep the number there, as in the second.
+#: open.days
+msgid "About one of your usual reading days"
+msgid_plural "About {days} of your usual reading days"
+msgstr[0] "Circa uno dei tuoi soliti giorni di lettura"
+msgstr[1] "Circa {days} dei tuoi soliti giorni di lettura"
+
+#. Small text in a strip shown when a book is opened.
+#. {this}: a number in this book. {others}: the same number in the books before.
+#. Example: Longer sentences than in your last books: about 21 words, not 16.
+#: open.s_longer
+msgid "Longer sentences than in your last books: about {this} word, not {others}."
+msgid_plural "Longer sentences than in your last books: about {this} words, not {others}."
+msgstr[0] "Frasi più lunghe che nei tuoi ultimi libri: circa {this} parola, non {others}."
+msgstr[1] "Frasi più lunghe che nei tuoi ultimi libri: circa {this} parole, non {others}."
+
+#. Small text in a strip shown when a book is opened.
+#. {this}: a number in this book. {others}: the same number in the books before.
+#. Example: More uncommon words than in your last books: about 21 in 100, not 16.
+#: open.s_rarer
+msgid "More uncommon words than in your last books: about {this} in 100, not {others}."
+msgstr "Più parole rare che nei tuoi ultimi libri: circa {this} su 100, non {others}."
+
 #. Headline of a small card.
 #. {at}: a time of the day.
 #. Example: You’ll finish this chapter around 1:12 am
 #: road.finish
 msgid "You’ll finish this chapter around {at:clock}"
-msgstr "Finirà questo capitolo verso {at:clock}"
+msgstr "Finirai questo capitolo verso {at:clock}"
 
 #. Headline of a small card.
 #. {at}: a time of the day.
 #. Example: You’ll reach the end around 1:12 am
 #: road.finish_book
 msgid "You’ll reach the end around {at:clock}"
-msgstr "Arriverà alla fine verso {at:clock}"
+msgstr "Arriverai alla fine verso {at:clock}"
 
 #. In a small card, short.
 #: road.next
@@ -2413,6 +2497,30 @@ msgstr "Capitolo successivo"
 #: road.today
 msgid "today"
 msgstr "oggi"
+
+#. In a small card, short.
+#. In the evening. The value beside it is a time: “around 11:30 pm”.
+#: road.usual_stop
+msgid "You usually stop"
+msgstr "Di solito ti fermi"
+
+#. In a small card, short.
+#. {at}: a time of the day.
+#. Example: around 1:12 am
+#: road.around
+msgid "around {at:clock}"
+msgstr "verso {at:clock}"
+
+#. In a small card, short.
+#: road.this_chapter
+msgid "This chapter"
+msgstr "Questo capitolo"
+
+#. In a small card, short.
+#. Beside “This chapter”, under the time at which the reader usually stops.
+#: road.fits
+msgid "fits before that"
+msgstr "ci sta prima"
 
 #. Headline of a small card. The lines below it are places in the book.
 #: until.title
@@ -2570,9 +2678,62 @@ msgid "around {day:date}"
 msgstr "{day:date} circa"
 
 #. On the left in a list, or the title of one: short.
+#. Beside it: about how many evenings a new book will take this reader.
+#: details.fit
+msgid "For you"
+msgstr "Per te"
+
+#. The value on the right in a list.
+#. {days}: a number of days.
+#. Example: about 4 evenings
+#. Some languages use the first form for 21, 31 and so on, too: keep the number there, as in the second.
+#: details.evenings
+msgid "about one evening"
+msgid_plural "about {days} evenings"
+msgstr[0] "circa una serata"
+msgstr[1] "circa {days} serate"
+
+#. The value on the right in a list.
+#. {days}: a number of days.
+#. Example: about 4 days
+#. Some languages use the first form for 21, 31 and so on, too: keep the number there, as in the second.
+#: details.some_days
+msgid "about one day"
+msgid_plural "about {days} days"
+msgstr[0] "circa un giorno"
+msgstr[1] "circa {days} giorni"
+
+#. On the left in a list, or the title of one: short.
+#: details.sentence
+msgid "Words in a sentence"
+msgstr "Parole per frase"
+
+#. On the left in a list, or the title of one: short.
+#: details.uncommon
+msgid "Uncommon words in 100"
+msgstr "Parole rare su 100"
+
+#. The value on the right in a list: a number, and the same number for other books.
+#. {this}: a number in this book. {others}: the same number in the books before.
+#. Example: 21, in your last books 16
+#: details.than
+msgid "{this}, in your last books {others}"
+msgstr "{this}, nei tuoi ultimi libri {others}"
+
+#. On the left in a list, or the title of one: short.
 #: details.finished
 msgid "Finished"
 msgstr "Finito"
+
+#. On the left in a list, or the title of one: short.
+#: details.beat
+msgid "Your pace through the book"
+msgstr "Il tuo ritmo lungo il libro"
+
+#. On the left in a list, or the title of one: short.
+#: details.beat_save
+msgid "Save it as a picture"
+msgstr "Salva come immagine"
 
 #. On the left in a list, or the title of one: short.
 #: details.marks
@@ -2804,6 +2965,19 @@ msgstr "Facciamo conoscenza"
 #: open.early_s
 msgid "After a few days of reading, you’ll see here when you’ll finish."
 msgstr "Dopo qualche giorno di lettura vedrai qui quando finirai."
+
+#. Headline: large letters, better short.
+#. {page}: a page number, or another label of a page.
+#. Example: You may have drifted off around page 212
+#. The reader seems to have fallen asleep while reading.
+#: doze.big
+msgid "You may have drifted off around page {page:label}"
+msgstr "Forse un colpo di sonno verso pagina {page:label}"
+
+#. Sentence under the headline “You may have drifted off around page 212”.
+#: doze.s1
+msgid "Tap here to go back to it."
+msgstr "Tocca qui per tornarci."
 
 #. On a home screen.
 #: home.learning
@@ -4261,17 +4435,17 @@ msgstr "%1, buon punto per fermarsi tra %2"
 #. Message or help text.
 #: readingprofile_display.lua
 msgid "Your stop is on this page"
-msgstr "La sua sosta è in questa pagina"
+msgstr "La tua sosta è in questa pagina"
 
 #. A rough time to the place where the reader wants to stop. %1 is one such as "45 min".
 #: readingprofile_display.lua
 msgid "About %1 to your stop"
-msgstr "Circa %1 alla sua sosta"
+msgstr "Circa %1 alla tua sosta"
 
 #. The time to the place where the reader wants to stop. %1 is one such as "13 min".
 #: readingprofile_display.lua
 msgid "%1 to your stop"
-msgstr "%1 alla sua sosta"
+msgstr "%1 alla tua sosta"
 
 #. Entry of a menu: short.
 #: menu.stops
@@ -4291,4 +4465,4 @@ msgstr "Solo sotto il testo e solo in un capitolo lungo: uno stacco stampato nel
 #. Message or help text.
 #: main.lua
 msgid "Only under the text. A tap on the words shows what lies ahead: when you'll finish the chapter, the next good place to stop, the next chapter and the book. A long press lets you choose where to stop, and the line counts down to it."
-msgstr "Solo sotto il testo. Toccando le parole si vede che cosa c’è più avanti: quando finirà il capitolo, il prossimo buon punto per fermarsi, il capitolo successivo e il libro. Tenendole premute si sceglie dove fermarsi, e la riga conta il tempo fino a lì."
+msgstr "Solo sotto il testo. Toccando le parole si vede che cosa c’è più avanti: quando finirai il capitolo, il prossimo buon punto per fermarsi, il capitolo successivo e il libro. Tenendole premute si sceglie dove fermarsi, e la riga conta il tempo fino a lì."

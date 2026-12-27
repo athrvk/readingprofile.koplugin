@@ -1039,7 +1039,7 @@ Made by `luajit tools/phrase_table.lua` from the module; the tests compare the t
 | `left.not_recorded` |  | Your reading isn’t being recorded, so the time left isn’t known. |  | 0 |
 | `open.early` |  | Getting to know you |  | 0 |
 | `open.early_s` |  | After a few days of reading, you’ll see here when you’ll finish. |  | 0 |
-| `doze.big` |  | You may have drifted off around page {page} |  | 0 |
+| `doze.big` |  | You may have drifted off around page {page:label} |  | 0 |
 | `doze.s1` |  | Tap here to go back to it. |  | 0 |
 | `home.learning` |  | Learning how you read |  | 0 |
 | `home.learning_s` |  | Your first line will be here once you have read a little. |  | 0 |

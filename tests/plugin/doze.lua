@@ -111,9 +111,16 @@ return {
     ["any other touch closes it and is the book's; it is said once"] = run(function()
         start()
         local ui = reader.open_new(BOOK)
+        -- The pages of the printed book, in the foreword.
+        local function with_labels(label)
+            ui.pagemap.wantsPageLabels = function() return true end
+            ui.pagemap.getXPointerPageLabel = function() return label end
+            ui.pagemap.cleanPageLabel = function(_, own) return own or "" end
+        end
         doze_off(ui)
+        with_labels("xiv")
         wake(7)
-        assert_eq(line() ~= nil, true)
+        assert_eq((line() or ""):match("around page [^\n]*"), "around page xiv")
         local page = ui:getCurrentPage()
         reader.tap(560, 400)
         assert_eq({ ui:getCurrentPage(), band() }, { page + 1, nil })
@@ -123,9 +130,10 @@ return {
         start()
         reader.wall = reader.wall + 0.123456789
         ui = reader.open_new(BOOK)
-        doze_off(ui)
+        local own = doze_off(ui)
+        with_labels("")
         wake(7)
-        assert_eq(line() ~= nil, true)
+        assert_eq((line() or ""):match("around page [^\n]*"), "around page " .. own, "before the first label")
         band():leave()
         reader.stop_plugin()
         reader.start_plugin(true)

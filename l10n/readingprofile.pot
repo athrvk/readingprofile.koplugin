@@ -644,7 +644,7 @@ msgid "Above the line: quicker than your average here. Below it: slower."
 msgstr ""
 
 #. Headline: large letters, better short.
-#. {from}: a time of the day. {to}: a time of the day.
+#. {from}: a time of the day, or a place in the book, 0 to 100. {to}: a time of the day, or a place in the book, 0 to 100.
 #. Example: It flew by from 21% to 23%
 #. Two places in a book that was finished.
 #: beat.fast.big
@@ -666,7 +666,7 @@ msgid "{read_s:length} in one sitting"
 msgstr ""
 
 #. Sentence under the headline “1 hour 48 minutes in one sitting”.
-#. {title}: the title of a book. {from}: a time of the day. {to}: a time of the day.
+#. {title}: the title of a book. {from}: a time of the day, or a place in the book, 0 to 100. {to}: a time of the day, or a place in the book, 0 to 100.
 #. Example: Your longest with “Made-up Book 1”, from 21% to 23%.
 #. The longest sitting with this book, and the two places in it.
 #: beat.long.s1
@@ -925,14 +925,14 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. Sentence under a headline.
-#. {percent}: 0 to 100. {from}: a time of the day.
+#. {percent}: 0 to 100. {from}: a time of the day, or a place in the book, 0 to 100.
 #. Example: 55% of your reading happens after 9 pm.
 #: noun.owl
 msgid "{percent}% of your reading happens after {from:hour}."
 msgstr ""
 
 #. Sentence under a headline.
-#. {from}: a time of the day. {percent}: 0 to 100.
+#. {from}: a time of the day, or a place in the book, 0 to 100. {percent}: 0 to 100.
 #. Example: After 9 pm: that is when 55% of your reading happens.
 #: noun.owl
 msgid "After {from:hour}: that is when {percent}% of your reading happens."
@@ -940,7 +940,7 @@ msgstr ""
 
 #. Sentence under a headline.
 #. Shown when: 2 to 9 tenths.
-#. {tenths}: a number of hours, 2 to 9. {from}: a time of the day.
+#. {tenths}: a number of hours, 2 to 9. {from}: a time of the day, or a place in the book, 0 to 100.
 #. Example: Of every 10 hours you read, about 7 come after 9 pm.
 #. The second number counts hours, too. If your language needs the word, write {name:hours} for it: that gives “4 hours”.
 #: noun.owl
@@ -948,14 +948,14 @@ msgid "Of every 10 hours you read, about {tenths} come after {from:hour}."
 msgstr ""
 
 #. Sentence under a headline.
-#. {percent}: 0 to 100. {from}: a time of the day. {to}: a time of the day.
+#. {percent}: 0 to 100. {from}: a time of the day, or a place in the book, 0 to 100. {to}: a time of the day, or a place in the book, 0 to 100.
 #. Example: 55% of your reading happens between 9 pm and 11 pm.
 #: noun.band
 msgid "{percent}% of your reading happens between {from:hour} and {to:hour}."
 msgstr ""
 
 #. Sentence under a headline.
-#. {from}: a time of the day. {to}: a time of the day. {percent}: 0 to 100.
+#. {from}: a time of the day, or a place in the book, 0 to 100. {to}: a time of the day, or a place in the book, 0 to 100. {percent}: 0 to 100.
 #. Example: Between 9 pm and 11 pm: that is when 55% of your reading happens.
 #: noun.band
 msgid "Between {from:hour} and {to:hour}: that is when {percent}% of your reading happens."
@@ -963,7 +963,7 @@ msgstr ""
 
 #. Sentence under a headline.
 #. Shown when: 2 to 9 tenths.
-#. {tenths}: a number of hours, 2 to 9. {from}: a time of the day. {to}: a time of the day.
+#. {tenths}: a number of hours, 2 to 9. {from}: a time of the day, or a place in the book, 0 to 100. {to}: a time of the day, or a place in the book, 0 to 100.
 #. Example: Of every 10 hours you read, about 7 fall between 9 pm and 11 pm.
 #. The second number counts hours, too. If your language needs the word, write {name:hours} for it: that gives “4 hours”.
 #: noun.band
@@ -1017,14 +1017,14 @@ msgid "Of every 10 hours you read, about {tenths} fall on a Friday or Saturday."
 msgstr ""
 
 #. Sentence under a headline.
-#. {percent}: 0 to 100. {from}: a time of the day. {to}: a time of the day.
+#. {percent}: 0 to 100. {from}: a time of the day, or a place in the book, 0 to 100. {to}: a time of the day, or a place in the book, 0 to 100.
 #. Example: 55% of your reading happens between 9 pm and 11 pm, more than at any other time.
 #: noun.reader
 msgid "{percent}% of your reading happens between {from:hour} and {to:hour}, more than at any other time."
 msgstr ""
 
 #. Sentence under a headline.
-#. {percent}: 0 to 100. {from}: a time of the day. {to}: a time of the day.
+#. {percent}: 0 to 100. {from}: a time of the day, or a place in the book, 0 to 100. {to}: a time of the day, or a place in the book, 0 to 100.
 #. Example: The largest part of your reading, 55%, falls between 9 pm and 11 pm.
 #: noun.reader
 msgid "The largest part of your reading, {percent}%, falls between {from:hour} and {to:hour}."
@@ -1032,7 +1032,7 @@ msgstr ""
 
 #. Sentence under a headline.
 #. Shown when: under 50%.
-#. {percent}: 0 to 100. {from}: a time of the day. {to}: a time of the day.
+#. {percent}: 0 to 100. {from}: a time of the day, or a place in the book, 0 to 100. {to}: a time of the day, or a place in the book, 0 to 100.
 #. Example: Your reading is spread over the day. The most, 38%, falls between 9 pm and 11 pm.
 #: noun.reader
 msgid "Your reading is spread over the day. The most, {percent}%, falls between {from:hour} and {to:hour}."
@@ -1587,7 +1587,7 @@ msgid "Often at much the same time"
 msgstr ""
 
 #. Sentence under the headline “Often at much the same time”.
-#. {k}: how many of them. {n}: the number. {from}: a time of the day. {to}: a time of the day.
+#. {k}: how many of them. {n}: the number. {from}: a time of the day, or a place in the book, 0 to 100. {to}: a time of the day, or a place in the book, 0 to 100.
 #. Example: 14 of your last 21 sittings began between 9 pm and 11 pm.
 #: tell.begin.s1
 msgid "{k} of your last {n} sitting began between {from:hour} and {to:hour}."
@@ -1596,7 +1596,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. Sentence under the headline “Often at much the same time”.
-#. {from}: a time of the day. {to}: a time of the day. {k}: how many of them. {n}: the number.
+#. {from}: a time of the day, or a place in the book, 0 to 100. {to}: a time of the day, or a place in the book, 0 to 100. {k}: how many of them. {n}: the number.
 #. Example: Between 9 pm and 11 pm: that is when 14 of your last 21 sittings began.
 #: tell.begin.s1
 msgid "Between {from:hour} and {to:hour}: that is when {k} of your last {n} sitting began."
@@ -1706,7 +1706,7 @@ msgid "Most long sittings begin at much the same time"
 msgstr ""
 
 #. Sentence under the headline “Most long sittings begin at much the same time”.
-#. {k}: how many of them. {from}: a time of the day. {to}: a time of the day.
+#. {k}: how many of them. {from}: a time of the day, or a place in the book, 0 to 100. {to}: a time of the day, or a place in the book, 0 to 100.
 #. Example: 14 of your 10 longest in the last 90 days began between 9 pm and 11 pm.
 #. The 10 longest sittings.
 #: tell.long.s1
@@ -2250,7 +2250,7 @@ msgid "Larger letters in the evening"
 msgstr ""
 
 #. Sentence under the headline “Larger letters in the evening”.
-#. {n}: the number. {from}: a time of the day. {k}: how many of them.
+#. {n}: the number. {from}: a time of the day, or a place in the book, 0 to 100. {k}: how many of them.
 #. Example: On 21 days you read in one book before and after 9 pm. On 14 of them, the letters were larger after.
 #: tell.nightletters.s1
 msgid "On {n} day you read in one book before and after {from:hour}. On {k} of them, the letters were larger after."
@@ -2981,7 +2981,7 @@ msgstr ""
 #. Example: You may have drifted off around page 212
 #. The reader seems to have fallen asleep while reading.
 #: doze.big
-msgid "You may have drifted off around page {page}"
+msgid "You may have drifted off around page {page:label}"
 msgstr ""
 
 #. Sentence under the headline “You may have drifted off around page 212”.
