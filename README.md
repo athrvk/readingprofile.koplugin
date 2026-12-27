@@ -15,8 +15,9 @@ A glance under the text says how much of this chapter is left. Open a book and o
 - **The time left in the chapter:** `13 min left in chapter`, from your own pace, in the bottom margin of the page, on the left, in the center or on the right. KOReader's status bar stays as it is. With a very small bottom margin, in a PDF, in a comic or in continuous view there is no room for it; there it can stand in the status bar instead.
 - **Good places to stop,** in long chapters: `32 min left in chapter, good place to stop in 6 min`. Breaks that are printed in the book are found in every language. In English novels a small neural net, right on your device, also finds the ends of scenes. It was trained on older novels and speaks up only when it is sure. You can switch it off.
 - **Tap the line** to see what lies ahead: when you’ll finish the chapter, the next good place to stop, the next chapter and the book. **Long-press it** to choose where to stop, and it counts down to there: `12 min to your stop`.
-- **One line when you open a book:** `About 4 hours left`, or `You could finish tonight`.
+- **One line when you open a book:** `About 4 hours left`, or `You could finish tonight`. In a new book: `About 9 of your usual evenings`. And if you fell asleep over it: `You may have drifted off around page 212`, with a tap to go back there.
 - **Your reading profile:** a few calm pages about you, such as *The Patient Night Owl*, with the proof under every line. The small facts change from day to day.
+- **The heartbeat of a book you finished:** your pace from its first page to its last.
 - **All details:** every book, month by month, day by day.
 - **Pictures** of your pages to share, without book titles.
 - **A copy of your history** in one file: complete, for backup, or without titles, to share. Also as a spreadsheet.
