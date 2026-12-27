@@ -41,7 +41,7 @@ function Card:init()
     if Device:isTouchDevice() then
         local all = Geom:new{ x = 0, y = 0, w = Screen:getWidth(), h = Screen:getHeight() }
         self.ges_events = {}
-        for _i, ges in ipairs({ "tap", "hold", "swipe", "two_finger_tap" }) do
+        for _i, ges in ipairs({ "tap", "hold", "swipe", "pan_release", "two_finger_tap" }) do
             self.ges_events["Touch" .. ges] = { GestureRange:new{ ges = ges, range = all }, event = "Touch" }
         end
     end

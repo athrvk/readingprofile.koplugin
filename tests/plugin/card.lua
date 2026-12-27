@@ -84,7 +84,7 @@ return {
                 assert_eq(opened.dimen.y + opened.dimen.h <= d.page_line:where().top, true, "the line stays in view")
                 assert_eq(opened.dimen.x >= 0 and opened.dimen.x + opened.dimen.w <= Screen:getWidth(), true)
                 page = ui:getCurrentPage()
-                reader.tap()
+                if row[2] == "hold" then reader.gesture({ ges = "pan_release", pos = { x = 5, y = 5 } }) else reader.tap() end
                 assert_eq({ card(), ui:getCurrentPage() }, { nil, page })
             end
             reader.stop_plugin()
@@ -132,7 +132,51 @@ return {
         end)
     end,
 
-    ["the place stays through larger letters and a new start, for this book and this day"] = function()
+    -- What comes behind the place begins on its page or at the top of the next one.
+    ["other letters and a new start don't move the place in the text"] = function()
+        each_case({
+            { "The next good place to stop", "printed", "THE NEXT MORNING", 6 },
+            { "The end of this chapter", "flowing", "Noon", 1 },
+            { "The end of this chapter", "flowing", nil, 5 },
+            { "About 20 minutes from now", "textbook", nil, 12 },
+        }, function(row)
+            local ui, d = open(row[2])
+            for _ = 1, 12 do
+                turn()
+                if d.line.key == "left" then break end
+            end
+            reader.input(function() ui:handleEvent(Event:new("GotoPage", row[4])) end)
+            settle()
+            turn()
+            assert_eq(choose(d, row[1]), true)
+            local xp = d.goal.xp
+            local function is_right(what)
+                local doc, goal = ui.document, d.goal
+                if not xp then return assert_eq(goal.page, doc:getPageCount(), what) end
+                local page = doc:getPageFromXPointer(xp)
+                assert_eq(goal.page, doc:compareXPointers(doc:getPageXPointer(page), xp) == 1 and page or page - 1, what)
+                if row[3] then
+                    local behind = doc:getTextFromXPointers(xp, doc:getPageXPointer(page + 1)) or ""
+                    assert_eq((behind:find(row[3], 1, true) or 999) < 60, true, what .. ": " .. behind:sub(1, 80))
+                end
+            end
+            is_right("chosen")
+            reader.input(function()
+                ui.document.configurable.font_size = 30
+                ui:handleEvent(Event:new("SetFontSize", 30))
+            end)
+            settle()
+            is_right("larger letters")
+            reader.close()
+            ui = reader.open(books.path(DIR, row[2]))
+            d = ui.readingprofile.display
+            settle()
+            is_right("opened again")
+            reader.stop_plugin()
+        end)
+    end,
+
+    ["the place holds for this book and this day"] = function()
         local path = books.path(DIR, "many")
         local ui, d = open("many")
         for _ = 1, 12 do

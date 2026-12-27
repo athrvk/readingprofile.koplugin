@@ -14,8 +14,8 @@ the time down to that place instead of the end of the chapter.
 
 d: the Display. now, facts: from recorder:now() and Display:estimate().
 
-A place is the end of a share of a page. It is kept as a place in the text, so other letters
-don't move it, and in the settings, because KOReader opens a book again by itself after its
+A place is the end of a share of a page. It is kept as a place in the text, as what comes
+right behind it (nil: the end of the book), so other letters don't move it, and in the settings, because KOReader opens a book again by itself after its
 look was changed. It is for this reading day only.
 ]]
 
@@ -53,18 +53,51 @@ local function time_to(d, now, page, share)
         high_s = math.max(0, all.high_s - gone_s) }
 end
 
+local function text_of(doc, from, to)
+    -- Not the document's own method, which would also throw away the drawn page.
+    return require("document/credocument").getTextFromXPointers(doc, from, to) or ""
+end
+
+-- The page that this place in the text ends, and how much of it lies before. nil: the end of the book.
+local function find(doc, xp)
+    local count = doc:getPageCount()
+    if not xp then return count, 1 end
+    local page = doc:getPageFromXPointer(xp)
+    local top = doc:getPageXPointer(page)
+    -- From a place to itself KOReader gives its letter.
+    local before = doc:compareXPointers(top, xp) == 1 and text_of(doc, top, xp) or ""
+    if not before:find("%S") then return math.max(1, page - 1), 1 end
+    if page >= count then return page, .5 end
+    return page, math.min(1, #before / math.max(1, #text_of(doc, top, doc:getPageXPointer(page + 1))))
+end
+
+-- The first word behind this share of the page. nil: the end of the book.
+local function xp_behind(doc, page, share)
+    local next_top = page < doc:getPageCount() and doc:getPageXPointer(page + 1) or nil
+    if share >= 1 or not next_top then return next_top end
+    local top = doc:getPageXPointer(page)
+    local wanted = share * #text_of(doc, top, next_top)
+    local words, xp = {}, top
+    while true do
+        xp = doc:getNextVisibleWordStart(xp)
+        if not xp or doc:getPageFromXPointer(xp) > page then break end
+        words[#words + 1] = xp
+    end
+    local low, high = 1, #words + 1
+    while low < high do
+        local middle = math.floor((low + high) / 2)
+        -- Between two paragraphs there may be line ends.
+        if #text_of(doc, top, words[middle]) + 2 >= wanted then high = middle else low = middle + 1 end
+    end
+    return words[low] or next_top
+end
+
 -- The end of what lies before a chapter that begins on this page; without one, of the book.
 local function end_before(d, start)
     local doc = d.ui.document
-    if not start then
-        local last = doc:getPageCount()
-        return { page = last, share = 1, xp = doc:getPageXPointer(last) }
-    end
-    local spill = d.predictor.spills[start]
-    -- It may begin in the middle of a page.
-    local is_shared = spill and spill > 0
-    return { page = is_shared and start or start - 1, share = is_shared and .5 or 1, is_start = true,
-        xp = d.predictor:start_of(start) or doc:getPageXPointer(start) }
+    local xp = start and (d.predictor:start_of(start) or doc:getPageXPointer(start)) or nil
+    local page, share = find(doc, xp)
+    return { page = page, share = share, xp = xp, is_start = start ~= nil }
 end
 
 function goal.ahead(d, now, facts)
@@ -83,8 +116,7 @@ function goal.ahead(d, now, facts)
     end
     local stop = d:next_stop(now, facts)
     if stop then
-        found.stop = { kind = "stop", page = stop.page, share = stop.share, s = stop.row.mid_s,
-            xp = d.ui.document:getPageXPointer(stop.page) }
+        found.stop = { kind = "stop", page = stop.page, share = stop.share, s = stop.row.mid_s }
     end
     for _name, place in pairs(found) do
         if math.abs(place.s - MINUTES_S) <= NEAR_S then return found end
@@ -99,8 +131,7 @@ function goal.ahead(d, now, facts)
             local middle = math.floor((low + high) / 2)
             if is_enough(middle) then high = middle else low = middle + 1 end
         end
-        found.minutes = { kind = "minutes", page = low, share = 1, s = MINUTES_S,
-            xp = d.ui.document:getPageXPointer(low) }
+        found.minutes = { kind = "minutes", page = low, share = 1, s = MINUTES_S }
     end
     return found
 end
@@ -116,9 +147,13 @@ end
 function goal.keep(d, now, place)
     d.goal = nil
     if not place or not d.recorder.checksum then return save(nil) end
+    -- What comes behind it is the same in other letters.
+    if place.kind == "stop" or place.kind == "minutes" then
+        place.xp = xp_behind(d.ui.document, place.page, place.share)
+    end
     d.goal = { kind = place.kind, page = place.page, share = place.share, xp = place.xp, is_start = place.is_start,
         signature = now.signature, book = d.recorder.checksum, day = reading_day() }
-    save({ kind = place.kind, share = place.share, xp = place.xp, is_start = place.is_start,
+    save({ kind = place.kind, xp = place.xp, is_start = place.is_start,
         book = d.goal.book, day = d.goal.day })
 end
 
@@ -128,9 +163,9 @@ local function take_kept(d)
     d.has_looked_for_goal = true
     local saved = G_reader_settings:readSetting(SETTINGS_KEY)
     local kept = type(saved) == "table" and saved.goal
-    if type(kept) ~= "table" or type(kept.xp) ~= "string" or type(kept.share) ~= "number"
+    if type(kept) ~= "table" or kept.xp ~= nil and type(kept.xp) ~= "string"
             or kept.book ~= d.recorder.checksum then return end
-    d.goal = { kind = kept.kind, share = kept.share, xp = kept.xp, is_start = kept.is_start, book = kept.book,
+    d.goal = { kind = kept.kind, xp = kept.xp, is_start = kept.is_start, book = kept.book,
         day = kept.day }
 end
 
@@ -140,8 +175,8 @@ function goal.settle(d, now, turned_on)
     if not g then return end
     if g.day ~= reading_day() then return goal.keep(d, now, nil) end
     if g.signature ~= now.signature then
-        local page = d.ui.document:getPageFromXPointer(g.xp)
-        g.page, g.signature = g.is_start and page - 1 or page, now.signature
+        g.page, g.share = find(d.ui.document, g.xp)
+        g.signature = now.signature
     end
     -- Someone who looks something up further on comes back: that is no turn of a page.
     if turned_on and now.page > g.page then goal.keep(d, now, nil) end

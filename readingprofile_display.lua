@@ -204,7 +204,8 @@ end
 -- The line for the next time, if the book is closed on this page.
 function Display:keep()
     local r = self.recorder
-    local has_line = self.text and display.place() == "page" and self.ui.rolling and r.checksum
+    -- Not a countdown: the place may be over by then.
+    local has_line = self.text and not self.is_unseen and display.place() == "page" and self.ui.rolling and r.checksum
     if not has_line and not settings().last_line then return end
     save("last_line", has_line and { book = r.checksum, layout = r.signature, page = r.place.page, text = self.text }
         or nil)

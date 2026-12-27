@@ -639,7 +639,7 @@ See "Model files" above, and their headers. `models` never raises for what is in
 
 ### `readingprofile_goal.lua`, `readingprofile_card.lua`
 
-`card` is what a tap and a long press on the line open; `goal` is the place chosen there. Their calls stand at the top of the files. Settings: `touch` (false: the line can’t be touched) and `goal` (`kind`, `xp`, `share`, `is_start`, `book`, `day`). While the line counts down to a place, the chapter’s time is still worked out and logged, with `visible` = 0: nobody saw it. The countdown itself isn’t logged.
+`card` is what a tap and a long press on the line open; `goal` is the place chosen there. Their calls stand at the top of the files. Settings: `touch` (false: the line can’t be touched) and `goal` (`kind`, `xp` of what comes right behind it, `is_start`, `book`, `day`). While the line counts down to a place, the chapter’s time is still worked out and logged, with `visible` = 0: nobody saw it. The countdown itself isn’t logged.
 
 ### `readingprofile_stops.lua`, `readingprofile_ahead.lua`
 
