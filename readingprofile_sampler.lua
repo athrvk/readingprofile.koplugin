@@ -10,7 +10,7 @@ Counts a few pages spread over the story of a book that is new here, in moments 
 
 One page in a slice, and only when the chapter in view is counted. The text of far pages is only
 counted, never kept. Nothing is counted in a PDF, in a book that scrolls, or while KOReader lays the
-book out in parts; and never again in a book in which it takes long.
+book out in parts; and no more, until the book is opened again, where it takes long.
 ]]
 
 local UIManager = require("ui/uimanager")
@@ -25,7 +25,8 @@ local textstats = require("readingprofile_textstats")
 local C = constants.defaults
 
 -- Between two pages, and after a page turn. How often it waits for something on one page.
-local BREAK_S, REST_S, MOST_WAITS = 0.1, 1, 300
+-- Each ten times it waits a second longer, as every look may wake a sleeping processor.
+local BREAK_S, REST_S, MOST_WAITS = 0.1, 1, 60
 -- The middle one of the first so many pages says whether counting takes long here.
 local COST_PAGES = 5
 
@@ -117,7 +118,7 @@ function Sampler:slice()
     if display and display.predictor and display.predictor.is_stopped then return self:stop() end
     if not now.model or not self.recorder.language_is_sure or self:has_to_wait(now) then
         self.waits = (self.waits or 0) + 1
-        if self.waits <= MOST_WAITS then return self:later(REST_S) end
+        if self.waits <= MOST_WAITS then return self:later(REST_S * math.ceil(self.waits / 10)) end
         self.is_waiting = true
         return
     end

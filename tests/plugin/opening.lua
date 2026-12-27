@@ -203,10 +203,14 @@ return {
             -- As long as its first chapter is being counted, that line isn't lost to another one.
             local sampler = ui.readingprofile.opening.sampler
             if sampler then
+                -- Other programs may be busy: that has a test of its own.
+                sampler.is_slow = function() return false end
                 sampler.has_to_wait = function() return true end
                 for _ = 1, 20 do reader.run_timers(2.5) end
                 assert_eq(band(), nil)
                 sampler.has_to_wait = nil
+                -- It looks less and less often.
+                reader.run_timers(7)
             end
             for _ = 1, 80 do reader.run_timers(1) end
         end
@@ -228,8 +232,15 @@ return {
             row[2].at_first = count_pages
             row[2].rests = 3
             if row[2].again then row[2].kept = kept end
-            local _, words, now_kept = open(row[2])
+            local ui, words, now_kept = open(row[2])
             kept = kept or now_kept
+            if row[1] == "new" then
+                local plugin, sampler = ui.readingprofile, ui.readingprofile.opening.sampler
+                plugin.recorder.slept_view = function() return {} end
+                plugin:afterSleep(7200)
+                plugin.recorder.slept_view = nil
+                assert_eq(plugin.opening.sampler == sampler and sampler:sample() ~= nil, true, "kept after a long sleep")
+            end
             assert_eq(tostring(words):find(row[3]) ~= nil, true, tostring(words))
             reader.close()
         end)

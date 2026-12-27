@@ -83,8 +83,9 @@ return {
             { "one of them was as long", text(22, 3, 32), { { 15, 3 }, { 16, 3 }, { 22, 3 } } },
             { "two books are too few", text(22, 3, 32), { { 15, 3 }, { 16, 3 } } },
             { "another language", text(22, 3, 32), { { 15, 3 }, { 16, 3 }, { 16, 3, "de" } } },
+            { "characters aren't words", text(22, 3, 32), { { 15, 3, "zh" }, { 16, 3, "zh" }, { 17, 3, "zh" } }, nil, nil, "zh" },
         }, function(row)
-            local more = fit.compare(snapshot({ before = row[3] }), row[2], "en", 1, C)
+            local more = fit.compare(snapshot({ before = row[3] }), row[2], row[6] or "en", 1, C)
             local told = fit.told(more)
             local one = told and more[told]
             assert_eq({ told, one and { one.this, one.others, one.books } }, { row[4], row[5] })

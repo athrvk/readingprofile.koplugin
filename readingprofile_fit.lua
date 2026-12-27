@@ -33,6 +33,8 @@ local PART, LEAST_PART_PAGES, LATEST_START = 0.01, 3, 0.1
 local START = 0.02
 -- With fewer sentences their length says nothing: a page of verse, a list.
 local MIN_SENTENCES = 100
+-- Written without spaces: their units are characters, and nobody asks how many a sentence has.
+local NO_WORDS = { zh = true, ja = true, th = true, lo = true, km = true, my = true }
 -- From so many days on, to so many.
 local ROUND_FROM, ROUND_TO = 20, 5
 
@@ -97,10 +99,10 @@ end
 
 -- Words in a sentence, uncommon words in a hundred. Where a page ends a sentence is cut in two:
 -- one too many on each page, more often in large letters.
-local function manner(text)
+local function manner(text, lang)
     if type(text) ~= "table" then return nil, nil end
     local sentences = amount(text.sentences) - amount(text.pages)
-    return sentences >= MIN_SENTENCES and amount(text.units) / sentences or nil,
+    return sentences >= MIN_SENTENCES and not NO_WORDS[lang:match("^%a+")] and amount(text.units) / sentences or nil,
         amount(text.words) > 0 and 100 * amount(text.uncommon) / text.words or nil
 end
 
@@ -130,10 +132,10 @@ function fit.compare(snap, text, lang, book_id, C)
     end)
     local lengths, shares = {}, {}
     for i = 1, math.min(#before, C.FIT_MOST_BOOKS) do
-        local length, share = manner(before[i].book.text)
+        local length, share = manner(before[i].book.text, lang)
         lengths[#lengths + 1], shares[#shares + 1] = length, share
     end
-    local length, share = manner(text)
+    local length, share = manner(text, lang)
     return { longer = clearly_more(length, lengths, C.FIT_LONGER, C),
         rarer = clearly_more(share, shares, C.FIT_RARER, C) }
 end

@@ -132,8 +132,11 @@ function ReadingProfile:afterSleep(asleep_s)
         local opening = require("readingprofile_opening")
         local slept = opening.is_long(asleep_s) and self.recorder:slept_view()
         if not slept then return end
-        if self.opening then self.opening:close() end
+        -- What was counted of a new book is still of use, and goes on.
+        local sampler = self.opening and self.opening.sampler
+        if self.opening then self.opening:stop() end
         self.opening = opening.wait(self.ui, self.recorder, slept)
+        self.opening.sampler = sampler
     end)
 end
 
@@ -207,8 +210,8 @@ for _i, event in ipairs(recorder.events) do
     ReadingProfile["on" .. event] = function(self, ...)
         if self.recorder then self.recorder:handle(event, ...) end
         if self.opening then
-            if event == "PageUpdate" then self.opening:turned() end
-            if event == "CloseDocument" then self.opening:close() end
+            if event == "PageUpdate" then safely("the opening line", self.opening.turned, self.opening) end
+            if event == "CloseDocument" then safely("the opening line", self.opening.close, self.opening) end
         end
         if event == "ReaderFooterVisibilityChange" and self.recorder then self.recorder:tell("bar_changed") end
         if event == "CloseDocument" then self:giveBarsBack(true) end

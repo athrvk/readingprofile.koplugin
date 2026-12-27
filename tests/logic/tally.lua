@@ -996,7 +996,7 @@ spec["what is kept stays small, and its own"] = function()
                     t:add("page_view", { id = id, book_id = book, layout_id = 1 + day % 3, utc_offset_min = 330,
                         start_ts = MONDAY + day * DAY_S + sitting * 2 * HOUR_S + page * 60.125, page_count = 311,
                         progress = (id % 311) / 311, awake_s = 60.125, total_s = 60.125, entered_by = "forward",
-                        page = 1 + id % 311, left_by = "forward", counted = 1, words = 213,
+                        page = 1 + id % 311, left_by = "forward", counted = 1, words = 213, sentences = 12, uncommon_words = 9,
                             chapter_pages_left = id % 20 })
                 end
             end
@@ -1030,7 +1030,7 @@ spec["what is kept stays small, and its own"] = function()
             #line, copy_ms, encode_ms, snapshot_ms))
         assert_eq({ snap.totals.books, snap.totals.pages }, { 1000, id })
         -- The time is only printed: it says more about what else is running.
-        assert(#line < 720000, "the state has grown")
+        assert(#line < 760000, "the state has grown")
     end
     -- Nothing is shared with the outside.
     do

@@ -12,6 +12,8 @@ local function sampled(name, prepare)
     G_reader_settings:saveSetting("readingprofile", { line_hint = true, installed = true, opening = false })
     local ui = reader.open_new(books.path(DIR, name))
     local sampler = require("readingprofile_sampler").new(ui, ui.readingprofile.recorder)
+    -- Whether it takes long depends on what else is running, so only one row asks.
+    sampler.is_slow = function() return false end
     if prepare then prepare(ui, sampler) end
     sampler:start()
     for _ = 1, 150 do reader.run_timers(1.1) end
@@ -58,6 +60,7 @@ return {
             end, true },
             { "asleep", "novel", function(ui) ui.readingprofile.recorder.asleep_at = 1 end },
             { "it takes long here", "novel", function(_ui, sampler)
+                sampler.is_slow = nil
                 local count = sampler.count
                 sampler.count = function(...)
                     reader.spend(80)

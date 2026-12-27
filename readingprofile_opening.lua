@@ -307,7 +307,10 @@ local function place_now(ui, found)
     end
     if not page or page < 1 or page >= ui:getCurrentPage() then return nil end
     if ui.rolling and ui.pagemap and ui.pagemap:wantsPageLabels() then
-        return page, ui.pagemap:getXPointerPageLabel(xp, true)
+        -- Before the first of the printed pages there is none.
+        local ok, label = pcall(ui.pagemap.getXPointerPageLabel, ui.pagemap, xp, true)
+        if ok and label and label ~= "" then return page, label end
+        return page, page
     elseif doc:hasHiddenFlows() then
         return page, doc:getPageNumberInFlow(page)
     end
