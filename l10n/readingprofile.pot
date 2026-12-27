@@ -653,9 +653,9 @@ msgstr ""
 
 #. Sentence under the headline “It flew by from 21% to 23%”.
 #. {percent}: 0 to 100. {title}: the title of a book.
-#. Example: A page there took you about 55% less time than elsewhere in “Made-up Book 1”.
+#. Example: As much text took you about 55% less time there than elsewhere in “Made-up Book 1”.
 #: beat.fast.s1
-msgid "A page there took you about {percent}% less time than elsewhere in {title:in}."
+msgid "As much text took you about {percent}% less time there than elsewhere in {title:in}."
 msgstr ""
 
 #. Headline: large letters, better short.

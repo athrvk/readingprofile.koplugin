@@ -269,7 +269,7 @@ add("done.s1", 1,
 -- The heartbeat of a finished book. `from` and `to` are places in it, in percent.
 add("cap.beat", 0, { "Above the line: quicker than your average here. Below it: slower.", note = "Under a picture of the pace along a book. “Here” is this book." })
 add("beat.fast.big", 1, { "It flew by from {from}% to {to}%", note = "Two places in a book that was finished." })
-add("beat.fast.s1", 1, { "A page there took you about {percent}% less time than elsewhere in {title:in}." })
+add("beat.fast.s1", 1, { "As much text took you about {percent}% less time there than elsewhere in {title:in}." })
 add("beat.long.big", 1, { "{read_s:length} in one sitting" })
 add("beat.long.s1", 1, { "Your longest with {title:with}, from {from}% to {to}%.",
     note = "The longest sitting with this book, and the two places in it." })

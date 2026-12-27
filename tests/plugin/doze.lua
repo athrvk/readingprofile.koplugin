@@ -87,7 +87,11 @@ local function touch(ges, x, y) reader.gesture({ ges = ges, pos = { x = x, y = y
 return {
     ["at a wake: the finger on the line leads back, and KOReader's way back returns"] = run(function()
         start()
+        -- Switched on only after the book was opened.
+        local set = G_reader_settings:readSetting("readingprofile")
+        set.opening = false
         local ui = reader.open_new(BOOK)
+        set.opening = nil
         local own = doze_off(ui)
         local slept_on = ui:getCurrentPage()
         assert_eq(slept_on, own + SLOW + 1)
@@ -115,16 +119,20 @@ return {
         assert_eq({ ui:getCurrentPage(), band() }, { page + 1, nil })
         clean_up()
 
+        -- With a clock that has fractions, as real ones have, and KOReader started anew.
         start()
+        reader.wall = reader.wall + 0.123456789
         ui = reader.open_new(BOOK)
         doze_off(ui)
         wake(7)
         assert_eq(line() ~= nil, true)
         band():leave()
-        reader.close()
+        reader.stop_plugin()
+        reader.start_plugin(true)
         reader.open(BOOK)
         assert_eq((line() or ""):find("drifted"), nil, "at the next opening")
         clean_up()
+        reader.wall = math.floor(reader.wall)
     end),
 
     ["at the next opening, in another font size"] = run(function()
@@ -133,8 +141,9 @@ return {
         local own = doze_off(ui)
         local xp, count = ui.document:getPageXPointer(own), ui.document:getPageCount()
         local size = ui.document.configurable.font_size
-        reader.close()
+        reader.stop_plugin()
         reader.wait(8 * 3600)
+        reader.start_plugin(true)
         require("docsettings"):open(BOOK):saveSetting("copt_font_size", size + 6):flush()
         ui = reader.open(BOOK)
         assert_eq(ui.document:getPageCount() > count, true)

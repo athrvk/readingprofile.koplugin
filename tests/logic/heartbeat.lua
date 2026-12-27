@@ -192,7 +192,7 @@ spec["one thing is said: the stretch, else the sitting, else neither"] = functio
     local function even() return 1 end
     each_case({
         { "both", fast, { 7500000, 0.05, 0.25 }, "It flew by from 50% to 63%",
-            "A page there took you about 2%d%% less time than elsewhere in “Salt”%." },
+            "As much text took you about 2%d%% less time there than elsewhere in “Salt”%." },
         { "the sitting", even, { 7500000, 0.05, 0.25 }, "2 hours 5 minutes in one sitting",
             "Your longest with “Salt”, from 5%% to 25%%%." },
         { "neither", even, nil, "From start to finish", "How your pace went in “Salt”%." },

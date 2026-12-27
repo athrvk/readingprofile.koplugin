@@ -116,11 +116,11 @@ function ReadingProfile:init()
     end
     if self.recorder and self.ui.registerPostReaderReadyCallback then
         self.ui:registerPostReaderReadyCallback(function()
+            self.recorder.after_sleep = function(asleep_s) self:afterSleep(asleep_s) end
             if settings().opening == false or self.ui.reloading then return end
             self.opening = safely("the opening line", function()
                 return require("readingprofile_opening").wait(self.ui, self.recorder)
             end)
-            self.recorder.after_sleep = function(asleep_s) self:afterSleep(asleep_s) end
         end)
     end
 end

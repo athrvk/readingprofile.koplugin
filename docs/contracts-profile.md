@@ -144,7 +144,7 @@ Sums that P1 keeps besides these (hours of the day, weekdays, longest day) are w
   1. `beat.fast`: 3 to 10 parts in a row, 1.2 times as fast as all the rest and 5 standard errors above it. The spread comes from the differences between neighbours, and is 0.05 at least. Needs 24 known parts and 80 pages. Parts behind the story are left out. A longer fast stretch isn't one that stands out.
   2. `beat.long`: the longest sitting with the book, from 30 minutes, if it went through 5 to 70% of it. A page that doesn't go on from where the sitting was isn't on its way.
   3. `beat.plain`: nothing but the picture.
-- **Measured** on the made-up readers, 416 finished books with a picture: 56 have a fastest stretch. With the pages of the same books shuffled, 13 of 4,160 do. `tools/heartbeat_people.lua`.
+- **Measured** on the made-up readers, 416 finished books with a picture: 56 have a fastest stretch. With the pages of the same books shuffled, 13 of 4,160 do. Those not used for tuning, looked at once: 15 of 204, and 10 of 2,040 shuffled, so about one such line in 15 may be chance. `tools/heartbeat_people.lua`.
 
 ## Drifted off
 
@@ -678,7 +678,7 @@ Made by `luajit tools/phrase_table.lua` from the module; the tests compare the t
 |  | 5 | {read_s:length} here on {first_day:date}. | not seen from the start, read on 1 day | 1 |
 | `cap.beat` |  | Above the line: quicker than your average here. Below it: slower. |  | 0 |
 | `beat.fast.big` |  | It flew by from {from}% to {to}% |  | 1 |
-| `beat.fast.s1` |  | A page there took you about {percent}% less time than elsewhere in {title:in}. |  | 1 |
+| `beat.fast.s1` |  | As much text took you about {percent}% less time there than elsewhere in {title:in}. |  | 1 |
 | `beat.long.big` |  | {read_s:length} in one sitting |  | 1 |
 | `beat.long.s1` |  | Your longest with {title:with}, from {from}% to {to}%. |  | 1 |
 | `beat.plain.big` |  | From start to finish |  | 1 |
