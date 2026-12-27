@@ -22,6 +22,12 @@ In `readingprofile_constants.lua`, all *(tune)*. The `ramp` limits of the types 
 | `TYPE_MIN_DAYS`, `TYPE_MIN_READING_DAYS`, `TYPE_MIN`, `TYPE_LEAD`, `TYPE_HOLD_DAYS` | 28, 10, 0.3, 0.15, 30 | The reader type |
 | `TELL_REPEAT_DAYS` | 14 | Days before a telling may come again |
 | `SCALE_DAYS`, `SCALE_MIN_S` | 63, 1800 | One scale for all sittings |
+| `FIT_PAGES` | 32 | Pages counted of a book that is new here |
+| `FIT_DAYS`, `FIT_READING_DAYS`, `FIT_EVENING_SHARE`, `FIT_MOST_DAYS` | 28, 7, 0.67, 100 | How many evenings it takes, and when they are called evenings |
+| `FIT_BOOKS`, `FIT_MOST_BOOKS`, `FIT_BOOK_UNITS` | 3, 5, 5000 | Earlier books it is compared with |
+| `FIT_LONGER`, `FIT_RARER`, `FIT_OVER_EACH` | 1.2, 1.25, 1.05 | Longer sentences or more uncommon words than the middle one of these, and than each of them |
+| `TONIGHT_DAYS`, `TONIGHT_EVENINGS`, `TONIGHT_SPREAD_MIN`, `TONIGHT_AHEAD_MIN` | 28, 10, 60, 240 | When there is a usual end of an evening |
+| `TONIGHT_LONGER`, `TONIGHT_SHARE`, `TONIGHT_LASTING` | 1.35, 0.85, 5 | When a chapter fits before it |
 
 ## The column
 
