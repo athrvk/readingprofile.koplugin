@@ -99,7 +99,7 @@ end
 
 -- When the evening usually ends, and whether the chapter fits before it.
 local function add_tonight(spec, data, left_s, write)
-    local plan = require("readingprofile_tonight").of(data.snap, { ts = data.now_ts, utc_offset_min = data.offset }, left_s)
+    local plan = require("readingprofile_tonight").of(data.own, { ts = data.now_ts, utc_offset_min = data.offset }, left_s)
     if not plan then return end
     local say, rows = write.say, spec.rows
     rows[#rows + 1] = { say("road.usual_stop"), say("road.around", { at = math.floor(plan.at / 5 + .5) * 5 % 1440 }) }
@@ -110,7 +110,7 @@ end
 local function book_end(data, write)
     local left = data.parts.left
     if not left then return nil end
-    local line = require("readingprofile_finish").opening(data.live, data.snap, left, data.parts.day,
+    local line = require("readingprofile_finish").opening(data.live, data.own, left, data.parts.day,
         { ts = data.now_ts, utc_offset_min = data.offset })
     if line and line.key == "around" then return write.say("details.around", { day = line.values.day }) end
     if line and (line.key == "today" or line.key == "tonight") then return write.say("road.today") end

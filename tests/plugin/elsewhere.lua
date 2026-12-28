@@ -71,6 +71,9 @@ local function with_both(run)
     if not ok then error(err, 0) end
 end
 
+-- KOReader writes its pages now, as it does every 50 of them.
+local function statistics_saved() require("apps/reader/readerui").instance.statistics:insertDB() end
+
 -- What the profile has from elsewhere, in seconds, and the seconds in total.
 local function counted(recorder)
     local history, why
@@ -125,11 +128,22 @@ return {
             local other_s, more_s, history = counted(recorder)
             assert_eq({ other_s, more_s }, { 600, 600 }, "the same book, during the sleep")
             assert_eq(history.all.totals.books, 1)
+            assert_eq(history.all.days[history.all.today].elsewhere_s, 600, "today, by the clock here")
             sync(statistics, "ffff", asleep_ts + 3600, 5)
             other_s, more_s, history = counted(recorder)
             assert_eq({ other_s, more_s }, { 900, 900 }, "a book that was never opened here")
             assert_eq({ history.all.totals.books, history.all.books[-2].title }, { 2, "Only on the phone" })
             assert_eq(history.snap.totals.books, 1)
+
+            local data = require("readingprofile_profile").read({})
+            local labels = {}
+            for _, item in ipairs(require("readingprofile_details").home(data).spec.rows) do
+                if item[1] == data.say("details.total") then
+                    for i, row in ipairs(item.open().spec.rows) do labels[i] = row[1] or row end
+                end
+            end
+            assert_eq({ labels[1], labels[2], labels[3], labels[4] }, { data.say("details.time_read"),
+                data.say("details.elsewhere"), data.say("details.pages"), data.say("details.days_read") })
 
             recorder.stop()
             recorder = reader.start_plugin(true)
@@ -141,13 +155,13 @@ return {
 
     ["what isn't to be known here doesn't come back through KOReader's statistics"] = function()
         with_both(function(recorder, statistics)
-            read(4)
+            read(3)
             local ui = require("apps/reader/readerui").instance
             local md5 = ui.readingprofile.recorder.checksum
             recorder.set_on(false, ui.readingprofile.recorder)
-            read(7)
+            read(3)
             recorder.set_on(true, ui.readingprofile.recorder)
-            read(4)
+            read(3)
             reader.close()
             assert_eq((counted(recorder)), 0, "read while recording was off")
             sync(statistics, md5, reader.wall + 60, 10)
@@ -165,9 +179,21 @@ return {
             assert_eq(recorder.forget(next(history.snap.books)), true)
             reader.wait(60)
             reader.open(BOOK)
-            read(4)
+            read(3)
             reader.close()
             assert_eq((counted(recorder)), 0, "a deleted book")
+
+            reader.open(BOOK)
+            read(1)
+            local _s, _m, now = counted(recorder)
+            assert_eq(recorder.forget(next(now.snap.books)), true)
+            read(3)
+            statistics_saved()
+            assert_eq((counted(recorder)), 0, "deleted while it is open")
+            reader.close()
+            reader.wait(60)
+            sql(HERE, "DELETE FROM page_stat_data WHERE start_time = (SELECT min(start_time) FROM page_stat_data)")
+            assert_eq((counted(recorder)), 0, "and all is read again after that")
         end)
     end,
 

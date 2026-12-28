@@ -166,6 +166,7 @@ local function add_visit(self, visit, id, day, from, to)
     local book = changed(self, "books", id)
     book.read_s, book.pages = book.read_s + read_s, book.pages + pages
     plus(book, "elsewhere_s", read_s)
+    plus(book, "elsewhere_pages", pages)
     book.first_day, book.last_day = math.min(book.first_day or day, day), math.max(book.last_day or day, day)
 
     local entry = snap.days[day]
@@ -174,8 +175,8 @@ local function add_visit(self, visit, id, day, from, to)
         entry = changed(self, "days", day, { "hour_s", "band_s", "books" })
         entry.read_s, entry.pages = entry.read_s + read_s, entry.pages + pages
         plus(entry, "elsewhere_s", read_s)
-        local was = entry.books[id]
-        local part = { read_s = was and was.read_s or 0, pages = was and was.pages or 0, units = was and was.units or 0 }
+        local part = copy(entry.books[id] or { read_s = 0, pages = 0, units = 0 })
+        plus(part, "elsewhere_s", read_s)
         -- As for the pages here: so much time makes it a day on which the book was read.
         local is_new = part.read_s < C.PROFILE_MIN_DAY_S
         part.read_s, part.pages = part.read_s + read_s, part.pages + pages

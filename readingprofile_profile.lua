@@ -214,7 +214,7 @@ function profile.load(ui)
     local snap, parts = data.snap, data.parts
     parts.form = require("readingprofile_form").of(snap, C)
     parts.type, data.kept = require("readingprofile_types").of(snap, data.kept, C)
-    if parts.day_why == "far" then parts.weeks = finish.weeks(parts.left, parts.form) end
+    if parts.day_why == "far" then parts.weeks = finish.weeks(parts.left, require("readingprofile_form").of(data.own, C)) end
     parts.tells = require("readingprofile_tells").of(snap, { book_id = data.book_id, speeds = data.speeds,
         adjective = parts.type and parts.type.adjective, noun = parts.type and parts.type.noun }, C)
     return data

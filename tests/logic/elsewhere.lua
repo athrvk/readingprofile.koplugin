@@ -2,6 +2,8 @@
 -- Reading on other devices beside the reading here.
 local constants = require("readingprofile_constants")
 local elsewhere = require("readingprofile_elsewhere")
+local story = require("readingprofile_story")
+local tells = require("readingprofile_tells")
 
 local C = constants.defaults
 local TODAY, DAY_S = 20000, 86400
@@ -70,6 +72,32 @@ return {
         e:tidy()
         elsewhere.blend(snap, e.state, { C = C, offset = function() return 0 end, find = function() return 1 end })
         assert_eq(snap, snapshot())
+    end,
+
+    ["figures about pages on this screen, what lies ahead, and ids that are remembered leave the others out"] = function()
+        local own = dofile(TEST_ROOT .. "/tests/fixtures/profile/week4.lua").snap
+        local id = own.sittings[#own.sittings].book_id
+        local e = elsewhere.new(nil, C)
+        local evening = own.today * DAY_S - 5 * 3600
+        pages(e, "a", evening, 200)
+        pages(e, "b", evening + 5 * 3600, 300)
+        e:tidy()
+        local snap = elsewhere.blend(own, e.state, { C = C, offset = function() return 0 end,
+            find = function(md5) return md5 == "a" and id or nil end })
+        assert_eq(snap.totals.elsewhere_s, 30000)
+        assert_eq({ tells.here(snap.books[id]) }, { own.books[id].read_s, own.books[id].pages })
+        assert_eq({ tells.here(snap.books[-2]) }, { 0, 0 })
+        local function rate(of)
+            for _, tell in ipairs(tells.of(of, { book_id = id }, C)) do
+                if tell.key == "rate" then return tell.values.n end
+            end
+        end
+        assert_eq(rate(own) ~= nil, true)
+        assert_eq(rate(snap), rate(own))
+        for _, tell in ipairs(tells.of(snap, {}, C)) do assert_eq(tell.id:find(":-", 1, true), nil, tell.id) end
+        local live = { book_id = id, page = 50, page_count = 100 }
+        local left = { left_s = 36000, chapters_done = 3, chapters_left = 5 }
+        assert_eq(story.book(snap, { left = left }, live), story.book(own, { left = left }, live))
     end,
 
     ["a pause begins a new sitting, another book doesn't"] = function()

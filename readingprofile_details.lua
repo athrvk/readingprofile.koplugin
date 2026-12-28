@@ -125,7 +125,9 @@ function details.book(data, book_id)
 
     row(3, "days_read", tostring(book.reading_days))
     row(3, "a_day", book.reading_days > 0 and time(data, book.read_s / book.reading_days))
-    row(3, "a_page", book.pages > 0 and time(data, book.read_s / book.pages))
+    -- Pages of another screen hold more or less.
+    local here_s, pages = tells.here(book)
+    row(3, "a_page", pages > 0 and time(data, here_s / pages))
 
     row(4, "started", book.first_day and date(data, book.first_day))
     row(4, "last_read", book.last_day and date(data, book.last_day))
@@ -293,10 +295,12 @@ local function total(data)
     local sums, say = data.snap.totals, data.say
     local battery = tells.battery(data.snap)
     local others = elsewhere(data, sums)
+    local first = { { say("details.time_read"), value = time(data, sums.read_s) } }
+    if others then first[#first + 1] = { say("details.elsewhere"), value = others } end
+    first[#first + 1] = { say("details.pages"), value = phrases.number(sums.pages, data.env) }
+    first[#first + 1] = { say("details.days_read"), value = tostring(sums.reading_days) }
     local rows = grouped({
-        others and { { say("details.time_read"), value = time(data, sums.read_s) }, { say("details.elsewhere"), value = others } } or {},
-        { not others and { say("details.time_read"), value = time(data, sums.read_s) } or nil, { say("details.pages"), value = phrases.number(sums.pages, data.env) },
-            { say("details.days_read"), value = tostring(sums.reading_days) } },
+        first,
         { { say("details.books_read"), value = tostring(sums.books) },
             { say("details.books_finished"), value = tostring(sums.finished) } },
         { data.snap.first_day and { say("details.started"), value = date(data, data.snap.first_day) } or nil },

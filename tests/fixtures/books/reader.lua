@@ -173,6 +173,7 @@ function reader.start_plugin(keep, prepare)
     local recorder = require("readingprofile_recorder")
     recorder.boot = function() return reader.boot end
     recorder.wall = function() return reader.wall, reader.utc_offset_min end
+    recorder.offset_at = function() return reader.utc_offset_min end
     if prepare then prepare(recorder) end
     local plugin = dofile(TEST_ROOT .. "/main.lua")
     plugin.path, plugin.name, plugin.version = TEST_ROOT, "readingprofile", "0.0.1-test"

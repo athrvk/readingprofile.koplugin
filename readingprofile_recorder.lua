@@ -902,7 +902,8 @@ local function with_others(fn, ...)
     local ok, result = pcall(fn, ...)
     if ok then return result end
     report("other devices", result)
-    history.others_todo = nil
+    -- Part of a slice may be in it already: it goes on from what was saved.
+    history.others, history.others_todo, history.others_seen = nil, nil, nil
     return nil
 end
 
@@ -975,6 +976,8 @@ end
 function history:is_from_here(event, off)
     local from, to = event.start_ts, event.start_ts + event.duration_s
     if event.start_ts < self.others.state.first_ts - CLOCKS_APART_S then return true end
+    -- Deleted, but still open: see history:forget_again.
+    if self.still_open == event.md5 then return true end
     for _, time_off in ipairs(off) do
         if to >= time_off[1] and from <= (time_off[2] or math.huge) then return true end
     end
@@ -985,6 +988,18 @@ function history:is_from_here(event, off)
     local was_open, err = self.store:was_open(id, from, to, CLOCKS_APART_S, open_since)
     if err then error(err, 0) end
     return was_open
+end
+
+-- A book that was deleted while it was open: nothing of it is recorded until it is opened
+-- again, but KOReader goes on counting. That isn't reading on another device.
+function history:forget_again(checksum)
+    if self.still_open ~= checksum then return end
+    self.still_open = nil
+    if not self:get(true) or not self:load_others() then return end
+    self.others:forget(checksum, (recorder.wall()))
+    self.store:set_state(elsewhere.NAME, self.others.state)
+    self.dirty = true
+    self:flush()
 end
 
 function history:others_slice()
@@ -1022,7 +1037,7 @@ function history:others_slice()
 end
 
 -- Minutes from UTC here at another time: not the same in summer and winter.
-local function offset_at(ts)
+function recorder.offset_at(ts)
     local utc = os.date("!*t", ts)
     utc.isdst = os.date("*t", ts).isdst
     return math.floor(os.difftime(math.floor(ts), os.time(utc)) / 60 + 0.5)
@@ -1031,7 +1046,7 @@ end
 -- The snapshot together with what was read elsewhere; the same one if there is nothing.
 function history:with_elsewhere(snap)
     if not recorder.counts_elsewhere() or not self.store or not self:load_others() then return snap end
-    return with_others(elsewhere.blend, snap, self.others.state, { C = C, offset = offset_at,
+    return with_others(elsewhere.blend, snap, self.others.state, { C = C, offset = recorder.offset_at,
         find = function(checksum) return self.store:find_book(checksum) end }) or snap
 end
 
@@ -2508,6 +2523,7 @@ function Recorder:onCloseDocument()
     self.closed = true
     self:gone()
     self:finish(self.reloading and "rerender" or "close")
+    if self.unusable and self.checksum then with_others(history.forget_again, history, self.checksum) end
 end
 
 function Recorder:note_marks()
@@ -2866,7 +2882,7 @@ function history:profile(is_all)
             return model:predict(book_id, { words = units, pages = turns }).all.mid_s
         end
     end
-    return { snap = snap, all = self:with_elsewhere(snap), kept = kept or {}, speeds = speeds, predict = predict, book_id = book_id,
+    return { snap = snap, all = is_all and self:with_elsewhere(snap) or nil, kept = kept or {}, speeds = speeds, predict = predict, book_id = book_id,
         new_book = book_id and function() return self:new_book(snap, book_id) end or nil,
         find = function(checksum) return self.store and self.store:find_book(checksum) end,
         pace = function(lang, id) return self:pace(snap, lang, id) end, is_recording = is_recording }
@@ -2998,7 +3014,10 @@ function history:forget(book_id)
     if type(settings) == "table" then settings.last_line = nil end
 
     -- It is gone. Now nothing that knew it may be written again.
-    if active and (not book_id or active.book_id == book_id) then active:drop(not book_id) end
+    if active and (not book_id or active.book_id == book_id) then
+        if book_id then self.still_open = active.checksum end
+        active:drop(not book_id)
+    end
     self:reset_tally()
     self.others, self.others_seen, self.others_todo = nil, nil, nil
     self.model, self.relearn, self.model_changed = nil, nil, false

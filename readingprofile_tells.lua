@@ -138,19 +138,26 @@ local function only_title(snap, books, id, extra)
     return tells.title(snap, id, extra.book_id)
 end
 
--- The book that is open, or else the one read last.
+-- What was read of it on this device: seconds and pages.
+function tells.here(sums)
+    return sums.read_s - (sums.elsewhere_s or 0), sums.pages - (sums.elsewhere_pages or 0)
+end
+
+-- The book that is open, or else the one read last on this device.
 local function the_book(snap, book_id)
     if book_id and snap.books[book_id] then return snap.books[book_id], book_id end
     local newest
     for id, book in pairs(snap.books) do
         local day, best = book.last_day or 0, newest and snap.books[newest].last_day or 0
-        if not newest or day > best or day == best and id > newest then newest = id end
+        if not book.only_elsewhere and (not newest or day > best or day == best and id > newest) then newest = id end
     end
     if not newest then return nil end
     -- Several on that day: a sitting knows which came last.
     for i = #snap.sittings, 1, -1 do
         local book = snap.books[snap.sittings[i].book_id]
-        if book and book.last_day == snap.books[newest].last_day then return book, snap.sittings[i].book_id end
+        if book and not book.only_elsewhere and book.last_day == snap.books[newest].last_day then
+            return book, snap.sittings[i].book_id
+        end
     end
     return snap.books[newest], newest
 end
@@ -714,10 +721,10 @@ end)
 
 add("rate", 3, "rate", 3, { read_s = 2 * 3600, pages = 50, read_in = 7 }, function(snap, min, extra)
     local book, id = the_book(snap, extra.book_id)
-    if not book or book.read_s < min.read_s or book.pages < min.pages
-        or book.last_day < snap.today - min.read_in then return nil end
-    return { n = round(3600 * book.pages / book.read_s), title = tells.title(snap, id, extra.book_id),
-        pages = book.pages }, id
+    if not book or book.last_day < snap.today - min.read_in then return nil end
+    local read_s, pages = tells.here(book)
+    if read_s < min.read_s or pages < min.pages then return nil end
+    return { n = round(3600 * pages / read_s), title = tells.title(snap, id, extra.book_id), pages = pages }, id
 end)
 
 -- How it goes. The figures are differences that readingprofile_compare has proven.
@@ -760,7 +767,7 @@ add("firstdays", 3, "firstdays", 29, { books = 8, days = 5, least = 0.22, weight
             for id, part in pairs(snap.days[day].books or {}) do
                 local book = snap.books[id]
                 if book and (book.first_seen_progress or 1) < FROM_START and snap.days[book.first_day]
-                    and (part.read_s or 0) >= min.day_s and part.units > 0 then
+                    and (part.read_s or 0) - (part.elsewhere_s or 0) >= min.day_s and part.units > 0 then
                     books[id] = books[id] or {}
                     table.insert(books[id], math.log(part.units))
                 end
@@ -824,7 +831,9 @@ function tells.of(snap, extra, C)
     for _, item in ipairs(LIST) do
         if snap.day_no >= item.day then
             local values, book_id = item.holds(snap, item.min, extra, C)
-            if values then
+            -- What was said about a book is remembered by its id, and a book that was never
+            -- open here has none that lasts.
+            if values and not (type(book_id) == "number" and book_id < 0) then
                 list[#list + 1] = { id = book_id and item.key .. ":" .. book_id or item.key, key = item.key,
                     values = values, tier = item.tier, figure = item.figure }
             end

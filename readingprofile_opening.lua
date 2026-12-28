@@ -215,7 +215,7 @@ function opening.words(data, is_asked)
     local finish = require("readingprofile_finish")
     local phrases = require("readingprofile_phrases")
     local profile = require("readingprofile_profile")
-    local snap, live, left = data.snap, data.live, data.parts.left
+    local snap, live, left = data.own, data.live, data.parts.left
     local book = live and snap.books[live.book_id]
     if not left then
         local spec, kept = new_words(data, is_asked)

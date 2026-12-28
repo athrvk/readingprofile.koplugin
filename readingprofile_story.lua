@@ -184,10 +184,11 @@ local function about(snap, from, to, open_id)
     return v
 end
 
-local function usual_sitting(snap, days)
+-- is_here: only on this device, for what lies ahead.
+local function usual_sitting(snap, days, is_here)
     local lengths = {}
     for _, sitting in ipairs(snap.sittings) do
-        if sitting.day >= snap.today - days and sitting.day <= snap.today then
+        if sitting.day >= snap.today - days and sitting.day <= snap.today and not (is_here and sitting.elsewhere) then
             lengths[#lengths + 1] = sitting.read_s
         end
     end
@@ -396,7 +397,7 @@ local function book_screen(page, snap, parts, live)
     local left, book = parts.left, live and snap.books[live.book_id]
     -- A finished one has no end ahead.
     if not left or not book or book.finished_day then return nil end
-    local usual_s = usual_sitting(snap, USUAL_DAYS)
+    local usual_s = usual_sitting(snap, USUAL_DAYS, true)
     local v = { title = book.title, left_s = left.left_s, done = left.chapters_done, todo = left.chapters_left,
         percent = math.floor(100 * (live.page - 1) / live.page_count), weeks = parts.weeks,
         sittings = usual_s and usual_s > 0 and round(left.left_s / usual_s) or nil }
