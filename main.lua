@@ -333,6 +333,7 @@ function ReadingProfile:bringBack()
                         resume = function(has_changed)
                             if kept and not has_changed then os.remove(kept) end
                             safely("going on", recorder.resume, has_changed)
+                            safely("clearing the facts", function() require("readingprofile_api").clear() end)
                         end })
                 end)
             end,

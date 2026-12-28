@@ -62,7 +62,11 @@ end
 -- Only for other words: on e-ink every redraw is seen.
 local function refresh_if_new()
     for _id, last in pairs(drawn) do
-        if not is_same(last.words, last.now()) then return refresh_home() end
+        if not is_same(last.words, last.now()) then
+            -- What is still there comes back in when it is drawn; a module that was taken out doesn't.
+            drawn = {}
+            return refresh_home()
+        end
     end
 end
 
@@ -105,7 +109,7 @@ local function current(kind)
         words.day = day
         shown[kind.id] = words
     elseif facts or not last or last.day ~= day then
-        shown[kind.id] = { day = day, big = say("home.open"), say = say("home.open_s") }
+        shown[kind.id] = { day = day, big = say("home.open"), say = say("home.open_s"), is_invitation = true }
     end
     return shown[kind.id]
 end
@@ -150,7 +154,10 @@ local function make_module(kind)
 
     local function has_week(pfx) return kind.has_week and Settings:readSetting(week_key(pfx)) == true end
 
-    local function open() return open_page(kind.event) end
+    local function open()
+        local last = shown[ID]
+        return open_page(last and last.is_invitation and "onShowReadingProfile" or kind.event)
+    end
 
     -- What stands there, to see whether it has to be drawn again.
     local function words_of(ctx)

@@ -21,12 +21,14 @@ local PLACES = { "apps/filemanager/filemanager", "apps/filemanager/filemanagerhi
     "apps/filemanager/filemanagercollection", "apps/filemanager/filemanagerfilesearcher" }
 -- After KOReader has started: then the history is loaded, so that a long press needn't wait.
 local REST_S = 0.5
+-- With a book open the history changes all the time: an answer so old is good enough.
+local FRESH_S = 30
+local DAY_S, DAY_START_S = 86400, 4 * 3600
 
 local files = {}
 
 --[[
-    known    { key, history }: the last answer of recorder.profile(). Which books are read
-             changes only while one is open
+    known    { key, history }: the last answer of recorder.profile()
 ]]
 local known
 
@@ -39,13 +41,17 @@ local function is_wanted()
     return recorder.is_running() and not (type(settings) == "table" and settings.files == false)
 end
 
+local function open_file()
+    local reader = package.loaded["apps/reader/readerui"]
+    return reader and reader.instance and reader.instance.document and reader.instance.document.file
+end
+
 local function history()
     local ts, offset = recorder.wall()
     local last = require("readhistory").hist[1] or {}
-    local key = table.concat({ math.floor((ts + 60 * offset) / 86400), last.time or "", last.file or "" }, "\n")
-    -- With a book open it changes all the time.
-    local reader = package.loaded["apps/reader/readerui"]
-    if known and known.key == key and not (reader and reader.instance) then return known.history end
+    local key = table.concat({ math.floor((ts + 60 * offset - DAY_START_S) / DAY_S), last.time or "",
+        last.file or "", open_file() and math.floor(ts / FRESH_S) or "" }, "\n")
+    if known and known.key == key then return known.history end
     local found, why = recorder.profile()
     known = found and { key = key, history = found } or nil
     return found, why
@@ -102,6 +108,8 @@ local function row(file, is_file)
     if recorder.is_loaded() then
         local now = history()
         local found = now and require("readingprofile_other").of(file, now)
+        -- The open book has a better time on its own page than its file can give.
+        if found and found.left_s and file == open_file() then found = found.id and { id = found.id } end
         text = found and text_of(found)
         action = function() show(file, found) end
     elseif file:lower():find("%.epub$") then
@@ -116,8 +124,7 @@ local function row(file, is_file)
 end
 
 local function load()
-    local reader = package.loaded["apps/reader/readerui"]
-    if not (reader and reader.instance) then guarded(history) end
+    if not open_file() then guarded(history) end
 end
 
 function files.register(has_book)

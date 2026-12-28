@@ -134,6 +134,12 @@ return {
         saved:flush()
         assert_eq(line_for(other), nil)
 
+        -- Another history, as after an import: the answers of the old one are gone.
+        reader.recorder.profile = function() return nil, "error" end
+        assert_eq((line_for(novel) or ""):match("left for you$") ~= nil, true)
+        require("readingprofile_api").clear()
+        assert_eq(line_for(novel), nil)
+
         G_reader_settings:saveSetting("readingprofile", { files = false })
         assert_eq(#rows_for(novel), 0, "switched off")
         reader.stop_plugin()
@@ -159,6 +165,7 @@ return {
         rest()
         local data = assert(require("readingprofile_profile").load(ReaderUI.instance))
         local open_s = assert(data.parts.left).left_s
+        assert_eq(line_for(novel), "Your reading of this book", "its own page knows better")
         assert_eq(math.abs(closed.left_s / open_s - 1) < 0.2, true, closed.left_s .. " / " .. open_s)
         reader.stop_plugin()
     end,

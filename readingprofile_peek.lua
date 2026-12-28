@@ -48,7 +48,8 @@ local function look(file)
                 texts[#texts + 1] = { index = entry.index, size = tonumber(entry.size) }
                 bytes = bytes + texts[#texts].size
             elseif name:find("%.opf$") and tonumber(entry.size) < MOST_BYTES then
-                book = book or entry.index
+                -- Read in passing: to come back to it the file would be opened again.
+                book = book or archive:extractToMemory(entry.index)
             end
         end
         table.sort(texts, function(a, b) return a.size > b.size end)
@@ -64,8 +65,7 @@ local function look(file)
             html = html:sub(from + 1, from + PART_BYTES)
         end
         local text = plain(html)
-        local opf = book and archive:extractToMemory(book)
-        local lang = language.of(opf and opf:match("<dc:language[^>]*>%s*([^<%s]+)"), text)
+        local lang = language.of(book and book:match("<dc:language[^>]*>%s*([^<%s]+)"), text)
         local units = classify.units(textstats.count(text, lang)) or 0
         if units < LEAST_UNITS then return nil end
         return { units = math.floor(units * bytes / #html + 0.5), lang = lang }

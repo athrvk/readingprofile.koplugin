@@ -32,19 +32,36 @@ local USUAL_PAGE = 250
 -- From here on it is as good as read, or only the notes are left.
 local NEARLY = 0.97
 
+-- What KOReader keeps beside the book. With many highlights that takes a while to load, so
+-- once until the file changes.
+local beside = {}
+
+local function saved_of(file)
+    local path = DocSettings:findSidecarFile(file)
+    if not path then return {} end
+    local key = table.concat({ path, lfs.attributes(path, "modification") or "", lfs.attributes(path, "size") or "" }, "\n")
+    if not beside[file] or beside[file].key ~= key then
+        local saved = DocSettings:open(file)
+        local summary = saved:readSetting("summary")
+        beside[file] = { key = key, checksum = saved:readSetting("partial_md5_checksum"),
+            share = tonumber(saved:readSetting("percent_finished")),
+            is_done = type(summary) == "table" and summary.status == "complete" }
+    end
+    return beside[file]
+end
+
 function other.of(file, history)
     if lfs.attributes(file, "mode") ~= "file" then return nil end
-    local snap, saved = history.snap, DocSettings:hasSidecarFile(file) and DocSettings:open(file)
-    local checksum = saved and saved:readSetting("partial_md5_checksum") or util.partialMD5(file)
+    local snap, saved = history.snap, saved_of(file)
+    local checksum = saved.checksum or util.partialMD5(file)
     local id = checksum and history.find and history.find(checksum)
     local book = id and snap.books[id]
     if not book then id = nil end
     if book and book.finished_day then return { id = id, finished_day = book.finished_day } end
 
     -- What was read before the plugin was there counts too.
-    local share = math.max(book and book.furthest or 0, saved and tonumber(saved:readSetting("percent_finished")) or 0)
-    local summary = saved and saved:readSetting("summary")
-    local is_done = share >= NEARLY or type(summary) == "table" and summary.status == "complete"
+    local share = math.max(book and book.furthest or 0, saved.share or 0)
+    local is_done = share >= NEARLY or saved.is_done
     local known = id and { id = id } or nil
     if is_done or not history.pace then return known end
     local size = peek.size(file)
