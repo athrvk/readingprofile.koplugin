@@ -12,6 +12,7 @@ printed there, or in an English book the end of a scene, as far as the net is su
                                          weights_version: nil for a printed break
 
     a:forget()                           what was read of the text
+    ahead.load_step, text_of, page_of, find_page, split    parts of it for readingprofile_scene
 
 signature: of the layout. With another one everything is found anew. None of these raises.
 
@@ -342,6 +343,10 @@ end
 
 Ahead.has_work = guarded("needs_work")
 Ahead.slice = guarded("work")
+-- For readingprofile_scene, which looks the other way. Of the self that is given only `doc` is asked.
+ahead.load_step, ahead.text_of, ahead.page_of = load_step, text_of, page_of
+ahead.find_page, ahead.split = Ahead.find_page, Ahead.split
+
 local find = guarded("find_stop")
 function Ahead:stop(page, signature) return find(self, page, nil, signature) end
 

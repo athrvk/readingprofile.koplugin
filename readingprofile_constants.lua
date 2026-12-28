@@ -136,6 +136,8 @@ local defaults = {
     -- A full line of sittings: the longest day in this many days, at least this.
     SCALE_DAYS = 63,
     SCALE_MIN_S = 1800,
+    -- Days without this book after which the opening line says where the scene began.
+    SCENE_AWAY_DAYS = 3,
     -- "You may have drifted off": the last page views that are looked at, how near the time
     -- untouched must be to the sleep timer, how long ago the device must have fallen asleep.
     DOZE_VIEWS = 150,

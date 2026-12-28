@@ -50,6 +50,8 @@ One line that closes by itself, with a second, smaller one under it:
 
 The first that fits is shown, at most once a day for each book. Books of pages without text, such as scans and comics, get none.
 
+**Where the scene began.** After three days or more without a book, its opening says where the scene, or the chapter, began, and a tap goes there. It is quiet when it isn't sure. The rules: [contracts-profile.md](contracts-profile.md#where-the-scene-began).
+
 **Drifted off.** If the device fell asleep by itself over pages that had become clearly slower than usual, the next opening or wake after an hour says so, once: "You may have drifted off around page 212". A tap on the line leads back there; any other touch closes it. It is a guess and says "may". It is never counted, and never said after the button or the cover. In doubt nothing is said. The rules: [contracts-profile.md](contracts-profile.md#drifted-off).
 
 **A new book** was never read here before today, and is open at its start. Its size comes from 32 of its pages, spread over the story and counted one at a time while the page is still, after the chapter's time; so the line can take some seconds longer. Evenings, or days for who reads by day, are this reader's usual reading days: there have to be 7 of them in the last 4 weeks, and a settled speed. The text is only compared with the reader's own last 3 to 5 books in the same language. No grade, and never "too hard". The next day the usual line comes.

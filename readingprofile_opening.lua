@@ -13,6 +13,7 @@ The line when a book is opened: "Done around 9 January", for four seconds.
     opening.wait(ui, recorder, slept)
                                   after a sleep with the book open, on the page view `slept`:
                                   only that, nothing else is said
+                                  A book that was left some days ago: where the scene began, see "Where the scene began"
     opening.is_long(asleep_s)     whether a sleep is long enough for it
     opening.show_now(ui) -> shown, why
                                   when asked for, as often as wanted. why: "busy",
@@ -57,6 +58,10 @@ local SEEN = "opened"
 local EARLY = "early"
 -- The beginning of the last page view about which "drifted off" was said.
 local DOZED = "dozed"
+-- The book and the day of the last line about a scene: "12:20800".
+local SCENE = "scene"
+-- Between two slices of the search for it.
+local SCENE_BREAK_S = 0.05
 
 local opening = {}
 
@@ -342,6 +347,30 @@ local function show_doze(ui, slept)
     return true
 end
 
+-- Where the scene began ------------------------------------------------------------------
+
+local function scene_key(data) return data.book_id .. ":" .. data.snap.today end
+
+-- The search, if this book was read before and left some days ago; else nil.
+local function look_for_scene(ui, recorder, data)
+    local book = data.book_id and data.snap.books[data.book_id]
+    if not book or not book.last_day or book.finished_day or data.kept[SCENE] == scene_key(data)
+            or data.snap.today - book.last_day < C.SCENE_AWAY_DAYS then return nil end
+    return require("readingprofile_scene").new(ui, recorder.language_is_sure and recorder.language or nil)
+end
+
+local function show_scene(ui, data, found)
+    local profile = require("readingprofile_profile")
+    local can_tap = Device:isTouchDevice()
+    show_band(ui, { big = profile.headline({ "scene." .. found.kind, { pages = found.pages } }, data.env),
+        say = can_tap and profile.text({ "scene.s1" }, data.env) or nil },
+        can_tap and function() go_to(ui, found.page) end or nil)
+    local kept = {}
+    for key, value in pairs(data.kept) do kept[key] = value end
+    kept[SCENE] = scene_key(data)
+    require("readingprofile_recorder").keep(kept)
+end
+
 local Waiting = {}
 Waiting.__index = Waiting
 
@@ -383,6 +412,21 @@ function Waiting:try()
         UIManager:nextTick(self.on_rest)
         return
     end
+    -- Only where the book was opened: whoever turns a page is reading again.
+    if self.turns == 0 and self.scene == nil then
+        self.scene = look_for_scene(ui, self.recorder, self.data) or false
+    end
+    if self.turns == 0 and self.scene then
+        local ok, more = pcall(self.scene.slice, self.scene)
+        if ok and more then return self:wait_more(SCENE_BREAK_S) end
+        local found = ok and self.scene:result()
+        self.scene = false
+        if not ok then profile.report("the scene", more) end
+        if found then
+            self:stop()
+            return show_scene(ui, self.data, found)
+        end
+    end
     local is_waiting = self:waits_for_sample()
     -- It wasn't a new book after all, and the first pages are over.
     if not self.may_be_new and self.turns > MOST_TURNS then return self:stop() end
@@ -398,10 +442,10 @@ function Waiting:try()
     show(ui, false, self.data)
 end
 
-function Waiting:wait_more()
+function Waiting:wait_more(seconds)
     self.is_moving = true
     UIManager:unschedule(self.on_rest)
-    UIManager:scheduleIn(REST_S, self.on_rest)
+    UIManager:scheduleIn(seconds or REST_S, self.on_rest)
 end
 
 -- A new book, and enough known of the reader: a few of its pages are counted first.

@@ -22,7 +22,8 @@ In `readingprofile_constants.lua`, all *(tune)*. The `ramp` limits of the types 
 | `TYPE_MIN_DAYS`, `TYPE_MIN_READING_DAYS`, `TYPE_MIN`, `TYPE_LEAD`, `TYPE_HOLD_DAYS` | 28, 10, 0.3, 0.15, 30 | The reader type |
 | `TELL_REPEAT_DAYS` | 14 | Days before a telling may come again |
 | `SCALE_DAYS`, `SCALE_MIN_S` | 63, 1800 | One scale for all sittings |
-| `DOZE_VIEWS`, `DOZE_TIMER_OFF_S`, `DOZE_AWAY_S` | 150, 15, 3600 | [Drifted off](#drifted-off): page views looked at, how near the sleep must be to the timer, how long ago |
+| `SCENE_AWAY_DAYS` | 3 | [Where the scene began](#where-the-scene-began): days without the book |
+| `DOZE_VIEWS`, `DOZE_TIMER_OFF_S`, `DOZE_AWAY_S` | 150, 20, 3600 | [Drifted off](#drifted-off): page views looked at, how near the sleep must be to the timer, how long ago |
 | `DOZE_KNOWN_PAGES`, `DOZE_PAGE_UNITS` | 20, 60 | Pages needed to know the pace, units a page needs |
 | `DOZE_LEAST_PAGES`, `DOZE_MOST_PAGES`, `DOZE_PAGES_BEFORE` | 3, 15, 3 | Slow pages, and pages of the sitting before them |
 | `DOZE_TIMES`, `DOZE_MOST_TIMES`, `DOZE_SURE`, `DOZE_LEAST_SPREAD` | 1.5, 3, 4, 0.15 | How slow, the most one page adds, standard errors, least spread |
@@ -165,6 +166,15 @@ Sums that P1 keeps besides these (hours of the day, weekdays, longest day) are w
 - **Shown** at the next opening in place of the opening line, or at a wake with the book open, where no other line comes. Once for each sleep: `kept.dozed`. For 10 seconds. A tap on the band goes back, and the book doesn't get it; KOReader's own "go back" then returns. Any other touch closes it and is the book's. It is switched off together with the opening line.
 - It isn't counted, and is in neither the tally nor the profile.
 - **Measured** on the made-up readers, `tools/doze_people.lua`. Those for tuning: 10 false alarms in 8,451 ordinary sittings, of which 804 ended by the timer; 69 of 75 dozes found. The others, looked at once: 2 in 3,682, of which 312; 9 of 24, where 13 were by a reader without a sleep timer. Half of the ways back lead to the very page. How real people drift off may differ from how they were made up.
+
+## Where the scene began
+
+`readingprofile_scene.lua`: `scene.new(ui, language)`, `s:slice() -> more`, `s:result() -> { kind, page, pages } | nil`.
+
+- **When:** at the opening of a book whose `last_day` is `SCENE_AWAY_DAYS` or more ago, in place of the opening line, once per book and day (`kept.scene`), and only on the page where the book was opened. Drifted off goes first. Switched off together with the opening line.
+- **Where:** the last place before the page in view, at most 10 pages back and in the same chapter, at which a break is printed ("This scene began"), or in an English book the net is sure ("A scene began", because it may miss a later one), or else the beginning of the chapter ("This chapter began"). Nothing if another scene begins on the page in view, in a PDF, in scroll mode, in a book with hidden parts, or while KOReader lays the book out in parts.
+- **Shown** for 10 seconds. A tap on the band goes there; KOReader's own "go back" returns. Only text the reader has passed, and the page in view, is read; none of it is kept.
+- **Measured** for the net, in books of authors it had never seen: 1 of 30 places was poor for starting again, of 20 random places 15, by one blind judge, a language model. It speaks up at about one place in nine.
 
 ## Reading form
 
@@ -345,10 +355,11 @@ kept.said  = { [key] = { day, variant } }            -- wordings
 kept.still = { day, now = { best, type, close }, before = { the same }, shown = { [screen] = day } }
                                                      -- headlines on this day, on the one before, last shown
 kept.opened = { day, [book_id as text] = true }      -- books whose opening line was shown on this day
+kept.scene = "12:20800"                              -- the book and the day of the last line about a scene
 kept.dozed = start_ts                                -- of the page view about which "drifted off" was said last
 ```
 
-The caller saves it with `recorder.keep(kept)` once the page has been drawn. If that fails nothing is lost but the variety. It holds no title, only keys, book ids, day numbers and, in `still`, two numbers of minutes. Deleting a book removes the ids whose part after the colon is its number, its entry in `opened`, `dozed`, and `still`, because the longest sitting may have been in that book; deleting everything removes all of `kept`.
+The caller saves it with `recorder.keep(kept)` once the page has been drawn. If that fails nothing is lost but the variety. It holds no title, only keys, book ids, day numbers and, in `still`, two numbers of minutes. Deleting a book removes the ids whose part after the colon is its number, its entry in `opened`, `dozed`, `scene`, and `still`, because the longest sitting may have been in that book; deleting everything removes all of `kept`.
 
 ## Tellings
 
@@ -1039,6 +1050,10 @@ Made by `luajit tools/phrase_table.lua` from the module; the tests compare the t
 | `left.not_recorded` |  | Your reading isn’t being recorded, so the time left isn’t known. |  | 0 |
 | `open.early` |  | Getting to know you |  | 0 |
 | `open.early_s` |  | After a few days of reading, you’ll see here when you’ll finish. |  | 0 |
+| `scene.break` |  | This scene began {pages} pages ago / *pages = 1:* This scene began {pages} page ago |  | 0 |
+| `scene.net` |  | A scene began {pages} pages ago / *pages = 1:* A scene began {pages} page ago |  | 0 |
+| `scene.chapter` |  | This chapter began {pages} pages ago / *pages = 1:* This chapter began {pages} page ago |  | 0 |
+| `scene.s1` |  | Tap here to start from there. |  | 0 |
 | `doze.big` |  | You may have drifted off around page {page:label} |  | 0 |
 | `doze.s1` |  | Tap here to go back to it. |  | 0 |
 | `home.learning` |  | Learning how you read |  | 0 |

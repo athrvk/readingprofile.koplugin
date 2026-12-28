@@ -2976,6 +2976,39 @@ msgstr ""
 msgid "After a few days of reading, you’ll see here when you’ll finish."
 msgstr ""
 
+#. Sentence under a headline.
+#. {pages}: a number of pages.
+#. Example: This scene began 49 pages ago
+#: scene.break
+msgid "This scene began {pages} page ago"
+msgid_plural "This scene began {pages} pages ago"
+msgstr[0] ""
+msgstr[1] ""
+
+#. Sentence under a headline.
+#. {pages}: a number of pages.
+#. Example: A scene began 49 pages ago
+#. There may be a later one: this isn’t certain.
+#: scene.net
+msgid "A scene began {pages} page ago"
+msgid_plural "A scene began {pages} pages ago"
+msgstr[0] ""
+msgstr[1] ""
+
+#. Sentence under a headline.
+#. {pages}: a number of pages.
+#. Example: This chapter began 49 pages ago
+#: scene.chapter
+msgid "This chapter began {pages} page ago"
+msgid_plural "This chapter began {pages} pages ago"
+msgstr[0] ""
+msgstr[1] ""
+
+#. Sentence under a headline.
+#: scene.s1
+msgid "Tap here to start from there."
+msgstr ""
+
 #. Headline: large letters, better short.
 #. {page}: a page number, or another label of a page.
 #. Example: You may have drifted off around page 212

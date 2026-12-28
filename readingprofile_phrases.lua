@@ -845,6 +845,12 @@ add("open.early", 0, { "Getting to know you" })
 add("open.early_s", 0, { "After a few days of reading, you’ll see here when you’ll finish." })
 
 -- After the device fell asleep by itself over pages that had become slow. A guess, so "may".
+-- After some days without the book. A tap goes there.
+add("scene.break", 0, { "This scene began {pages} pages ago", one = "This scene began {pages} page ago", count = "pages" })
+add("scene.net", 0, { "A scene began {pages} pages ago", one = "A scene began {pages} page ago", count = "pages",
+    note = "There may be a later one: this isn’t certain." })
+add("scene.chapter", 0, { "This chapter began {pages} pages ago", one = "This chapter began {pages} page ago", count = "pages" })
+add("scene.s1", 0, { "Tap here to start from there." })
 add("doze.big", 0, { "You may have drifted off around page {page:label}", note = "The reader seems to have fallen asleep while reading." })
 add("doze.s1", 0, { "Tap here to go back to it." })
 

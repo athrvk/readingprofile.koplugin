@@ -3056,6 +3056,42 @@ msgstr "Dopiero się poznajemy"
 msgid "After a few days of reading, you’ll see here when you’ll finish."
 msgstr "Po kilku dniach czytania zobaczysz tutaj, kiedy skończysz."
 
+#. Sentence under a headline.
+#. {pages}: a number of pages.
+#. Example: This scene began 49 pages ago
+#: scene.break
+msgid "This scene began {pages} page ago"
+msgid_plural "This scene began {pages} pages ago"
+msgstr[0] "Ta scena zaczęła się {pages} stronę temu"
+msgstr[1] "Ta scena zaczęła się {pages} strony temu"
+msgstr[2] "Ta scena zaczęła się {pages} stron temu"
+
+#. Sentence under a headline.
+#. {pages}: a number of pages.
+#. Example: A scene began 49 pages ago
+#. There may be a later one: this isn’t certain.
+#: scene.net
+msgid "A scene began {pages} page ago"
+msgid_plural "A scene began {pages} pages ago"
+msgstr[0] "{pages} stronę temu zaczęła się scena"
+msgstr[1] "{pages} strony temu zaczęła się scena"
+msgstr[2] "{pages} stron temu zaczęła się scena"
+
+#. Sentence under a headline.
+#. {pages}: a number of pages.
+#. Example: This chapter began 49 pages ago
+#: scene.chapter
+msgid "This chapter began {pages} page ago"
+msgid_plural "This chapter began {pages} pages ago"
+msgstr[0] "Ten rozdział zaczął się {pages} stronę temu"
+msgstr[1] "Ten rozdział zaczął się {pages} strony temu"
+msgstr[2] "Ten rozdział zaczął się {pages} stron temu"
+
+#. Sentence under a headline.
+#: scene.s1
+msgid "Tap here to start from there."
+msgstr "Dotknij tutaj, aby zacząć od tego miejsca."
+
 #. Headline: large letters, better short.
 #. {page}: a page number, or another label of a page.
 #. Example: You may have drifted off around page 212

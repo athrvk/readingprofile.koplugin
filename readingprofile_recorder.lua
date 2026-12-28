@@ -2756,7 +2756,7 @@ end
 -- the tellings about it have it after the colon. `still` goes as a whole: the longest
 -- sitting in it may have been in that book.
 local function without_book(kept, book_id)
-    kept.still, kept.dozed = nil, nil
+    kept.still, kept.dozed, kept.scene = nil, nil, nil
     if type(kept.opened) == "table" then kept.opened[tostring(book_id)] = nil end
     local told = kept.told
     if type(told) ~= "table" then return kept end
