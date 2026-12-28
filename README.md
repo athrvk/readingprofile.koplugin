@@ -1,14 +1,18 @@
 # Reading profile for KOReader
 
-**It learns how you read, and tells you when you'll finish.**
+**Know how long the chapter will take you, and what kind of reader you are.**
 
-A glance under the text says how much of this chapter is left. Open a book and one line says how much is left. And when you're curious, your reading profile tells you what kind of reader you are.
+![Ten minutes left in the chapter, "The Steady Night Owl", and about four and a half hours left in the book](https://raw.githubusercontent.com/athrvk/readingprofile.koplugin/main/docs/screenshots/hero.png)
 
-| | | | |
-|---|---|---|---|
-| ![The time left, under the text](https://raw.githubusercontent.com/athrvk/readingprofile.koplugin/main/docs/screenshots/page.png) | ![Your week](https://raw.githubusercontent.com/athrvk/readingprofile.koplugin/main/docs/screenshots/profile-form.png) | ![Your book](https://raw.githubusercontent.com/athrvk/readingprofile.koplugin/main/docs/screenshots/profile-book.png) | ![Your type](https://raw.githubusercontent.com/athrvk/readingprofile.koplugin/main/docs/screenshots/profile-type.png) |
+- **While you read:** `10 min left in chapter`, from your own pace.
+- **When you open a book:** `About 4 hours left`, or `You could finish tonight`.
+- **When you're curious:** a few calm pages about how you read, with the proof under every line.
 
-> **This plugin is new,** so the times and the look may still change. If something is wrong, please [open an issue](https://github.com/athrvk/readingprofile.koplugin/issues).
+No goals, no streaks, no account. Your history stays on your device.
+
+**Install it right on your e-reader** with [Storefront](https://github.com/ultimatejimmy/storefront.koplugin) or the [App Store plugin](https://github.com/omer-faruq/appstore.koplugin): search for "readingprofile". Or [download it](https://github.com/athrvk/readingprofile.koplugin/releases/latest), unzip it, and copy the folder to `koreader/plugins/`. Then restart KOReader.
+
+> **This plugin is new.** The first times appear after a few pages, and get better as it learns your pace. If something is wrong, please [open an issue](https://github.com/athrvk/readingprofile.koplugin/issues).
 
 ## What it does
 
@@ -41,6 +45,8 @@ And now and then, once your own reading has proven it: the first pages of a sitt
 When you read a chapter to its end in one sitting, the first time it gave you is checked against what really happened. The profile shows how close it was.
 
 ## Install
+
+On your e-reader: search for "readingprofile" in [Storefront](https://github.com/ultimatejimmy/storefront.koplugin) or the [App Store plugin](https://github.com/omer-faruq/appstore.koplugin). By hand:
 
 1. Download `readingprofile.koplugin.zip` from the [latest release](https://github.com/athrvk/readingprofile.koplugin/releases/latest) and unzip it.
 2. Copy the folder `readingprofile.koplugin` to `koreader/plugins/` on your device.
