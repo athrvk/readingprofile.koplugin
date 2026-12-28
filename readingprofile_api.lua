@@ -63,6 +63,7 @@ end
 -- The page's screens, the most interesting first. A new type isn't first here: until
 -- the page is opened it would be new every day.
 local ORDER = { "done", "tell", "type", "best", "week" }
+local WEEK_DAYS = 7
 
 -- The book that is open, or the last one, in the words the page has for a book.
 local function last_book(data, words)
@@ -84,6 +85,41 @@ local function last_book(data, words)
         is_guess = is_guess, big = text.big, say = text.say }
 end
 
+-- What was left of the chapter when the last book was closed. Not for a book that was opened since
+-- without a line, or that is finished.
+local function last_chapter(data)
+    local settings = G_reader_settings:readSetting("readingprofile")
+    local kept = type(settings) == "table" and settings.last_chapter
+    if data.live or type(kept) ~= "table" or type(kept.left_s) ~= "number" then return nil end
+    local id = data.history.find and data.history.find(kept.book)
+    local _file, found = require("readingprofile_other").last(data.history)
+    local book = id and found and found.id == id and not found.finished_day and data.snap.books[id]
+    return book and { left_s = kept.left_s, title = book.title ~= "" and book.title or nil } or nil
+end
+
+-- The last seven days with today, the oldest first: { day, seconds of each sitting ... }.
+local function last_days(snap)
+    local days = {}
+    for i = 1, WEEK_DAYS do days[i] = { day = snap.today - WEEK_DAYS + i } end
+    for _i, sitting in ipairs(snap.sittings) do
+        local row = days[sitting.day - snap.today + WEEK_DAYS]
+        if row then row[#row + 1] = sitting.read_s end
+    end
+    return days
+end
+
+-- As much of the history as readingprofile_tonight needs.
+local function evenings(snap)
+    local sittings = {}
+    for _i, sitting in ipairs(snap.sittings) do
+        if sitting.day >= snap.today - C.TONIGHT_DAYS then
+            sittings[#sittings + 1] = { day = sitting.day, open = sitting.open, end_ts = sitting.end_ts,
+                utc_offset_min = sitting.utc_offset_min }
+        end
+    end
+    return { today = snap.today, sittings = sittings }
+end
+
 local function gather(data)
     local profile = require("readingprofile_profile")
     local story = require("readingprofile_story")
@@ -100,6 +136,8 @@ local function gather(data)
     for _i, item in ipairs(screens) do by_id[item.id] = item end
     for _i, id in ipairs(ORDER) do facts.line = facts.line or words(by_id[id]) end
     facts.telling = words(by_id.tell)
+    -- The same without the week.
+    for i = 1, #ORDER - 1 do facts.discovery = facts.discovery or words(by_id[ORDER[i]]) end
 
     if by_id.week and by_id.week.big[1] == "form.big" then
         local text = words(by_id.week)
@@ -118,6 +156,9 @@ local function gather(data)
     -- One that can't be told costs only itself.
     local ok, book = pcall(last_book, data, words)
     if ok then facts.last_book = book else profile.report("the last book", book) end
+    local is_fine, chapter = pcall(last_chapter, data)
+    if is_fine then facts.last_chapter = chapter else profile.report("the last chapter", chapter) end
+    facts.days = last_days(snap)
     local function read_s(day) return snap.days[day] and snap.days[day].read_s or 0 end
     facts.today_s, facts.last_7_days_s = read_s(snap.today), 0
     for day = snap.today - 7, snap.today - 1 do facts.last_7_days_s = facts.last_7_days_s + read_s(day) end
@@ -127,14 +168,14 @@ end
 local function calculate(ui)
     local data, why = require("readingprofile_profile").load(ui or {})
     if not data then return nil, why end
-    return gather(data)
+    return gather(data), nil, evenings(data.own)
 end
 
 local function work()
     local ui = reader()
     local key = key_now(ui)
     if known and known.key == key then return end
-    local ok, facts, why = pcall(calculate, ui)
+    local ok, facts, why, evening = pcall(calculate, ui)
     if ok and why == "busy" and retries < MOST_RETRIES then
         retries = retries + 1
         UIManager:scheduleIn(RETRY_S, work)
@@ -142,7 +183,7 @@ local function work()
     end
     if not ok then require("readingprofile_profile").report("the facts for others", facts) end
     retries = 0
-    known = { key = key, facts = ok and facts or nil }
+    known = { key = key, facts = ok and facts or nil, evening = ok and evening or nil }
     if not known.facts then return end
     local callbacks = waiting
     waiting = {}
@@ -167,6 +208,14 @@ local function chapter(ui)
     return line.minutes and { left_s = 60 * line.minutes } or nil
 end
 
+-- The usual end of the evening, in minutes after midnight, if that much still fits before it now.
+local function fits_before(left_s)
+    if not known.evening then return nil end
+    local ts, offset = recorder.wall()
+    local plan = require("readingprofile_tonight").of(known.evening, { ts = ts, utc_offset_min = offset }, left_s, C)
+    return plan and plan.fits and plan.at or nil
+end
+
 function api.facts(callback)
     local ok, facts = pcall(function()
         if not recorder.is_running() then return { is_recording = false } end
@@ -174,7 +223,10 @@ function api.facts(callback)
         if known and known.key == key_now(ui) then
             -- A copy: what others do with it is their business.
             local copy = known.facts and util.tableDeepCopy(known.facts)
-            if copy then copy.is_recording, copy.chapter = true, chapter(ui) end
+            if copy then
+                copy.is_recording, copy.chapter = true, chapter(ui)
+                if copy.last_chapter then copy.last_chapter.fits_before = fits_before(copy.last_chapter.left_s) end
+            end
             return copy
         end
         if type(callback) == "function" then waiting[callback] = true end

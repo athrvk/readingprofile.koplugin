@@ -366,7 +366,11 @@ local spec = {
             { "another speed by now", function() minutes = 20 end, { was, "20 min left in chapter", 1, 1 } },
             { "other letters", function() ours().last_line.layout = "other" end, { "nothing", was, 1, 1 } },
             { "another book", function() ours().last_line.book = "other" end, { "nothing", was, 1, 1 } },
-            { "everything deleted", function() reader.recorder.forget() end, { "nothing", was, 1, 1 } },
+            { "everything deleted", function()
+                assert_eq(ours().last_chapter.left_s, 13 * 60, "for the home screen")
+                reader.recorder.forget()
+                assert_eq(ours().last_chapter, nil)
+            end, { "nothing", was, 1, 1 } },
         }, function(row)
             minutes = 13
             local got = reopen(row[2])

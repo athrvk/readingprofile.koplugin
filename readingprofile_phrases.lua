@@ -885,16 +885,25 @@ add("home.learning", 0, { "Learning how you read" })
 add("home.learning_s", 0, { "Your first line will be here once you have read a little." })
 add("home.open", 0, { "How do you read?", note = "Stands there after KOReader has started, until the history is loaded." })
 add("home.open_s", 0, { "Tap to open your profile." })
-add("home.week", 0, { "Your week: {score}. 50 is your normal." })
-add("home.show_week", 0, { "Show the number of your week" })
-add("home.book", 0, { "Reading profile: your book" })
-add("home.book_label", 0, { "Your book" })
+add("home.continue", 0, { "Reading profile: continue" })
+add("home.continue_label", 0, { "Continue", note = "Above the book that was read last. A tap opens it." })
+add("home.open_book", 0, { "Open your book" })
+add("home.chapter", 0, { "{left_s:length} to the end of the chapter" })
+add("home.fits", 0, { "Fits before you usually stop, around {at:clock}." })
+local function has_day(v) return v.day ~= nil and not v.soon end
+local function is_soon(v) return v.day ~= nil and v.soon == true end
+add("home.whole", 0, { "About {left_s:rough} left in the book." })
+add("home.finish", 0,
+    { "Done around {day:date}.", when = "later than tomorrow", test = has_day },
+    { "Done in a day or two.", when = "today or tomorrow", test = is_soon })
 add("home.your_week", 0, { "Reading profile: your week" })
-add("home.day", 0, { "Reading profile: today" })
-add("home.today", 0, { "{read_s:length} read today" })
-add("home.today_none", 0, { "Nothing read yet today" })
-add("home.seven", 0, { "{read_s:length} in the seven days before." })
-add("home.eight", 0, { "Today and the seven days before." })
+add("home.week_none", 0, { "Nothing read in the last 7 days" })
+add("home.seven", 0,
+    { "In the last 7 days." },
+    { "In the last 7 days, {today_s:length} of it today.", when = "read today, and before",
+        test = function(v) return v.today_s >= 60 and v.read_s - v.today_s >= 60 end })
+add("home.know", 0, { "Reading profile: did you know" })
+add("home.know_label", 0, { "Did you know", note = "Above one new line about the reader each day." })
 add("home.guess", 0, { "This is a first guess." })
 add("home.no_book", 0, { "The time left will be here" })
 add("home.no_book_s", 0, { "Once you have read a little in an EPUB." })

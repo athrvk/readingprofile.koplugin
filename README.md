@@ -52,7 +52,7 @@ Open it from **Tools**, **Reading profile**, right below Reading statistics.
 
 There are six actions for gestures, hotkeys, KOReader's profiles and buttons: open my profile, this book, my last sittings, save a copy of my history, and in a book time left in this book, and time left in the chapter, on or off.
 
-With [SimpleUI](https://github.com/doctorhetfield-cmd/simpleui.koplugin) you can also put it on your home screen: there are four modules to add when you arrange them: today's most interesting line, your book with its finish day, your week, and today's reading. Other plugins can show it too, see [docs/api.md](https://github.com/athrvk/readingprofile.koplugin/blob/main/docs/api.md).
+With [SimpleUI](https://github.com/doctorhetfield-cmd/simpleui.koplugin) you can also put it on your home screen: there are three modules to add when you arrange them. **Continue** says how long it is to the end of the chapter you stopped in, and in the evening whether that fits before you usually stop; a tap opens the book. **Your week** draws the last seven days. **Did you know** has one line about how you read, when there is something new to say. Other plugins can show it too, see [docs/api.md](https://github.com/athrvk/readingprofile.koplugin/blob/main/docs/api.md).
 
 ## Privacy
 

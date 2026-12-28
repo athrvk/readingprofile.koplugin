@@ -201,9 +201,14 @@ function display.new(ui, recorder)
     return self
 end
 
--- The line for the next time, if the book is closed on this page.
+-- The line for the next time, if the book is closed on this page, and for the home screen what
+-- is left of the chapter.
 function Display:keep()
-    local r = self.recorder
+    local r, line = self.recorder, self.line
+    local minutes = r.checksum and line and line.key == "left" and not self.is_book and line.minutes or nil
+    if minutes or settings().last_chapter then
+        save("last_chapter", minutes and { book = r.checksum, left_s = 60 * minutes } or nil)
+    end
     -- Not a countdown: the place may be over by then.
     local has_line = self.text and not self.is_unseen and display.place() == "page" and self.ui.rolling and r.checksum
     if not has_line and not settings().last_line then return end

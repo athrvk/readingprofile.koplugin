@@ -3170,25 +3170,54 @@ msgid "Tap to open your profile."
 msgstr ""
 
 #. On a home screen.
-#. {score}: the number of the week, 0 to 100.
-#. Example: Your week: 71. 50 is your normal.
-#: home.week
-msgid "Your week: {score}. 50 is your normal."
+#: home.continue
+msgid "Reading profile: continue"
 msgstr ""
 
 #. On a home screen.
-#: home.show_week
-msgid "Show the number of your week"
+#. Above the book that was read last. A tap opens it.
+#: home.continue_label
+msgid "Continue"
 msgstr ""
 
 #. On a home screen.
-#: home.book
-msgid "Reading profile: your book"
+#: home.open_book
+msgid "Open your book"
 msgstr ""
 
 #. On a home screen.
-#: home.book_label
-msgid "Your book"
+#. {left_s}: the time left.
+#. Example: 10 hours 50 minutes to the end of the chapter
+#: home.chapter
+msgid "{left_s:length} to the end of the chapter"
+msgstr ""
+
+#. On a home screen.
+#. {at}: a time of the day.
+#. Example: Fits before you usually stop, around 1:12 am.
+#: home.fits
+msgid "Fits before you usually stop, around {at:clock}."
+msgstr ""
+
+#. On a home screen.
+#. {left_s}: the time left.
+#. Example: About 11 hours left in the book.
+#: home.whole
+msgid "About {left_s:rough} left in the book."
+msgstr ""
+
+#. On a home screen.
+#. Shown when: later than tomorrow.
+#. {day}: a day.
+#. Example: Done around 6 December.
+#: home.finish
+msgid "Done around {day:date}."
+msgstr ""
+
+#. On a home screen.
+#. Shown when: today or tomorrow.
+#: home.finish
+msgid "Done in a day or two."
 msgstr ""
 
 #. On a home screen.
@@ -3197,32 +3226,32 @@ msgid "Reading profile: your week"
 msgstr ""
 
 #. On a home screen.
-#: home.day
-msgid "Reading profile: today"
+#: home.week_none
+msgid "Nothing read in the last 7 days"
 msgstr ""
 
 #. On a home screen.
-#. {read_s}: a length of time read.
-#. Example: 1 hour 48 minutes read today
-#: home.today
-msgid "{read_s:length} read today"
-msgstr ""
-
-#. On a home screen.
-#: home.today_none
-msgid "Nothing read yet today"
-msgstr ""
-
-#. On a home screen.
-#. {read_s}: a length of time read.
-#. Example: 1 hour 48 minutes in the seven days before.
 #: home.seven
-msgid "{read_s:length} in the seven days before."
+msgid "In the last 7 days."
 msgstr ""
 
 #. On a home screen.
-#: home.eight
-msgid "Today and the seven days before."
+#. Shown when: read today, and before.
+#. {today_s}: how long was read today.
+#. Example: In the last 7 days, 25 minutes of it today.
+#: home.seven
+msgid "In the last 7 days, {today_s:length} of it today."
+msgstr ""
+
+#. On a home screen.
+#: home.know
+msgid "Reading profile: did you know"
+msgstr ""
+
+#. On a home screen.
+#. Above one new line about the reader each day.
+#: home.know_label
+msgid "Did you know"
 msgstr ""
 
 #. On a home screen.

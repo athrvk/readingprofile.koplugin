@@ -43,6 +43,8 @@ return {
         ["tell.weekend.big"] = { [2] = { is_weekend = false } },
         ["tell.lookups.big"] = { [2] = { here = 3 } },
         ["open.around"] = { [2] = { soon = true } },
+        ["home.finish"] = { [2] = { soon = true } },
+        ["home.seven"] = { [2] = { read_s = 6000, today_s = 1500 } },
         ["import.gone"] = { [2] = { days = 0, read_s = 100 }, [3] = { days = 0, read_s = 20 } },
         ["import.dates"] = { [2] = { last_day = DAY - 12 } },
         ["ask.delete_book"] = { [2] = { days = 0 } },

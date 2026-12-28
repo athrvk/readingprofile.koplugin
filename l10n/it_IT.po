@@ -3154,26 +3154,55 @@ msgid "Tap to open your profile."
 msgstr "Tocca per aprire il tuo profilo."
 
 #. On a home screen.
-#. {score}: the number of the week, 0 to 100.
-#. Example: Your week: 71. 50 is your normal.
-#: home.week
-msgid "Your week: {score}. 50 is your normal."
-msgstr "La tua settimana: {score}. Il tuo valore abituale è 50."
+#: home.continue
+msgid "Reading profile: continue"
+msgstr "Profilo di lettura: continua"
 
 #. On a home screen.
-#: home.show_week
-msgid "Show the number of your week"
-msgstr "Mostra il numero della settimana"
+#. Above the book that was read last. A tap opens it.
+#: home.continue_label
+msgid "Continue"
+msgstr "Continua"
 
 #. On a home screen.
-#: home.book
-msgid "Reading profile: your book"
-msgstr "Profilo di lettura: il tuo libro"
+#: home.open_book
+msgid "Open your book"
+msgstr "Apri il tuo libro"
 
 #. On a home screen.
-#: home.book_label
-msgid "Your book"
-msgstr "Il tuo libro"
+#. {left_s}: the time left.
+#. Example: 10 hours 50 minutes to the end of the chapter
+#: home.chapter
+msgid "{left_s:length} to the end of the chapter"
+msgstr "{left_s:length} alla fine del capitolo"
+
+#. On a home screen.
+#. {at}: a time of the day.
+#. Example: Fits before you usually stop, around 1:12 am.
+#: home.fits
+msgid "Fits before you usually stop, around {at:clock}."
+msgstr "Ci sta prima dell’ora in cui di solito smetti, verso {at:clock}."
+
+#. On a home screen.
+#. {left_s}: the time left.
+#. Example: About 11 hours left in the book.
+#: home.whole
+msgid "About {left_s:rough} left in the book."
+msgstr "Ancora circa {left_s:rough} nel libro."
+
+#. On a home screen.
+#. Shown when: later than tomorrow.
+#. {day}: a day.
+#. Example: Done around 6 December.
+#: home.finish
+msgid "Done around {day:date}."
+msgstr "Finito verso il {day:date}."
+
+#. On a home screen.
+#. Shown when: today or tomorrow.
+#: home.finish
+msgid "Done in a day or two."
+msgstr "Finito tra un giorno o due."
 
 #. On a home screen.
 #: home.your_week
@@ -3181,33 +3210,33 @@ msgid "Reading profile: your week"
 msgstr "Profilo di lettura: la tua settimana"
 
 #. On a home screen.
-#: home.day
-msgid "Reading profile: today"
-msgstr "Profilo di lettura: oggi"
+#: home.week_none
+msgid "Nothing read in the last 7 days"
+msgstr "Niente letto negli ultimi 7 giorni"
 
 #. On a home screen.
-#. {read_s}: a length of time read.
-#. Example: 1 h 48 min read today
-#: home.today
-msgid "{read_s:length} read today"
-msgstr "{read_s:length} di lettura oggi"
-
-#. On a home screen.
-#: home.today_none
-msgid "Nothing read yet today"
-msgstr "Oggi non hai ancora letto"
-
-#. On a home screen.
-#. {read_s}: a length of time read.
-#. Example: 1 h 48 min in the seven days before.
 #: home.seven
-msgid "{read_s:length} in the seven days before."
-msgstr "{read_s:length} nei sette giorni precedenti."
+msgid "In the last 7 days."
+msgstr "Negli ultimi 7 giorni."
 
 #. On a home screen.
-#: home.eight
-msgid "Today and the seven days before."
-msgstr "Oggi e i sette giorni precedenti."
+#. Shown when: read today, and before.
+#. {today_s}: how long was read today.
+#. Example: In the last 7 days, 25 minutes of it today.
+#: home.seven
+msgid "In the last 7 days, {today_s:length} of it today."
+msgstr "Negli ultimi 7 giorni, di cui {today_s:length} oggi."
+
+#. On a home screen.
+#: home.know
+msgid "Reading profile: did you know"
+msgstr "Profilo di lettura: lo sapevi"
+
+#. On a home screen.
+#. Above one new line about the reader each day.
+#: home.know_label
+msgid "Did you know"
+msgstr "Lo sapevi"
 
 #. On a home screen.
 #: home.guess

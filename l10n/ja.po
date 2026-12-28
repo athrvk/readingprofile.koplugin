@@ -3059,26 +3059,55 @@ msgid "Tap to open your profile."
 msgstr "タップしてプロフィールを開きます。"
 
 #. On a home screen.
-#. {score}: the number of the week, 0 to 100.
-#. Example: Your week: 71. 50 is your normal.
-#: home.week
-msgid "Your week: {score}. 50 is your normal."
-msgstr "この1週間：{score}。50がふだんの値です。"
+#: home.continue
+msgid "Reading profile: continue"
+msgstr "読書プロフィール：続きを読む"
 
 #. On a home screen.
-#: home.show_week
-msgid "Show the number of your week"
-msgstr "この1週間の数字を表示"
+#. Above the book that was read last. A tap opens it.
+#: home.continue_label
+msgid "Continue"
+msgstr "続きを読む"
 
 #. On a home screen.
-#: home.book
-msgid "Reading profile: your book"
-msgstr "読書プロフィール：読んでいる本"
+#: home.open_book
+msgid "Open your book"
+msgstr "本を開く"
 
 #. On a home screen.
-#: home.book_label
-msgid "Your book"
-msgstr "読んでいる本"
+#. {left_s}: the time left.
+#. Example: 10 hours 50 minutes to the end of the chapter
+#: home.chapter
+msgid "{left_s:length} to the end of the chapter"
+msgstr "章の終わりまで{left_s:length}"
+
+#. On a home screen.
+#. {at}: a time of the day.
+#. Example: Fits before you usually stop, around 1:12 am.
+#: home.fits
+msgid "Fits before you usually stop, around {at:clock}."
+msgstr "いつも読み終える{at:clock}ごろまでに読めます。"
+
+#. On a home screen.
+#. {left_s}: the time left.
+#. Example: About 11 hours left in the book.
+#: home.whole
+msgid "About {left_s:rough} left in the book."
+msgstr "本の残りは約{left_s:rough}。"
+
+#. On a home screen.
+#. Shown when: later than tomorrow.
+#. {day}: a day.
+#. Example: Done around 6 December.
+#: home.finish
+msgid "Done around {day:date}."
+msgstr "{day:date}ごろ読了。"
+
+#. On a home screen.
+#. Shown when: today or tomorrow.
+#: home.finish
+msgid "Done in a day or two."
+msgstr "あと1～2日で読了。"
 
 #. On a home screen.
 #: home.your_week
@@ -3086,33 +3115,33 @@ msgid "Reading profile: your week"
 msgstr "読書プロフィール：この1週間"
 
 #. On a home screen.
-#: home.day
-msgid "Reading profile: today"
-msgstr "読書プロフィール：今日"
+#: home.week_none
+msgid "Nothing read in the last 7 days"
+msgstr "この7日間は読書なし"
 
 #. On a home screen.
-#. {read_s}: a length of time read.
-#. Example: 1 h 48 min read today
-#: home.today
-msgid "{read_s:length} read today"
-msgstr "今日の読書：{read_s:length}"
-
-#. On a home screen.
-#: home.today_none
-msgid "Nothing read yet today"
-msgstr "今日はまだ読んでいません"
-
-#. On a home screen.
-#. {read_s}: a length of time read.
-#. Example: 1 h 48 min in the seven days before.
 #: home.seven
-msgid "{read_s:length} in the seven days before."
-msgstr "その前の7日間は{read_s:length}。"
+msgid "In the last 7 days."
+msgstr "この7日間。"
 
 #. On a home screen.
-#: home.eight
-msgid "Today and the seven days before."
-msgstr "今日とその前の7日間。"
+#. Shown when: read today, and before.
+#. {today_s}: how long was read today.
+#. Example: In the last 7 days, 25 minutes of it today.
+#: home.seven
+msgid "In the last 7 days, {today_s:length} of it today."
+msgstr "この7日間、うち今日は{today_s:length}。"
+
+#. On a home screen.
+#: home.know
+msgid "Reading profile: did you know"
+msgstr "読書プロフィール：ご存じですか"
+
+#. On a home screen.
+#. Above one new line about the reader each day.
+#: home.know_label
+msgid "Did you know"
+msgstr "ご存じですか"
 
 #. On a home screen.
 #: home.guess

@@ -286,7 +286,7 @@ fit.told(more) -> nil | "longer" | "rarer"
 - **What is left:** the length times what isn't read, by the furthest place we or KOReader (`percent_finished`) know. From 97 % on, or marked as finished: no time.
 - **The time:** the pace in that book if it is settled, else in the last book in its language, by the same rule as the finish day. Neither: a first guess by the same books, which the message after a tap says (`file.guess`), without evenings or a finish day; and while the pace is still being learned no time.
 - **The button:** `file.done`, `file.left`, `file.new`, or `file.known` for a book with a history and no time; none if there is nothing to say, for a folder, or while recording is off or `files` is unticked. While the history isn't loaded, or an EPUB only waits for the pace, it is `file.ask`: the menu never waits, and a tap says what is missing. SimpleUI's menu hands over its own way to close. A tap opens the book's details, or for a new one a message with `file.evenings` or `file.days`.
-- **On SimpleUI's home screen** (`readingprofile_simpleui.lua`) four modules, all off until they are added: today's line, the book (open, or opened last; a first guess says that it is one), the week, today.
+- **On SimpleUI's home screen** (`readingprofile_simpleui.lua`) three modules, all off until they are added. **Continue:** the book opened last, with the time to the end of its chapter as the line had it when the book was closed (`last_chapter` in the settings; not if the line was off or still learning), whether that fits before the usual end of the evening (the rule of "Tonight"), and the rest of the book; a first guess says that it is one. A tap opens the book. **Your week:** today and the six days before, a row each and a mark for each sitting; a full row is the longest of these days, at least 30 minutes. **Did you know:** the most interesting screen of the day but the week; without one it takes no place. The module "today" of 0.8.1 and before is only made for who has it, and shows the week where that isn't shown already.
 
 ## Tonight
 
@@ -1103,16 +1103,20 @@ Made by `luajit tools/phrase_table.lua` from the module; the tests compare the t
 | `home.learning_s` |  | Your first line will be here once you have read a little. |  | 0 |
 | `home.open` |  | How do you read? |  | 0 |
 | `home.open_s` |  | Tap to open your profile. |  | 0 |
-| `home.week` |  | Your week: {score}. 50 is your normal. |  | 0 |
-| `home.show_week` |  | Show the number of your week |  | 0 |
-| `home.book` |  | Reading profile: your book |  | 0 |
-| `home.book_label` |  | Your book |  | 0 |
+| `home.continue` |  | Reading profile: continue |  | 0 |
+| `home.continue_label` |  | Continue |  | 0 |
+| `home.open_book` |  | Open your book |  | 0 |
+| `home.chapter` |  | {left_s:length} to the end of the chapter |  | 0 |
+| `home.fits` |  | Fits before you usually stop, around {at:clock}. |  | 0 |
+| `home.whole` |  | About {left_s:rough} left in the book. |  | 0 |
+| `home.finish` | 1 | Done around {day:date}. | later than tomorrow | 0 |
+|  | 2 | Done in a day or two. | today or tomorrow | 0 |
 | `home.your_week` |  | Reading profile: your week |  | 0 |
-| `home.day` |  | Reading profile: today |  | 0 |
-| `home.today` |  | {read_s:length} read today |  | 0 |
-| `home.today_none` |  | Nothing read yet today |  | 0 |
-| `home.seven` |  | {read_s:length} in the seven days before. |  | 0 |
-| `home.eight` |  | Today and the seven days before. |  | 0 |
+| `home.week_none` |  | Nothing read in the last 7 days |  | 0 |
+| `home.seven` | 1 | In the last 7 days. |  | 0 |
+|  | 2 | In the last 7 days, {today_s:length} of it today. | read today, and before | 0 |
+| `home.know` |  | Reading profile: did you know |  | 0 |
+| `home.know_label` |  | Did you know |  | 0 |
 | `home.guess` |  | This is a first guess. |  | 0 |
 | `home.no_book` |  | The time left will be here |  | 0 |
 | `home.no_book_s` |  | Once you have read a little in an EPUB. |  | 0 |

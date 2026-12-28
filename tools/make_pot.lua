@@ -55,7 +55,7 @@ local NAMES = {
     gap = "a number of days", h = "hours", here = "lookups in this book", hours = "“1 hour”, with its word",
     k = "how many of them", known = "the title of a well-known book", lang = "a language", lang2 = "another language",
     last_day = "the last day", left_s = "the time left", less_s = "a length of time", m = "minutes",
-    minutes = "a number of minutes", month = "the name of the month", more_s = "a length of time",
+    minutes = "a number of minutes", today_s = "how long was read today", month = "the name of the month", more_s = "a length of time",
     most = "a font size",
     n = "the number", one_in = "a number of pages: one in 20", others = "the same number in the books before", pages = "a number of pages", percent = "0 to 100",
     per_week = "a number of days", pages_number = "a number of pages", read_s = "a length of time read",

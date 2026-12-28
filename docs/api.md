@@ -31,6 +31,9 @@ Ask in your plugin's `init` or later, not while its `main.lua` is loaded: KORead
 | `today_s`, `last_7_days_s` | Seconds read today, and in the seven days before today |
 | `book` | With a book open: `{ left_s, around_day, title }`. `around_day` is the day it may be finished, in days since 1970-01-01, `nil` if that is too uncertain or more than a week ahead. No `book` for scans and comics, whose pages have no text |
 | `last_book` | The book that is open, or else the one opened last: `{ left_s, around_day, title, is_guess, big, say }`, with the page's words for it. `is_guess` is `true` while the reader's pace isn't settled: say that it is a first guess, or leave it out. For a closed book the time is estimated from the text in the file, so only for EPUB. `nil` if it is finished |
+| `last_chapter` | With no book open: `{ left_s, title, fits_before }`, the time left in the chapter when the last book was closed. `fits_before`, in minutes after midnight, is when the reader usually stops in the evening; it is only there if that time still fits before it now |
+| `days` | Today and the six days before, the oldest first: `{ day, ... }`, the day as above and then the seconds of each sitting |
+| `discovery` | `{ big, say }`: as `line`, but never about the week. `nil` if there is nothing new |
 | `chapter` | With a book open that has chapters: `{ left_s }`, the time left in the chapter, rounded like the line and given in seconds, from when the page was turned, or when it came to rest after scrolling. Only while the reader has that line switched on |
 
 Every field but `is_recording` may be missing. Then the profile page doesn't say it either: too little is known. Please show nothing in its place, not a zero. Texts are in KOReader's language and complete. A day begins at 4 am.

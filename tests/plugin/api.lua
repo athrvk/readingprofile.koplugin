@@ -93,7 +93,7 @@ local function stand_in()
     function home.text() return plain(home.content.rp_words.big .. "\n" .. home.content.rp_words.say) end
     return home, {
         ["modules/moduleregistry"] = { register = function(module)
-            home.modules[module.id], home.module = module, home.module or module
+            home.modules[module.id], home.module = module, module.id == "readingprofile_week" and module or home.module
         end },
         ["infra/sui_config"] = { getModuleScale = function() return 1 end, getAlignment = function() return "center" end,
             resolveTextStyles = function() return { headline = style, sentence = style } end },
@@ -135,9 +135,10 @@ return {
             rest()
             local facts = assert(api.facts())
             local title = assert(recorder.profile()).snap.books[1].title
-            assert_eq({ home.text(), home.redraws }, { plain(facts.line.big .. "\n" .. facts.line.say), 1 })
+            assert_eq({ home.text():match("\n(In the last 7 days)"), home.redraws }, { "In the last 7 days", 1 })
             -- A title of 300 letters: only its beginning.
-            assert_eq(home.text():find(title:sub(1, 50), 1, true) ~= nil, true, home.text() .. " / " .. title)
+            local line = plain(facts.line.big .. "\n" .. facts.line.say)
+            assert_eq(line:find(title:sub(1, 50), 1, true) ~= nil, true, line .. " / " .. title)
 
             -- KOReader's list of books changed, the words didn't.
             local hist = require("readhistory").hist
@@ -160,41 +161,84 @@ return {
         reader.stop_plugin()
     end,
 
-    ["each home screen block says its own part, and has something to say from the first day"] = function()
+    ["the home screen: what to go on with, the last seven days, and a discovery or nothing"] = function()
+        local NO_BOOK = { "The time left will be here", "Once you have read a little in an EPUB." }
+        local LEFT = "About 2 hours left in the book."
+        local CHAPTER = "12 minutes to the end of the chapter"
         each_case({
-            { "a month in", "week4", week = "%d", today = "read today$" },
-            { "the first day", "day1", today = "read today$" },
+            { "in the evening", "week4", at = 20.6, kept = 720, day = 4, want = { CHAPTER, "^Fits before you usually stop, around 10:25 pm%.\nAbout 2 hours left in the book%. Done around %d+ %a+%.$" } },
+            { "too long for the evening", "week4", at = 20.6, kept = 7200, want = { "2 hours to the end of the chapter", "^" .. LEFT } },
+            { "in the morning", "week4", at = 9, kept = 720, day = 1, want = { CHAPTER, "^About 2 hours left in the book%. Done in a day or two%.$" } },
+            { "the first days", "day3", at = 20.6, kept = 720, want = { CHAPTER, "^" .. LEFT .. "$" }, is_quiet = true },
+            { "the chapter is of another book", "week4", at = 9, kept = 720, is_other = true, want = { "About 2 hours left", "^This is a first guess%.$" }, is_guess = true },
+            { "a scan or a comic", "week4", at = 9, kept = 720, has_no_time = true, want = { CHAPTER, "^$" } },
+            { "no book", "week4", at = 9, has_no_time = true, want = { NO_BOOK[1], NO_BOOK[2] } },
         }, function(case)
             local api, f = start(case[2])
-            require("readhistory").hist = {}
+            local other, id = require("readingprofile_other"), next(f.snap.books)
+            f.snap.books[id].finished_day = nil
+            reader.wall = f.snap.today * 86400 + case.at * 3600
+            local profile = reader.recorder.profile
+            reader.recorder.profile = function()
+                local history = profile()
+                history.find = function(checksum) return checksum == "mine" and id or nil end
+                return history
+            end
+            G_reader_settings:readSetting("readingprofile").last_chapter = case.kept
+                and { book = case.is_other and "other" or "mine", left_s = case.kept } or nil
+            local was, hist = other.last, require("readhistory").hist
+            other.last = function()
+                return "book.epub", { id = id, left_s = not case.has_no_time and 7200 or nil, units_left = 9000, share = 0.4,
+                    is_guess = case.is_guess, day = case.day and { around_day = f.snap.today + case.day } or nil }
+            end
+            require("readhistory").hist = { { file = "book.epub", time = 1 } }
             local home, parts = stand_in()
+            local ok, err = pcall(with_simpleui, parts, function()
+                require("readingprofile_simpleui").register({})
+                facts_of(api)
+                local opened
+                local ctx = { pfx = "x_", open_fn = function(file) opened = file end }
+                local function build(name) return home.modules["readingprofile" .. name].build(600, ctx) end
+                local book = build("_book")
+                assert_eq(plain(book.rp_words.big), case.want[1])
+                assert_eq(plain(book.rp_words.say or ""):match(case.want[2]) ~= nil, true, book.rp_words.say)
+                book:onTapProfile()
+                assert_eq(opened, "book.epub")
+
+                local week, sum = build("_week").rp_words, 0
+                assert_eq({ #week.days, week.days[7].day }, { 7, f.snap.today })
+                for _, day in ipairs(week.days) do for _, read_s in ipairs(day) do sum = sum + read_s end end
+                local want = 0
+                for day = f.snap.today - 6, f.snap.today do want = want + (f.snap.days[day] and f.snap.days[day].read_s or 0) end
+                assert_eq(math.abs(sum - want) < 1, true, "the days add up")
+
+                local know = build("")
+                assert_eq(know == nil, case.is_quiet == true, "nothing new takes no place")
+                if know then assert_eq(know.rp_words.big, api.facts().discovery.big) end
+                for name, module in pairs(home.modules) do assert_eq(module.default_on, false, name) end
+            end)
+            other.last, require("readhistory").hist = was, hist
+            reader.stop_plugin()
+            if not ok then error(err, 0) end
+        end)
+    end,
+
+    ["the block for today from before becomes the week, once"] = function()
+        each_case({
+            { "never had it", {}, today = false },
+            { "had it alone", { x_readingprofile_today_enabled = true }, today = true },
+            { "had both", { x_readingprofile_today_enabled = true, x_readingprofile_week_enabled = true }, today = false },
+        }, function(case)
+            local api = start("week4")
+            local home, parts = stand_in()
+            parts["infra/sui_store"] = { readSetting = function(_, key) return case[2][key] end,
+                iterateKeys = function() return next, case[2], nil end }
             with_simpleui(parts, function()
                 require("readingprofile_simpleui").register({})
-                local ctx = { pfx = "x_" }
                 facts_of(api)
-                local function says(id)
-                    local words = assert(home.modules["readingprofile" .. id], id).build(600, ctx).rp_words
-                    return plain(words.big), plain(words.say or "")
-                end
-                assert_eq({ says("_book") }, { "The time left will be here",
-                    "Once you have read a little in an EPUB." })
-                -- The book opened last, before the pace in it is settled.
-                local other, id = require("readingprofile_other"), next(f.snap.books)
-                local was = other.last
-                other.last = function() return "book", { id = id, left_s = 7200, units_left = 9000, share = 0.4, is_guess = true } end
-                api.clear()
-                local ok, facts = pcall(facts_of, api)
-                other.last = was
-                assert_eq({ ok, facts.last_book and facts.last_book.is_guess }, { true, true })
-                assert_eq(says("_book"), "About 2 hours left")
-                assert_eq(select(2, says("_book")):match("40%% is behind you%. This is a first guess%.$") ~= nil, true, (select(2, says("_book"))))
-                local today = f.snap.days[f.snap.today]
-                assert_eq(says("_today"), today and today.read_s >= 60 and says("_today"):match(".*" .. case.today)
-                    or "Nothing read yet today")
-                if case.week then assert_eq(says("_week"):match(case.week) ~= nil, true, (says("_week"))) end
-                for id, module in pairs(home.modules) do
-                    assert_eq(module.getHeight and module.default_on, false, id)
-                end
+                local module = home.modules.readingprofile_today
+                assert_eq({ module ~= nil, module ~= nil and module.build(600, { pfx = "x_" }) ~= nil },
+                    { next(case[2]) ~= nil, case.today })
             end)
             reader.stop_plugin()
         end)
@@ -324,7 +368,7 @@ return {
                 ["features/sui_style"] = {}, ["features/sui_module_chrome"] = {} }, function()
                 simpleui.register({})
                 simpleui.register({})
-                assert_eq({ times, got.id, got.default_on, got.enabled_key }, { 4, "readingprofile", false, "readingprofile_enabled" })
+                assert_eq({ times, got.id, got.default_on, got.enabled_key }, { 3, "readingprofile_book", false, "readingprofile_book_enabled" })
                 local lines = with_warnings(function()
                     assert_eq({ got.build(500, { pfx = "x_" }), got.getHeight({ pfx = "x_" }) }, { nil, 0 })
                 end)

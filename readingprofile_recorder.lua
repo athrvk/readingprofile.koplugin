@@ -3012,7 +3012,7 @@ function history:forget(book_id)
     if not ok then return false, err end
     local left = err
     local settings = G_reader_settings:readSetting(SETTINGS_KEY)
-    if type(settings) == "table" then settings.last_line = nil end
+    if type(settings) == "table" then settings.last_line, settings.last_chapter = nil, nil end
 
     -- It is gone. Now nothing that knew it may be written again.
     if active and (not book_id or active.book_id == book_id) then
