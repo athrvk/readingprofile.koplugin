@@ -370,7 +370,10 @@ local function open(book, key)
         -- After KOReader's start the line waits until the reader rests.
         if not window("readingprofile_opening") then
             reader.run_timers(2.5)
-            reader.run_timers(0.1)
+            -- After some days without the book, the text before the page is read first.
+            for _ = 1, 40 do
+                if not window("readingprofile_opening") then reader.run_timers(0.1) end
+            end
         end
         return opened_ui
     end)
@@ -382,6 +385,12 @@ local function open(book, key)
     local line, all
     if is_recording and is_opening_on and opened[book.name] ~= today() then
         all = calculate()
+        local own = all.snap.books[all.book_id]
+        if shown and shown.big:find(" began ", 1, true) then
+            assert_eq(own.last_day and all.snap.today - own.last_day >= 3 and not own.finished_day, true, where)
+            assert_eq(key or false, false, where)
+            return
+        end
         if all.parts.left and not all.snap.books[all.book_id].finished_day then
             line = require("readingprofile_finish").opening(all.live, all.snap, all.parts.left, all.parts.day,
                 { ts = reader.wall, utc_offset_min = OFFSET })
