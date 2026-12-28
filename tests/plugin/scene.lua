@@ -105,6 +105,16 @@ return {
 
     ["nothing about a scene where it isn't known, isn't needed or is too far"] = function()
         local function broken() require("readingprofile_ahead").find_page = function() error("broken") end end
+        -- Changed while it is searched.
+        local function other_layout(ui)
+            local scene = require("readingprofile_scene")
+            local new = scene.new
+            scene.new = function(...)
+                local s, count = new(...), ui.document:getPageCount()
+                ui.document.getPageCount = function() return count + 1 end
+                return s
+            end
+        end
         each_case({
             { "two days", { name = "printed", from = SCENE, on = 2, days = 2 } },
             { "it begins on this page", { name = "printed", from = SCENE, on = 0 } },
@@ -112,6 +122,7 @@ return {
             { "far back", { name = "printed", from = SCENE, on = 14 } },
             { "a PDF", { name = "pdf", on = 5 } },
             { "a page was turned", { name = "printed", from = SCENE, on = 2, at_open = function() reader.tap() end } },
+            { "another layout", { name = "printed", from = SCENE, on = 2, at_open = other_layout } },
             { "an error", { name = "printed", from = SCENE, on = 2, at_open = broken } },
         }, function(row)
             local _, said = come_back(row[2])

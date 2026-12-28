@@ -26,6 +26,8 @@ local C = constants.defaults
 
 -- Nobody goes back further than this, in pages and, about 2,000 words, in bytes of English.
 local MOST_PAGES, MOST_BYTES = 10, 12000
+-- Read at most in pages, where there is little text on each.
+local MOST_READ = 3 * MOST_PAGES
 -- Read before that, in bytes: the net has to know what went before.
 local BYTES_BEFORE = 4000
 -- One step that takes this long holds up the reader.
@@ -38,6 +40,9 @@ Scene.__index = Scene
 
 local function can_read(ui, page)
     local doc = ui.document
+    local display = ui.readingprofile and ui.readingprofile.display
+    -- Reading the text of a page takes long in this book.
+    if display and display.predictor and display.predictor.is_dear then return false end
     return ui.rolling ~= nil and page > 1 and page < doc:getPageCount() and not scroll.is_on(ui)
         and not doc:hasHiddenFlows()
         and not (doc.getPartialRerenderingsCount and doc:getPartialRerenderingsCount() > 0)
@@ -46,12 +51,13 @@ end
 function scene.new(ui, language)
     local page, toc = ui:getCurrentPage(), ui.toc
     local self = setmetatable({ ui = ui, doc = ui.document, page = page, first = page, bytes = 0,
-        language = language and language:match("^%a+"):lower() }, Scene)
+        language = (language or ""):lower():match("^%a+") }, Scene)
     if not can_read(ui, page) or toc:isChapterStart(page) then
         self.is_done = true
         return self
     end
     self.chapter = toc:getPreviousChapter(page)
+    self.count, self.xp = self.doc:getPageCount(), self.doc:getPageXPointer(page)
     return self
 end
 
@@ -60,7 +66,7 @@ function Scene:go_back()
     local text = ahead.text_of(self.doc, self.doc:getPageXPointer(self.first - 1), self.doc:getPageXPointer(self.first))
     self.first, self.bytes = self.first - 1, self.bytes + #text
     if self.first == (self.chapter or 1) or self.bytes >= MOST_BYTES + BYTES_BEFORE
-            or self.language ~= "en" and self.page - self.first >= MOST_PAGES then
+            or self.page - self.first >= (self.language == "en" and MOST_READ or MOST_PAGES) then
         self.part = { first = self.first, last = self.page, next_page = self.first, starts = {}, xps = {},
             language = self.language }
     end
@@ -85,6 +91,11 @@ function Scene:step()
 end
 
 function Scene:slice()
+    -- In another layout the pages found so far are wrong.
+    if not self.is_done and (self.doc:getPageCount() ~= self.count or self.doc:getPageXPointer(self.page) ~= self.xp) then
+        self.is_done, self.part = true, nil
+        return false
+    end
     local began = time.now()
     local before, dearest = began, 0
     while true do

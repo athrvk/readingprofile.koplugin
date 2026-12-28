@@ -67,7 +67,15 @@ local function doze_off(ui, by_button, by_clock)
         return own
     end
     reader.wait(900)
-    if by_button then handlers.PowerRelease() else UIManager:suspend() end
+    if by_button then
+        handlers.PowerRelease()
+        -- Many devices draw their sleep picture before they say Suspend.
+        local picture = Widget:new{ name = "ScreenSaver", covers_fullscreen = true, dimen = Screen:getSize() }
+        UIManager:show(picture)
+        UIManager:close(picture)
+    else
+        UIManager:suspend()
+    end
     UIManager:broadcastEvent(Event:new("Suspend"))
     reader.pump()
     return own

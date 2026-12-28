@@ -414,7 +414,9 @@ function Waiting:try()
     end
     -- Only where the book was opened: whoever turns a page is reading again.
     if self.turns == 0 and self.scene == nil then
-        self.scene = look_for_scene(ui, self.recorder, self.data) or false
+        local ok, found = pcall(look_for_scene, ui, self.recorder, self.data)
+        if not ok then profile.report("the scene", found) end
+        self.scene = ok and found or false
     end
     if self.turns == 0 and self.scene then
         local ok, more = pcall(self.scene.slice, self.scene)

@@ -173,7 +173,7 @@ Sums that P1 keeps besides these (hours of the day, weekdays, longest day) are w
 
 - **When:** at the opening of a book whose `last_day` is `SCENE_AWAY_DAYS` or more ago, in place of the opening line, once per book and day (`kept.scene`), and only on the page where the book was opened. Drifted off goes first. Switched off together with the opening line.
 - **Where:** the last place before the page in view, at most 10 pages back and in the same chapter, at which a break is printed ("This scene began"), or in an English book the net is sure ("A scene began", because it may miss a later one), or else the beginning of the chapter ("This chapter began"). Nothing if another scene begins on the page in view, in a PDF, in scroll mode, in a book with hidden parts, or while KOReader lays the book out in parts.
-- **Shown** for 10 seconds. A tap on the band goes there; KOReader's own "go back" returns. Only text the reader has passed, and the page in view, is read; none of it is kept.
+- **Shown** for 10 seconds, on a device without touch for 4. A tap on the band goes there; KOReader's own "go back" returns. Only text the reader has passed, and the page in view, is read; none of it is kept.
 - **Measured** for the net, in books of authors it had never seen: 1 of 30 places was poor for starting again, of 20 random places 15, by one blind judge, a language model. It speaks up at about one place in nine.
 
 ## Reading form

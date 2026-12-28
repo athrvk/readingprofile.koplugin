@@ -2179,8 +2179,8 @@ end
 -- Whether nobody has touched the page for about as long as KOReader waits before it sleeps.
 function Recorder:is_sleep_time()
     local wait_s = tonumber(G_reader_settings:readSetting("auto_suspend_timeout_seconds")) or 0
-    return wait_s > 0 and self.pv ~= nil and not self.asleep_at
-        and (self.pv:idle(recorder.boot()) or 0) >= wait_s - C.DOZE_TIMER_OFF_S
+    if wait_s <= 0 or not self.pv or self.asleep_at then return false end
+    return math.abs((self.pv:idle(recorder.boot()) or 0) - wait_s) <= C.DOZE_TIMER_OFF_S
 end
 
 -- Another plugin, such as a clock, may take the screensaver's place, and then
@@ -2193,7 +2193,8 @@ function Recorder:look_for_lock_screen(before, cause)
         local top = self:window_on_top()
         if top and not before[top] and top.covers_fullscreen then
             self.lock = top
-            if cause then self:expect(cause) end
+            -- A button that was just pressed knows better.
+            if cause and not (self.hint and recorder.boot() - self.hint.t <= HINT_S) then self:expect(cause) end
             self:fall_asleep()
         end
     end
