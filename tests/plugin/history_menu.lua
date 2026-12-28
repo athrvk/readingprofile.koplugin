@@ -129,7 +129,7 @@ return {
                 read(6 + day)
                 if day == 3 then
                     local menu = history_menu(ui)
-                    assert_eq(menu.names(), { "Record my reading", "What is recorded", "Copy for backup",
+                    assert_eq(menu.names(), { "Record my reading", "Count reading on other devices", "What is recorded", "Copy for backup",
                         "Copy to share, without titles", "Save as a spreadsheet",
                         "Delete this book’s history…",
                         "Delete another book’s history…", "Delete all history…" })

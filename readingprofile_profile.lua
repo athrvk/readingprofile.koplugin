@@ -169,16 +169,17 @@ function profile.at(seconds)
 end
 
 function profile.read(ui, is_day_later)
-    local history, why = recorder.profile()
+    local history, why = recorder.profile(not is_day_later)
     if not history then return nil, why end
-    local snap = history.snap
+    -- own: this device alone. What lies ahead is worked out from that.
+    local own, snap = history.snap, history.all or history.snap
     local ts, offset = recorder.wall()
-    local data = { snap = snap, kept = history.kept, speeds = history.speeds, book_id = history.book_id,
+    local data = { snap = snap, own = own, kept = history.kept, speeds = history.speeds, book_id = history.book_id,
         now_ts = ts, offset = offset, env = profile.env(), parts = { recording = history.is_recording } }
-    if history.book_id and snap.books[history.book_id] and ui.document then
+    if history.book_id and own.books[history.book_id] and ui.document then
         local parts = data.parts
         data.live = profile.live(ui, history.book_id)
-        parts.left = finish.left(data.live, snap, history.predict)
+        parts.left = finish.left(data.live, own, history.predict)
         if not is_day_later then profile.add_day(data) end
     end
     data.new_book, data.history = history.new_book, history
@@ -189,7 +190,7 @@ end
 function profile.add_day(data)
     local parts = data.parts
     if not parts.left then return end
-    parts.day, parts.day_why = finish.day(data.snap, data.book_id, parts.left.units_left, C)
+    parts.day, parts.day_why = finish.day(data.own, data.book_id, parts.left.units_left, C)
 end
 
 -- Where the book is open, 0 to 1.
@@ -201,8 +202,8 @@ function profile.add_fit(data, ui)
     if not sample or not data.new_book then return end
     local ok, err = pcall(function()
         local fit = require("readingprofile_fit")
-        local new = fit.is_new(data.snap, data.book_id, profile.place(ui)) and data.new_book()
-        if new then data.parts.fit = fit.of(data.snap, sample, new.predict, new.lang, data.book_id, C) end
+        local new = fit.is_new(data.own, data.book_id, profile.place(ui)) and data.new_book()
+        if new then data.parts.fit = fit.of(data.own, sample, new.predict, new.lang, data.book_id, C) end
     end)
     if not ok then profile.report("a new book", err) end
 end
@@ -706,7 +707,7 @@ end
 function profile.choose_book(ui, title, pick, no_history)
     local window = Window:new{ ui = ui, no_history = no_history }
     window.begin = function(self, data)
-        return require("readingprofile_details").books(data, title, function(id) pick(id, data.snap.books[id], self) end)
+        return require("readingprofile_details").books(data, title, function(id) pick(id, data.own.books[id], self) end)
     end
     window:show()
     return window

@@ -17,6 +17,8 @@
 - **The plugin itself:** the times it showed you, how long its work took, errors, and what it learned about your speed and habits.
 - **A random number** for this history. It is made on the device and says nothing about you.
 
+- **Your reading on other devices,** if KOReader knows of it: with **Count reading on other devices** ticked, the plugin looks into KOReader's own reading statistics on this device, and keeps from it when, how long and in which books you read elsewhere. It never changes that file, and doesn't fetch anything itself: KOReader's cloud sync or another plugin, such as Readest's, has to put it there.
+
 ## What is never kept
 
 The text of a book, pictures of its pages, the words you look up or search for, what you mark, what your notes say, the names of Wi-Fi networks, or where you are. The time zone does hint at a part of the world.
@@ -38,7 +40,7 @@ None of it is encrypted. Whoever has the device in hand, or its files, can read 
 All of this is in **Tools**, **Reading profile**, **My reading history**.
 
 - **Stop:** untick **Record my reading**. What was recorded stays until you delete it.
-- **Delete** the open book, another book, or everything. It is removed from the history, not only hidden, and can't be undone. If an old file can't be cleaned up at that moment, the plugin says so.
+- **Delete** the open book, another book, or everything. It is removed from the history, not only hidden, and can't be undone. KOReader's own statistics are not touched, and what they have of a deleted book from before is not counted again; for that, a scrambled mark of the book is kept until you delete everything. If an old file can't be cleaned up at that moment, the plugin says so.
 - **Not deleted with it:** the copies, spreadsheets and pictures you saved. Delete those files yourself. Backups that you or another program made of KOReader's folder stay, too.
 - **Removing the plugin** leaves the history where it is. Delete all history first.
 

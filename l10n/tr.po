@@ -393,6 +393,13 @@ msgid "You last read {title:object} on {last_day:date}."
 msgstr "{title:start} en son {last_day:date} günü okundu."
 
 #. Sentence under a headline.
+#. {elsewhere_s}: the reading time on other devices.
+#. Example: That includes about 40 minutes on other devices.
+#: week.elsewhere
+msgid "That includes about {elsewhere_s:rough} on other devices."
+msgstr "Bunun yaklaşık {elsewhere_s:rough} kadarı başka cihazlarda."
+
+#. Sentence under a headline.
 #. {days}: a number of days.
 #. Example: In the last 7 days, on 4 days.
 #. Some languages use the first form for 21, 31 and so on, too: keep the number there, as in the second.
@@ -2585,6 +2592,18 @@ msgid "In total"
 msgstr "Toplam"
 
 #. On the left in a list, or the title of one: short.
+#: details.elsewhere
+msgid "On other devices"
+msgstr "Başka cihazlarda"
+
+#. On the left in a list, or the title of one: short.
+#. {title}: the title of a book.
+#. Example: On another device: “Made-up Book 1”
+#: details.on_other
+msgid "On another device: {title}"
+msgstr "Başka bir cihazda: {title}"
+
+#. On the left in a list, or the title of one: short.
 #: details.sitting
 msgid "This sitting"
 msgstr "Bu oturum"
@@ -2880,6 +2899,11 @@ msgstr "Bir kitaba uzun basınca süremi göster"
 #: menu.history
 msgid "My reading history"
 msgstr "Okuma geçmişim"
+
+#. Entry of a menu: short.
+#: menu.elsewhere
+msgid "Count reading on other devices"
+msgstr "Başka cihazlardaki okumaları say"
 
 #. Entry of a menu: short.
 #: menu.record
@@ -4492,6 +4516,11 @@ msgstr "Bu kitap hakkında hiçbir şey kaydedilmedi."
 #: main.lua
 msgid "Record my reading: can't save right now"
 msgstr "Okumamı kaydet: şu anda kaydedilemiyor"
+
+#. Message or help text.
+#: main.lua
+msgid "Adds the time you read on other devices to your profile. It comes from KOReader's own reading statistics, once they are synced: with KOReader's cloud sync, in the settings of its reading statistics, or with the KOReader plugin of the Readest app. The time left still follows how you read on this device."
+msgstr "Başka cihazlarda okuduğunuz süreyi profilinize ekler. Bu süre, eşitlendikten sonra KOReader’ın kendi okuma istatistiklerinden gelir: okuma istatistiklerinin ayarlarındaki KOReader bulut eşitlemesiyle ya da Readest uygulamasının KOReader eklentisiyle. Kalan süre yine bu cihazda nasıl okuduğunuza göre hesaplanır."
 
 #. Message or help text.
 #: main.lua

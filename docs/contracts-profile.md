@@ -640,6 +640,17 @@ All sizes in em. 1 em is 1/41.2 of the shorter screen side, at most 1.15 times w
 - Landscape: picture left, text right, same rules. Right to left: everything mirrored.
 - **Fonts are decided per page, not per letter.** If Fraunces lacks one character of the page's headlines, the whole page uses KOReader's own serif and sans. In small text a foreign title falls back letter by letter; if more than half of the small text's letters are missing, the page changes too.
 
+## Reading on other devices
+
+`readingprofile_elsewhere.lua` is the arithmetic, `readingprofile_recorder.lua` reads KOReader's `statistics.sqlite3`: opened read-only, in slices, only when the profile is asked for.
+
+- **Ours or not:** a line of KOReader's is ours if the same book (by fingerprint) was on screen here at that time, 2 s either way, with the device awake. Ours is counted already. Everything else was read elsewhere.
+- **Left out:** what is older than the first page here, what falls into a time when recording was switched off here, and what is older than the deletion of that book.
+- **New lines only,** by rowid. If the number of the lines read before, or the sum of their times, isn't the same any more, a sync has deleted some, and all is read again. A longer time for a line that was read before isn't noticed.
+- **Saved** in `model_state` under `elsewhere`, never exported. Visits: one stretch with one book, joined below `SITTING_GAP_S`.
+- **Two snapshots:** `data.snap` has both, `data.own` this device alone. Time left, finish day, speed, habits, new books and the lists for deleting use `own`. Reading elsewhere has no words, so `units` never grow. Books that were never opened here have ids below 0 and `only_elsewhere`; sittings have `elsewhere`.
+- **If KOReader's file** is missing, busy or unreadable, the profile is as without it.
+
 ## Left out of version one
 
 A "Larger text" setting. A comparison with KOReader's own estimate. "Flying through this one". Book labels other than Long companion. Titles in saved pictures. Setting where a book really ends. The opening line isn't logged: `prediction.kind` has no value for it.
@@ -709,6 +720,7 @@ Made by `luajit tools/phrase_table.lua` from the module; the tests compare the t
 |  | 2 | {title:start} is where you left it. | a title | 15 |
 |  | 3 | You last read {title:object} on {last_day:date}. |  | 15 |
 | `seven.big` |  | {read_s:length} |  | 9 |
+| `week.elsewhere` |  | That includes about {elsewhere_s:rough} on other devices. |  | 1 |
 | `seven.s1` | 1 | In the last 7 days, on {days} days. / *days = 1:* In the last 7 days, all on one day. |  | 9 |
 |  | 2 | In the last 7 days. {best_day:weekday_start} had the most. | read on 2 days | 9 |
 |  | 3 | With {title:with}, in the last 7 days. | one book | 9 |
@@ -987,6 +999,8 @@ Made by `luajit tools/phrase_table.lua` from the module; the tests compare the t
 | `details.days` |  | Day by day |  | 0 |
 | `details.total` |  | In total |  | 0 |
 | `details.today` |  | Today |  | 0 |
+| `details.elsewhere` |  | On other devices |  | 0 |
+| `details.on_other` |  | On another device: {title} |  | 0 |
 | `details.sitting` |  | This sitting |  | 0 |
 | `details.time_pages` |  | {read_s:short}, {pages} pages / *pages = 1:* {read_s:short}, {pages} page |  | 0 |
 | `details.time` |  | {read_s:short} |  | 0 |
@@ -1044,6 +1058,7 @@ Made by `luajit tools/phrase_table.lua` from the module; the tests compare the t
 | `menu.line_header` |  | Time left in the chapter: top bar |  | 0 |
 | `menu.files` |  | Show my time on a long press on a book |  | 0 |
 | `menu.history` |  | My reading history |  | 0 |
+| `menu.elsewhere` |  | Count reading on other devices |  | 0 |
 | `menu.record` |  | Record my reading |  | 0 |
 | `menu.what` |  | What is recorded |  | 0 |
 | `menu.models_back` |  | Use the built-in models |  | 0 |

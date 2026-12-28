@@ -44,6 +44,11 @@ local function time_pages(data, item)
     return data.say("details.time_pages", { read_s = item.read_s, pages = item.pages })
 end
 
+-- How much of it was on other devices. Less than a minute isn't worth a line.
+local function elsewhere(data, sums)
+    return (sums.elsewhere_s or 0) >= 60 and time(data, sums.elsewhere_s) or nil
+end
+
 local function date(data, day) return data.say("details.date", { day = day }) end
 
 local function title_of(data, book) return book and book.title or data.say("title.other") end
@@ -78,7 +83,7 @@ end
 
 local function present_sitting(data)
     local last = data.snap.sittings[#data.snap.sittings]
-    if last and last.book_id == data.book_id and (last.books or 1) == 1
+    if last and not last.elsewhere and last.book_id == data.book_id and (last.books or 1) == 1
             and data.now_ts - last.end_ts < C.SITTING_GAP_S then
         return last
     end
@@ -114,6 +119,7 @@ function details.book(data, book_id)
     row(1, "sitting", sitting and time_pages(data, sitting))
     row(1, "today", today and time_pages(data, today))
     row(1, "total", time_pages(data, book))
+    row(1, "elsewhere", elsewhere(data, book))
 
     add_fit(data, book_id, row)
 
@@ -137,6 +143,7 @@ function details.book(data, book_id)
 
     -- The one of most pages.
     row(5, "font_size", book.sizes and book.sizes[1] and tostring(book.sizes[1].size))
+    if book.only_elsewhere then return { spec = { title = title_of(data, book), rows = grouped(groups), foot = foot(data) } } end
     row(5, "marks", tostring((book.highlights or 0) + (book.notes or 0)))
     row(5, "lookups", tostring(book.lookups or 0))
     groups[6] = beat_rows(data, book, book_id)
@@ -144,7 +151,8 @@ function details.book(data, book_id)
 end
 
 function details.books(data, title, pick)
-    local books, rows = data.snap.books, {}
+    -- Only what was recorded here can be deleted here.
+    local books, rows = pick and data.own.books or data.snap.books, {}
     local ids = {}
     for id, book in pairs(books) do
         -- To delete one, also those that were only looked into.
@@ -192,6 +200,9 @@ local function day_opener(data, day)
         for i, sitting in ipairs(list) do
             rows[i] = { data.clock(sitting.start_ts, sitting.utc_offset_min), value = time_pages(data, sitting),
                 sub = title_of(data, data.snap.books[sitting.book_id]) }
+            if sitting.elsewhere then
+                rows[i].sub = data.say("details.on_other", { title = tells.title(data.snap, sitting.book_id, data.book_id) })
+            end
         end
         -- More than the sum if there were moments too short for a sitting.
         rows[#rows + 1] = "gap"
@@ -281,8 +292,10 @@ end
 local function total(data)
     local sums, say = data.snap.totals, data.say
     local battery = tells.battery(data.snap)
+    local others = elsewhere(data, sums)
     local rows = grouped({
-        { { say("details.time_read"), value = time(data, sums.read_s) }, { say("details.pages"), value = phrases.number(sums.pages, data.env) },
+        others and { { say("details.time_read"), value = time(data, sums.read_s) }, { say("details.elsewhere"), value = others } } or {},
+        { not others and { say("details.time_read"), value = time(data, sums.read_s) } or nil, { say("details.pages"), value = phrases.number(sums.pages, data.env) },
             { say("details.days_read"), value = tostring(sums.reading_days) } },
         { { say("details.books_read"), value = tostring(sums.books) },
             { say("details.books_finished"), value = tostring(sums.finished) } },

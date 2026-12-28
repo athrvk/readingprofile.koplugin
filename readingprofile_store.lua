@@ -1289,6 +1289,50 @@ local function last_rows(self, table_name, count)
     return list
 end
 
+-- Whether the book was on screen here, and the device awake, at any moment between the
+-- two. Views don't overlap, so the last one that began in time tells. slack: so many
+-- seconds the times may be off. open_since: when a view began that isn't in the file yet.
+local function was_open(self, book_id, from_ts, to_ts, slack, open_since)
+    local began = open_since and to_ts + slack >= open_since and open_since or nil
+    local ends, is_asleep = began and math.huge, false
+    self:read(function(conn)
+        if not ends then
+            run(conn, "SELECT start_ts, start_ts + coalesce(total_s, 0) FROM page_view WHERE book_id = ? AND start_ts <= ? "
+                .. "ORDER BY start_ts DESC LIMIT 1", { book_id, to_ts + slack }, 2,
+                function(raw) began, ends = from_sql(raw[1]), from_sql(raw[2]) end)
+        end
+        -- A page stays open while the device sleeps, and is read on elsewhere meanwhile.
+        if ends and ends >= from_ts - slack then
+            run(conn, "SELECT kind, ts FROM reader_event WHERE book_id = ? AND ts BETWEEN ? AND ? "
+                .. "AND kind IN ('sleep', 'wake') ORDER BY ts DESC, id DESC LIMIT 1",
+                { book_id, began, from_ts + slack }, 3,
+                function(raw) is_asleep = raw[1] == "sleep" and from_sql(raw[2]) <= from_ts end)
+        end
+    end)
+    return ends ~= nil and ends >= from_ts - slack and not is_asleep
+end
+
+-- When the first page was read, nil without one, and the times in which nothing was
+-- recorded because it was switched off: { { from, to } }, the last one may be open.
+local function recorded_since(self)
+    local first_ts, off = nil, {}
+    self:read(function(conn)
+        first_ts = ask(conn, "SELECT min(start_ts) FROM page_view")
+        run(conn, "SELECT kind, ts FROM coverage WHERE kind IN ('plugin_off', 'plugin_on') ORDER BY ts, id", nil, 0,
+            function(raw)
+                local last, ts = off[#off], from_sql(raw[2])
+                local is_off = last and not last[2]
+                if raw[1] == "plugin_off" and not is_off then off[#off + 1] = { ts } end
+                if raw[1] == "plugin_on" and is_off then last[2] = ts end
+            end)
+    end)
+    return first_ts, off
+end
+
+-- Stands for a book that was deleted: only good within this history, and nobody can
+-- tell from it which book that was.
+local function mark_of(self, checksum) return md5(self.install_id .. checksum) end
+
 local function get_state(self, key)
     if type(key) ~= "string" then fail("bad_value") end
     local text = self.states[key] and self.states[key][4]
@@ -1458,6 +1502,9 @@ Handle.update = guard(false, update)
 Handle.last_book_event = guard(nil, last_book_event)
 Handle.rows = guard(nil, rows)
 Handle.last_rows = guard(nil, last_rows)
+Handle.was_open = guard(nil, was_open)
+Handle.recorded_since = guard(nil, recorded_since)
+Handle.mark_of = guard(nil, mark_of)
 Handle.flush = guard(false, flush)
 Handle.set_state = guard(false, set_state)
 Handle.get_state = guard(nil, get_state)

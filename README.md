@@ -69,7 +69,8 @@ The history is the file `readingprofile.sqlite3` in KOReader's settings folder. 
 
 ## Good to know
 
-- Times can differ from KOReader's own reading statistics, because a page counts for at most 5 minutes here. The two don't touch each other.
+- Times can differ from KOReader's own reading statistics, because a page counts for at most 5 minutes here. Neither changes the other's data.
+- Do you read on several devices? Sync KOReader's reading statistics, with KOReader's own cloud sync or with the KOReader plugin of [Readest](https://github.com/readest/readest). Your profile then counts that reading, too, and says how much of it was on other devices. The time left still follows how you read on this one. To leave it out, untick **Count reading on other devices** under **My reading history**.
 - Books with real text (EPUB and the like) work best. Pages without text, such as scans and comics, and all DjVu files go by the time that this book's last pages took. For those you get the time left in the chapter, but not the time left in the book or a finish day.
 - The times are estimates. In scans and comics they are rougher, most of all if a book has many blank pages.
 - It has its own typeface. Scripts that the typeface lacks, such as Hindi or Chinese, use KOReader's fonts.

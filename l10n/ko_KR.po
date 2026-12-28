@@ -381,6 +381,13 @@ msgid "You last read {title:object} on {last_day:date}."
 msgstr "{title:object}, 마지막으로 읽은 날은 {last_day:date}입니다."
 
 #. Sentence under a headline.
+#. {elsewhere_s}: the reading time on other devices.
+#. Example: That includes about 40 minutes on other devices.
+#: week.elsewhere
+msgid "That includes about {elsewhere_s:rough} on other devices."
+msgstr "그중 약 {elsewhere_s:rough}은 다른 기기에서 읽었습니다."
+
+#. Sentence under a headline.
 #. {days}: a number of days.
 #. Example: In the last 7 days, on 4 days.
 #. Some languages use the first form for 21, 31 and so on, too: keep the number there, as in the second.
@@ -2499,6 +2506,18 @@ msgid "In total"
 msgstr "합계"
 
 #. On the left in a list, or the title of one: short.
+#: details.elsewhere
+msgid "On other devices"
+msgstr "다른 기기에서"
+
+#. On the left in a list, or the title of one: short.
+#. {title}: the title of a book.
+#. Example: On another device: “Made-up Book 1”
+#: details.on_other
+msgid "On another device: {title}"
+msgstr "다른 기기: {title}"
+
+#. On the left in a list, or the title of one: short.
 #: details.sitting
 msgid "This sitting"
 msgstr "이번 독서"
@@ -2790,6 +2809,11 @@ msgstr "책을 길게 누르면 내 독서 시간 표시"
 #: menu.history
 msgid "My reading history"
 msgstr "내 독서 기록"
+
+#. Entry of a menu: short.
+#: menu.elsewhere
+msgid "Count reading on other devices"
+msgstr "다른 기기에서 읽은 시간 포함"
 
 #. Entry of a menu: short.
 #: menu.record
@@ -4379,6 +4403,11 @@ msgstr "이 책에 대한 기록이 없습니다."
 #: main.lua
 msgid "Record my reading: can't save right now"
 msgstr "독서 기록하기: 지금은 저장할 수 없음"
+
+#. Message or help text.
+#: main.lua
+msgid "Adds the time you read on other devices to your profile. It comes from KOReader's own reading statistics, once they are synced: with KOReader's cloud sync, in the settings of its reading statistics, or with the KOReader plugin of the Readest app. The time left still follows how you read on this device."
+msgstr "다른 기기에서 읽은 시간을 프로필에 더합니다. 이 시간은 동기화된 KOReader 자체 독서 통계에서 가져옵니다. 독서 통계 설정에 있는 KOReader 클라우드 동기화나 Readest 앱의 KOReader 플러그인으로 동기화할 수 있습니다. 남은 시간은 계속 이 기기에서 읽는 방식을 따릅니다."
 
 #. Message or help text.
 #: main.lua

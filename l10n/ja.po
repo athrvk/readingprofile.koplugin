@@ -381,6 +381,13 @@ msgid "You last read {title:object} on {last_day:date}."
 msgstr "最後に{title:object}を読んだのは{last_day:date}です。"
 
 #. Sentence under a headline.
+#. {elsewhere_s}: the reading time on other devices.
+#. Example: That includes about 40 minutes on other devices.
+#: week.elsewhere
+msgid "That includes about {elsewhere_s:rough} on other devices."
+msgstr "そのうち約{elsewhere_s:rough}は他の端末での読書です。"
+
+#. Sentence under a headline.
 #. {days}: a number of days.
 #. Example: In the last 7 days, on 4 days.
 #. Some languages use the first form for 21, 31 and so on, too: keep the number there, as in the second.
@@ -2499,6 +2506,18 @@ msgid "In total"
 msgstr "合計"
 
 #. On the left in a list, or the title of one: short.
+#: details.elsewhere
+msgid "On other devices"
+msgstr "他の端末"
+
+#. On the left in a list, or the title of one: short.
+#. {title}: the title of a book.
+#. Example: On another device: “Made-up Book 1”
+#: details.on_other
+msgid "On another device: {title}"
+msgstr "他の端末：{title}"
+
+#. On the left in a list, or the title of one: short.
 #: details.sitting
 msgid "This sitting"
 msgstr "今回の読書"
@@ -2790,6 +2809,11 @@ msgstr "本の長押しで自分の所要時間を表示"
 #: menu.history
 msgid "My reading history"
 msgstr "読書履歴"
+
+#. Entry of a menu: short.
+#: menu.elsewhere
+msgid "Count reading on other devices"
+msgstr "他の端末での読書も数える"
 
 #. Entry of a menu: short.
 #: menu.record
@@ -4379,6 +4403,11 @@ msgstr "この本の記録はありません。"
 #: main.lua
 msgid "Record my reading: can't save right now"
 msgstr "読書を記録：今は保存できません"
+
+#. Message or help text.
+#: main.lua
+msgid "Adds the time you read on other devices to your profile. It comes from KOReader's own reading statistics, once they are synced: with KOReader's cloud sync, in the settings of its reading statistics, or with the KOReader plugin of the Readest app. The time left still follows how you read on this device."
+msgstr "他の端末で読んだ時間をプロフィールに加えます。この時間は、同期されたKOReader自身の読書統計から取得します。同期には、読書統計の設定にあるKOReaderのクラウド同期、またはReadestアプリのKOReaderプラグインを使います。残り時間は、これまでどおりこの端末での読み方をもとにします。"
 
 #. Message or help text.
 #: main.lua

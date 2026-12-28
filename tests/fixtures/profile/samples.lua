@@ -8,7 +8,7 @@ return {
         done = 21, todo = 17, this = 21, others = 16, percent = 55, sittings = 3, day_no = 13, score = 71, this_s = 17760, usual_s = 2040,
         usual_days = 5, minutes = 41, usual_sitting_s = 2040, at_once = true, k = 14, n = 21, soon = false, whole = true, so_far = true,
         tenths = 7, from = 21, to = 23, recorded = 28, no_gap = true, per_week = 5, times = 3,
-        sitting_s = 900, one_in = 20, weeks = 4, more_s = 5400, less_s = 1800, wpm = 230, wpm2 = 120, lang = "en",
+        sitting_s = 900, elsewhere_s = 2400, one_in = 20, weeks = 4, more_s = 5400, less_s = 1800, wpm = 230, wpm2 = 120, lang = "en",
         lang2 = "hi", words = 98000, here = 12, usual = 6, is_weekend = true,
         size = 26, most = 22, used_h = 30, known = "Treasure Island", book_words = 68000, month = 12, year = 2026, at = 72, before = 14, week_s = 9000, page = 212 },
     keys = {

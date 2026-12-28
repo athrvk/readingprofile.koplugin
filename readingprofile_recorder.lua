@@ -9,7 +9,8 @@ KOReader's documents, windows and events; main.lua forwards the events.
     recorder.is_on(), recorder.set_on(on, r)
     recorder.is_running() -> running, file problem
     recorder.export(path, share_safe) -> ok, err, rows
-    recorder.profile() -> what the profile page is made from | nil, "busy" | "error"
+    recorder.profile(is_all) -> what the profile page is made from | nil, "busy" | "error"
+                                       is_all: with reading on other devices, up to now
     recorder.when_ready(callback)      once it can answer without a long wait
     recorder.keep(kept) -> ok, err     what the page wants to remember
     recorder.last_views(count) -> rows, kept    the page views written last
@@ -36,6 +37,7 @@ local md5 = require("ffi/sha2").md5
 local time = require("ui/time")
 local classify = require("readingprofile_classify")
 local constants = require("readingprofile_constants")
+local elsewhere = require("readingprofile_elsewhere")
 local finish = require("readingprofile_finish")
 local language = require("readingprofile_language")
 local pageview = require("readingprofile_pageview")
@@ -74,6 +76,9 @@ local LOAD_AFTER_S = 2
 local FIRST_ROWS = 10
 local KEPT_KEY = "profile_type"
 local SHELF_KEY = "models"
+-- KOReader's own statistics, and what is read of them in one go at first. Both clocks
+-- are asked at the same page turn: so many seconds may lie between the answers.
+local STATISTICS_FILE, STATISTICS_ROWS, CLOCKS_APART_S = "statistics.sqlite3", 40, 2
 -- Seconds between the slices of a long chapter list, and before what was learned is saved.
 local TOC_BREAK_S, STATES_REST_S = 0.1, 0.3
 -- Pages seen for less than this many seconds are being flipped through.
@@ -423,7 +428,7 @@ function history:open()
     self.dirty = true
     self.model, self.relearn, self.model_loaded = nil, nil, nil
     self.shelf, self.waits_for_files, self.trial, self.has_extras = nil, nil, nil, false
-    self.sittings = nil
+    self.sittings, self.others, self.others_seen, self.others_todo = nil, nil, nil, nil
     self:reset_tally()
     -- Read now, while nothing is waiting: later it would have to be written first.
     self.dom_versions, self.languages = {}, {}
@@ -885,10 +890,156 @@ function history:catch_up_slice(may_load)
     return true
 end
 
+-- Reading on other devices ----------------------------------------------------------
+
+function recorder.counts_elsewhere()
+    local settings = G_reader_settings:readSetting(SETTINGS_KEY)
+    return type(settings) ~= "table" or settings.elsewhere ~= false
+end
+
+-- Never the reason for a profile that can't be shown: without it, it is as it was before.
+local function with_others(fn, ...)
+    local ok, result = pcall(fn, ...)
+    if ok then return result end
+    report("other devices", result)
+    history.others_todo = nil
+    return nil
+end
+
+local function statistics_path() return DataStorage:getSettingsDir() .. "/" .. STATISTICS_FILE end
+
+-- Changes whenever KOReader or a sync has written something. The second answer is false
+-- while more may be written without a change of it: file times are only good to 2 s.
+local function statistics_mark()
+    local lfs, path, mark, is_settled = require("libs/libkoreader-lfs"), statistics_path(), {}, true
+    for _, ending in ipairs({ "", "-wal" }) do
+        local found = lfs.attributes(path .. ending)
+        mark[#mark + 1] = found and found.size .. ":" .. found.modification or "-"
+        if found and os.time() - found.modification <= 3 then is_settled = false end
+    end
+    return mark[1] ~= "-" and table.concat(mark, " ") or nil, is_settled
+end
+
+-- Reads KOReader's file, and only reads it. each gets every row; nil if it can't be read.
+local function ask_statistics(sql, values, each)
+    local conn, stmt
+    local ok, err = pcall(function()
+        conn = require("lua-ljsqlite3/init").open(statistics_path(), "ro")
+        conn:set_busy_timeout(200)
+        stmt = conn:prepare(sql)
+        for i, value in ipairs(values) do stmt:bind1(i, value) end
+        local row = stmt:step({})
+        while row do
+            each(row)
+            row = stmt:step(row)
+        end
+    end)
+    if stmt then pcall(stmt.close, stmt) end
+    if conn then pcall(conn.close, conn) end
+    if not ok then logger.dbg("ReadingProfile: KOReader's statistics:", err) end
+    return ok or nil
+end
+
+function history:load_others()
+    if self.others then return true end
+    local state, err = self.store:get_state(elsewhere.NAME)
+    if err then return false end
+    self.others = elsewhere.new(state, C, function(checksum) return self.store and self.store:mark_of(checksum) or checksum end)
+    return true
+end
+
+function history:begin_others()
+    if not recorder.counts_elsewhere() then return end
+    local mark, is_settled = statistics_mark()
+    if not mark or mark == self.others_seen or self.others_todo then return end
+    -- What was read here has to be known as such: it goes to the file first.
+    if self.dirty and not self:flush() or not self.store then return end
+    if not self:load_others() then return end
+    local first_ts, off = self.store:recorded_since()
+    if not first_ts then return end
+    local state, count, sum, last = self.others.state, nil, nil, nil
+    if not ask_statistics("SELECT count(*), total(start_time), (SELECT max(rowid) FROM page_stat_data) "
+        .. "FROM page_stat_data WHERE rowid <= ?", { state.after },
+        function(row) count, sum, last = tonumber(row[1]), tonumber(row[2]), tonumber(row[3]) end) then return end
+    -- Something was deleted there, or the history here is another one: all of it again.
+    if count ~= state.count or sum ~= state.sum or state.first_ts ~= first_ts then
+        self.others = elsewhere.new(elsewhere.empty(state.without), C, self.others.key)
+        self.others.state.first_ts = first_ts
+    end
+    -- What is written from now on may be about pages that aren't in our file yet.
+    self.others_todo = { last = last or 0, mark = is_settled and mark or nil, off = off, limit = STATISTICS_ROWS }
+end
+
+-- Whether a line of KOReader's is about something that was read, or deliberately not
+-- recorded, on this device.
+function history:is_from_here(event, off)
+    local from, to = event.start_ts, event.start_ts + event.duration_s
+    if event.start_ts < self.others.state.first_ts - CLOCKS_APART_S then return true end
+    for _, time_off in ipairs(off) do
+        if to >= time_off[1] and from <= (time_off[2] or math.huge) then return true end
+    end
+    local id = self.store:find_book(event.md5)
+    if not id then return false end
+    -- The page on screen isn't in the file yet.
+    local open_since = active and active.pv and active.book_id == id and active.pv.view.row.start_ts or nil
+    local was_open, err = self.store:was_open(id, from, to, CLOCKS_APART_S, open_since)
+    if err then error(err, 0) end
+    return was_open
+end
+
+function history:others_slice()
+    local todo = self.others_todo
+    if not todo or not self.store then return false end
+    local began, state, list, last = precise_ms(), self.others.state, {}, nil
+    local seen, sum = 0, 0
+    local ok = ask_statistics([[
+        SELECT p.rowid, b.md5, b.title, p.page, p.start_time, p.duration
+        FROM page_stat_data p LEFT JOIN book b ON b.id = p.id_book
+        WHERE p.rowid > ? AND p.rowid <= ? ORDER BY p.rowid LIMIT ?]], { state.after, todo.last, todo.limit }, function(row)
+        seen, last = seen + 1, tonumber(row[1])
+        local md5_, start_ts, duration_s = row[2], tonumber(row[5]), tonumber(row[6])
+        sum = sum + (start_ts or 0)
+        if type(md5_) == "string" and start_ts and duration_s then
+            list[#list + 1] = { md5 = md5_, title = row[3], page = tonumber(row[4]), start_ts = start_ts, duration_s = duration_s }
+        end
+    end)
+    if not ok then
+        self.others_todo = nil
+        return false
+    end
+    for _, event in ipairs(list) do
+        if not self:is_from_here(event, todo.off) then self.others:add(event) end
+    end
+    if seen > 0 then state.after, state.count, state.sum, todo.has_new = last, state.count + seen, state.sum + sum, true end
+    if seen < todo.limit then
+        self.others:tidy()
+        if todo.has_new then self.store:set_state(elsewhere.NAME, state) end
+        self.others_seen, self.others_todo, self.dirty = todo.mark, nil, self.dirty or todo.has_new
+        return false
+    end
+    set_pace(todo, precise_ms() - began)
+    return true
+end
+
+-- Minutes from UTC here at another time: not the same in summer and winter.
+local function offset_at(ts)
+    local utc = os.date("!*t", ts)
+    utc.isdst = os.date("*t", ts).isdst
+    return math.floor(os.difftime(math.floor(ts), os.time(utc)) / 60 + 0.5)
+end
+
+-- The snapshot together with what was read elsewhere; the same one if there is nothing.
+function history:with_elsewhere(snap)
+    if not recorder.counts_elsewhere() or not self.store or not self:load_others() then return snap end
+    return with_others(elsewhere.blend, snap, self.others.state, { C = C, offset = offset_at,
+        find = function(checksum) return self.store:find_book(checksum) end }) or snap
+end
+
 -- One slice of what there is to do. True if there is more to do right now.
 -- may_load: also the one step that can't be cut.
 function history:work(may_load)
-    return with_model(self.wait_slice, self) or with_model(self.relearn_slice, self) or with_tally(self.catch_up_slice, self, may_load) or false
+    return with_model(self.wait_slice, self) or with_model(self.relearn_slice, self) or with_tally(self.catch_up_slice, self, may_load)
+        or with_others(self.others_slice, self) or false
 end
 
 function history:has_work()
@@ -2664,10 +2815,12 @@ function history:pace(snap, lang, book_id)
 end
 
 -- True if the tally and the model know the whole history now. Else why not.
-function history:is_ready()
+-- is_all: also what KOReader's statistics have of other devices, which may take longer.
+function history:is_ready(is_all)
     if not self.model_loaded then with_model(self.load_model, self, true) end
     if self.has_lost_tally then return false, "error" end
-    if not self:has_work() then return true end
+    if is_all then with_others(self.begin_others, self) end
+    if not self:has_work() and not (is_all and self.others_todo) then return true end
     with_tally(self.load_tally, self)
     local until_ms = precise_ms() + PROFILE_WAIT_MS
     local has_more
@@ -2686,14 +2839,14 @@ function history:has_file()
     return require("libs/libkoreader-lfs").attributes(self.path, "mode") ~= nil
 end
 
-function history:profile()
+function history:profile(is_all)
     local is_recording = recorder.is_running()
     if not self.store and not self:has_file() then
         return { snap = tally.new(nil, C):snapshot(recorder.wall()), kept = {}, speeds = {},
             is_recording = is_recording }
     end
     if not self:get(true) then return nil, "error" end
-    local is_ready, why = self:is_ready()
+    local is_ready, why = self:is_ready(is_all)
     if not is_ready then return nil, why end
     self:feed()
     local kept, err = self.store:get_state(KEPT_KEY)
@@ -2713,7 +2866,7 @@ function history:profile()
             return model:predict(book_id, { words = units, pages = turns }).all.mid_s
         end
     end
-    return { snap = snap, kept = kept or {}, speeds = speeds, predict = predict, book_id = book_id,
+    return { snap = snap, all = self:with_elsewhere(snap), kept = kept or {}, speeds = speeds, predict = predict, book_id = book_id,
         new_book = book_id and function() return self:new_book(snap, book_id) end or nil,
         find = function(checksum) return self.store and self.store:find_book(checksum) end,
         pace = function(lang, id) return self:pace(snap, lang, id) end, is_recording = is_recording }
@@ -2724,8 +2877,8 @@ function recorder.is_loaded()
     return history.tally ~= nil and history.model_loaded and not history:has_work() and not history.has_lost_tally
 end
 
-function recorder.profile()
-    local ok, answer, why = pcall(history.profile, history)
+function recorder.profile(is_all)
+    local ok, answer, why = pcall(history.profile, history, is_all)
     if ok then return answer, why end
     report("profile", answer)
     return nil, "error"
@@ -2807,6 +2960,16 @@ local function without_book(kept, book_id)
     return kept
 end
 
+-- The fingerprint of every book here, with its id.
+function history:checksums()
+    local list, after = {}, 0
+    repeat
+        local books = self.store:rows("book", after, 200) or {}
+        for _, book in ipairs(books) do list[book.md5], after = book.id, book.id end
+    until #books < 200
+    return list
+end
+
 function history:forget(book_id)
     if not self:get(true) then return false, self.error or "failed" end
     local ok, err = self:flush()
@@ -2816,6 +2979,15 @@ function history:forget(book_id)
         if kept_err then return false, kept_err end
         local states = { [KEPT_KEY] = kept and without_book(kept, book_id) }
         for _, key in ipairs(recorder.LEARNED) do states[key] = false end
+        -- What KOReader's statistics have of it stays out from now on.
+        if not self:load_others() then return false, "failed" end
+        local others = self.others
+        for checksum, id in pairs(self:checksums()) do
+            if id == book_id then others:forget(checksum, (recorder.wall())) end
+        end
+        states[elsewhere.NAME] = others.state
+        -- If the book can't be deleted, this isn't true: it is read from the file again.
+        self.others, self.others_todo, self.others_seen = nil, nil, nil
         ok, err = self.store:delete_book(book_id, states)
     else
         ok, err = self.store:delete_all()
@@ -2828,6 +3000,7 @@ function history:forget(book_id)
     -- It is gone. Now nothing that knew it may be written again.
     if active and (not book_id or active.book_id == book_id) then active:drop(not book_id) end
     self:reset_tally()
+    self.others, self.others_seen, self.others_todo = nil, nil, nil
     self.model, self.relearn, self.model_changed = nil, nil, false
     self.waits_for_files, self.trial, self.sittings = nil, nil, nil
     -- With the pages all that was known about the files is gone, too.

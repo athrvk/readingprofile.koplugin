@@ -768,7 +768,8 @@ function Plan:row(row, width, lines)
         { max = lines or 2, how = "avoid_orphan" })
     made.height = max(made.label.height, made.value and made.value.height or 0)
     if row.sub then
-        made.sub = self:block(row.sub, "small", SIZE.note, NOTE_LINE, measure, { max = 1 })
+        -- The value is beside the label only.
+        made.sub = self:block(row.sub, "small", SIZE.note, NOTE_LINE, width, { max = 1 })
         made.height = made.height + made.sub.height
     end
     made.height = made.height + 2 * ROW_PAD * em

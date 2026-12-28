@@ -999,8 +999,8 @@ return {
         local shown
         local real_show = UIManager.show
         UIManager.show = function(self, widget, ...) shown = widget return real_show(self, widget, ...) end
-        for i, item in ipairs({ menu[3], menu[4] }) do
-            item.callback()
+        for i, name in ipairs({ "Copy for backup", "Copy to share, without titles" }) do
+            for _, item in ipairs(menu) do if item.text == name then item.callback() end end
             local path = shown.text:gsub("\226\129[\166-\169]", ""):match("(/[^\n]*%.jsonl)")
             assert_eq(path ~= nil, true, "the message says where: " .. shown.text)
             local count = 0

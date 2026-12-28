@@ -158,6 +158,7 @@ local function about(snap, from, to, open_id)
         if entry then
             v.read_s, v.pages = v.read_s + entry.read_s, v.pages + entry.pages
             v.sittings = v.sittings + entry.sittings
+            v.elsewhere_s = (v.elsewhere_s or 0) + (entry.elsewhere_s or 0)
             if entry.reading then
                 v.days = v.days + 1
                 if not v.best_s or entry.read_s > v.best_s then
@@ -297,6 +298,12 @@ local function screen(id, size, big, says, more)
     return out
 end
 
+-- How much of it was read on other devices: a sentence more where there is room.
+local function and_elsewhere(page, v, says)
+    if not says[2] and (v.elsewhere_s or 0) >= 60 then says[2] = page:say("week.elsewhere", v) end
+    return says
+end
+
 local function week_screen(page, snap, parts, C)
     local today, is_off = snap.today, parts.recording == false
     local mark_cap = { is_off and "cap.sitting" or "cap.today", {}, 1 }
@@ -314,7 +321,7 @@ local function week_screen(page, snap, parts, C)
     if snap.day_no <= 7 then
         local v = about(snap, snap.first_day, today, page.open_id)
         v.day_no = snap.day_no
-        return screen("week", "big", page:say("sofar.big", v), { page:say("sofar.s1", v) },
+        return screen("week", "big", page:say("sofar.big", v), and_elsewhere(page, v, { page:say("sofar.s1", v) }),
             { pic = days_picture(snap, C, snap.first_day, today), cap = { "cap.sitting", {}, 1 } })
     end
     if snap.day_no <= 14 then
@@ -323,7 +330,7 @@ local function week_screen(page, snap, parts, C)
         local is_seven = snap.day_no % 2 == 1 and about(snap, today - 7, today - 1).days > 0
         -- Someone who only leafed in the first week hasn't had one yet.
         if v.days > 0 and not is_seven then
-            return screen("week", "big", page:say("firstweek.big", v), { page:say("firstweek.s1", v) },
+            return screen("week", "big", page:say("firstweek.big", v), and_elsewhere(page, v, { page:say("firstweek.s1", v) }),
                 { pic = days_picture(snap, C, snap.first_day, snap.first_day + 6), cap = { "cap.sitting", {}, 1 } })
         end
     end
@@ -354,7 +361,7 @@ local function week_screen(page, snap, parts, C)
         end
         return screen("week", "big", page:say("quiet.big", v), says, more)
     end
-    return screen("week", "big", page:say("seven.big", v), { page:say("seven.s1", v) }, more)
+    return screen("week", "big", page:say("seven.big", v), and_elsewhere(page, v, { page:say("seven.s1", v) }), more)
 end
 
 -- The book finished today that was read last; nothing if it was only ticked off.

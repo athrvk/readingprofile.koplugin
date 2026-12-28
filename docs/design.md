@@ -86,7 +86,7 @@ A reader should rarely have to open two places:
 - **Over time:** by day and month, with a calendar, and the sittings of each of the last 100 days.
 - **Totals** across all books.
 
-Counted from the day this plugin is installed, by its own rules, so numbers can differ from KOReader's, which caps each page at a set time. The page says so. KOReader's plugin is left alone: both can run side by side, and its sync and reset stay its own. This plugin has its own "delete a book's history" and "delete everything".
+Counted from the day this plugin is installed, by its own rules, so numbers can differ from KOReader's, which caps each page at a set time. The page says so. KOReader's plugin is left alone: both can run side by side, and its sync and reset stay its own. From its file, and only by reading it, comes the reading on other devices that a sync has brought there: it counts for looking back, never for the time left. This plugin has its own "delete a book's history" and "delete everything".
 
 ### Things worth telling you
 
@@ -366,7 +366,7 @@ This plugin is about when you'll finish, how a book compares with your others, a
 
 ## Not planned
 
-Language models on the device, goals, streaks, reminders, or importing KOReader's older statistics.
+Language models on the device, goals, streaks, reminders, importing KOReader's older statistics, or a sync of our own: KOReader's cloud sync and Readest's plugin already bring the reading of all devices together.
 
 ## Build order
 

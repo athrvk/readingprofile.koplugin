@@ -556,6 +556,12 @@ function ReadingProfile:historyItems()
             keep_menu_open = true,
         },
         {
+            text = say("menu.elsewhere"),
+            help_text = _("Adds the time you read on other devices to your profile. It comes from KOReader's own reading statistics, once they are synced: with KOReader's cloud sync, in the settings of its reading statistics, or with the KOReader plugin of the Readest app. The time left still follows how you read on this device."),
+            checked_func = recorder.counts_elsewhere,
+            callback = function() save("elsewhere", not recorder.counts_elsewhere()) end,
+        },
+        {
             text = say("menu.what"),
             callback = function() self:showRecorded() end,
             separator = true,
@@ -601,8 +607,8 @@ function ReadingProfile:historyItems()
     -- On a new device, where most people read a little before they look for this, or after
     -- deleting everything.
     if safely("the menu", recorder.is_little) then
-        items[5].separator = nil
-        table.insert(items, 6, {
+        items[6].separator = nil
+        table.insert(items, 7, {
             text = say("menu.import"),
             help_text = _("Puts a copy for backup, from this or another device, in the place of the history here. Only while there are fewer than 3 days of reading here."),
             callback = function() self:bringBack() end,
@@ -611,7 +617,7 @@ function ReadingProfile:historyItems()
     end
     -- Hardly anyone has files of their own.
     if recorder.uses_own_models() then
-        table.insert(items, 3, {
+        table.insert(items, 4, {
             text = say("menu.models_back"),
             help_text = _("You put a model file of your own into the plugin's folder. This goes back to what came with the plugin. Your history stays."),
             enabled_func = function() return recorder.uses_own_models() end,

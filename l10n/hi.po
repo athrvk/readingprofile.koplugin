@@ -393,6 +393,13 @@ msgid "You last read {title:object} on {last_day:date}."
 msgstr "आपने {title:object} पिछली बार {last_day:date} को पढ़ी थी।"
 
 #. Sentence under a headline.
+#. {elsewhere_s}: the reading time on other devices.
+#. Example: That includes about 40 minutes on other devices.
+#: week.elsewhere
+msgid "That includes about {elsewhere_s:rough} on other devices."
+msgstr "इसमें से लगभग {elsewhere_s:rough} दूसरे डिवाइसों पर।"
+
+#. Sentence under a headline.
 #. {days}: a number of days.
 #. Example: In the last 7 days, on 4 days.
 #. Some languages use the first form for 21, 31 and so on, too: keep the number there, as in the second.
@@ -2585,6 +2592,18 @@ msgid "In total"
 msgstr "कुल"
 
 #. On the left in a list, or the title of one: short.
+#: details.elsewhere
+msgid "On other devices"
+msgstr "दूसरे डिवाइसों पर"
+
+#. On the left in a list, or the title of one: short.
+#. {title}: the title of a book.
+#. Example: On another device: “Made-up Book 1”
+#: details.on_other
+msgid "On another device: {title}"
+msgstr "दूसरे डिवाइस पर: {title}"
+
+#. On the left in a list, or the title of one: short.
 #: details.sitting
 msgid "This sitting"
 msgstr "यह सेशन"
@@ -2880,6 +2899,11 @@ msgstr "किताब को देर तक दबाने पर मेर
 #: menu.history
 msgid "My reading history"
 msgstr "मेरे पढ़ने का इतिहास"
+
+#. Entry of a menu: short.
+#: menu.elsewhere
+msgid "Count reading on other devices"
+msgstr "दूसरे डिवाइसों पर पढ़ना भी गिनें"
 
 #. Entry of a menu: short.
 #: menu.record
@@ -4492,6 +4516,11 @@ msgstr "इस किताब के बारे में कुछ रिक
 #: main.lua
 msgid "Record my reading: can't save right now"
 msgstr "मेरा पढ़ना रिकॉर्ड करें: अभी सेव नहीं हो पा रहा"
+
+#. Message or help text.
+#: main.lua
+msgid "Adds the time you read on other devices to your profile. It comes from KOReader's own reading statistics, once they are synced: with KOReader's cloud sync, in the settings of its reading statistics, or with the KOReader plugin of the Readest app. The time left still follows how you read on this device."
+msgstr "दूसरे डिवाइसों पर पढ़ने का समय आपकी प्रोफ़ाइल में जोड़ता है। यह KOReader के अपने पढ़ने के आँकड़ों से आता है, जब वे सिंक हो चुके हों: पढ़ने के आँकड़ों की सेटिंग में KOReader के क्लाउड सिंक से, या Readest ऐप के KOReader प्लगइन से। बाकी समय अब भी इसी पर निर्भर है कि आप इस डिवाइस पर कैसे पढ़ते हैं।"
 
 #. Message or help text.
 #: main.lua

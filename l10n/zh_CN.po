@@ -381,6 +381,13 @@ msgid "You last read {title:object} on {last_day:date}."
 msgstr "你上次读{title:object}是在{last_day:date}。"
 
 #. Sentence under a headline.
+#. {elsewhere_s}: the reading time on other devices.
+#. Example: That includes about 40 minutes on other devices.
+#: week.elsewhere
+msgid "That includes about {elsewhere_s:rough} on other devices."
+msgstr "其中约 {elsewhere_s:rough} 是在其他设备上。"
+
+#. Sentence under a headline.
 #. {days}: a number of days.
 #. Example: In the last 7 days, on 4 days.
 #. Some languages use the first form for 21, 31 and so on, too: keep the number there, as in the second.
@@ -2499,6 +2506,18 @@ msgid "In total"
 msgstr "总计"
 
 #. On the left in a list, or the title of one: short.
+#: details.elsewhere
+msgid "On other devices"
+msgstr "在其他设备上"
+
+#. On the left in a list, or the title of one: short.
+#. {title}: the title of a book.
+#. Example: On another device: “Made-up Book 1”
+#: details.on_other
+msgid "On another device: {title}"
+msgstr "在另一台设备上：{title}"
+
+#. On the left in a list, or the title of one: short.
 #: details.sitting
 msgid "This sitting"
 msgstr "本次阅读"
@@ -2790,6 +2809,11 @@ msgstr "长按书籍时显示我的阅读时间"
 #: menu.history
 msgid "My reading history"
 msgstr "我的阅读历史"
+
+#. Entry of a menu: short.
+#: menu.elsewhere
+msgid "Count reading on other devices"
+msgstr "计入其他设备上的阅读"
 
 #. Entry of a menu: short.
 #: menu.record
@@ -4379,6 +4403,11 @@ msgstr "还没有关于本书的记录。"
 #: main.lua
 msgid "Record my reading: can't save right now"
 msgstr "记录我的阅读：暂时无法保存"
+
+#. Message or help text.
+#: main.lua
+msgid "Adds the time you read on other devices to your profile. It comes from KOReader's own reading statistics, once they are synced: with KOReader's cloud sync, in the settings of its reading statistics, or with the KOReader plugin of the Readest app. The time left still follows how you read on this device."
+msgstr "把你在其他设备上的阅读时间加入你的档案。这些时间来自 KOReader 自带的阅读统计，前提是统计已经同步：可以用阅读统计设置里的 KOReader 云同步，也可以用 Readest 应用的 KOReader 插件。剩余时间仍然按你在这台设备上的阅读方式计算。"
 
 #. Message or help text.
 #: main.lua

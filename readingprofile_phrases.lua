@@ -207,6 +207,8 @@ add("quiet.s2", 15,
     { "You last read {title:object} on {last_day:date}." })
 
 add("seven.big", 9, { "{read_s:length}" })
+add("week.elsewhere", 1, { "That includes about {elsewhere_s:rough} on other devices." })
+
 add("seven.s1", 9,
     { "In the last 7 days, on {days} days.", one = "In the last 7 days, all on one day.", count = "days" },
     { "In the last 7 days. {best_day:weekday_start} had the most.", when = "read on 2 days", test = two_days },
@@ -759,6 +761,8 @@ add("details.months", 0, { "Month by month" })
 add("details.days", 0, { "Day by day" })
 add("details.total", 0, { "In total" })
 add("details.today", 0, { "Today" })
+add("details.elsewhere", 0, { "On other devices" })
+add("details.on_other", 0, { "On another device: {title}" })
 add("details.sitting", 0, { "This sitting" })
 add("details.time_pages", 0, { "{read_s:short}, {pages} pages", one = "{read_s:short}, {pages} page", count = "pages" })
 add("details.time", 0, { "{read_s:short}" })
@@ -822,6 +826,7 @@ add("menu.header", 0, { "In KOReader’s top bar" })
 add("menu.line_header", 0, { "Time left in the chapter: top bar" })
 add("menu.files", 0, { "Show my time on a long press on a book" })
 add("menu.history", 0, { "My reading history" })
+add("menu.elsewhere", 0, { "Count reading on other devices" })
 add("menu.record", 0, { "Record my reading" })
 add("menu.what", 0, { "What is recorded" })
 add("menu.models_back", 0, { "Use the built-in models" })

@@ -60,7 +60,7 @@ local NAMES = {
     n = "the number", one_in = "a number of pages: one in 20", others = "the same number in the books before", pages = "a number of pages", percent = "0 to 100",
     per_week = "a number of days", pages_number = "a number of pages", read_s = "a length of time read",
     recorded = "the days on which reading was recorded", rest = "the last three digits", s = "seconds",
-    score = "the number of the week, 0 to 100", sittings = "a number of sittings", sitting_s = "the length of a sitting",
+    elsewhere_s = "the reading time on other devices", score = "the number of the week, 0 to 100", sittings = "a number of sittings", sitting_s = "the length of a sitting",
     size = "a font size",
     tenths = "a number of hours, 2 to 9", this = "a number in this book", this_s = "the reading time of this week", thousands = "the digits before them",
     time = "a time of the day, in digits", times = "a number", title = "the title of a book",

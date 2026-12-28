@@ -393,6 +393,13 @@ msgid "You last read {title:object} on {last_day:date}."
 msgstr "Je las {title:object} het laatst op {last_day:date}."
 
 #. Sentence under a headline.
+#. {elsewhere_s}: the reading time on other devices.
+#. Example: That includes about 40 minutes on other devices.
+#: week.elsewhere
+msgid "That includes about {elsewhere_s:rough} on other devices."
+msgstr "Daarvan ongeveer {elsewhere_s:rough} op andere apparaten."
+
+#. Sentence under a headline.
 #. {days}: a number of days.
 #. Example: In the last 7 days, on 4 days.
 #. Some languages use the first form for 21, 31 and so on, too: keep the number there, as in the second.
@@ -2585,6 +2592,18 @@ msgid "In total"
 msgstr "In totaal"
 
 #. On the left in a list, or the title of one: short.
+#: details.elsewhere
+msgid "On other devices"
+msgstr "Op andere apparaten"
+
+#. On the left in a list, or the title of one: short.
+#. {title}: the title of a book.
+#. Example: On another device: “Made-up Book 1”
+#: details.on_other
+msgid "On another device: {title}"
+msgstr "Op een ander apparaat: {title}"
+
+#. On the left in a list, or the title of one: short.
 #: details.sitting
 msgid "This sitting"
 msgstr "Dit leesmoment"
@@ -2880,6 +2899,11 @@ msgstr "Mijn tijd tonen als ik een boek lang indruk"
 #: menu.history
 msgid "My reading history"
 msgstr "Mijn leesgeschiedenis"
+
+#. Entry of a menu: short.
+#: menu.elsewhere
+msgid "Count reading on other devices"
+msgstr "Lezen op andere apparaten meetellen"
 
 #. Entry of a menu: short.
 #: menu.record
@@ -4492,6 +4516,11 @@ msgstr "Er is niets bijgehouden over dit boek."
 #: main.lua
 msgid "Record my reading: can't save right now"
 msgstr "Mijn lezen bijhouden: opslaan lukt nu niet"
+
+#. Message or help text.
+#: main.lua
+msgid "Adds the time you read on other devices to your profile. It comes from KOReader's own reading statistics, once they are synced: with KOReader's cloud sync, in the settings of its reading statistics, or with the KOReader plugin of the Readest app. The time left still follows how you read on this device."
+msgstr "Voegt de tijd die je op andere apparaten leest toe aan je profiel. Die komt uit de leesstatistieken van KOReader zelf, zodra die zijn gesynchroniseerd: met de cloudsynchronisatie van KOReader, in de instellingen van de leesstatistieken, of met de KOReader-plug-in van de app Readest. De resterende tijd volgt nog steeds hoe je op dit apparaat leest."
 
 #. Message or help text.
 #: main.lua
