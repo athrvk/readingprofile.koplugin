@@ -117,6 +117,9 @@ return {
             reader.device("Suspend")
             local asleep_ts = reader.wall
             reader.wait(7200)
+            -- KOReader's statistics go on when the device wakes, and it is unlocked much later.
+            ui.statistics:onResume()
+            reader.wait(900)
             reader.device("Resume")
             read(8)
             assert_eq((counted(recorder)), 0, "with the book open")

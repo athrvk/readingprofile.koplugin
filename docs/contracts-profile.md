@@ -644,7 +644,7 @@ All sizes in em. 1 em is 1/41.2 of the shorter screen side, at most 1.15 times w
 
 `readingprofile_elsewhere.lua` is the arithmetic, `readingprofile_recorder.lua` reads KOReader's `statistics.sqlite3`: opened read-only, in slices, only when the profile is asked for.
 
-- **Ours or not:** a line of KOReader's is ours if the same book (by fingerprint) was on screen here at that time, 2 s either way, with the device awake. Ours is counted already. Everything else was read elsewhere.
+- **Ours or not:** a line of KOReader's is ours if the same book (by fingerprint) was on screen here at that time, 2 s either way, with the device awake. After a sleep KOReader counts from the moment the device wakes, we from the unlocking: so a line with the page number and the number of pages of the view that was open is ours, too. Ours is counted already. Everything else was read elsewhere.
 - **Left out:** what is older than the first page here, what falls into a time when recording was switched off here, and what is older than the deletion of that book.
 - **New lines only,** by rowid. If the number of the lines read before, or the sum of their times, isn't the same any more, a sync has deleted some, and all is read again. A longer time for a line that was read before isn't noticed.
 - **Saved** in `model_state` under `elsewhere`, never exported. Visits: one stretch with one book, joined below `SITTING_GAP_S`.

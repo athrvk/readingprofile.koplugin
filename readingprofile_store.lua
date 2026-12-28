@@ -1289,25 +1289,33 @@ local function last_rows(self, table_name, count)
     return list
 end
 
--- Whether the book was on screen here, and the device awake, at any moment between the
--- two. Views don't overlap, so the last one that began in time tells. slack: so many
--- seconds the times may be off. open_since: when a view began that isn't in the file yet.
-local function was_open(self, book_id, from_ts, to_ts, slack, open_since)
-    local began = open_since and to_ts + slack >= open_since and open_since or nil
-    local ends, is_asleep = began and math.huge, false
+-- Whether a line of KOReader's, { start_ts, duration_s, page, pages }, is about a page that
+-- was open here. Views don't overlap, so the last one that began in time tells. slack: so
+-- many seconds the times may be off. open: { start_ts, page, page_count } of a view that
+-- isn't in the file yet.
+local function was_open(self, book_id, event, slack, open)
+    local from_ts, to_ts = event.start_ts, event.start_ts + event.duration_s
+    local view = open and to_ts + slack >= open.start_ts and open or nil
+    local ends, is_asleep = view and math.huge, false
     self:read(function(conn)
-        if not ends then
-            run(conn, "SELECT start_ts, start_ts + coalesce(total_s, 0) FROM page_view WHERE book_id = ? AND start_ts <= ? "
-                .. "ORDER BY start_ts DESC LIMIT 1", { book_id, to_ts + slack }, 2,
-                function(raw) began, ends = from_sql(raw[1]), from_sql(raw[2]) end)
+        if not view then
+            run(conn, "SELECT start_ts, start_ts + coalesce(total_s, 0), page, page_count FROM page_view "
+                .. "WHERE book_id = ? AND start_ts <= ? ORDER BY start_ts DESC LIMIT 1", { book_id, to_ts + slack }, 2,
+                function(raw)
+                    view = { start_ts = from_sql(raw[1]), page = from_sql(raw[3]), page_count = from_sql(raw[4]) }
+                    ends = from_sql(raw[2])
+                end)
         end
-        -- A page stays open while the device sleeps, and is read on elsewhere meanwhile.
-        if ends and ends >= from_ts - slack then
-            run(conn, "SELECT kind, ts FROM reader_event WHERE book_id = ? AND ts BETWEEN ? AND ? "
-                .. "AND kind IN ('sleep', 'wake') ORDER BY ts DESC, id DESC LIMIT 1",
-                { book_id, began, from_ts + slack }, 3,
-                function(raw) is_asleep = raw[1] == "sleep" and from_sql(raw[2]) <= from_ts end)
-        end
+        if not ends or ends < from_ts - slack then return end
+        -- A page stays open while the device sleeps, and is read on elsewhere meanwhile. But
+        -- KOReader counts from the moment the device wakes, we from the one it is unlocked,
+        -- and its times are cut at a maximum. So the very same page is ours all the same:
+        -- on another screen the book has another number of pages.
+        if event.page and event.page == view.page and event.pages == view.page_count then return end
+        run(conn, "SELECT kind, ts FROM reader_event WHERE book_id = ? AND ts BETWEEN ? AND ? "
+            .. "AND kind IN ('sleep', 'wake') ORDER BY ts DESC, id DESC LIMIT 1",
+            { book_id, view.start_ts, from_ts + slack }, 3,
+            function(raw) is_asleep = raw[1] == "sleep" and from_sql(raw[2]) <= from_ts end)
     end)
     return ends ~= nil and ends >= from_ts - slack and not is_asleep
 end

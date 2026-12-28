@@ -984,8 +984,8 @@ function history:is_from_here(event, off)
     local id = self.store:find_book(event.md5)
     if not id then return false end
     -- The page on screen isn't in the file yet.
-    local open_since = active and active.pv and active.book_id == id and active.pv.view.row.start_ts or nil
-    local was_open, err = self.store:was_open(id, from, to, CLOCKS_APART_S, open_since)
+    local open = active and active.pv and active.book_id == id and active.pv.view.row or nil
+    local was_open, err = self.store:was_open(id, event, CLOCKS_APART_S, open)
     if err then error(err, 0) end
     return was_open
 end
@@ -1008,14 +1008,15 @@ function history:others_slice()
     local began, state, list, last = precise_ms(), self.others.state, {}, nil
     local seen, sum = 0, 0
     local ok = ask_statistics([[
-        SELECT p.rowid, b.md5, b.title, p.page, p.start_time, p.duration
+        SELECT p.rowid, b.md5, b.title, p.page, p.start_time, p.duration, p.total_pages
         FROM page_stat_data p LEFT JOIN book b ON b.id = p.id_book
         WHERE p.rowid > ? AND p.rowid <= ? ORDER BY p.rowid LIMIT ?]], { state.after, todo.last, todo.limit }, function(row)
         seen, last = seen + 1, tonumber(row[1])
         local md5_, start_ts, duration_s = row[2], tonumber(row[5]), tonumber(row[6])
         sum = sum + (start_ts or 0)
         if type(md5_) == "string" and start_ts and duration_s then
-            list[#list + 1] = { md5 = md5_, title = row[3], page = tonumber(row[4]), start_ts = start_ts, duration_s = duration_s }
+            list[#list + 1] = { md5 = md5_, title = row[3], page = tonumber(row[4]), pages = tonumber(row[7]),
+                start_ts = start_ts, duration_s = duration_s }
         end
     end)
     if not ok then

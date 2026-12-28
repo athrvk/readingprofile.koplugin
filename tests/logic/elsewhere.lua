@@ -130,7 +130,7 @@ return {
 
     ["a saved state that can't be trusted is made anew"] = function()
         each_case({ { "nothing", nil }, { "text", "x" }, { "another version", { version = 99 } },
-            { "a visit without its book", { version = 1, after = 1, count = 1, books = {}, without = {}, visits = { { 1, 2, 3, 4, 5, 6 } } } },
+            { "a visit without its book", { version = 2, after = 1, count = 1, sum = 1, books = {}, without = {}, visits = { { 1, 2, 3, 4, 5, 6 } } } },
         }, function(row)
             assert_eq(elsewhere.new(row[2], C).state, elsewhere.empty())
         end)

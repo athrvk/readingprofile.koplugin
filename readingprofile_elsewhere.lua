@@ -20,7 +20,8 @@ local constants = require("readingprofile_constants")
 
 local elsewhere = { NAME = "elsewhere" }
 
-local VERSION = 1
+-- 2: in 0.8.0 the first page after a sleep could count as read elsewhere.
+local VERSION = 2
 local DAY_S, DAY_START_S, HOUR_S = 86400, 14400, 3600
 -- KOReader lets the reader choose up to two hours as the most for a page.
 local MOST_PAGE_S = 7200
