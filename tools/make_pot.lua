@@ -82,6 +82,7 @@ local PLACES = {
     { "^label%.", "Small text over the headline" }, { "^band%.", "Beside a chart: one short word, a part of the day" },
     { "^open%.[btl]", "Headline of a strip shown when a book is opened" }, { "^open%.around", "Headline of a strip shown when a book is opened" },
     { "^open%.evenings", "Headline of a strip shown when a book is opened" }, { "^open%.days", "Headline of a strip shown when a book is opened" },
+    { "^scene%.s1", "Small text in a strip shown when a book is opened" }, { "^scene%.", "Headline of a strip shown when a book is opened" },
     { "^details%.evenings", "The value on the right in a list" }, { "^details%.some_days", "The value on the right in a list" },
     { "^details%.than", "The value on the right in a list: a number, and the same number for other books" },
     { "^road%.finish", "Headline of a small card" }, { "^road%.", "In a small card, short" },

@@ -2876,7 +2876,7 @@ msgstr "正在了解你"
 msgid "After a few days of reading, you’ll see here when you’ll finish."
 msgstr "再读几天，这里就会显示你何时能读完。"
 
-#. Sentence under a headline.
+#. Headline of a strip shown when a book is opened.
 #. {pages}: a number of pages.
 #. Example: This scene began 49 pages ago
 #: scene.break
@@ -2884,7 +2884,7 @@ msgid "This scene began {pages} page ago"
 msgid_plural "This scene began {pages} pages ago"
 msgstr[0] "这一幕始于 {pages} 页前"
 
-#. Sentence under a headline.
+#. Headline of a strip shown when a book is opened.
 #. {pages}: a number of pages.
 #. Example: A scene began 49 pages ago
 #. There may be a later one: this isn’t certain.
@@ -2893,7 +2893,7 @@ msgid "A scene began {pages} page ago"
 msgid_plural "A scene began {pages} pages ago"
 msgstr[0] "{pages} 页前|有一幕开始"
 
-#. Sentence under a headline.
+#. Headline of a strip shown when a book is opened.
 #. {pages}: a number of pages.
 #. Example: This chapter began 49 pages ago
 #: scene.chapter
@@ -2901,7 +2901,7 @@ msgid "This chapter began {pages} page ago"
 msgid_plural "This chapter began {pages} pages ago"
 msgstr[0] "本章始于 {pages} 页前"
 
-#. Sentence under a headline.
+#. Small text in a strip shown when a book is opened.
 #: scene.s1
 msgid "Tap here to start from there."
 msgstr "点按这里从那里开始读。"

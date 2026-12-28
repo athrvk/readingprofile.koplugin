@@ -2966,7 +2966,7 @@ msgstr "Lernt Sie kennen"
 msgid "After a few days of reading, you’ll see here when you’ll finish."
 msgstr "Nach ein paar Lesetagen sehen Sie hier, wann Sie fertig werden."
 
-#. Sentence under a headline.
+#. Headline of a strip shown when a book is opened.
 #. {pages}: a number of pages.
 #. Example: This scene began 49 pages ago
 #: scene.break
@@ -2975,7 +2975,7 @@ msgid_plural "This scene began {pages} pages ago"
 msgstr[0] "Diese Szene begann vor {pages} Seite"
 msgstr[1] "Diese Szene begann vor {pages} Seiten"
 
-#. Sentence under a headline.
+#. Headline of a strip shown when a book is opened.
 #. {pages}: a number of pages.
 #. Example: A scene began 49 pages ago
 #. There may be a later one: this isn’t certain.
@@ -2985,7 +2985,7 @@ msgid_plural "A scene began {pages} pages ago"
 msgstr[0] "Vor {pages} Seite begann eine Szene"
 msgstr[1] "Vor {pages} Seiten begann eine Szene"
 
-#. Sentence under a headline.
+#. Headline of a strip shown when a book is opened.
 #. {pages}: a number of pages.
 #. Example: This chapter began 49 pages ago
 #: scene.chapter
@@ -2994,7 +2994,7 @@ msgid_plural "This chapter began {pages} pages ago"
 msgstr[0] "Dieses Kapitel begann vor {pages} Seite"
 msgstr[1] "Dieses Kapitel begann vor {pages} Seiten"
 
-#. Sentence under a headline.
+#. Small text in a strip shown when a book is opened.
 #: scene.s1
 msgid "Tap here to start from there."
 msgstr "Hier tippen, um dort anzufangen."
