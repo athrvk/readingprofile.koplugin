@@ -2,7 +2,9 @@
 -- "You may have drifted off": in a real reader, from the reading to the way back.
 local DataStorage = require("datastorage")
 local Event = require("ui/event")
+local Screen = require("device").screen
 local UIManager = require("ui/uimanager")
+local Widget = require("ui/widget/widget")
 
 local books = dofile(TEST_ROOT .. "/tests/fixtures/books/make.lua")
 local reader = dofile(TEST_ROOT .. "/tests/fixtures/books/reader.lua")
@@ -48,12 +50,22 @@ local function turn(ui, seconds)
     return ui:getCurrentPage()
 end
 
+-- A clock of another plugin, instead of KOReader's sleep.
+local clock
+
 -- Reads, ever slower, and falls asleep. Returns the last page at the usual pace.
-local function doze_off(ui, by_button)
+local function doze_off(ui, by_button, by_clock)
     for _ = 1, STEADY - 1 do turn(ui, 60) end
     local own = ui:getCurrentPage()
     turn(ui, 60)
     for _ = 1, SLOW do turn(ui, 130) end
+    if by_clock then
+        reader.wait(by_clock)
+        clock = Widget:new{ covers_fullscreen = true, dimen = Screen:getSize() }
+        UIManager:show(clock)
+        reader.pump()
+        return own
+    end
     reader.wait(900)
     if by_button then handlers.PowerRelease() else UIManager:suspend() end
     UIManager:broadcastEvent(Event:new("Suspend"))
@@ -63,7 +75,12 @@ end
 
 local function wake(hours)
     reader.wait(hours * 3600)
-    UIManager:broadcastEvent(Event:new("Resume"))
+    if clock then
+        UIManager:close(clock)
+        clock = nil
+    else
+        UIManager:broadcastEvent(Event:new("Resume"))
+    end
 end
 
 local function clean_up()
@@ -173,6 +190,19 @@ return {
         touch("tap", 300, band().dimen.y + 20)
         assert_eq(ui:getCurrentPage(), own)
         clean_up()
+    end),
+
+    ["a clock as lock screen, which comes shortly before the sleep, is one"] = run(function()
+        each_case({ { "14 minutes 45", 885, true }, { "a clock after a minute is only a window", 60, false } }, function(row)
+            start()
+            local own = doze_off(reader.open_new(BOOK), false, row[2])
+            wake(7)
+            local said = line()
+            local view = reader.stop_plugin().page_view
+            G_reader_settings:delSetting("auto_suspend_timeout_seconds")
+            assert_eq((said or ""):find("around page " .. own, 1, true) ~= nil, row[3])
+            assert_eq(view[#view].sleep_cause, row[3] and "software" or nil)
+        end)
     end),
 
     ["nothing: by the button, too soon, switched off"] = run(function()

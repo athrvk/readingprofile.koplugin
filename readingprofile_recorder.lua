@@ -2176,16 +2176,24 @@ function Recorder:wake_up()
     if self.after_sleep and wake then protect("after_sleep", self.after_sleep, wake.asleep_s) end
 end
 
+-- Whether nobody has touched the page for about as long as KOReader waits before it sleeps.
+function Recorder:is_sleep_time()
+    local wait_s = tonumber(G_reader_settings:readSetting("auto_suspend_timeout_seconds")) or 0
+    return wait_s > 0 and self.pv ~= nil and not self.asleep_at
+        and (self.pv:idle(recorder.boot()) or 0) >= wait_s - C.DOZE_TIMER_OFF_S
+end
+
 -- Another plugin, such as a clock, may take the screensaver's place, and then
 -- KOReader doesn't say Suspend. Only a window that says it covers the screen
 -- counts: a dialog can come up at that moment, too. And only a new one: closing
 -- a clock can bring back a full page that was under it.
--- before: [widget] = true for the windows that were there.
-function Recorder:look_for_lock_screen(before)
+-- before: [widget] = true for the windows that were there. cause: if nobody has told it yet.
+function Recorder:look_for_lock_screen(before, cause)
     if self.pv and not self.in_suspend and not self.asleep_at then
         local top = self:window_on_top()
         if top and not before[top] and top.covers_fullscreen then
             self.lock = top
+            if cause then self:expect(cause) end
             self:fall_asleep()
         end
     end
@@ -2228,7 +2236,10 @@ function Recorder:taps()
         -- For windows that nobody touched the screen for, such as one opened by a
         -- timer. With a touch, the look after it is enough.
         { UIManager, "show", "window", nil, function()
-            if not self.in_input and not self.in_screensaver then self:look_at_windows() end
+            if self.in_input or self.in_screensaver then return end
+            -- A clock may come instead of KOReader's sleep, shortly before it.
+            if self:is_sleep_time() then return self:look_for_lock_screen(self.windows, "software") end
+            self:look_at_windows()
         end },
         { Device, "outofScreenSaver", "sleep_cause", kindle },
         { handlers, "PowerRelease", "sleep_cause", because("button") },

@@ -274,4 +274,14 @@ function PageView:elapsed(t)
     return { awake_s = awake - (view.wake_base or 0), since_wake = view.wake_base ~= nil }
 end
 
+-- Seconds awake since the last touch, or since the page came. nil without a page.
+function PageView:idle(t)
+    local view = self.view
+    if not view then return nil end
+    t = amount(t)
+    local awake = view.awake
+    if t and self.last_t and not view.asleep_now then awake = awake + math.max(0, t - self.last_t) end
+    return awake - (view.recent[#view.recent] or view.idle_since)
+end
+
 return pageview

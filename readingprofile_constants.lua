@@ -139,7 +139,8 @@ local defaults = {
     -- "You may have drifted off": the last page views that are looked at, how near the time
     -- untouched must be to the sleep timer, how long ago the device must have fallen asleep.
     DOZE_VIEWS = 150,
-    DOZE_TIMER_OFF_S = 15,
+    -- A lock screen clock comes about 15 seconds before the timer.
+    DOZE_TIMER_OFF_S = 20,
     DOZE_AWAY_S = 3600,
     -- Pages of this book needed to know the reader's pace; words a page needs to count.
     DOZE_KNOWN_PAGES = 20,

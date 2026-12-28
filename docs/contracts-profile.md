@@ -158,7 +158,7 @@ Sums that P1 keeps besides these (hours of the day, weekdays, longest day) are w
 
 `readingprofile_doze.lua`, pure: `doze.is_asleep(last, now_ts, C)` and `doze.find(last, rows, now_ts, C) -> { page, page_count, start_xp } | nil`. `last` is the page view on which the device fell asleep, `rows` the newest ones of the history.
 
-- **The device fell asleep by itself:** `sleep_cause` is `software` or `unknown`, there was one sleep on the page, and `idle_before_sleep_s` is within 15 s of `suspend_setting_s`. Never after `button` or `cover`. A Kindle's own timer looks like the button, so where that is the one that runs, nothing is said.
+- **The device fell asleep by itself:** `sleep_cause` is `software` or `unknown`, there was one sleep on the page, and `idle_before_sleep_s` is within 20 s of `suspend_setting_s`. A full-screen clock that another plugin puts up by itself about then, instead of the sleep, counts as this sleep. Never after `button` or `cover`. A Kindle's own timer looks like the button, so where that is the one that runs, nothing is said.
 - **An hour ago or more,** and nothing was read since.
 - **The pages had become slower:** the last 3 to 15 pages before it took 1.5 times the reader's median pace in this book or more, on average, and 4 standard errors above it. One page counts for at most 3 times. At least 3 pages of the same sitting come before them, and 20 pages of the book are among the last 150 views.
 - **The way back** leads to the last page before the slow ones, by its `start_xp`; in a PDF by its number, if the page count is the same.
