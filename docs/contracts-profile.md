@@ -54,7 +54,7 @@ A chapter that ends half way down the page on which the next one begins counts a
 |---|---|
 | **Day** | Starts at 4 am local time: `floor((ts + 60 × offset - 14400) / 86400)`, with the row's own offset. Day 1 is the lowest day with a page view. Views from before 2026 have a wrong clock: once there is a later one, their days are left out of `days` and `totals.reading_days` |
 | **Calendar day** | `floor((ts + 60 × offset) / 86400)`: what a date in a sentence uses. A sitting that begins at half past midnight belongs to the day before, but its date is the new one |
-| **Reading time** of a view | `min(max(0, awake_s - covered_s), PAUSE_CAP_MAX_S)`. Every view counts, whatever its kind. All details says so |
+| **Reading time** of a view | `classify.read_s`: `min(max(0, awake_s - covered_s), PAUSE_CAP_MAX_S)`. If the device slept by its timer, or after a time without a touch that makes a page *uncertain*, that time counts only as long as this reader still needed for the page, by the pace in this book until then. Every view counts, whatever its kind. All details says so |
 | **Page read** | A view with units above 0, entered by `forward` or `open`, left by `forward`, with reading time of at least `classify.fastest_s(row)`. A page is what is on screen: two pages side by side are one |
 | **Sitting** | As `classify.sittings`. Its length is the sum of reading time. It **counts** from `PROFILE_MIN_SITTING_S` *(tune)*. Its day is the day it began |
 | **Reading day** | A day with at least `PROFILE_MIN_DAY_S` of reading time *(tune)* |
@@ -77,7 +77,7 @@ Nothing in the profile may rely on `book.total_words`, `page_view.word_offset` o
 The screens never read the history. A pure module, `readingprofile_tally.lua`, keeps running sums, fed one row at a time.
 
 ```lua
-tally.NAME = "profile"   tally.VERSION = "profile-7"
+tally.NAME = "profile"   tally.VERSION = "profile-8"
 t, discarded = tally.new(state, C)
 t:add(table_name, row)        -- page_view, book, book_event, reader_event, prediction, coverage, toc_snapshot, layout. Others are ignored
 t:forget_book(book_id)        -- nothing of it stays

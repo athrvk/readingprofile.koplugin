@@ -49,7 +49,7 @@ local compare = require("readingprofile_compare")
 local constants = require("readingprofile_constants")
 local heartbeat = require("readingprofile_heartbeat")
 
-local tally = { NAME = "profile", VERSION = "profile-7" }
+local tally = { NAME = "profile", VERSION = "profile-8" }
 
 local Tally = {}
 Tally.__index = Tally
@@ -758,7 +758,8 @@ function rows.page_view(self, row, id)
 
     -- Facts about the page
     local page_s = math.max(0, (amount(row.awake_s) or 0) - (amount(row.covered_s) or 0))
-    local read_s = math.min(page_s, C.PAUSE_CAP_MAX_S)
+    -- By the pace in this book until now.
+    local read_s = classify.read_s(row, book.units >= OPENING_UNITS and book.ms / 1000 / book.units or nil, C)
     local ms = math.floor(read_s * 1000 + 0.5)
     local units = number(classify.units(row), 0, MOST_UNITS) or 0
     local fastest_s = classify.fastest_s(row, C)

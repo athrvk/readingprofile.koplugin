@@ -7,6 +7,7 @@ Pure: no KOReader imports.
     classify.units(counts) -> units|nil
     classify.page(row, expected_s, C, learning) -> { kind, weight }
     classify.observation(row, expected_s, C, learning) -> obs|nil
+    classify.read_s(row, unit_s, C) -> seconds
     classify.sittings(rows, gap_s, C) -> { { first, last, start_ts, awake_s, words } ... }
 
 The rules and their order: docs/contracts.md.
@@ -36,6 +37,26 @@ function classify.fastest_s(counts, C)
     C = C or constants.defaults
     return 60 * ((amount(counts.words) or 0) / C.MAX_READING_WPM
         + (amount(counts.cjk_chars) or 0) / C.MAX_READING_CPM)
+end
+
+-- Time on a page that counts as reading. A book that lies there until the device sleeps
+-- wasn't read all that time: of the time without a touch counts what this reader still
+-- needed for the page. `unit_s` = seconds a word takes, nil if not known yet.
+function classify.read_s(row, unit_s, C)
+    C = C or constants.defaults
+    local page_s = math.max(0, (amount(row.awake_s) or 0) - (amount(row.covered_s) or 0))
+    local idle_s = amount(row.idle_before_sleep_s)
+    if idle_s then
+        local units = classify.units(row) or 0
+        -- A picture, or a page nobody counted.
+        local needs_s = units > 0 and units * (unit_s or 60 / C.FIRST_SPEED_WPM) + C.TURN_COST_S or C.UNCERTAIN_MIN_S
+        local still_s = math.max(0, needs_s - math.max(0, (amount(row.awake_before_sleep_s) or idle_s) - idle_s))
+        -- With the button or the cover it was put down on purpose: maybe a slow page.
+        if row.sleep_cause == "software" or idle_s > math.max(C.UNCERTAIN_MIN_S, C.UNCERTAIN_FACTOR * still_s) then
+            page_s = math.max(math.min(page_s, still_s), page_s - math.max(0, idle_s - still_s))
+        end
+    end
+    return math.min(page_s, C.PAUSE_CAP_MAX_S)
 end
 
 -- Returns kind, weight, and for pages with text also units, page time and cap.

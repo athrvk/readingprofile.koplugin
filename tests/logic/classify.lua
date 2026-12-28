@@ -107,6 +107,25 @@ return {
             { { kind = "dropped", weight = 0 }, { kind = "dropped", weight = 0 } })
     end,
 
+    ["a book left open until it sleeps counts as long as its page needs"] = function()
+        -- 250 words at 240 a minute, and the turn: 63.5 s.
+        local function left(awake_s, idle_s, before_s, cause)
+            return row({ words = 250, awake_s = awake_s, idle_before_sleep_s = idle_s, awake_before_sleep_s = before_s,
+                sleep_cause = cause })
+        end
+        each_case({
+            { "read, never slept", row({ words = 250, awake_s = 200 }), nil, 200 },
+            { "the timer, nobody there", left(487, 460, 460, "software"), nil, 63.5 + 27 },
+            { "touched a minute into it", left(520, 460, 520, "software"), nil, 60 + 3.5 },
+            { "a slow reader", left(460, 460, 460, "software"), 0.75, 188.5 },
+            { "a timer shorter than the page", left(50, 50, 50, "software"), nil, 50 },
+            { "the button after a long page", left(180, 180, 180, "button"), nil, 180 },
+            { "the button after an hour", left(3600, 3600, 3600, "button"), nil, 63.5 },
+            { "a picture", row({ words = 0, awake_s = 460, idle_before_sleep_s = 460, sleep_cause = "software" }), nil, 60 },
+            { "never over five minutes", left(900, 100, 100, "software"), nil, 300 },
+        }, function(case) assert_eq(classify.read_s(case[2], case[3]), case[4]) end)
+    end,
+
     ["while learning the cap allows for 80 words a minute"] = function()
         -- 250 words at 50 a minute: 300 s. The model still expects 63.5 s, a cap
         -- of 254 s. Learning: 250 / 80 min + 1 s = 188.5 s, a cap of 377 s.

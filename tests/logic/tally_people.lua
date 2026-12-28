@@ -52,6 +52,7 @@ end
 local function slow(data, now, offset)
     local views, sittings = {}, {}
     local today = slow_day(now, offset)
+    local until_now = {}
 
     -- One pass that only writes down what each view is.
     for i, sitting in ipairs(classify.sittings(data.page_view, nil, C)) do
@@ -63,9 +64,26 @@ local function slow(data, now, offset)
                 read_s = page_s > 300 and 300 or page_s, units = (row.words or 0) + (row.cjk_chars or 0),
                 day = slow_day(row.start_ts, row.utc_offset_min),
                 hour = local_time(row.start_ts, row.utc_offset_min).hour }
+            local own = until_now[v.book] or { ms = 0, units = 0 }
+            until_now[v.book] = own
+            if row.idle_before_sleep_s then
+                -- Left until it slept: no more than the page needed.
+                local idle_s = row.idle_before_sleep_s
+                local needs_s = v.units == 0 and 60
+                    or 1 + v.units * (own.units >= 3000 and own.ms / 1000 / own.units or 0.25)
+                local still_s = math.max(0, needs_s - math.max(0, (row.awake_before_sleep_s or idle_s) - idle_s))
+                if row.sleep_cause == "software" or idle_s > 60 and idle_s > 3 * still_s then
+                    local rest_s = idle_s > still_s and page_s - idle_s + still_s or page_s
+                    v.read_s = math.min(300, math.max(rest_s, math.min(page_s, still_s)))
+                    -- Added up in whole milliseconds.
+                    v.read_s = math.floor(v.read_s * 1000 + 0.5) / 1000
+                end
+            end
             v.fastest = (row.words or 0) / 15 + (row.cjk_chars or 0) * 60 / 2500
             v.is_read = v.units > 0 and v.read_s >= v.fastest and row.left_by == "forward"
                 and (row.entered_by == "open" or row.entered_by == "forward")
+            own.ms = own.ms + math.floor(v.read_s * 1000 + 0.5)
+            if v.is_read then own.units = own.units + v.units end
             views[at] = v
         end
     end
@@ -103,7 +121,7 @@ local function slow(data, now, offset)
         local size = row.page_count and 1 / row.page_count
         v.back, v.gain = false, 0
         if v.units > 0 and row.progress and size and math.abs(row.progress - (row.page - 1) * size) < 1e-6
-                and v.page_s >= v.fastest and v.page_s <= 300 then
+                and v.read_s >= v.fastest and v.page_s <= 300 then
             for _, one in ipairs(list) do
                 local middle = row.progress + size / 2
                 if one.from <= middle + 1e-9 and one.to - middle > 1.499999 * size then v.back = true end
@@ -676,7 +694,7 @@ end
 local folder = os.getenv("RP_PEOPLE_DIR")
 local COLUMNS = { "id", "book_id", "layout_id", "page", "awake_before_sleep_s", "start_ts", "utc_offset_min",
     "page_count", "progress", "total_s",
-    "awake_s", "asleep_s", "covered_s", "sleep_count", "longest_sleep_s", "idle_before_sleep_s", "entered_by",
+    "awake_s", "asleep_s", "covered_s", "sleep_count", "longest_sleep_s", "idle_before_sleep_s", "awake_before_sleep_s", "sleep_cause", "entered_by",
     "left_by", "layout_changed", "words", "cjk_chars", "start_xp", "word_offset" }
 
 -- 0 on the page where a chapter ends, 1 before it, nil in the last chapter.
