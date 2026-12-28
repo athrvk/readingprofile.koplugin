@@ -112,7 +112,7 @@ return {
         none("finished", { finished_day = 20800 })
         none("closed a moment ago", { snap = function(snap)
             local last = snap.sittings[#snap.sittings]
-            last.end_ts = reader.wall - 50
+            last.end_ts = reader.wall - 290
         end })
         none("busy", { profile = function() return nil, "busy" end })
         assert_eq(none("a failing model", { profile = function()
@@ -291,7 +291,7 @@ return {
         assert_eq(first ~= nil, true)
         reader.close()
         local _, again = open({ left_s = 5 * 3600, kept = kept, snap = function(snap)
-            snap.sittings[#snap.sittings].end_ts = reader.wall - 275
+            snap.sittings[#snap.sittings].end_ts = reader.wall - 310
         end })
         assert_eq(again ~= nil, true)
         reader.close()

@@ -23,7 +23,7 @@ The line when a book is opened: "Done around 9 January", for four seconds.
 
 It lies above the status bar like KOReader's notifications: any touch or key closes
 it and still reaches the book. It comes at every opening, unless the book was closed less
-than a minute ago. While the end of the book isn't known, it says
+than five minutes ago. While the end of the book isn't known, it says
 when the chapter will be finished. A book that is new here has a line of its own on its first
 day: how many evenings it will take this reader. Before the first real line it says, once
 a day, that it is too early. If anything else is unknown or fails there is no line, and nobody notices.
@@ -53,7 +53,7 @@ local MOST_NEW_TURNS, NEW_SHARE = 15, 0.02
 -- A chapter that is over sooner than this isn't worth a time, and nobody reads on for longer than this.
 local SHORT_S, LONG_S = 60, 3 * 3600
 -- Closed for less than this, the book was only left for a moment.
-local MOMENT_S = 60
+local MOMENT_S = 300
 -- The day of the last real line: { day = 20800 }.
 local SEEN = "opened"
 -- The last day on which it said that nothing is known yet.

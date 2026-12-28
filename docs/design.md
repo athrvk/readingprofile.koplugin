@@ -48,7 +48,7 @@ One line that closes by itself, with a second, smaller one under it:
 | At most a week to go | Done around 9 January |
 | Otherwise | About 3 hours left |
 
-The first that fits is shown, every time a book is opened, unless it was closed less than a minute ago. Books of pages without text, such as scans and comics, get none.
+The first that fits is shown, every time a book is opened, unless it was closed less than five minutes ago. Books of pages without text, such as scans and comics, get none.
 
 **Where the scene began.** After three days or more without a book, its opening says where the scene, or the chapter, began, and a tap goes there. It is quiet when it isn't sure. The rules: [contracts-profile.md](contracts-profile.md#where-the-scene-began).
 
