@@ -12,6 +12,8 @@ Works on a snapshot of the tally. Pure: no KOReader imports, no clock.
     `tell2` is a second telling. type, best and close come in turn while their
     headlines stay the same.
 
+    story.book(snap, { left, day }, live) -> screen|nil     only that of the book
+
     screen = { id, label|nil, big, says = { s1, s2|nil }, rows|nil, foot|nil,
                pic|nil, cap|nil, size = "num"|"big"|"mid" }
         label, cap, big, foot, says[i], rows[i][1], rows[i][2]:
@@ -554,6 +556,11 @@ local function tell_screen(page, id, pick, snap, parts, told, C)
         { page:say("tell." .. tell.key .. ".s1", tell.values) })
     out.tell = tell.id
     return out, after
+end
+
+-- Only the screen of a book, for those who show nothing else. nil if there is nothing to say.
+function story.book(snap, parts, live)
+    return book_screen(setmetatable({ today = snap.today, minutes = {}, used = {} }, Page), snap, parts, live)
 end
 
 function story.screens(snap, parts, live, memory, C)

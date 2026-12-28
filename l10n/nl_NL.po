@@ -2862,6 +2862,21 @@ msgid "Show when I’ll finish, when I open a book"
 msgstr "Toon bij het openen wanneer ik het uit heb"
 
 #. Entry of a menu: short.
+#: menu.header
+msgid "In KOReader’s top bar"
+msgstr "In de bovenste balk van KOReader"
+
+#. Entry of a menu: short.
+#: menu.line_header
+msgid "Time left in the chapter: top bar"
+msgstr "Resterende tijd in het hoofdstuk: bovenste balk"
+
+#. Entry of a menu: short.
+#: menu.files
+msgid "Show my time on a long press on a book"
+msgstr "Mijn tijd tonen als ik een boek lang indruk"
+
+#. Entry of a menu: short.
 #: menu.history
 msgid "My reading history"
 msgstr "Mijn leesgeschiedenis"
@@ -2935,6 +2950,82 @@ msgstr "Leesprofiel: resterende tijd in dit boek"
 #: action.bar
 msgid "Reading profile: time left in the chapter, on/off"
 msgstr "Leesprofiel: resterende tijd in het hoofdstuk, aan/uit"
+
+#. Name of an action, in KOReader's list for gestures.
+#: action.book
+msgid "Reading profile: this book"
+msgstr "Leesprofiel: dit boek"
+
+#. Name of an action, in KOReader's list for gestures.
+#: action.sittings
+msgid "Reading profile: my last sittings"
+msgstr "Leesprofiel: mijn laatste leesmomenten"
+
+#. Name of an action, in KOReader's list for gestures.
+#: action.save
+msgid "Reading profile: save a copy of my history"
+msgstr "Leesprofiel: een kopie van mijn geschiedenis opslaan"
+
+#. Button in the menu of a book: short.
+#. {left_s}: the time left.
+#. Example: About 11 hours for you
+#: file.new
+msgid "About {left_s:rough} for you"
+msgstr "Ongeveer {left_s:rough} voor jou"
+
+#. Button in the menu of a book: short.
+#. {left_s}: the time left.
+#. Example: About 11 hours left for you
+#: file.left
+msgid "About {left_s:rough} left for you"
+msgstr "Nog ongeveer {left_s:rough} voor jou"
+
+#. Button in the menu of a book: short.
+#. {day}: a day.
+#. Example: You finished it on 6 December
+#: file.done
+msgid "You finished it on {day:date}"
+msgstr "Je las het uit op {day:date}"
+
+#. Button in the menu of a book: short.
+#: file.known
+msgid "Your reading of this book"
+msgstr "Wat je in dit boek hebt gelezen"
+
+#. Button in the menu of a book: short.
+#: file.ask
+msgid "How long will it take me?"
+msgstr "Hoe lang doe ik erover?"
+
+#. Message about a book.
+#. {days}: a number of days.
+#. Example: That is about 4 evenings of your reading.
+#. Some languages use the first form for 21, 31 and so on, too: keep the number there, as in the second.
+#: file.evenings
+msgid "That is about one evening of your reading."
+msgid_plural "That is about {days} evenings of your reading."
+msgstr[0] "Dat is ongeveer één leesavond voor jou."
+msgstr[1] "Dat zijn ongeveer {days} leesavonden voor jou."
+
+#. Message about a book.
+#. {days}: a number of days.
+#. Example: That is about 4 days of your reading.
+#. Some languages use the first form for 21, 31 and so on, too: keep the number there, as in the second.
+#: file.days
+msgid "That is about one day of your reading."
+msgid_plural "That is about {days} days of your reading."
+msgstr[0] "Dat is ongeveer één leesdag voor jou."
+msgstr[1] "Dat zijn ongeveer {days} leesdagen voor jou."
+
+#. Message about a book.
+#: file.rough
+msgid "Estimated from the text in the file and your reading speed."
+msgstr "Geschat op basis van de tekst in het bestand en je leessnelheid."
+
+#. Message about a book.
+#: file.unknown
+msgid "It isn’t known yet how long this book will take you. Read on for a few days."
+msgstr "Het is nog niet bekend hoe lang je over dit boek doet. Lees nog een paar dagen door."
 
 #. Short message.
 #: bar.on
@@ -3046,6 +3137,60 @@ msgid "Show the number of your week"
 msgstr "Het getal van je week tonen"
 
 #. On a home screen.
+#: home.book
+msgid "Reading profile: your book"
+msgstr "Leesprofiel: je boek"
+
+#. On a home screen.
+#: home.book_label
+msgid "Your book"
+msgstr "Je boek"
+
+#. On a home screen.
+#: home.your_week
+msgid "Reading profile: your week"
+msgstr "Leesprofiel: je week"
+
+#. On a home screen.
+#: home.day
+msgid "Reading profile: today"
+msgstr "Leesprofiel: vandaag"
+
+#. On a home screen.
+#. {read_s}: a length of time read.
+#. Example: 1 h 48 min read today
+#: home.today
+msgid "{read_s:short} read today"
+msgstr "Vandaag {read_s:short} gelezen"
+
+#. On a home screen.
+#: home.today_none
+msgid "Nothing read yet today"
+msgstr "Vandaag nog niets gelezen"
+
+#. On a home screen.
+#. {read_s}: a length of time read.
+#. Example: 1 h 48 min in the seven days before.
+#: home.seven
+msgid "{read_s:short} in the seven days before."
+msgstr "{read_s:short} in de zeven dagen ervoor."
+
+#. On a home screen.
+#: home.eight
+msgid "That is your reading of today and the seven days before."
+msgstr "Zoveel las je vandaag en in de zeven dagen ervoor."
+
+#. On a home screen.
+#: home.no_book
+msgid "No book to say anything about"
+msgstr "Nog geen boek om iets over te zeggen"
+
+#. On a home screen.
+#: home.no_book_s
+msgid "Read a few days in one, and the time left will be here."
+msgstr "Lees een paar dagen in een boek, dan staat hier de resterende tijd."
+
+#. On a home screen.
 #: home.headline
 msgid "Headline"
 msgstr "Kop"
@@ -3080,6 +3225,11 @@ msgstr "Stoppen"
 #: ask.ok
 msgid "OK"
 msgstr "OK"
+
+#. Message.
+#: ask.no_header
+msgid "KOReader’s top bar can’t be seen here, and the time left in the chapter is in it. In books such as EPUB it is called “Alt status bar”, in the menu at the bottom of the page. PDF files and continuous view have none."
+msgstr "De bovenste balk van KOReader is hier niet te zien, en daarin staat de resterende tijd in het hoofdstuk. In boeken zoals EPUB heet die “Alt statusbalk”, in het menu onder aan de pagina. PDF-bestanden en de doorlopende weergave hebben er geen."
 
 #. Button: one or two words.
 #: ask.not_now
@@ -4374,6 +4524,11 @@ msgid "In KOReader's own status bar, in its font. The bar has to be visible, and
 msgstr "In de eigen statusbalk van KOReader, in het lettertype daarvan. De balk moet zichtbaar zijn en dit item tonen. Het menu “Statusbalk” van KOReader heeft er meer instellingen voor: “Externe inhoud” zet het aan en uit, en “Items in statusbalk arrangeren” verplaatst het."
 
 #. Message or help text.
+#: main.lua
+msgid "In KOReader's top bar, in its font and size. Only books such as EPUB have one. It has to be on: it is called “Alt status bar”, in the menu at the bottom of the page."
+msgstr "In de bovenste balk van KOReader, in dat lettertype en die grootte. Alleen boeken zoals EPUB hebben er een. Hij moet aan staan: hij heet “Alt statusbalk”, in het menu onder aan de pagina."
+
+#. Message or help text.
 #: readingprofile_display.lua
 msgid "%1 min"
 msgstr "%1 min"
@@ -4494,6 +4649,11 @@ msgstr "Tik erop of houd ingedrukt voor meer"
 #: main.lua
 msgid "Only under the text, and only in a long chapter: a break that is printed in the book, or in English books the end of a scene. To find it, the plugin reads ahead in the chapter. Nothing of the text is saved."
 msgstr "Alleen onder de tekst, en alleen in een lang hoofdstuk: een onderbreking die in het boek gedrukt staat, of in Engelse boeken het einde van een scène. Om die te vinden leest de plug-in vooruit in het hoofdstuk. Van de tekst wordt niets bewaard."
+
+#. Message or help text.
+#: main.lua
+msgid "A long press on a book in KOReader's file browser, or in its lists of books, then shows how long it will probably take you. For a book you haven't opened, the plugin looks into the file and counts a part of the text. That works with EPUB."
+msgstr "Als je een boek lang indrukt in de bestandsverkenner van KOReader, of in de boekenlijsten, zie je hoe lang je er waarschijnlijk over doet. Bij een boek dat je nog niet hebt geopend, kijkt de plug-in in het bestand en telt een deel van de tekst. Dat werkt met EPUB."
 
 #. Message or help text.
 #: main.lua

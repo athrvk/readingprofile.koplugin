@@ -181,7 +181,7 @@ function profile.read(ui, is_day_later)
         parts.left = finish.left(data.live, snap, history.predict)
         if not is_day_later then profile.add_day(data) end
     end
-    data.new_book = history.new_book
+    data.new_book, data.history = history.new_book, history
     if not is_day_later then profile.add_fit(data, ui) end
     return profile.add_texts(data)
 end
@@ -675,6 +675,30 @@ function profile.recorded(ui)
     window.begin = function()
         return require("readingprofile_details").recorded(profile.add_texts({ env = profile.env() }))
     end
+    window:show()
+    return window
+end
+
+-- One book, open or not. file: nil for the open one, or the last one.
+function profile.open_book(ui, file, actions)
+    local window = Window:new{ ui = ui, no_history = actions.no_history }
+    window.begin = function(self, data)
+        local details = require("readingprofile_details")
+        if file or not data.book_id then
+            local other = require("readingprofile_other")
+            if file then data.other = other.of(file, data.history) else file, data.other = other.last(data.history) end
+        end
+        local id = data.other and data.other.id or not file and data.book_id
+        if id and data.snap.books[id] then return details.book(data, id) end
+        return { spec = { title = data.say("menu.title"), rows = {}, say = data.say("details.nothing") } }
+    end
+    window:show()
+    return window
+end
+
+function profile.last_day(ui, actions)
+    local window = Window:new{ ui = ui, no_history = actions.no_history }
+    window.begin = function(_self, data) return require("readingprofile_details").last_day(data) end
     window:show()
     return window
 end

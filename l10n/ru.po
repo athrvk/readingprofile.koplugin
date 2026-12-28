@@ -2952,6 +2952,21 @@ msgid "Show when I’ll finish, when I open a book"
 msgstr "Показывать при открытии, когда я дочитаю"
 
 #. Entry of a menu: short.
+#: menu.header
+msgid "In KOReader’s top bar"
+msgstr "В верхней строке KOReader"
+
+#. Entry of a menu: short.
+#: menu.line_header
+msgid "Time left in the chapter: top bar"
+msgstr "Время до конца главы: верхняя строка"
+
+#. Entry of a menu: short.
+#: menu.files
+msgid "Show my time on a long press on a book"
+msgstr "Показывать моё время при долгом нажатии на книгу"
+
+#. Entry of a menu: short.
 #: menu.history
 msgid "My reading history"
 msgstr "Моя история чтения"
@@ -3025,6 +3040,84 @@ msgstr "Читательский профиль: время до конца эт
 #: action.bar
 msgid "Reading profile: time left in the chapter, on/off"
 msgstr "Читательский профиль: время до конца главы, вкл/выкл"
+
+#. Name of an action, in KOReader's list for gestures.
+#: action.book
+msgid "Reading profile: this book"
+msgstr "Читательский профиль: эта книга"
+
+#. Name of an action, in KOReader's list for gestures.
+#: action.sittings
+msgid "Reading profile: my last sittings"
+msgstr "Читательский профиль: мои последние сеансы"
+
+#. Name of an action, in KOReader's list for gestures.
+#: action.save
+msgid "Reading profile: save a copy of my history"
+msgstr "Читательский профиль: сохранить копию моей истории"
+
+#. Button in the menu of a book: short.
+#. {left_s}: the time left.
+#. Example: About 11 hours for you
+#: file.new
+msgid "About {left_s:rough} for you"
+msgstr "Примерно {left_s:rough} для вас"
+
+#. Button in the menu of a book: short.
+#. {left_s}: the time left.
+#. Example: About 11 hours left for you
+#: file.left
+msgid "About {left_s:rough} left for you"
+msgstr "Вам осталось около {left_s:rough}"
+
+#. Button in the menu of a book: short.
+#. {day}: a day.
+#. Example: You finished it on 6 December
+#: file.done
+msgid "You finished it on {day:date}"
+msgstr "Вы дочитали её {day:date}"
+
+#. Button in the menu of a book: short.
+#: file.known
+msgid "Your reading of this book"
+msgstr "Ваше чтение этой книги"
+
+#. Button in the menu of a book: short.
+#: file.ask
+msgid "How long will it take me?"
+msgstr "Сколько времени это займёт?"
+
+#. Message about a book.
+#. {days}: a number of days.
+#. Example: That is about 4 evenings of your reading.
+#. Some languages use the first form for 21, 31 and so on, too: keep the number there, as in the second.
+#: file.evenings
+msgid "That is about one evening of your reading."
+msgid_plural "That is about {days} evenings of your reading."
+msgstr[0] "Это примерно {days} вечер вашего чтения."
+msgstr[1] "Это примерно {days} вечера вашего чтения."
+msgstr[2] "Это примерно {days} вечеров вашего чтения."
+
+#. Message about a book.
+#. {days}: a number of days.
+#. Example: That is about 4 days of your reading.
+#. Some languages use the first form for 21, 31 and so on, too: keep the number there, as in the second.
+#: file.days
+msgid "That is about one day of your reading."
+msgid_plural "That is about {days} days of your reading."
+msgstr[0] "Это примерно {days} день вашего чтения."
+msgstr[1] "Это примерно {days} дня вашего чтения."
+msgstr[2] "Это примерно {days} дней вашего чтения."
+
+#. Message about a book.
+#: file.rough
+msgid "Estimated from the text in the file and your reading speed."
+msgstr "Оценка по тексту в файле и вашей скорости чтения."
+
+#. Message about a book.
+#: file.unknown
+msgid "It isn’t known yet how long this book will take you. Read on for a few days."
+msgstr "Пока неизвестно, сколько времени займёт у вас эта книга. Почитайте ещё несколько дней."
 
 #. Short message.
 #: bar.on
@@ -3139,6 +3232,60 @@ msgid "Show the number of your week"
 msgstr "Показывать число вашей недели"
 
 #. On a home screen.
+#: home.book
+msgid "Reading profile: your book"
+msgstr "Читательский профиль: ваша книга"
+
+#. On a home screen.
+#: home.book_label
+msgid "Your book"
+msgstr "Ваша книга"
+
+#. On a home screen.
+#: home.your_week
+msgid "Reading profile: your week"
+msgstr "Читательский профиль: ваша неделя"
+
+#. On a home screen.
+#: home.day
+msgid "Reading profile: today"
+msgstr "Читательский профиль: сегодня"
+
+#. On a home screen.
+#. {read_s}: a length of time read.
+#. Example: 1 h 48 min read today
+#: home.today
+msgid "{read_s:short} read today"
+msgstr "Чтение сегодня: {read_s:short}"
+
+#. On a home screen.
+#: home.today_none
+msgid "Nothing read yet today"
+msgstr "Сегодня ещё не читали"
+
+#. On a home screen.
+#. {read_s}: a length of time read.
+#. Example: 1 h 48 min in the seven days before.
+#: home.seven
+msgid "{read_s:short} in the seven days before."
+msgstr "{read_s:short} за семь дней до этого."
+
+#. On a home screen.
+#: home.eight
+msgid "That is your reading of today and the seven days before."
+msgstr "Это ваше чтение за сегодня и за семь дней до этого."
+
+#. On a home screen.
+#: home.no_book
+msgid "No book to say anything about"
+msgstr "Пока нет книги, о которой можно что-то сказать"
+
+#. On a home screen.
+#: home.no_book_s
+msgid "Read a few days in one, and the time left will be here."
+msgstr "Почитайте книгу несколько дней, и здесь появится оставшееся время."
+
+#. On a home screen.
 #: home.headline
 msgid "Headline"
 msgstr "Заголовок"
@@ -3173,6 +3320,11 @@ msgstr "Остановить"
 #: ask.ok
 msgid "OK"
 msgstr "ОК"
+
+#. Message.
+#: ask.no_header
+msgid "KOReader’s top bar can’t be seen here, and the time left in the chapter is in it. In books such as EPUB it is called “Alt status bar”, in the menu at the bottom of the page. PDF files and continuous view have none."
+msgstr "Верхней строки KOReader здесь не видно, а время до конца главы находится в ней. В книгах вроде EPUB она называется «Альтернативная строка состояния», в меню внизу страницы. В файлах PDF и в непрерывном режиме её нет."
 
 #. Button: one or two words.
 #: ask.not_now
@@ -4485,6 +4637,11 @@ msgid "In KOReader's own status bar, in its font. The bar has to be visible, and
 msgstr "В строке состояния самого KOReader, его шрифтом. Строка должна быть видна и показывать этот элемент. В меню KOReader «Строка состояния» есть другие настройки: «Внешнее содержимое» включает и выключает его, а «Расставить элементы в строке состояния» перемещает."
 
 #. Message or help text.
+#: main.lua
+msgid "In KOReader's top bar, in its font and size. Only books such as EPUB have one. It has to be on: it is called “Alt status bar”, in the menu at the bottom of the page."
+msgstr "В верхней строке KOReader, её шрифтом и размером. Она есть только в книгах вроде EPUB. Её нужно включить: она называется «Альтернативная строка состояния», в меню внизу страницы."
+
+#. Message or help text.
 #: readingprofile_display.lua
 msgid "%1 min"
 msgstr "%1 мин"
@@ -4606,6 +4763,11 @@ msgstr "Нажмите или удерживайте, чтобы узнать б
 #: main.lua
 msgid "Only under the text, and only in a long chapter: a break that is printed in the book, or in English books the end of a scene. To find it, the plugin reads ahead in the chapter. Nothing of the text is saved."
 msgstr "Только под текстом и только в длинной главе: разрыв, напечатанный в книге, а в английских книгах — конец сцены. Чтобы найти его, плагин читает главу наперёд. Из текста ничего не сохраняется."
+
+#. Message or help text.
+#: main.lua
+msgid "A long press on a book in KOReader's file browser, or in its lists of books, then shows how long it will probably take you. For a book you haven't opened, the plugin looks into the file and counts a part of the text. That works with EPUB."
+msgstr "Долгое нажатие на книгу в файловом менеджере KOReader или в его списках книг покажет, сколько времени она у вас, вероятно, займёт. Если книга ещё не открывалась, плагин заглядывает в файл и считает часть текста. Это работает с EPUB."
 
 #. Message or help text.
 #: main.lua

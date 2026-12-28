@@ -196,6 +196,7 @@ The history is one SQLite file in KOReader's settings folder, written in batches
 - Time left in the chapter: left, center, right, status bar or off
   - Under the text, left / center / right
   - In KOReader's status bar
+  - In KOReader's top bar
   - Off
   - Tap or long-press it for more
   - Also show good places to stop

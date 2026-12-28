@@ -82,7 +82,7 @@ end
 -- SimpleUI's side: its settings and styles as far as our module asks for them, and a
 -- home screen that builds the module when it is redrawn.
 local function stand_in()
-    local home = { redraws = 0 }
+    local home = { redraws = 0, modules = {} }
     local style = { scale = 1 }
     local ctx = { pfx = "x_" }
     function home.show() home.content = home.module.build(600, ctx) end
@@ -92,7 +92,9 @@ local function stand_in()
     end
     function home.text() return plain(home.content.rp_words.big .. "\n" .. home.content.rp_words.say) end
     return home, {
-        ["modules/moduleregistry"] = { register = function(module) home.module = module end },
+        ["modules/moduleregistry"] = { register = function(module)
+            home.modules[module.id], home.module = module, home.module or module
+        end },
         ["infra/sui_config"] = { getModuleScale = function() return 1 end, getAlignment = function() return "center" end,
             resolveTextStyles = function() return { headline = style, sentence = style } end },
         ["infra/sui_core"] = { PAD2 = 8, makeTextBox = function(options) return require("ui/widget/textboxwidget"):new(options) end },
@@ -156,6 +158,36 @@ return {
             assert_eq({ home.text():match("^[^\n]*"), home.redraws }, { "Learning how you read", 3 })
         end)
         reader.stop_plugin()
+    end,
+
+    ["each home screen block says its own part, and has something to say from the first day"] = function()
+        each_case({
+            { "a month in", "week4", week = "%d", today = "read today$" },
+            { "the first day", "day1", today = "read today$" },
+        }, function(case)
+            local api, f = start(case[2])
+            require("readhistory").hist = {}
+            local home, parts = stand_in()
+            with_simpleui(parts, function()
+                require("readingprofile_simpleui").register({})
+                local ctx = { pfx = "x_" }
+                facts_of(api)
+                local function says(id)
+                    local words = assert(home.modules["readingprofile" .. id], id).build(600, ctx).rp_words
+                    return plain(words.big), plain(words.say or "")
+                end
+                assert_eq({ says("_book") }, { "No book to say anything about",
+                    "Read a few days in one, and the time left will be here." })
+                local today = f.snap.days[f.snap.today]
+                assert_eq(says("_today"), today and today.read_s >= 60 and says("_today"):match(".*" .. case.today)
+                    or "Nothing read yet today")
+                if case.week then assert_eq(says("_week"):match(case.week) ~= nil, true, (says("_week"))) end
+                for id, module in pairs(home.modules) do
+                    assert_eq(module.getHeight and module.default_on, false, id)
+                end
+            end)
+            reader.stop_plugin()
+        end)
     end,
 
     ["the same words as the page, on every kind of day"] = function()
@@ -277,12 +309,12 @@ return {
             local simpleui = require("readingprofile_simpleui")
             local got, times = nil, 0
             local broken = { getModuleScale = function() error("changed") end }
-            with_simpleui({ ["modules/moduleregistry"] = { register = function(module) got, times = module, times + 1 end },
+            with_simpleui({ ["modules/moduleregistry"] = { register = function(module) got, times = got or module, times + 1 end },
                 ["infra/sui_config"] = broken, ["infra/sui_core"] = {}, ["infra/sui_store"] = { readSetting = function() end },
                 ["features/sui_style"] = {}, ["features/sui_module_chrome"] = {} }, function()
                 simpleui.register({})
                 simpleui.register({})
-                assert_eq({ times, got.id, got.default_on, got.enabled_key }, { 1, "readingprofile", false, "readingprofile_enabled" })
+                assert_eq({ times, got.id, got.default_on, got.enabled_key }, { 4, "readingprofile", false, "readingprofile_enabled" })
                 local lines = with_warnings(function()
                     assert_eq({ got.build(500, { pfx = "x_" }), got.getHeight({ pfx = "x_" }) }, { nil, 0 })
                 end)

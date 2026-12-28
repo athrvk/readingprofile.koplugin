@@ -840,7 +840,8 @@ return {
         local names = {}
         for i, item in ipairs(menu_of(ui)) do names[i] = item.text or item.text_func() end
         assert_eq(names, { "Open my profile", "Time left in this book", "Time left in the chapter: left",
-            "Show when I’ll finish, when I open a book", "My reading history" })
+            "Show when I’ll finish, when I open a book", "Show my time on a long press on a book",
+            "My reading history" })
         local outside = {}
         ui.readingprofile.addToMainMenu(setmetatable({ ui = {} }, { __index = ui.readingprofile }), outside)
         names = {}
@@ -848,7 +849,8 @@ return {
             names[i] = { item.text or item.text_func(), item.separator }
         end
         assert_eq(names, { { "Open my profile", true }, { "Time left in the chapter: left" },
-            { "Show when I’ll finish, when I open a book", true }, { "My reading history" } }, "in the file browser")
+            { "Show when I’ll finish, when I open a book" },
+            { "Show my time on a long press on a book", true }, { "My reading history" } }, "in the file browser")
         local opening = item_of(menu_of(ui), "Show when I’ll finish, when I open a book")
         assert_eq(opening.checked_func(), false)
         opening.callback()

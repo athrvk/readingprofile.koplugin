@@ -890,6 +890,9 @@ local function update(self, table_name, id, fields)
     return true
 end
 
+-- Only looks: the id of a book that was read here, or nil.
+local function find_book(self, checksum) return self.books[checksum] end
+
 local function book(self, checksum, props)
     if type(checksum) ~= "string" or checksum == "" then fail("bad_value") end
     if props ~= nil and type(props) ~= "table" then fail("bad_row") end
@@ -1445,6 +1448,7 @@ local function new_id(self, table_name)
 end
 
 Handle.book = guard(nil, book)
+Handle.find_book = guard(nil, find_book)
 Handle.layout = guard(nil, layout)
 Handle.toc = guard(nil, toc)
 Handle.toc_hash = guard(nil, toc_hash)

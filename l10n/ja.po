@@ -2772,6 +2772,21 @@ msgid "Show when I’ll finish, when I open a book"
 msgstr "本を開いたときに読了予定を表示"
 
 #. Entry of a menu: short.
+#: menu.header
+msgid "In KOReader’s top bar"
+msgstr "KOReaderの上部バー"
+
+#. Entry of a menu: short.
+#: menu.line_header
+msgid "Time left in the chapter: top bar"
+msgstr "章の残り時間：上部バー"
+
+#. Entry of a menu: short.
+#: menu.files
+msgid "Show my time on a long press on a book"
+msgstr "本の長押しで自分の所要時間を表示"
+
+#. Entry of a menu: short.
 #: menu.history
 msgid "My reading history"
 msgstr "読書履歴"
@@ -2845,6 +2860,80 @@ msgstr "読書プロフィール：この本の残り時間"
 #: action.bar
 msgid "Reading profile: time left in the chapter, on/off"
 msgstr "読書プロフィール：章の残り時間のオン/オフ"
+
+#. Name of an action, in KOReader's list for gestures.
+#: action.book
+msgid "Reading profile: this book"
+msgstr "読書プロフィール：この本"
+
+#. Name of an action, in KOReader's list for gestures.
+#: action.sittings
+msgid "Reading profile: my last sittings"
+msgstr "読書プロフィール：最近の読書"
+
+#. Name of an action, in KOReader's list for gestures.
+#: action.save
+msgid "Reading profile: save a copy of my history"
+msgstr "読書プロフィール：履歴のコピーを保存"
+
+#. Button in the menu of a book: short.
+#. {left_s}: the time left.
+#. Example: About 11 hours for you
+#: file.new
+msgid "About {left_s:rough} for you"
+msgstr "あなたなら約{left_s:rough}"
+
+#. Button in the menu of a book: short.
+#. {left_s}: the time left.
+#. Example: About 11 hours left for you
+#: file.left
+msgid "About {left_s:rough} left for you"
+msgstr "あなたなら残り約{left_s:rough}"
+
+#. Button in the menu of a book: short.
+#. {day}: a day.
+#. Example: You finished it on 6 December
+#: file.done
+msgid "You finished it on {day:date}"
+msgstr "{day:date}に読了しました"
+
+#. Button in the menu of a book: short.
+#: file.known
+msgid "Your reading of this book"
+msgstr "この本の読書記録"
+
+#. Button in the menu of a book: short.
+#: file.ask
+msgid "How long will it take me?"
+msgstr "読むのにどのくらいかかる？"
+
+#. Message about a book.
+#. {days}: a number of days.
+#. Example: That is about 4 evenings of your reading.
+#. Some languages use the first form for 21, 31 and so on, too: keep the number there, as in the second.
+#: file.evenings
+msgid "That is about one evening of your reading."
+msgid_plural "That is about {days} evenings of your reading."
+msgstr[0] "あなたの読書で約{days}晩分です。"
+
+#. Message about a book.
+#. {days}: a number of days.
+#. Example: That is about 4 days of your reading.
+#. Some languages use the first form for 21, 31 and so on, too: keep the number there, as in the second.
+#: file.days
+msgid "That is about one day of your reading."
+msgid_plural "That is about {days} days of your reading."
+msgstr[0] "あなたの読書で約{days}日分です。"
+
+#. Message about a book.
+#: file.rough
+msgid "Estimated from the text in the file and your reading speed."
+msgstr "ファイル内の文章と読む速さから見積もりました。"
+
+#. Message about a book.
+#: file.unknown
+msgid "It isn’t known yet how long this book will take you. Read on for a few days."
+msgstr "この本にかかる時間はまだわかりません。あと数日読み続けてください。"
 
 #. Short message.
 #: bar.on
@@ -2953,6 +3042,60 @@ msgid "Show the number of your week"
 msgstr "この1週間の数字を表示"
 
 #. On a home screen.
+#: home.book
+msgid "Reading profile: your book"
+msgstr "読書プロフィール：読んでいる本"
+
+#. On a home screen.
+#: home.book_label
+msgid "Your book"
+msgstr "読んでいる本"
+
+#. On a home screen.
+#: home.your_week
+msgid "Reading profile: your week"
+msgstr "読書プロフィール：この1週間"
+
+#. On a home screen.
+#: home.day
+msgid "Reading profile: today"
+msgstr "読書プロフィール：今日"
+
+#. On a home screen.
+#. {read_s}: a length of time read.
+#. Example: 1 h 48 min read today
+#: home.today
+msgid "{read_s:short} read today"
+msgstr "今日の読書：{read_s:short}"
+
+#. On a home screen.
+#: home.today_none
+msgid "Nothing read yet today"
+msgstr "今日はまだ読んでいません"
+
+#. On a home screen.
+#. {read_s}: a length of time read.
+#. Example: 1 h 48 min in the seven days before.
+#: home.seven
+msgid "{read_s:short} in the seven days before."
+msgstr "その前の7日間は{read_s:short}。"
+
+#. On a home screen.
+#: home.eight
+msgid "That is your reading of today and the seven days before."
+msgstr "今日とその前の7日間の読書時間です。"
+
+#. On a home screen.
+#: home.no_book
+msgid "No book to say anything about"
+msgstr "お伝えできる本がまだありません"
+
+#. On a home screen.
+#: home.no_book_s
+msgid "Read a few days in one, and the time left will be here."
+msgstr "数日読み進めると、ここに残り時間が出ます。"
+
+#. On a home screen.
 #: home.headline
 msgid "Headline"
 msgstr "見出し"
@@ -2987,6 +3130,11 @@ msgstr "停止"
 #: ask.ok
 msgid "OK"
 msgstr "OK"
+
+#. Message.
+#: ask.no_header
+msgid "KOReader’s top bar can’t be seen here, and the time left in the chapter is in it. In books such as EPUB it is called “Alt status bar”, in the menu at the bottom of the page. PDF files and continuous view have none."
+msgstr "章の残り時間はKOReaderの上部バーに出ますが、ここでは見えません。EPUBなどの本では、ページ下部のメニューの「代替ステータスバー」です。PDFと連続表示にはありません。"
 
 #. Button: one or two words.
 #: ask.not_now
@@ -4263,6 +4411,11 @@ msgid "In KOReader's own status bar, in its font. The bar has to be visible, and
 msgstr "KOReaderのステータスバーに、そのフォントで表示します。ステータスバーが表示されていて、この項目がオンになっている必要があります。KOReaderのステータスバーのメニューには、ほかにも設定があります。「External content」でオンとオフを切り替え、「Arrange items in status bar」で位置を変えられます。"
 
 #. Message or help text.
+#: main.lua
+msgid "In KOReader's top bar, in its font and size. Only books such as EPUB have one. It has to be on: it is called “Alt status bar”, in the menu at the bottom of the page."
+msgstr "KOReaderの上部バーに、そのフォントと大きさで表示します。EPUBなどの本にだけあります。ページ下部のメニューの「代替ステータスバー」をオンにしておく必要があります。"
+
+#. Message or help text.
 #: readingprofile_display.lua
 msgid "%1 min"
 msgstr "%1分"
@@ -4382,6 +4535,11 @@ msgstr "タップか長押しで詳しく表示"
 #: main.lua
 msgid "Only under the text, and only in a long chapter: a break that is printed in the book, or in English books the end of a scene. To find it, the plugin reads ahead in the chapter. Nothing of the text is saved."
 msgstr "本文の下に、長い章でのみ表示します。本に印刷された区切り、または英語の本では場面の終わりです。見つけるために、プラグインが章の先を読みます。本文は一切保存されません。"
+
+#. Message or help text.
+#: main.lua
+msgid "A long press on a book in KOReader's file browser, or in its lists of books, then shows how long it will probably take you. For a book you haven't opened, the plugin looks into the file and counts a part of the text. That works with EPUB."
+msgstr "KOReaderのファイルブラウザや本の一覧で本を長押しすると、読むのにかかりそうな時間が出ます。まだ開いていない本は、プラグインがファイルの中を見て文章の一部を数えます。EPUBで使えます。"
 
 #. Message or help text.
 #: main.lua

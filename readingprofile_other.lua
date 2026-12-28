@@ -1,0 +1,69 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+--[[
+A book that isn't open: how long it still takes this reader.
+
+    other.of(file, history) -> nil | { id, finished_day }
+                                   | { id|nil, is_new, left_s, units_left, share, day|nil, time|nil }
+                                   | { id }          known, but nothing can be said of the rest
+        history    from recorder.profile()
+        id         the book in the snapshot, nil if it was never read here
+        share      how much of it is read, 0 to 1
+        day        as finish.day, only for a book that was begun
+        time       as fit.time
+    other.last(history) -> file, answer      the book opened last
+
+nil: there is nothing to say. The rules: docs/contracts-profile.md, "A book that isn't open".
+]]
+
+local DocSettings = require("docsettings")
+local lfs = require("libs/libkoreader-lfs")
+local util = require("util")
+local constants = require("readingprofile_constants")
+local finish = require("readingprofile_finish")
+local fit = require("readingprofile_fit")
+local peek = require("readingprofile_peek")
+
+local C = constants.defaults
+
+local other = {}
+
+-- Words on a page nobody has seen yet. Only for the seconds that turning takes.
+local USUAL_PAGE = 250
+-- From here on it is as good as read, or only the notes are left.
+local NEARLY = 0.97
+
+function other.of(file, history)
+    if lfs.attributes(file, "mode") ~= "file" then return nil end
+    local snap, saved = history.snap, DocSettings:hasSidecarFile(file) and DocSettings:open(file)
+    local checksum = saved and saved:readSetting("partial_md5_checksum") or util.partialMD5(file)
+    local id = checksum and history.find and history.find(checksum)
+    local book = id and snap.books[id]
+    if not book then id = nil end
+    if book and book.finished_day then return { id = id, finished_day = book.finished_day } end
+
+    -- What was read before the plugin was there counts too.
+    local share = math.max(book and book.furthest or 0, saved and tonumber(saved:readSetting("percent_finished")) or 0)
+    local summary = saved and saved:readSetting("summary")
+    local is_done = share >= NEARLY or type(summary) == "table" and summary.status == "complete"
+    local known = id and { id = id } or nil
+    if is_done or not history.pace then return known end
+    local size = peek.size(file)
+    if not size then return known end
+    local predict = history.pace(book and book.lang or size.lang, id)
+    if not predict then return known end
+
+    local units_left = size.units * (1 - share)
+    local left_s = predict(units_left, units_left / (book and book.units_per_page or USUAL_PAGE))
+    if not left_s or left_s <= 0 then return known end
+    return { id = id, is_new = share == 0, left_s = left_s, units_left = units_left, share = share,
+        day = book and share > 0 and (finish.day(snap, id, units_left, C)) or nil, time = fit.time(snap, left_s, C) }
+end
+
+function other.last(history)
+    local item = require("readhistory").hist[1]
+    local file = item and not item.dim and item.file
+    if not file then return nil end
+    return file, other.of(file, history)
+end
+
+return other

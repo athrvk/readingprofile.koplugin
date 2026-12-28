@@ -278,6 +278,16 @@ fit.told(more) -> nil | "longer" | "rarer"
 - **Evenings:** seconds over the mean `read_s` of the reading days in the last `FIT_DAYS`, at least `FIT_READING_DAYS`; from 20 on to fives, above `FIT_MOST_DAYS` nothing. Evenings if `FIT_EVENING_SHARE` of the time is after 6 pm, else days. Other open books take no share: for 376 books of made-up readers (the ones for tuning) the number was right in the median compared with the days on which the book was read, 1.8 times too high with an even share. Single books are far less sure: 41 % within a quarter, 86 % within a factor of two. Hence "about".
 - **Compared** with the last `FIT_MOST_BOOKS`, at least `FIT_BOOKS`, begun no later than it, in the same language, with `FIT_BOOK_UNITS` read in each. Words in a sentence are `units / (sentences - pages)`, as each page cuts one sentence in two; uncommon words are a share of the words. Said if above the middle one by `FIT_LONGER` or `FIT_RARER`, above each by `FIT_OVER_EACH`, and different in whole numbers.
 
+## A book that isn't open
+
+`readingprofile_peek.lua` says how long a book is, `readingprofile_other.lua` how long it takes this reader, `readingprofile_files.lua` puts it into the menu a long press on a book opens (KOReader's `addFileDialogButtons`; file browser, history, collections, search).
+
+- **Its length:** only EPUB. The sizes of its (x)html files are known without unpacking them. One of middle size among the larger ones is unpacked, the units in at most 60,000 bytes from its middle are counted, and the whole is taken to be like it. On 30 books: off by 5 % in the median, 10 % at most. Kept in memory only.
+- **What is left:** the length times what isn't read, by the furthest place we or KOReader (`percent_finished`) know. From 97 % on, or marked as finished: no time.
+- **The time:** the pace in that book if it is settled, else in the last book in its language, by the same rule as the finish day. Neither: no time.
+- **The button:** `file.done`, `file.left`, `file.new`, or `file.known` for a book with a history and no time; none if there is nothing to say, for a folder, or while recording is off or `files` is unticked. While the history isn't loaded it is `file.ask`, only for EPUB: the menu never waits for it. A tap opens the book's details, or for a new one a message with `file.evenings` or `file.days`.
+- **On SimpleUI's home screen** (`readingprofile_simpleui.lua`) four modules, all off until they are added: today's line, the book (open, or opened last), the week, today.
+
 ## Tonight
 
 ```lua
@@ -564,6 +574,7 @@ phrases.date(day, env)  phrases.clock(min, env)  phrases.weekday_short(day, env)
 - **Chapter line:** made at a page turn, drawn with the page. Only on the page a book opens on is it drawn once more by itself: "Learning your reading speed" at once, a time when the chapter is counted. Not under a window (then when it closes), asleep, or after a page turn. Settings: `line` is `bar` or `off`, anything else means the page (also `bottom` and `top` of versions before); `line_align` is `left`, `center` or `right`, else by the direction of the interface.
   - **On the page** (`readingprofile_line.lua`): a view module of KOReader. The letters are .9 em, else .84 or .78 if the margin is low or the text is long, and need 1.12 times their size. Centered in the reader's own bottom margin if it is high enough, else in what is free above the visible bar, else not drawn. A text that is still too long is cut, and then not `visible`. `ask.no_room` is asked once, `ask.no_margin` once in a PDF, for which nothing is counted afterwards; both with `ask.not_now` and `ask.use_bar`.
   - **In the status bar:** spaces are no-break ones, because KOReader's compact bar turns plain spaces into hair spaces. If the bar is off, `ask.bar_is_off` offers once to turn it on, also while learning; KOReader's own setting is given back when the book closes. What a version before left in the bar is taken out once, when the next book opens.
+  - **In the top bar:** KOReader's own contract for it (`addAdditionalHeaderContent`), the same words as in the status bar. Only in books its text renderer opens, in page view, with "Alt status bar" on; `ask.no_header` says so when it is chosen and can't be seen. We never switch that bar on or off.
 - While recording is off, `cap.today` becomes `cap.sitting`, and `day0.s1` gets `is_off`.
 
 ## Recorder, settings and boxes
@@ -588,7 +599,7 @@ recorder.resume(is_other)                     -- is_other: another history has t
 - `speeds`: one per language with a speed. `predict` is for the open book's language, nil without a settled speed or an open book.
 - `kept` is a copy. `recorder.keep` doesn't flush by itself: it is saved with the next flush.
 
-**Menu,** in this order: `menu.open` · in a book `menu.left_in_book`, which does what the action `readingprofile_left` does · the line, by what is set (`menu.line_left`, `.line_center`, `.line_right`, `.line_bar`, `.line_off`, `.line_no_room`), with one list to choose from: `menu.left`, `.center`, `.right`, `.status_bar`, `.off`, and `menu.stops`, ticked · `menu.opening`, ticked · `menu.history` with `menu.record`, ticked, `.what`, only while a model file of the reader's own is in use `.models_back`, `.copy_all`, `.copy_safe`, `.csv`, only while the history is empty and recording is on `.import`, `.this_book`, `.other_book`, `.everything`. The entry stands in Tools, below KOReader's reading statistics. Actions for gestures and buttons: `readingprofile_open` (`action.open`), and in a book `readingprofile_left` (`action.left`: the opening line when asked for, else `left.early`, `left.not_recorded` or `page.busy`) and `readingprofile_bar` (`action.bar`, answered with `bar.on` or `bar.off`; it comes back where it was).
+**Menu,** in this order: `menu.open` · in a book `menu.left_in_book`, which does what the action `readingprofile_left` does · the line, by what is set (`menu.line_left`, `.line_center`, `.line_right`, `.line_bar`, `.line_header`, `.line_off`, `.line_no_room`), with one list to choose from: `menu.left`, `.center`, `.right`, `.status_bar`, `.header`, `.off`, and `menu.stops`, ticked · `menu.opening`, ticked · `menu.files`, ticked · `menu.history` with `menu.record`, ticked, `.what`, only while a model file of the reader's own is in use `.models_back`, `.copy_all`, `.copy_safe`, `.csv`, only while the history is empty and recording is on `.import`, `.this_book`, `.other_book`, `.everything`. The entry stands in Tools, below KOReader's reading statistics. Actions for gestures and buttons: `readingprofile_open` (`action.open`), and in a book `readingprofile_left` (`action.left`: the opening line when asked for, else `left.early`, `left.not_recorded` or `page.busy`) and `readingprofile_bar` (`action.bar`, answered with `bar.on` or `bar.off`; it comes back where it was); everywhere `readingprofile_book` (`action.book`: the open book's details, else those of the book opened last), `readingprofile_sittings` (`action.sittings`: the last day with any) and `readingprofile_save` (`action.save`: what `menu.copy_all` does).
 
 | Box | Text | Buttons |
 |---|---|---|
@@ -1009,6 +1020,7 @@ Made by `luajit tools/phrase_table.lua` from the module; the tests compare the t
 | `details.font_size` |  | Font size |  | 0 |
 | `details.battery` |  | A tenth of the battery |  | 0 |
 | `details.foot` |  | Counted since {day:date}. A page counts for at most {minutes} minutes, so KOReader’s own statistics can differ. / *minutes = 1:* Counted since {day:date}. A page counts for at most {minutes} minute, so KOReader’s own statistics can differ. |  | 0 |
+| `details.nothing` |  | Nothing has been recorded about this book. |  | 0 |
 | `details.foot_books` |  | Tap a book for its details. |  | 0 |
 | `details.foot_month` |  | Tap a day to see its sittings. |  | 0 |
 | `menu.title` |  | Reading profile |  | 0 |
@@ -1028,6 +1040,9 @@ Made by `luajit tools/phrase_table.lua` from the module; the tests compare the t
 | `menu.stops` |  | Also show good places to stop |  | 0 |
 | `menu.touch` |  | Tap or long-press it for more |  | 0 |
 | `menu.opening` |  | Show when I’ll finish, when I open a book |  | 0 |
+| `menu.header` |  | In KOReader’s top bar |  | 0 |
+| `menu.line_header` |  | Time left in the chapter: top bar |  | 0 |
+| `menu.files` |  | Show my time on a long press on a book |  | 0 |
 | `menu.history` |  | My reading history |  | 0 |
 | `menu.record` |  | Record my reading |  | 0 |
 | `menu.what` |  | What is recorded |  | 0 |
@@ -1044,6 +1059,18 @@ Made by `luajit tools/phrase_table.lua` from the module; the tests compare the t
 | `action.open` |  | Reading profile: open my profile |  | 0 |
 | `action.left` |  | Reading profile: time left in this book |  | 0 |
 | `action.bar` |  | Reading profile: time left in the chapter, on/off |  | 0 |
+| `action.book` |  | Reading profile: this book |  | 0 |
+| `action.sittings` |  | Reading profile: my last sittings |  | 0 |
+| `action.save` |  | Reading profile: save a copy of my history |  | 0 |
+| `file.new` |  | About {left_s:rough} for you |  | 0 |
+| `file.left` |  | About {left_s:rough} left for you |  | 0 |
+| `file.done` |  | You finished it on {day:date} |  | 0 |
+| `file.known` |  | Your reading of this book |  | 0 |
+| `file.ask` |  | How long will it take me? |  | 0 |
+| `file.evenings` |  | That is about {days} evenings of your reading. / *days = 1:* That is about one evening of your reading. |  | 0 |
+| `file.days` |  | That is about {days} days of your reading. / *days = 1:* That is about one day of your reading. |  | 0 |
+| `file.rough` |  | Estimated from the text in the file and your reading speed. |  | 0 |
+| `file.unknown` |  | It isn’t known yet how long this book will take you. Read on for a few days. |  | 0 |
 | `bar.on` |  | Time left in the chapter: shown |  | 0 |
 | `bar.off` |  | Time left in the chapter: hidden |  | 0 |
 | `left.early` |  | It’s too early to say how long this book will take. Read on for a few days. |  | 0 |
@@ -1062,6 +1089,16 @@ Made by `luajit tools/phrase_table.lua` from the module; the tests compare the t
 | `home.open_s` |  | Tap to open your profile. |  | 0 |
 | `home.week` |  | Your week: {score}. 50 is your normal. |  | 0 |
 | `home.show_week` |  | Show the number of your week |  | 0 |
+| `home.book` |  | Reading profile: your book |  | 0 |
+| `home.book_label` |  | Your book |  | 0 |
+| `home.your_week` |  | Reading profile: your week |  | 0 |
+| `home.day` |  | Reading profile: today |  | 0 |
+| `home.today` |  | {read_s:short} read today |  | 0 |
+| `home.today_none` |  | Nothing read yet today |  | 0 |
+| `home.seven` |  | {read_s:short} in the seven days before. |  | 0 |
+| `home.eight` |  | That is your reading of today and the seven days before. |  | 0 |
+| `home.no_book` |  | No book to say anything about |  | 0 |
+| `home.no_book_s` |  | Read a few days in one, and the time left will be here. |  | 0 |
 | `home.headline` |  | Headline |  | 0 |
 | `home.sentence` |  | Sentence |  | 0 |
 | `ask.cancel` |  | Cancel |  | 0 |
@@ -1069,6 +1106,7 @@ Made by `luajit tools/phrase_table.lua` from the module; the tests compare the t
 | `ask.delete` |  | Delete |  | 0 |
 | `ask.stop` |  | Stop |  | 0 |
 | `ask.ok` |  | OK |  | 0 |
+| `ask.no_header` |  | KOReader’s top bar can’t be seen here, and the time left in the chapter is in it. In books such as EPUB it is called “Alt status bar”, in the menu at the bottom of the page. PDF files and continuous view have none. |  | 0 |
 | `ask.not_now` |  | Not now |  | 0 |
 | `ask.show` |  | Show |  | 0 |
 | `ask.delete_all` |  | Delete your whole reading history, and what was learned about your speed? Your profile starts again. This can’t be undone. |  | 0 |

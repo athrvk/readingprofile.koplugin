@@ -4,7 +4,7 @@ The time left in the chapter: what the line says, where it stands, and the log o
 what it said.
 
     d = display.new(ui, recorder)        one per open document
-    display.place()                      "page", "bar" or "off"
+    display.place()                      "page", "bar", "header" (KOReader's top bar) or "off"
     display.align()                      "left", "center" or "right", on the page
     display.wants_stops()                whether it also names the next good place to stop
     d:set_place(place), d:set_align(align), d:set_stops(is_on)    from the menu
@@ -69,7 +69,7 @@ end
 
 -- Before there was a line on the page "bottom" and "top" were KOReader's two bars.
 local function known(place)
-    return (place == "bar" or place == "off") and place or "page"
+    return (place == "bar" or place == "header" or place == "off") and place or "page"
 end
 
 function display.place()
@@ -475,6 +475,7 @@ function Display:is_drawn()
         local place = self.page_line and self.page_line:where()
         return place ~= nil and not place.cut
     end
+    if display.place() == "header" then return self:has_header() end
     local footer = self.ui.view.footer
     if not self.ui.view.footer_visible or not footer.footer_text then return false end
     -- What was really written there: it may be another item's turn, or cut off.
@@ -705,6 +706,39 @@ function Display:attach(wanted)
         self:set_page_line()
     end
     if display.place() == "bar" then self:attach_to_bar(wanted) end
+    if display.place() == "header" then self:attach_to_header() end
+end
+
+-- KOReader's top bar, which its renderer draws with the page: only in books such as EPUB.
+function Display:attach_to_header()
+    local header = self.ui.rolling and self.ui.crelistener
+    if not header or not header.addAdditionalHeaderContent or not header.additional_header_content
+            or has_item(header.additional_header_content, self.content) then
+        return
+    end
+    header:addAdditionalHeaderContent(self.content)
+end
+
+function Display:leave_header()
+    local header = self.ui.crelistener
+    if not header or not has_item(header.additional_header_content, self.content) then return end
+    header:removeAdditionalHeaderContent(self.content)
+    -- It may be too late for that: the book is being closed.
+    pcall(self.set_header, self, true)
+end
+
+function Display:has_header()
+    local header = self.ui.rolling and self.ui.crelistener
+    return header and has_item(header.additional_header_content, self.content)
+        and self.ui.document.configurable.status_line == 0 and self.ui.view.view_mode == "page" or false
+end
+
+-- What the top bar says from the next drawing on; is_now: that is at once.
+function Display:set_header(is_now)
+    local header = self.ui.crelistener
+    if not header or not header.updatePageInfoOverride then return end
+    header:updatePageInfoOverride(self.ui:getCurrentPage())
+    if is_now and header.updateHeader then header:updateHeader() end
 end
 
 -- KOReader ended without closing the book while ours was in its bar, perhaps before
@@ -767,6 +801,7 @@ end
 
 -- Can be called at any time and more than once.
 function Display:give_back(is_closing)
+    self:leave_header()
     local footer = self.ui.view.footer
     if not footer or not has_item(footer.additional_footer_content, self.content) then return end
 
@@ -810,6 +845,7 @@ end
 -- For a page that is about to be drawn.
 function Display:set_bar()
     if display.place() == "bar" and self.ui.view.footer then self.ui.view.footer:onUpdateFooter() end
+    if self:has_header() then self:set_header() end
 end
 
 -- On a page that is there already.
@@ -817,6 +853,8 @@ function Display:draw()
     self.is_stale, self.awaits_paint = false, false
     if display.place() == "bar" then
         self.ui:handleEvent(Event:new("RefreshAdditionalContent"))
+    elseif display.place() == "header" then
+        if self:has_header() then self:set_header(true) end
     elseif self.page_line then
         self.page_line:redraw()
     end
@@ -835,9 +873,11 @@ Why our text can't be seen in KOReader's bar:
     "full"    it shows all items, and ours didn't fit
     "hidden"  it is off
     "disabled"  KOReader doesn't make one at all, by a setting that no menu has
+    "header"  it is to be in the top bar, and there is none
 nil: it can be seen, or plugin texts were taken out in KOReader's menu.
 ]]
 function Display:obstacle()
+    if display.place() == "header" then return not self:has_header() and "header" or nil end
     local view, footer = self.ui.view, self.ui.view.footer
     local bar = footer.settings
     if bar.disabled then return "disabled" end
@@ -859,6 +899,10 @@ function Display:show_item()
 end
 
 function Display:explain(obstacle)
+    if obstacle == "header" then
+        UIManager:show(InfoMessage:new{ text = say("ask.no_header"), flush_events_on_show = true })
+        return
+    end
     -- A tap meant for the page must not answer it.
     if obstacle == "tap" or obstacle == "hidden" then
         local is_off = obstacle == "hidden"
@@ -879,7 +923,7 @@ function Display:explain(obstacle)
     })
 end
 
-local function is_off(obstacle) return obstacle == "hidden" or obstacle == "disabled" end
+local function is_off(obstacle) return obstacle == "hidden" or obstacle == "disabled" or obstacle == "header" end
 
 -- "room": the margin under the text is too small. "kind": a PDF has none that we know of.
 -- "scroll": nor has continuous view. nil also while there is nothing to say.
@@ -914,7 +958,7 @@ end
 function Display:ask_once()
     if not self.text or self.recorder:window_on_top() then return end
     if display.place() == "page" then return self:say_no_room() end
-    if settings().line_hint or display.place() ~= "bar" then return end
+    if settings().line_hint or display.place() == "off" then return end
     local obstacle = self:obstacle()
     if self.line.key == "learning" and not is_off(obstacle) then return end
     if not obstacle and not self:is_drawn() then return end

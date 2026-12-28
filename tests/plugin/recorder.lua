@@ -993,7 +993,7 @@ return {
         read(3)
         local items = {}
         ui.readingprofile:addToMainMenu(items)
-        local menu = items.readingprofile.sub_item_table[5].sub_item_table_func()
+        local menu = items.readingprofile.sub_item_table[6].sub_item_table_func()
         assert_eq(menu[1].checked_func(), true)
         G_reader_settings:saveSetting("home_dir", DIR)
         local shown

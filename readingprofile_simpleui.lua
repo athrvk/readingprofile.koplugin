@@ -1,12 +1,13 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 --[[
-A module for the home screen of the plugin SimpleUI: today's most interesting line
-of the profile, with its sentence. A tap opens the page.
+Modules for the home screen of the plugin SimpleUI: today's most interesting line of
+the profile, the book that is being read, the week, and today's reading. Each is a
+headline and a sentence, and a tap opens the page behind it.
 
     simpleui.register(plugin)    plugin: ours. Call it whenever KOReader makes it
 
 The contract is SimpleUI's, "ADDING AN EXTERNAL MODULE" in its
-modules/sui_moduleregistry.lua. The reader adds the module in SimpleUI's own menu;
+modules/sui_moduleregistry.lua. The reader adds a module in SimpleUI's own menu;
 until then it is off. Without SimpleUI, or if its contract has changed, nothing
 happens. Fonts, sizes and colours are SimpleUI's, so that it looks like its neighbours.
 ]]
@@ -32,11 +33,11 @@ local simpleui = {}
 local registry
 -- Our plugin, if neither the book nor the file browser has it.
 local plugin
--- What the module says: { day, big, say, score }. It stays while something new is
+-- By module id, what it says: { day, big, say, score }. It stays while something new is
 -- worked out, but only on its day.
-local shown
--- What was drawn last: { words, now() }. now() gives the words it would get now.
-local drawn
+local shown = {}
+-- By module id, what was drawn last: { words, now() }. now() gives the words it would get now.
+local drawn = {}
 
 local function report(err)
     logger.warn("ReadingProfile: problem in", "SimpleUI", tostring(err):match("[%w_]+%.lua:%d+") or "")
@@ -60,51 +61,85 @@ end
 
 -- Only for other words: on e-ink every redraw is seen.
 local function refresh_if_new()
-    if drawn and not is_same(drawn.words, drawn.now()) then refresh_home() end
+    for _id, last in pairs(drawn) do
+        if not is_same(last.words, last.now()) then return refresh_home() end
+    end
 end
 
-local function current()
-    local day = os.date("%Y-%m-%d")
+-- What each module says of the facts: { big, say, score|nil }, or nil if there is nothing yet.
+-- learning: what stands there until then.
+local MODULES = {
+    { id = ID, name = "menu.title", learning = { "home.learning", "home.learning_s" }, has_week = true,
+        event = "onShowReadingProfile",
+        words = function(facts)
+            return facts.line and { big = facts.line.big, say = facts.line.say, score = facts.week and facts.week.score }
+        end },
+    { id = ID .. "_book", name = "home.book", label = "home.book_label", learning = { "home.no_book", "home.no_book_s" },
+        event = "onShowReadingBook",
+        words = function(facts)
+            return facts.last_book and { big = facts.last_book.big, say = facts.last_book.say }
+        end },
+    { id = ID .. "_week", name = "home.your_week", label = "label.week", learning = { "home.learning", "home.learning_s" },
+        event = "onShowReadingProfile",
+        words = function(facts)
+            if facts.week then return { big = facts.week.big, say = facts.week.say } end
+            -- In the first weeks there is no number yet.
+            local read_s = (facts.last_7_days_s or 0) + (facts.today_s or 0)
+            return read_s >= 60 and { big = say("details.time", { read_s = read_s }), say = say("home.eight") } or nil
+        end },
+    { id = ID .. "_today", name = "home.day", label = "details.today", learning = { "home.learning", "home.learning_s" },
+        event = "onShowReadingSittings",
+        words = function(facts)
+            if not facts.today_s then return nil end
+            return { big = facts.today_s >= 60 and say("home.today", { read_s = facts.today_s }) or say("home.today_none"),
+                say = facts.last_7_days_s >= 60 and say("home.seven", { read_s = facts.last_7_days_s }) or nil }
+        end },
+}
+
+local function current(kind)
+    local day, last = os.date("%Y-%m-%d"), shown[kind.id]
     local facts = api.facts(refresh_if_new)
-    if facts and facts.is_recording and not facts.line then
-        shown = { day = day, big = say("home.learning"), say = say("home.learning_s") }
-    elseif facts and facts.line then
-        shown = { day = day, big = facts.line.big, say = facts.line.say, score = facts.week and facts.week.score }
-    elseif facts or not shown or shown.day ~= day then
-        shown = { day = day, big = say("home.open"), say = say("home.open_s") }
+    local words = facts and facts.is_recording and (kind.words(facts)
+        or { big = say(kind.learning[1]), say = say(kind.learning[2]) })
+    if words then
+        words.day = day
+        shown[kind.id] = words
+    elseif facts or not last or last.day ~= day then
+        shown[kind.id] = { day = day, big = say("home.open"), say = say("home.open_s") }
     end
-    return shown
+    return shown[kind.id]
 end
 
 -- Something was deleted: what is shown may name it. It goes at once, the new words follow.
 api.on_clear = function()
-    shown = nil
+    shown = {}
     refresh_if_new()
 end
 
-local function open_page()
+local function open_page(event)
     for _i, name in ipairs({ "apps/reader/readerui", "apps/filemanager/filemanager" }) do
         local class = package.loaded[name]
         local ours = class and class.instance and class.instance.readingprofile
         if ours then
-            ours:onShowReadingProfile()
+            ours[event](ours)
             return true
         end
     end
-    if plugin then plugin:onShowReadingProfile() end
+    if plugin then plugin[event](plugin) end
     return true
 end
 
 -- The module ----------------------------------------------------------------------------
 
-local function make_module()
+local function make_module(kind)
+    local ID = kind.id
     local Config = require("infra/sui_config")
     local UI = require("infra/sui_core")
     local Settings = require("infra/sui_store")
     local Style = require("features/sui_style")
     local Chrome = require("features/sui_module_chrome")
 
-    local M = { id = ID, name = say("menu.title"), label = say("menu.title"), category = "stats",
+    local M = { id = ID, name = say(kind.name), label = say(kind.label or kind.name), category = "stats",
         enabled_key = ID .. "_enabled", default_on = false, text_elems = ELEMENTS }
 
     if Config.declareTextVariants then Config.declareTextVariants(ID, { headline = "bold" }) end
@@ -113,17 +148,19 @@ local function make_module()
     local function week_key(pfx) return (pfx or "") .. ID .. "_week" end
     local function align_key(pfx) return (pfx or "") .. ID .. "_align" end
 
-    local function has_week(pfx) return Settings:readSetting(week_key(pfx)) == true end
+    local function has_week(pfx) return kind.has_week and Settings:readSetting(week_key(pfx)) == true end
+
+    local function open() return open_page(kind.event) end
 
     -- What stands there, to see whether it has to be drawn again.
     local function words_of(ctx)
-        local now = current()
+        local now = current(kind)
         local week = has_week(ctx.pfx) and now.score and say("home.week", { score = now.score }) or nil
         return { big = now.big, say = now.say, week = week }
     end
 
     local function has_drawn(words, pfx)
-        drawn = { words = words, now = function() return words_of({ pfx = pfx }) end }
+        drawn[ID] = { words = words, now = function() return words_of({ pfx = pfx }) end }
     end
 
     local function body(words, w, ctx)
@@ -170,8 +207,8 @@ local function make_module()
         content.dimen = Geom:new{ x = 0, y = 0, w = size.w, h = size.h }
         content.ges_events = { TapProfile = { GestureRange:new{ ges = "tap",
             range = function() return content.dimen end } } }
-        content.onTapProfile = open_page
-        if ctx.kbStops then UI.makeFocusable(content, open_page) end
+        content.onTapProfile = open
+        if ctx.kbStops then UI.makeFocusable(content, open) end
         put_stop(content, ctx)
         has_drawn(words, ctx.pfx)
         return content
@@ -218,7 +255,7 @@ local function make_module()
     function M.getMenuItems(menu)
         local pfx, refresh, translate = menu.pfx, menu.refresh, menu._ or _
         return Config.buildModuleMenu({
-            content = { {
+            content = kind.has_week and { {
                 text = say("home.show_week"),
                 checked_func = function() return has_week(pfx) end,
                 keep_menu_open = true,
@@ -226,7 +263,7 @@ local function make_module()
                     Settings:saveSetting(week_key(pfx), not has_week(pfx))
                     refresh()
                 end,
-            } },
+            } } or nil,
             appearance = {
                 size = { Config.makeScaleItem({
                     text_func = function() return translate("Scale") end,
@@ -267,7 +304,12 @@ function simpleui.register(ours)
     local ok, theirs = pcall(require, "modules/moduleregistry")
     if not ok or type(theirs) ~= "table" or type(theirs.register) ~= "function" or theirs == registry then return end
     local err
-    ok, err = pcall(function() theirs.register(make_module()) end)
+    ok, err = pcall(function()
+        -- All of them, or none if SimpleUI has changed.
+        local made = {}
+        for i, kind in ipairs(MODULES) do made[i] = make_module(kind) end
+        for _i, module in ipairs(made) do theirs.register(module) end
+    end)
     if ok then registry = theirs else report(err) end
 end
 

@@ -111,6 +111,7 @@ function ReadingProfile:init()
     if lfs.attributes(PLUGIN_DIR .. "/readingprofile_simpleui.lua", "mode") == "file" then
         safely("the home screen", function() require("readingprofile_simpleui").register(self) end)
     end
+    safely("the menu of a book", function() require("readingprofile_files").register(self.ui.document ~= nil) end)
     if is_new and recorder.is_on() then
         UIManager:tickAfterNext(function() self:introduce() end)
     end
@@ -176,6 +177,9 @@ function ReadingProfile:onDispatcherRegisterActions()
     add("readingprofile_open", "ShowReadingProfile", "action.open", "general")
     add("readingprofile_left", "ShowReadingTimeLeft", "action.left", "reader")
     add("readingprofile_bar", "ToggleReadingChapterEnd", "action.bar", "reader")
+    add("readingprofile_book", "ShowReadingBook", "action.book", "general")
+    add("readingprofile_sittings", "ShowReadingSittings", "action.sittings", "general")
+    add("readingprofile_save", "SaveReadingHistory", "action.save", "general")
 end
 
 function ReadingProfile:onShowReadingTimeLeft()
@@ -202,6 +206,27 @@ end
 
 function ReadingProfile:onShowReadingProfile()
     self:openPage()
+    return true
+end
+
+-- file: a book that isn't open. Without it the open one, or the last one.
+function ReadingProfile:onShowReadingBook(file)
+    safely("the book", function()
+        require("readingprofile_profile").open_book(self.ui, type(file) == "string" and file or nil,
+            { no_history = show_problem })
+    end)
+    return true
+end
+
+function ReadingProfile:onShowReadingSittings()
+    safely("the sittings", function()
+        require("readingprofile_profile").last_day(self.ui, { no_history = show_problem })
+    end)
+    return true
+end
+
+function ReadingProfile:onSaveReadingHistory()
+    safely("a copy", function() self:export(false) end)
     return true
 end
 
@@ -491,7 +516,7 @@ end
 -- What is set now, in the entry itself.
 function ReadingProfile:lineState()
     local place = display.place()
-    if place ~= "page" then return say(place == "bar" and "menu.line_bar" or "menu.line_off") end
+    if place ~= "page" then return say("menu.line_" .. place) end
     if self.display and self.display:no_room() then return say("menu.line_no_room") end
     return say("menu.line_" .. display.align())
 end
@@ -622,6 +647,8 @@ function ReadingProfile:addToMainMenu(menu_items)
                 self:lineItem("menu.right", "page", "right", on_page),
                 self:lineItem("menu.status_bar", "bar", nil,
                     _("In KOReader's own status bar, in its font. The bar has to be visible, and to show this item. KOReader's Status bar menu has more settings for it: “External content” switches it on and off, and “Arrange items in status bar” moves it.")),
+                self:lineItem("menu.header", "header", nil,
+                    _("In KOReader's top bar, in its font and size. Only books such as EPUB have one. It has to be on: it is called “Alt status bar”, in the menu at the bottom of the page.")),
                 self:lineItem("menu.off", "off", nil, nil, true),
                 {
                     text = say("menu.touch"),
@@ -644,6 +671,13 @@ function ReadingProfile:addToMainMenu(menu_items)
             enabled_func = function() return (recorder.is_running()) end,
             checked_func = function() return settings().opening ~= false end,
             callback = function() save("opening", settings().opening == false) end,
+        },
+        {
+            text = say("menu.files"),
+            help_text = _("A long press on a book in KOReader's file browser, or in its lists of books, then shows how long it will probably take you. For a book you haven't opened, the plugin looks into the file and counts a part of the text. That works with EPUB."),
+            enabled_func = function() return (recorder.is_running()) end,
+            checked_func = function() return settings().files ~= false end,
+            callback = function() save("files", settings().files == false) end,
             separator = true,
         },
         {

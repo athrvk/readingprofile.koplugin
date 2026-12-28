@@ -5,6 +5,7 @@ They only say what stands in a list; readingprofile_profile draws and turns them
 
     details.home(data)                 All details
     details.book(data, book_id)        one book
+    details.last_day(data)             the sittings of the last day with any, or All details
     details.books(data, title, pick)   every book; pick(book_id) instead of its details
     details.copy(data, copy)           which copy of the history; copy(share_safe)
     details.recorded(data)             what is recorded
@@ -124,9 +125,14 @@ function details.book(data, book_id)
     row(4, "last_read", book.last_day and date(data, book.last_day))
     if book.finished_day then
         row(4, "finished", date(data, book.finished_day))
-    elseif is_open and data.parts.left then
-        row(4, "time_left", say("details.about", { left_s = data.parts.left.left_s }))
-        row(4, "done", data.parts.day and say("details.around", { day = data.parts.day.around_day }))
+    else
+        -- What is known of the open book, or of the one that was asked for.
+        local rest = data.other and data.other.id == book_id and data.other or nil
+        local left, day = is_open and data.parts.left or rest, is_open and data.parts.day or rest and rest.day
+        if left and left.left_s then
+            row(4, "time_left", say("details.about", { left_s = left.left_s }))
+            row(4, "done", day and say("details.around", { day = day.around_day }))
+        end
     end
 
     -- The one of most pages.
@@ -301,6 +307,12 @@ function details.home(data)
     end
     row("total", function() return total(data) end)
     return { spec = { title = data.say("details.title"), rows = rows, foot = foot(data) } }
+end
+
+function details.last_day(data)
+    local last = data.snap.sittings[#data.snap.sittings]
+    local open = last and day_opener(data, last.day)
+    return open and open() or details.home(data)
 end
 
 function details.copy(data, copy)

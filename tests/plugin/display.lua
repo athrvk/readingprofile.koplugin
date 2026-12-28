@@ -1025,7 +1025,7 @@ local spec = {
 
     ["other plugins in the bar are left alone, and off stops everything"] = function()
         each_book({
-            { "our line off", 2, function(ui, on) menu_of(ui)[on and 4 or 5].callback() end },
+            { "our line off", 2, function(ui, on) menu_of(ui)[on and 4 or 6].callback() end },
             { "recording off", 0, function(ui, on) ui.readingprofile:switch(on) end },
         }, function(row)
             local _, model = start({ model = minutes(20) })
@@ -1035,7 +1035,7 @@ local spec = {
             assert_eq({ shows(ui, "Neighbour"), shows(ui, " left in chapter") }, { true, true }, bar(ui))
             assert_eq(menu_of(ui)[4].checked_func(), true)
             reader.input(function() row[3](ui, false) end)
-            assert_eq(menu_of(ui)[5].checked_func(), row[2] > 0)
+            assert_eq(menu_of(ui)[6].checked_func(), row[2] > 0)
             assert_eq(shows(ui, "Neighbour"), true)
             no_line(ui)
             local footer = ui.view.footer

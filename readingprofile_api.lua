@@ -29,6 +29,8 @@ local DAY_S, DAY_START_S = 86400, 4 * 3600
 local REST_S = 0.3
 -- While the history is being caught up with.
 local RETRY_S, MOST_RETRIES = 2, 30
+-- A closed book has no pages we could count: a place in it in thousandths.
+local WHOLE = 1000
 
 local api = { VERSION = 1 }
 
@@ -62,6 +64,25 @@ end
 -- the page is opened it would be new every day.
 local ORDER = { "done", "tell", "type", "best", "week" }
 
+-- The book that is open, or the last one, in the words the page has for a book.
+local function last_book(data, words)
+    local id, left, day, live = data.book_id, data.parts.left, data.parts.day, data.live
+    if not live then
+        local _file, found = require("readingprofile_other").last(data.history)
+        if not found or not found.id or not found.left_s then return nil end
+        id, left, day = found.id, found, found.day
+        -- Where it was left. Its chapters aren't known while it is closed.
+        live = { book_id = id, page = math.floor(found.share * WHOLE) + 1, page_count = WHOLE, chapter_pages = {},
+            chapter_no = 0, chapter_share = 0, pages_left = math.ceil((1 - found.share) * WHOLE) }
+    end
+    if not left then return nil end
+    local item = require("readingprofile_story").book(data.snap, { left = left, day = day }, live)
+    if not item then return nil end
+    local text, title = words(item), data.snap.books[id].title
+    return { left_s = left.left_s, around_day = day and day.around_day, title = title ~= "" and title or nil,
+        big = text.big, say = text.say }
+end
+
 local function gather(data)
     local profile = require("readingprofile_profile")
     local story = require("readingprofile_story")
@@ -80,7 +101,8 @@ local function gather(data)
     facts.telling = words(by_id.tell)
 
     if by_id.week and by_id.week.big[1] == "form.big" then
-        facts.week = { score = parts.form.score, band = parts.form.band }
+        local text = words(by_id.week)
+        facts.week = { score = parts.form.score, band = parts.form.band, big = text.big, say = text.say }
     end
     if parts.type then
         local type_ = parts.type
@@ -92,6 +114,9 @@ local function gather(data)
         facts.book = { left_s = parts.left.left_s, around_day = parts.day and parts.day.around_day,
             title = title ~= "" and title or nil }
     end
+    -- One that can't be told costs only itself.
+    local ok, book = pcall(last_book, data, words)
+    if ok then facts.last_book = book else profile.report("the last book", book) end
     local function read_s(day) return snap.days[day] and snap.days[day].read_s or 0 end
     facts.today_s, facts.last_7_days_s = read_s(snap.today), 0
     for day = snap.today - 7, snap.today - 1 do facts.last_7_days_s = facts.last_7_days_s + read_s(day) end
@@ -162,6 +187,8 @@ end
 
 function api.clear()
     known = nil
+    local files = package.loaded["readingprofile_files"]
+    if files then files.forget() end
     if api.on_clear then api.on_clear() end
 end
 

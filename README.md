@@ -12,7 +12,7 @@ A glance under the text says how much of this chapter is left. Open a book and o
 
 ## What it does
 
-- **The time left in the chapter:** `13 min left in chapter`, from your own pace, in the bottom margin of the page, on the left, in the center or on the right. KOReader's status bar stays as it is. With a very small bottom margin, in a PDF, in a comic or in continuous view there is no room for it; there it can stand in the status bar instead.
+- **The time left in the chapter:** `13 min left in chapter`, from your own pace, in the bottom margin of the page, on the left, in the center or on the right. KOReader's status bar stays as it is. With a very small bottom margin, in a PDF, in a comic or in continuous view there is no room for it; there it can stand in the status bar instead. In books such as EPUB it can also stand in KOReader's top bar ("Alt status bar").
 - **Good places to stop,** in long chapters: `32 min left in chapter, good place to stop in 6 min`. Breaks that are printed in the book are found in every language. In English novels a small neural net, right on your device, also finds the ends of scenes. It was trained on older novels and speaks up only when it is sure. You can switch it off.
 - **Tap the line** to see what lies ahead: when you’ll finish the chapter, the next good place to stop, the next chapter and the book. **Long-press it** to choose where to stop, and it counts down to there: `12 min to your stop`.
 - **One line when you open a book:** `About 4 hours left`, or `You could finish tonight`. In a new book: `About 9 of your usual evenings`. And if you fell asleep over it: `You may have drifted off around page 212`, with a tap to go back there. After a few days away: `This scene began 2 pages ago`, and a tap starts there.
@@ -48,9 +48,11 @@ When you read a chapter to its end in one sitting, the first time it gave you is
 
 Open it from **Tools**, **Reading profile**, right below Reading statistics.
 
-There are three actions for gestures, hotkeys, KOReader's profiles and buttons: open my profile, time left in this book, and time left in the chapter, on or off.
+**Books you haven't opened:** a long press on a book in the file browser, the history, a collection or a search shows `About 6 hours for you`, or how much is left of one you began. A tap opens your history with that book, or says how many of your evenings a new one is. It works with EPUB, once your pace is known, and never leaves the device.
 
-With [SimpleUI](https://github.com/doctorhetfield-cmd/simpleui.koplugin) you can also put it on your home screen: add **Reading profile** when you arrange the modules. Other plugins can show it too, see [docs/api.md](https://github.com/athrvk/readingprofile.koplugin/blob/main/docs/api.md).
+There are six actions for gestures, hotkeys, KOReader's profiles and buttons: open my profile, this book, my last sittings, save a copy of my history, and in a book time left in this book, and time left in the chapter, on or off.
+
+With [SimpleUI](https://github.com/doctorhetfield-cmd/simpleui.koplugin) you can also put it on your home screen: there are four modules to add when you arrange them: today's most interesting line, your book with its finish day, your week, and today's reading. Other plugins can show it too, see [docs/api.md](https://github.com/athrvk/readingprofile.koplugin/blob/main/docs/api.md).
 
 ## Privacy
 

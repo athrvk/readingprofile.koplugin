@@ -2614,10 +2614,8 @@ function history:speeds(snap, open_book)
     return list, book and self:speed_in(open_book, book.lang, book.units) or nil
 end
 
--- For a book that is new here: what it is written in, and seconds for so many units and turns, by
--- the pace of the book before it in that language. nil as long as either isn't sure.
-function history:new_book(snap, book_id)
-    local lang = active and active.language_is_sure and active.language or nil
+-- The book read last in a language, if the pace in it is settled.
+function history:settled_book(snap, lang, book_id)
     if not lang or not self.model then return nil end
     local newest
     for id, book in pairs(snap.books) do
@@ -2627,11 +2625,30 @@ function history:new_book(snap, book_id)
             newest = id
         end
     end
-    if not newest or not finish.settled(snap, self:speed_in(newest, lang), C) then return nil end
+    return newest and finish.settled(snap, self:speed_in(newest, lang), C) and newest or nil
+end
+
+-- For a book that is new here: what it is written in, and seconds for so many units and turns, by
+-- the pace of the book before it in that language. nil as long as either isn't sure.
+function history:new_book(snap, book_id)
+    local lang = active and active.language_is_sure and active.language or nil
+    if not self:settled_book(snap, lang, book_id) then return nil end
     local model = self.model
     return { lang = lang, predict = function(units, turns)
         return model:predict(book_id, { words = units, pages = turns }).all.mid_s
     end }
+end
+
+-- Seconds for so many units and turns in a book that isn't open, by the pace in it, or by that in
+-- the last book in its language. nil if neither is settled.
+function history:pace(snap, lang, book_id)
+    local model, book = self.model, book_id and snap.books[book_id]
+    if not model then return nil end
+    local id = book and finish.settled(snap, self:speed_in(book_id, book.lang, book.units), C) and book_id
+        or self:settled_book(snap, lang)
+    return id and function(units, turns) 
+        return model:predict(id, { words = units, pages = turns }).all.mid_s
+    end or nil
 end
 
 -- True if the tally and the model know the whole history now. Else why not.
@@ -2685,7 +2702,14 @@ function history:profile()
         end
     end
     return { snap = snap, kept = kept or {}, speeds = speeds, predict = predict, book_id = book_id,
-        new_book = book_id and function() return self:new_book(snap, book_id) end or nil, is_recording = is_recording }
+        new_book = book_id and function() return self:new_book(snap, book_id) end or nil,
+        find = function(checksum) return self.store and self.store:find_book(checksum) end,
+        pace = function(lang, id) return self:pace(snap, lang, id) end, is_recording = is_recording }
+end
+
+-- Whether recorder.profile() answers without reading anything first.
+function recorder.is_loaded()
+    return history.tally ~= nil and history.model_loaded and not history:has_work() and not history.has_lost_tally
 end
 
 function recorder.profile()

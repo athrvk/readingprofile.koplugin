@@ -697,6 +697,7 @@ s:add(table_name, row) -> row_id | nil, err
 s:update(table_name, id, fields) -> ok, err
 s:toc_hash(book_id) -> toc_hash | nil           -- of its latest list
 s:last_book_event(book_id, kind) -> value | nil
+s:find_book(checksum) -> book_id | nil     only looks
 s:rows(table_name, after_id, limit) -> list | nil, err
 s:flush(durable) -> ok, err                  -- durable: wait until it is safe on the disk
 s:set_state(key, tbl) / s:get_state(key) -> tbl | nil

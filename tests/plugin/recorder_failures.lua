@@ -216,7 +216,7 @@ return {
                 local ui = open("stories")
                 local items = {}
                 ui.readingprofile:addToMainMenu(items)
-                local item = items.readingprofile.sub_item_table[5].sub_item_table_func()[1]
+                local item = items.readingprofile.sub_item_table[6].sub_item_table_func()[1]
                 local asked
                 local function shows()
                     local real, message = UIManager.show, nil
@@ -545,7 +545,7 @@ return {
             local calls = 0
             local items = {}
             ui.readingprofile:addToMainMenu(items)
-            local tick = items.readingprofile.sub_item_table[5].sub_item_table_func()[1]
+            local tick = items.readingprofile.sub_item_table[6].sub_item_table_func()[1]
             assert_eq(tick.checked_func(), true)
             local lines = log_of(function()
                 r.arrive = function() calls = calls + 1 error("secret title /mnt/secret/path") end
