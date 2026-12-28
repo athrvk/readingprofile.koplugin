@@ -2363,6 +2363,17 @@ msgstr "Alles bleibt auf diesem Gerät."
 msgid "One moment. Your history is being read again."
 msgstr "Einen Moment. Ihr Leseverlauf wird neu eingelesen."
 
+#. Small text in a strip shown when a book is opened.
+#: open.weekend
+msgid "You could finish this weekend"
+msgstr "Dieses Wochenende könnten Sie fertig werden"
+
+#. Small text in a strip shown when a book is opened.
+#. Shown when: likely.
+#: open.weekend
+msgid "You’ll likely finish this weekend"
+msgstr "Dieses Wochenende werden Sie wahrscheinlich fertig"
+
 #. Headline of a strip shown when a book is opened.
 #: open.today
 msgid "You could finish today"
@@ -3203,6 +3214,18 @@ msgstr "Fertig etwa am {day:date}."
 #: home.finish
 msgid "Done in a day or two."
 msgstr "Fertig in ein, zwei Tagen."
+
+#. On a home screen.
+#. Shown when: this weekend.
+#: home.finish
+msgid "You could finish this weekend."
+msgstr "Dieses Wochenende könnten Sie fertig werden."
+
+#. On a home screen.
+#. Shown when: likely this weekend.
+#: home.finish
+msgid "You’ll likely finish this weekend."
+msgstr "Dieses Wochenende werden Sie wahrscheinlich fertig."
 
 #. On a home screen.
 #: home.your_week

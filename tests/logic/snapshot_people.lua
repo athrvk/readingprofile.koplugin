@@ -12,6 +12,7 @@ the second opinion on the tally.
     people.days(history, C, fn)        fn(snap, day_no) every morning at 4
 
     RP_PEOPLE_DIR   the folder with the people marked "tune"
+    RP_PEOPLE_EXAM  set: people marked "test" too. Only to judge what is finished, never to tune
     RP_PEOPLE_PART         "2/6": only every sixth file, from the second
 ]]
 
@@ -71,7 +72,7 @@ function people.read(path)
         local kind = line:match('"type":"([%w_]+)"')
         if kind == "header" then
             history.header = assert(jsonl.decode(line))
-            assert(history.header.truth.set == "tune", "only the people marked tune may be used here")
+            assert(history.header.truth.set == "tune" or os.getenv("RP_PEOPLE_EXAM"), "only the people marked tune may be used here")
         elseif kind == "book" then
             books[#books + 1] = assert(jsonl.decode(line))
         elseif kind == "book_event" then

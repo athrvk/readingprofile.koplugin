@@ -81,7 +81,7 @@ local function last_book(data, words)
     local item = require("readingprofile_story").book(data.snap, { left = left, day = day }, live)
     if not item then return nil end
     local text, title = words(item), data.snap.books[id].title
-    return { left_s = left.left_s, around_day = day and day.around_day, title = title ~= "" and title or nil,
+    return { left_s = left.left_s, around_day = day and day.around_day, weekend = day and day.weekend, title = title ~= "" and title or nil,
         is_guess = is_guess, big = text.big, say = text.say }
 end
 
@@ -151,6 +151,7 @@ local function gather(data)
     if by_id.book then
         local title = snap.books[data.book_id].title
         facts.book = { left_s = parts.left.left_s, around_day = parts.day and parts.day.around_day,
+            weekend = parts.day and parts.day.weekend,
             title = title ~= "" and title or nil }
     end
     -- One that can't be told costs only itself.

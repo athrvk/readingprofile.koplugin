@@ -6,13 +6,17 @@ trait and rule is in docs/people.md, the formats are in docs/contracts.md.
 Needs nothing but LuaJIT.
 
     luajit tools/peoplesim.lua --out folder [--set tune|test|all] [--id p001]
-        [--days n] [--seed 1] [--part 1/4]
+        [--days n] [--seed 1] [--part 1/4] [--more 100] [--books shelf.lua]
 
     --set    whose histories; default all
     --id     one person only
     --days   cut the histories short
     --part   a share of the files, of about equal size. All parts together
              give the same files as one run
+    --more   so many readers of tools/newcomers.lua instead of the 100
+    --books  a Lua file that returns a list of { lang, kind, chapters = { units, ... } }, the
+             shapes of real books: they are read instead of made-up ones, in the languages
+             that the list has
 
 Writes <folder>/<id>.jsonl and <folder>/truth/<id>.truth.jsonl. The truth has a
 folder of its own because tools/replay.lua takes every .jsonl file in a folder
@@ -300,13 +304,14 @@ end
 
 -- A book as the file holds it: chapters, scenes and how hard it is. It doesn't
 -- know who reads it, apart from the difficulty that this reader's shelf has.
-local function new_book(r, person, number)
+local function new_book(r, person, number, shelf)
     local names, shares, by_name = {}, {}, {}
     for i, entry in ipairs(person.langs) do
         names[i], shares[entry.lang], by_name[entry.lang] = entry.lang, entry.share, entry
     end
     local lang = r:weighted(names, shares)
-    local kind_name = by_name[lang].kind or r:weighted(KIND_NAMES, person.kinds)
+    local real = shelf and shelf[lang] and shelf[lang][r:whole(1, #shelf[lang])]
+    local kind_name = real and real.kind or by_name[lang].kind or r:weighted(KIND_NAMES, person.kinds)
     local kind, language = population.book_kinds[kind_name], population.languages[lang]
     local by_char = language.unit == "char"
     local stretch = by_char and language.ratio or 1
@@ -329,7 +334,8 @@ local function new_book(r, person, number)
     end
     add_chapter("Front matter", front, false)
 
-    local units = max(2000, r:lognormal(kind.units, kind.units_sigma)) * stretch
+    for i, length in ipairs(real and real.chapters or {}) do add_chapter("Chapter " .. i, length, true) end
+    local units = real and 0 or max(2000, r:lognormal(kind.units, kind.units_sigma)) * stretch
     local main = kind_name == "nonfic" and units * r:between(0.82, 0.95) or units
     local left, n = main, 0
     while left > 0 do
@@ -340,7 +346,7 @@ local function new_book(r, person, number)
         left = left - length
     end
     book.main_end = book.total
-    if kind_name == "nonfic" then add_chapter("Notes", units - main, false) end
+    if kind_name == "nonfic" and not real then add_chapter("Notes", units - main, false) end
 
     local at = 0
     while at < book.total do
@@ -1238,7 +1244,7 @@ function Person:take_book(device)
         end
     end
     if not book then
-        book = new_book(r, self, #device.books + 1)
+        book = new_book(r, self, #device.books + 1, device.shelf)
         device.books[#device.books + 1] = book
     end
     self.had[book] = true
@@ -1669,9 +1675,11 @@ function Person:plan()
         end
         local binge = in_spans(binges, day)
         if not in_spans(breaks, day) then
-            for _, slot in ipairs(self.slots) do
+            local later = self.slots_later
+            local level = self.rate_levels and self.rate_levels[floor(day / 28)] or 1
+            for _, slot in ipairs(later and day >= later.from and later.slots or self.slots) do
                 local weight = 7 / (5 + 2 * slot.weekend_x) * (day % 7 >= 5 and slot.weekend_x or 1)
-                local rate = slot.per_week / 7 * weight * week_factor * (binge and self.binge_x or 1)
+                local rate = slot.per_week / 7 * weight * week_factor * level * (binge and self.binge_x or 1)
                 for _ = 1, day_r:poisson(rate) do
                     add(day, day_r:normal(slot.hour, slot.sd_h),
                         60 * day_r:lognormal(slot.minutes, self.minutes_sigma) * (binge and 1.5 or 1),
@@ -1763,6 +1771,7 @@ local function simulate(traits, options, sink)
     end)
 
     local device = new_device(people, sink)
+    device.shelf = options.shelf
     device.now = plans[1] and eighths(plans[1].start - 60) or DAY
     device:coverage("plugin_on")
     local changes = clock_changes(people[1])
@@ -2009,11 +2018,11 @@ local function part_of(groups, part, of, days)
 end
 
 local USAGE = "usage: luajit tools/peoplesim.lua --out folder [--set tune|test|all] [--id p001] [--days n] [--seed n]"
-    .. " [--part n/of]"
+    .. " [--part n/of] [--more n] [--books file]"
 
 local function command(args)
     local options = { set = "all", seed = "1" }
-    local known = { out = true, set = true, id = true, days = true, seed = true, part = true }
+    local known = { out = true, set = true, id = true, days = true, seed = true, part = true, more = true, books = true }
     for i = 1, #args, 2 do
         local name, value = args[i]:match("^%-%-(%l+)$"), args[i + 1]
         if not known[name] then stop("unknown option " .. args[i] .. "\n" .. USAGE) end
@@ -2022,10 +2031,10 @@ local function command(args)
     end
     if not options.out then stop("missing --out\n" .. USAGE) end
     if options.set ~= "all" and options.set ~= "tune" and options.set ~= "test" then stop("unknown --set\n" .. USAGE) end
-    for _, name in ipairs({ "days", "seed" }) do
+    for _, name in ipairs({ "days", "seed", "more" }) do
         if options[name] then
             local n = options[name]:match("^%d+$") and tonumber(options[name])
-            if not n or n > 2 ^ 31 or (name == "days" and n < 1) then stop("--" .. name .. " needs a whole number") end
+            if not n or n > 2 ^ 31 or (name ~= "seed" and n < 1) then stop("--" .. name .. " needs a whole number") end
             options[name] = n
         end
     end
@@ -2036,8 +2045,21 @@ local function command(args)
         if not part or part < 1 or part > of then stop("--part needs n/of, such as 2/4") end
     end
 
+    local shelf
+    if options.books then
+        local load, problem = loadfile(options.books)
+        if not load then stop(problem) end
+        shelf = {}
+        for _, book in ipairs(load()) do
+            shelf[book.lang] = shelf[book.lang] or {}
+            table.insert(shelf[book.lang], book)
+        end
+    end
+    local people = options.more and require("tools.newcomers")(population, options.more, options.seed)
+        or population.people
+
     local groups = {}
-    for _, group in ipairs(groups_of(population.people)) do
+    for _, group in ipairs(groups_of(people)) do
         local wanted = options.set == "all" or group[1].set == options.set
         if options.id then
             wanted = wanted and (group[1].id == options.id or (group[2] and group[2].id == options.id))
@@ -2049,7 +2071,7 @@ local function command(args)
     local folder = options.out:gsub("(.)/+$", "%1")
     os.execute("mkdir -p '" .. (folder .. "/truth"):gsub("'", "'\\''") .. "'")
     for _, group in ipairs(part_of(groups, part, of, options.days)) do
-        write_history(group, folder, { seed = options.seed, days = options.days })
+        write_history(group, folder, { seed = options.seed, days = options.days, shelf = shelf })
         collectgarbage()
     end
 end

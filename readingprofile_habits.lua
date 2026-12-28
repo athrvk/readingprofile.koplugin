@@ -5,7 +5,8 @@ days. Works on a snapshot of the tally. Pure: no KOReader imports, no clock, and
 random numbers come from a seed.
 
     habits.futures(snap, book_id, units_left, C, seed) -> nil, "early"|"far"
-                                                        | { around_day, by_day|nil, first_guess }
+                                                        | { around_day, by_day|nil, first_guess, by_sunday,
+                                                            weekend = nil|"likely"|"could" }
 
 Gives what finish.day gives. seed: a whole number; without one it is made from the book
 and the day, so that a date doesn't change while someone looks at it.
@@ -24,6 +25,10 @@ A future goes day by day until the book is read:
                 seem to be neglected. The sitting under way doesn't count yet, or the date
                 would move earlier with every page
 
+`by_sunday` is the share of the futures that are done by the end of this week's Sunday.
+`weekend` is there from Wednesday to Saturday if `around_day` is on this weekend, so it never
+contradicts the date: "likely" if enough of the futures are done by then.
+
 `around_day` is the middle of the futures. Made-up readers were done before it somewhat
 more often than after it. The mean miss is still too early, because a book that is put
 aside for weeks counts for many days, and no later point of the futures foresees that.
@@ -33,6 +38,7 @@ local constants = require("readingprofile_constants")
 
 local habits = {}
 
+-- 1,000 of them took 3.5 times as long and came no nearer to the truth.
 local FUTURES = 200
 local FAR_DAYS = 60
 -- How many recorded days are drawn from, after how many a day counts half, and how much
@@ -48,6 +54,9 @@ local LEVEL_SD = 0.2
 local PLACES = 256
 -- Share of the futures that are done by `by_day`.
 local BY_SHARE = 0.8
+-- From how many days before a Sunday its weekend is spoken of, and what share of the futures
+-- makes it likely. Of the made-up readers about 8 in 10 were done then: tests/logic/weekend_people.lua.
+local WEEKEND_DAYS, LIKELY_SHARE = 4, 0.7
 -- As finish.day: from here on there is a first guess, and from there it isn't one any more.
 local GUESS_DAYS, GUESS_READING_DAYS = 7, 3
 local SURE_DAYS, SURE_READING_DAYS = 14, 5
@@ -197,10 +206,22 @@ function habits.futures(snap, book_id, units_left, C, seed)
     table.sort(ends)
     local around, by = ends[FUTURES / 2], ends[math.ceil(FUTURES * BY_SHARE)]
     if around > math.min(C.FINISH_SHOW_DAYS, FAR_DAYS) then return nil, "far" end
+    -- Day 3 was a Sunday.
+    local to_sunday, in_time = (3 - today) % 7, 0
+    for i = 1, FUTURES do
+        if ends[i] <= to_sunday then in_time = in_time + 1 end
+    end
+    local first_guess = #past < SURE_DAYS or reading_days < SURE_READING_DAYS
+    local weekend
+    if not first_guess and to_sunday >= 1 and to_sunday <= WEEKEND_DAYS and around >= to_sunday - 1 and around <= to_sunday then
+        weekend = in_time / FUTURES >= LIKELY_SHARE and "likely" or "could"
+    end
     return {
+        by_sunday = in_time / FUTURES,
+        weekend = weekend,
         around_day = today + around,
         by_day = by <= FAR_DAYS and today + by or nil,
-        first_guess = #past < SURE_DAYS or reading_days < SURE_READING_DAYS,
+        first_guess = first_guess,
     }
 end
 

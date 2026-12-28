@@ -112,7 +112,7 @@ local function book_end(data, write)
     if not left then return nil end
     local line = require("readingprofile_finish").opening(data.live, data.own, left, data.parts.day,
         { ts = data.now_ts, utc_offset_min = data.offset })
-    if line and line.key == "around" then return write.say("details.around", { day = line.values.day }) end
+    if line and (line.key == "around" or line.key == "weekend") then return write.say("details.around", { day = line.values.day }) end
     if line and (line.key == "today" or line.key == "tonight") then return write.say("road.today") end
     return write.say("details.about", { left_s = left.left_s })
 end

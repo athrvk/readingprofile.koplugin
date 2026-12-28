@@ -2363,6 +2363,17 @@ msgstr "Alles blijft op dit apparaat."
 msgid "One moment. Your history is being read again."
 msgstr "Een ogenblik. Je leesgeschiedenis wordt opnieuw ingelezen."
 
+#. Small text in a strip shown when a book is opened.
+#: open.weekend
+msgid "You could finish this weekend"
+msgstr "Je kunt het dit weekend uit hebben"
+
+#. Small text in a strip shown when a book is opened.
+#. Shown when: likely.
+#: open.weekend
+msgid "You’ll likely finish this weekend"
+msgstr "Waarschijnlijk heb je het dit weekend uit"
+
 #. Headline of a strip shown when a book is opened.
 #: open.today
 msgid "You could finish today"
@@ -3203,6 +3214,18 @@ msgstr "Uit rond {day:date}."
 #: home.finish
 msgid "Done in a day or two."
 msgstr "Uit over een dag of twee."
+
+#. On a home screen.
+#. Shown when: this weekend.
+#: home.finish
+msgid "You could finish this weekend."
+msgstr "Je kunt het dit weekend uit hebben."
+
+#. On a home screen.
+#. Shown when: likely this weekend.
+#: home.finish
+msgid "You’ll likely finish this weekend."
+msgstr "Waarschijnlijk heb je het dit weekend uit."
 
 #. On a home screen.
 #: home.your_week

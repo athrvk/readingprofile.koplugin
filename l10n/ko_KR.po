@@ -2282,6 +2282,17 @@ msgstr "모든 기록은 이 기기에만 남습니다."
 msgid "One moment. Your history is being read again."
 msgstr "잠시만 기다리세요. 기록을 다시 읽고 있습니다."
 
+#. Small text in a strip shown when a book is opened.
+#: open.weekend
+msgid "You could finish this weekend"
+msgstr "이번 주말에 다 읽을 수 있습니다"
+
+#. Small text in a strip shown when a book is opened.
+#. Shown when: likely.
+#: open.weekend
+msgid "You’ll likely finish this weekend"
+msgstr "이번 주말에 다 읽을 것 같습니다"
+
 #. Headline of a strip shown when a book is opened.
 #: open.today
 msgid "You could finish today"
@@ -3108,6 +3119,18 @@ msgstr "{day:date}쯤 완독."
 #: home.finish
 msgid "Done in a day or two."
 msgstr "하루 이틀 안에 완독."
+
+#. On a home screen.
+#. Shown when: this weekend.
+#: home.finish
+msgid "You could finish this weekend."
+msgstr "이번 주말에 다 읽을 수 있습니다."
+
+#. On a home screen.
+#. Shown when: likely this weekend.
+#: home.finish
+msgid "You’ll likely finish this weekend."
+msgstr "이번 주말에 다 읽을 것 같습니다."
 
 #. On a home screen.
 #: home.your_week

@@ -305,6 +305,12 @@ What these can't show, and is therefore assumed throughout: everything about day
 - Reading aloud to someone else.
 - Children and learners improve steadily, without jumps.
 
+## More readers, and real books
+
+`tools/newcomers.lua` mixes as many more readers as wanted out of these: the pages of one, the hours and the shelf of another. Their habits also change over the months. `tools/peoplesim.lua --more 150` writes them, and `--books shelf.lua` lets readers read books of given lengths and chapters instead of made-up ones.
+
+`tests/logic/weekend_people.lua` asks them whether "this weekend" came true. The rule was fixed on the readers marked "tune" and then judged once on 250 new ones: "likely" came true in 78% of 569 cases with made-up books, and in 82% of 328 with the lengths of 30 real books. "Could" came true in 64% and 65%. All of them are made up; no real reader has been checked.
+
 ## Credits
 
 The measurements use three data sets, all under CC BY 4.0. Their files are not in this repository. What is here was worked out from them: the figures on this page, and rounded median speeds for each language in `readingprofile_speedmodel.lua`.

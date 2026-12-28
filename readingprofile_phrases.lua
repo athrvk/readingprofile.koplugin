@@ -707,6 +707,9 @@ add("page.busy", 0, { "One moment. Your history is being read again." })
 add("open.around", 15,
     { "Done around {day:date}", when = "later than tomorrow", test = function(v) return not v.soon end },
     { "Done in a day or two", when = "today or tomorrow", test = function(v) return v.soon end })
+add("open.weekend", 15,
+    { "You could finish this weekend" },
+    { "You’ll likely finish this weekend", when = "likely", test = function(v) return v.is_likely == true end })
 add("open.today", 2, { "You could finish today" })
 add("open.tonight", 2, { "You could finish tonight" })
 add("open.back", 8, { "Back after {days} days", one = "Back after {days} day", count = "days" })
@@ -890,12 +893,14 @@ add("home.continue_label", 0, { "Continue", note = "Above the book that was read
 add("home.open_book", 0, { "Open your book" })
 add("home.chapter", 0, { "{left_s:length} to the end of the chapter" })
 add("home.fits", 0, { "Fits before you usually stop, around {at:clock}." })
-local function has_day(v) return v.day ~= nil and not v.soon end
-local function is_soon(v) return v.day ~= nil and v.soon == true end
+local function has_day(v) return v.day ~= nil and not v.soon and not v.weekend end
+local function is_soon(v) return v.day ~= nil and v.soon == true and not v.weekend end
 add("home.whole", 0, { "About {left_s:rough} left in the book." })
 add("home.finish", 0,
     { "Done around {day:date}.", when = "later than tomorrow", test = has_day },
-    { "Done in a day or two.", when = "today or tomorrow", test = is_soon })
+    { "Done in a day or two.", when = "today or tomorrow", test = is_soon },
+    { "You could finish this weekend.", when = "this weekend", test = function(v) return v.weekend == "could" end },
+    { "You’ll likely finish this weekend.", when = "likely this weekend", test = function(v) return v.weekend == "likely" end })
 add("home.your_week", 0, { "Reading profile: your week" })
 add("home.week_none", 0, { "Nothing read in the last 7 days" })
 add("home.seven", 0,

@@ -2282,6 +2282,17 @@ msgstr "一切都只留在这台设备上。"
 msgid "One moment. Your history is being read again."
 msgstr "请稍等，正在重新读取你的阅读历史。"
 
+#. Small text in a strip shown when a book is opened.
+#: open.weekend
+msgid "You could finish this weekend"
+msgstr "这个周末|就可能读完"
+
+#. Small text in a strip shown when a book is opened.
+#. Shown when: likely.
+#: open.weekend
+msgid "You’ll likely finish this weekend"
+msgstr "这个周末|很可能读完"
+
 #. Headline of a strip shown when a book is opened.
 #: open.today
 msgid "You could finish today"
@@ -3108,6 +3119,18 @@ msgstr "大约{day:date}读完。"
 #: home.finish
 msgid "Done in a day or two."
 msgstr "一两天内读完。"
+
+#. On a home screen.
+#. Shown when: this weekend.
+#: home.finish
+msgid "You could finish this weekend."
+msgstr "这个周末就可能读完。"
+
+#. On a home screen.
+#. Shown when: likely this weekend.
+#: home.finish
+msgid "You’ll likely finish this weekend."
+msgstr "这个周末很可能读完。"
 
 #. On a home screen.
 #: home.your_week

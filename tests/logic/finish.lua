@@ -273,6 +273,8 @@ return {
             assert_eq(key(2000, sure), "today")
             assert_eq(key(2001, sure), "around")
             assert_eq(key(2001, { around_day = TODAY + 3, first_guess = true }), "around")
+            assert_eq(key(2001, { around_day = TODAY + 3, weekend = "could" }), "weekend")
+            assert_eq(key(2000, { around_day = TODAY + 3, weekend = "could" }), "today")
             assert_eq(key(2001, nil), "left")
             assert_eq(finish.opening(live, snap, { left_s = 9000 }, sure, now),
                 { key = "around", values = { day = TODAY + 3, left_s = 9000 } })

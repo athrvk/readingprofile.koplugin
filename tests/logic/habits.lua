@@ -131,6 +131,32 @@ return {
         assert_eq(why, "far")
     end,
 
+    ["the weekend is spoken of when the date is on it, and as likely only when it is"] = function()
+        local function every_day(ago) return ago > 0 and { [1] = 5000 } or nil end
+        local function uneven(ago) return ago > 0 and { [1] = ({ 0, 1000, 5000, 9000, 14000 })[1 + ago * 3 % 5] } or nil end
+        each_case({
+            { "Tuesday is too early", 5, every_day, 27000, nil },
+            { "Wednesday", 4, every_day, 19000, "likely" },
+            { "Friday", 2, every_day, 9000, "likely" },
+            { "Friday, done before Saturday", 2, every_day, 3000, nil },
+            { "Friday, hardly before Tuesday", 2, every_day, 22000, nil },
+            { "Thursday, a reader by fits and starts", 3, uneven, 23000, "could" },
+            { "Saturday", 1, every_day, 8000, "likely" },
+            { "Sunday has no weekend ahead", 0, every_day, 8000, nil },
+            { "Friday, a first guess", 2, every_day, 9000, nil, 10 },
+        }, function(row)
+            local _, to_sunday, plan, units_left, wanted, first_ago = unpack(row, 1, 6)
+            local snap = snapshot(first_ago or 50, plan)
+            -- The same days, moved until today is that far from a Sunday: day 3 was one.
+            local by = (3 - to_sunday - TODAY) % 7
+            local moved = { today = TODAY + by, first_day = snap.first_day + by, days = {}, sittings = snap.sittings, books = snap.books }
+            for day, entry in pairs(snap.days) do moved.days[day + by] = entry end
+            for _, sitting in ipairs(snap.sittings) do sitting.day = sitting.day + by end
+            snap.books[1].first_day, snap.books[1].last_day = snap.books[1].first_day + by, snap.books[1].last_day + by
+            assert_eq(habits.futures(moved, 1, units_left, ALL).weekend, wanted)
+        end)
+    end,
+
     ["broken input"] = function()
         local snap = snapshot(40, function(ago) return ago > 0 and { [1] = 5000 } or nil end)
         for _, units in ipairs({ 0, -1, 0 / 0, math.huge, "many" }) do

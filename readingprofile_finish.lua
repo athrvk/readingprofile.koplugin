@@ -8,12 +8,13 @@ Works on a snapshot of the tally. Pure: no KOReader imports, no clock.
     finish.left(live, snap, predict) -> nil | { left_s, units_left, chapters_done|nil, chapters_left|nil }
         predict(units, turns) -> seconds; nil while the speed isn't settled
     finish.day(snap, book_id, units_left, C) -> nil, "early"|"far"
-                                              | { around_day, by_day|nil, first_guess }
+                                              | { around_day, by_day|nil, first_guess, weekend|nil }
         from readingprofile_habits; a plainer rule here takes its place if that fails
     finish.weeks(left, form) -> nil | the same time in the reader's usual weeks: 1, 1.5, 2, 2.5, 3, 4 ... 12
     finish.opening(live, snap, left, day, now) -> nil | { key, values }
         now = { ts, utc_offset_min }
         key = "back" { days, left_s } | "tonight" | "today" | "left" { left_s } | "around" { day, left_s }
+            | "weekend" { day, left_s, is_likely }
 
 The snapshot is the one from before this opening, or the book would seem to have
 been read today. The rules: docs/contracts-profile.md, "Time left and finish day".
@@ -189,6 +190,9 @@ function finish.opening(live, snap, left, day, now)
         local hour = (now.ts + 60 * (now.utc_offset_min or 0)) % 86400 / 3600
         local evening = hour >= EVENING_H or hour < DAY_START_H
         return { key = evening and "tonight" or "today", values = { left_s = left_s } }
+    end
+    if day and day.weekend then
+        return { key = "weekend", values = { day = day.around_day, left_s = left_s, is_likely = day.weekend == "likely" } }
     end
     if day then
         return { key = "around", values = { day = day.around_day, left_s = left_s } }

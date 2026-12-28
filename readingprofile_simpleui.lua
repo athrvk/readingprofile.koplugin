@@ -96,7 +96,7 @@ end
 local function continue_words(facts)
     local chapter, book = facts.last_chapter, facts.last_book
     if not chapter and not book then return nil end
-    local values = book and { left_s = book.left_s, day = book.around_day,
+    local values = book and { left_s = book.left_s, day = book.around_day, weekend = book.weekend,
         soon = book.around_day and book.around_day <= facts.days[#facts.days].day + 1 } or {}
     local guess = book and book.is_guess and say("home.guess") or nil
     if not chapter then

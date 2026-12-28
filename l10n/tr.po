@@ -2363,6 +2363,17 @@ msgstr "Her şey bu aygıtta kalır."
 msgid "One moment. Your history is being read again."
 msgstr "Bir dakika. Geçmişiniz yeniden okunuyor."
 
+#. Small text in a strip shown when a book is opened.
+#: open.weekend
+msgid "You could finish this weekend"
+msgstr "Bu hafta sonu bitirebilirsiniz"
+
+#. Small text in a strip shown when a book is opened.
+#. Shown when: likely.
+#: open.weekend
+msgid "You’ll likely finish this weekend"
+msgstr "Büyük ihtimalle bu hafta sonu bitirirsiniz"
+
 #. Headline of a strip shown when a book is opened.
 #: open.today
 msgid "You could finish today"
@@ -3203,6 +3214,18 @@ msgstr "Bitiş: {day:date} civarı."
 #: home.finish
 msgid "Done in a day or two."
 msgstr "Bir iki güne biter."
+
+#. On a home screen.
+#. Shown when: this weekend.
+#: home.finish
+msgid "You could finish this weekend."
+msgstr "Bu hafta sonu bitirebilirsiniz."
+
+#. On a home screen.
+#. Shown when: likely this weekend.
+#: home.finish
+msgid "You’ll likely finish this weekend."
+msgstr "Büyük ihtimalle bu hafta sonu bitirirsiniz."
 
 #. On a home screen.
 #: home.your_week
