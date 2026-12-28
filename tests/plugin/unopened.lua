@@ -111,8 +111,8 @@ return {
         local novel, other, pdf = book("novel"), book("stories"), book("pdf")
         read(novel)
         restart()
-        assert_eq((line_for(other) or ""):match("^About .+ for you$") ~= nil, true, line_for(other))
-        assert_eq((line_for(novel) or ""):match("^About .+ left for you$") ~= nil, true, line_for(novel))
+        assert_eq((line_for(other) or ""):match("^About .+ to read at your pace$") ~= nil, true, line_for(other))
+        assert_eq((line_for(novel) or ""):match("^About .+ left at your pace$") ~= nil, true, line_for(novel))
         each_case({
             { "one row, however often we are made", got = select(3, line_for(other)), want = 1 },
             { "a folder", got = #rows_for(DIR, false), want = 0 },
@@ -125,18 +125,27 @@ return {
         assert_eq(top().text:find("Estimated from the text", 1, true) ~= nil, true)
         UIManager:close(top())
 
+        -- SimpleUI's menu isn't one of KOReader's dialogs, and hands over its own way to close.
+        local closed = 0
+        for _, added in ipairs(FileManager.file_dialog_added_buttons) do
+            local row = added(other, true, nil, function() closed = closed + 1 end)
+            if row then row[1].callback() end
+        end
+        assert_eq(closed, 1)
+        UIManager:close(top())
+
         -- What KOReader knows of a book read before us counts too.
         local saved = DocSettings:open(other)
         saved:saveSetting("percent_finished", 0.5)
         saved:flush()
-        assert_eq((line_for(other) or ""):match("left for you$") ~= nil, true)
+        assert_eq((line_for(other) or ""):match("left at your pace$") ~= nil, true)
         saved:saveSetting("summary", { status = "complete" })
         saved:flush()
         assert_eq(line_for(other), nil)
 
         -- Another history, as after an import: the answers of the old one are gone.
         reader.recorder.profile = function() return nil, "error" end
-        assert_eq((line_for(novel) or ""):match("left for you$") ~= nil, true)
+        assert_eq((line_for(novel) or ""):match("left at your pace$") ~= nil, true)
         require("readingprofile_api").clear()
         assert_eq(line_for(novel), nil)
 
@@ -145,13 +154,25 @@ return {
         reader.stop_plugin()
     end,
 
-    ["a first evening is not enough to say anything of other books"] = function()
-        start()
-        read(book("novel"), 1, 6)
-        restart()
-        assert_eq((line_for(book("stories"))), nil)
-        assert_eq(line_for(book("novel")), "Your reading of this book")
-        reader.stop_plugin()
+    ["the first days: what is missing is said, then a first guess"] = function()
+        each_case({
+            { "a few pages", days = 1, pages = 2, new = "^How long will it take me%?$", known = "^Your history with this book$",
+                says = "It isn’t known yet" },
+            { "an evening", days = 1, pages = 25, new = "^About .+ to read at your pace$", known = "^About .+ left at your pace$",
+                says = "This is a first guess" },
+        }, function(case)
+            start()
+            read(book("novel"), case.days, case.pages)
+            restart()
+            local text, tap = line_for(book("stories"))
+            assert_eq(tostring(text):match(case.new) ~= nil, true, text)
+            assert_eq(tostring(line_for(book("novel"))):match(case.known) ~= nil, true, line_for(book("novel")))
+            assert_eq(#rows_for(book("pdf")), 0)
+            tap()
+            assert_eq(top().text:find(case.says, 1, true) ~= nil, true, top().text)
+            UIManager:close(top())
+            reader.stop_plugin()
+        end)
     end,
 
     ["the time left is the same with the book open and closed"] = function()
@@ -165,7 +186,7 @@ return {
         rest()
         local data = assert(require("readingprofile_profile").load(ReaderUI.instance))
         local open_s = assert(data.parts.left).left_s
-        assert_eq(line_for(novel), "Your reading of this book", "its own page knows better")
+        assert_eq(line_for(novel), "Your history with this book", "its own page knows better")
         assert_eq(math.abs(closed.left_s / open_s - 1) < 0.2, true, closed.left_s .. " / " .. open_s)
         reader.stop_plugin()
     end,

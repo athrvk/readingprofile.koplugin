@@ -2968,17 +2968,17 @@ msgstr "Okuma profili: geçmişimin bir kopyasını kaydet"
 
 #. Button in the menu of a book: short.
 #. {left_s}: the time left.
-#. Example: About 11 hours for you
+#. Example: About 11 hours to read at your pace
 #: file.new
-msgid "About {left_s:rough} for you"
-msgstr "Sizin için yaklaşık {left_s:rough}"
+msgid "About {left_s:rough} to read at your pace"
+msgstr "Sizin hızınızla yaklaşık {left_s:rough} okuma"
 
 #. Button in the menu of a book: short.
 #. {left_s}: the time left.
-#. Example: About 11 hours left for you
+#. Example: About 11 hours left at your pace
 #: file.left
-msgid "About {left_s:rough} left for you"
-msgstr "Sizin için yaklaşık {left_s:rough} kaldı"
+msgid "About {left_s:rough} left at your pace"
+msgstr "Sizin hızınızla yaklaşık {left_s:rough} kaldı"
 
 #. Button in the menu of a book: short.
 #. {day}: a day.
@@ -2989,8 +2989,8 @@ msgstr "Bitirdiğiniz tarih: {day:date}"
 
 #. Button in the menu of a book: short.
 #: file.known
-msgid "Your reading of this book"
-msgstr "Bu kitaptaki okumanız"
+msgid "Your history with this book"
+msgstr "Bu kitapla geçmişiniz"
 
 #. Button in the menu of a book: short.
 #: file.ask
@@ -3021,6 +3021,11 @@ msgstr[1] "Bu, okumanızla yaklaşık {days} gün eder."
 #: file.rough
 msgid "Estimated from the text in the file and your reading speed."
 msgstr "Dosyadaki metinden ve okuma hızınızdan tahmin edildi."
+
+#. Message about a book.
+#: file.guess
+msgid "This is a first guess. It gets closer as you read on."
+msgstr "Bu bir ilk tahmin. Okudukça daha doğru olur."
 
 #. Message about a book.
 #: file.unknown

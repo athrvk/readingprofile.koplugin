@@ -2968,17 +2968,17 @@ msgstr "Profilo di lettura: salva una copia della mia cronologia"
 
 #. Button in the menu of a book: short.
 #. {left_s}: the time left.
-#. Example: About 11 hours for you
+#. Example: About 11 hours to read at your pace
 #: file.new
-msgid "About {left_s:rough} for you"
-msgstr "Circa {left_s:rough} per te"
+msgid "About {left_s:rough} to read at your pace"
+msgstr "Circa {left_s:rough} di lettura al tuo ritmo"
 
 #. Button in the menu of a book: short.
 #. {left_s}: the time left.
-#. Example: About 11 hours left for you
+#. Example: About 11 hours left at your pace
 #: file.left
-msgid "About {left_s:rough} left for you"
-msgstr "Ancora circa {left_s:rough} per te"
+msgid "About {left_s:rough} left at your pace"
+msgstr "Ancora circa {left_s:rough} al tuo ritmo"
 
 #. Button in the menu of a book: short.
 #. {day}: a day.
@@ -2989,8 +2989,8 @@ msgstr "L’hai finito il {day:date}"
 
 #. Button in the menu of a book: short.
 #: file.known
-msgid "Your reading of this book"
-msgstr "La tua lettura di questo libro"
+msgid "Your history with this book"
+msgstr "La tua cronologia con questo libro"
 
 #. Button in the menu of a book: short.
 #: file.ask
@@ -3021,6 +3021,11 @@ msgstr[1] "Sono circa {days} giorni di lettura per te."
 #: file.rough
 msgid "Estimated from the text in the file and your reading speed."
 msgstr "Stimato dal testo del file e dalla tua velocità di lettura."
+
+#. Message about a book.
+#: file.guess
+msgid "This is a first guess. It gets closer as you read on."
+msgstr "È una prima stima. Migliora man mano che leggi."
 
 #. Message about a book.
 #: file.unknown

@@ -2614,17 +2614,23 @@ function history:speeds(snap, open_book)
     return list, book and self:speed_in(open_book, book.lang, book.units) or nil
 end
 
--- The book read last in a language, if the pace in it is settled.
-function history:settled_book(snap, lang, book_id)
-    if not lang or not self.model then return nil end
+-- The book read last in a language.
+function history:newest_book(snap, lang, book_id)
     local newest
-    for id, book in pairs(snap.books) do
+    for id, book in pairs(lang and snap.books or {}) do
         if id ~= book_id and book.lang == lang and book.last_day and (not newest
                 or book.last_day > snap.books[newest].last_day
                 or book.last_day == snap.books[newest].last_day and id > newest) then
             newest = id
         end
     end
+    return newest
+end
+
+-- The same, if the pace in it is settled.
+function history:settled_book(snap, lang, book_id)
+    if not self.model then return nil end
+    local newest = self:newest_book(snap, lang, book_id)
     return newest and finish.settled(snap, self:speed_in(newest, lang), C) and newest or nil
 end
 
@@ -2640,15 +2646,21 @@ function history:new_book(snap, book_id)
 end
 
 -- Seconds for so many units and turns in a book that isn't open, by the pace in it, or by that in
--- the last book in its language. nil if neither is settled.
+-- the last book in its language; and whether that is a first guess, as neither is settled.
+-- nil while the pace is still being learned.
 function history:pace(snap, lang, book_id)
     local model, book = self.model, book_id and snap.books[book_id]
     if not model then return nil end
     local id = book and finish.settled(snap, self:speed_in(book_id, book.lang, book.units), C) and book_id
         or self:settled_book(snap, lang)
-    return id and function(units, turns) 
+    local is_guess = not id
+    if is_guess then
+        id = book and not model:learning(book_id) and book_id or self:newest_book(snap, lang)
+        if not id or model:learning(id) then return nil end
+    end
+    return function(units, turns)
         return model:predict(id, { words = units, pages = turns }).all.mid_s
-    end or nil
+    end, is_guess
 end
 
 -- True if the tally and the model know the whole history now. Else why not.

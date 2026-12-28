@@ -48,7 +48,7 @@ When you read a chapter to its end in one sitting, the first time it gave you is
 
 Open it from **Tools**, **Reading profile**, right below Reading statistics.
 
-**Books you haven't opened:** a long press on a book in the file browser, the history, a collection or a search shows `About 6 hours for you`, or how much is left of one you began. A tap opens your history with that book, or says how many of your evenings a new one is. It works with EPUB, once your pace is known, and never leaves the device.
+**Books you haven't opened:** a long press on a book in the file browser, the history, a collection or a search shows `About 6 hours to read at your pace`, or how much is left of one you began. A tap opens your history with that book, or says how many of your evenings a new one is. It works with EPUB and never leaves the device. In the first days it is a first guess, and a tap says so.
 
 There are six actions for gestures, hotkeys, KOReader's profiles and buttons: open my profile, this book, my last sittings, save a copy of my history, and in a book time left in this book, and time left in the chapter, on or off.
 

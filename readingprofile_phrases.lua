@@ -844,16 +844,17 @@ add("action.sittings", 0, { "Reading profile: my last sittings" })
 add("action.save", 0, { "Reading profile: save a copy of my history" })
 
 -- On a long press on a book, in KOReader's file browser and its lists of books.
-add("file.new", 0, { "About {left_s:rough} for you" })
-add("file.left", 0, { "About {left_s:rough} left for you" })
+add("file.new", 0, { "About {left_s:rough} to read at your pace" })
+add("file.left", 0, { "About {left_s:rough} left at your pace" })
 add("file.done", 0, { "You finished it on {day:date}" })
-add("file.known", 0, { "Your reading of this book" })
+add("file.known", 0, { "Your history with this book" })
 add("file.ask", 0, { "How long will it take me?" })
 add("file.evenings", 0, { "That is about {days} evenings of your reading.", one = "That is about one evening of your reading.",
     count = "days" })
 add("file.days", 0, { "That is about {days} days of your reading.", one = "That is about one day of your reading.",
     count = "days" })
 add("file.rough", 0, { "Estimated from the text in the file and your reading speed." })
+add("file.guess", 0, { "This is a first guess. It gets closer as you read on." })
 add("file.unknown", 0, { "It isn’t known yet how long this book will take you. Read on for a few days." })
 add("bar.on", 0, { "Time left in the chapter: shown" })
 add("bar.off", 0, { "Time left in the chapter: hidden" })

@@ -69,7 +69,7 @@ local function last_book(data, words)
     local id, left, day, live = data.book_id, data.parts.left, data.parts.day, data.live
     if not live then
         local _file, found = require("readingprofile_other").last(data.history)
-        if not found or not found.id or not found.left_s then return nil end
+        if not found or not found.id or not found.left_s or found.is_guess then return nil end
         id, left, day = found.id, found, found.day
         -- Where it was left. Its chapters aren't known while it is closed.
         live = { book_id = id, page = math.floor(found.share * WHOLE) + 1, page_count = WHOLE, chapter_pages = {},

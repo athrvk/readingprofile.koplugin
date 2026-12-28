@@ -2968,17 +2968,17 @@ msgstr "Leesprofiel: een kopie van mijn geschiedenis opslaan"
 
 #. Button in the menu of a book: short.
 #. {left_s}: the time left.
-#. Example: About 11 hours for you
+#. Example: About 11 hours to read at your pace
 #: file.new
-msgid "About {left_s:rough} for you"
-msgstr "Ongeveer {left_s:rough} voor jou"
+msgid "About {left_s:rough} to read at your pace"
+msgstr "Ongeveer {left_s:rough} lezen in jouw tempo"
 
 #. Button in the menu of a book: short.
 #. {left_s}: the time left.
-#. Example: About 11 hours left for you
+#. Example: About 11 hours left at your pace
 #: file.left
-msgid "About {left_s:rough} left for you"
-msgstr "Nog ongeveer {left_s:rough} voor jou"
+msgid "About {left_s:rough} left at your pace"
+msgstr "Nog ongeveer {left_s:rough} in jouw tempo"
 
 #. Button in the menu of a book: short.
 #. {day}: a day.
@@ -2989,8 +2989,8 @@ msgstr "Je las het uit op {day:date}"
 
 #. Button in the menu of a book: short.
 #: file.known
-msgid "Your reading of this book"
-msgstr "Wat je in dit boek hebt gelezen"
+msgid "Your history with this book"
+msgstr "Je geschiedenis met dit boek"
 
 #. Button in the menu of a book: short.
 #: file.ask
@@ -3021,6 +3021,11 @@ msgstr[1] "Dat zijn ongeveer {days} leesdagen voor jou."
 #: file.rough
 msgid "Estimated from the text in the file and your reading speed."
 msgstr "Geschat op basis van de tekst in het bestand en je leessnelheid."
+
+#. Message about a book.
+#: file.guess
+msgid "This is a first guess. It gets closer as you read on."
+msgstr "Dit is een eerste schatting. Die wordt beter naarmate je verder leest."
 
 #. Message about a book.
 #: file.unknown

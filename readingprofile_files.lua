@@ -80,7 +80,7 @@ local function show(file, found)
     end
     local lines, time = { text_of(found) .. "." }, found.time
     if time then lines[2] = say(time.is_evening and "file.evenings" or "file.days", { days = time.days }) end
-    lines[#lines + 1] = say("file.rough")
+    lines[#lines + 1] = say(found.is_guess and "file.guess" or "file.rough")
     tell(table.concat(lines, "\n\n"))
 end
 
@@ -102,23 +102,29 @@ local function ask(file)
     show(file, require("readingprofile_other").of(file, now))
 end
 
-local function row(file, is_file)
+local function is_epub(file) return file:lower():find("%.epub$") ~= nil end
+
+-- close: from SimpleUI, whose own menu isn't one of KOReader's dialogs.
+local function row(file, is_file, _props, close)
     if not is_file or not is_wanted() then return nil end
     local text, action
     if recorder.is_loaded() then
         local now = history()
-        local found = now and require("readingprofile_other").of(file, now)
+        local found, missing
+        if now then found, missing = require("readingprofile_other").of(file, now) end
         -- The open book has a better time on its own page than its file can give.
         if found and found.left_s and file == open_file() then found = found.id and { id = found.id } end
         text = found and text_of(found)
         action = function() show(file, found) end
-    elseif file:lower():find("%.epub$") then
+        -- Nothing at all would look as if it were broken: the message says what is missing.
+        if not text and missing == "pace" then text = say("file.ask") end
+    elseif is_epub(file) then
         -- Reading the history first would hold up the menu.
         text = say("file.ask")
         action = function() ask(file) end
     end
     return text and { { text = text, callback = function()
-        guarded(close_menu)
+        guarded(type(close) == "function" and close or close_menu)
         guarded(action)
     end } } or nil
 end

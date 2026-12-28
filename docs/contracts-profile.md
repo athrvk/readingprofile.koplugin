@@ -284,8 +284,8 @@ fit.told(more) -> nil | "longer" | "rarer"
 
 - **Its length:** only EPUB. The sizes of its (x)html files are known without unpacking them. One of middle size among the larger ones is unpacked, the units in at most 60,000 bytes from its middle are counted, and the whole is taken to be like it. On 30 books: off by 5 % in the median, 10 % at most. Kept in memory only.
 - **What is left:** the length times what isn't read, by the furthest place we or KOReader (`percent_finished`) know. From 97 % on, or marked as finished: no time.
-- **The time:** the pace in that book if it is settled, else in the last book in its language, by the same rule as the finish day. Neither: no time.
-- **The button:** `file.done`, `file.left`, `file.new`, or `file.known` for a book with a history and no time; none if there is nothing to say, for a folder, or while recording is off or `files` is unticked. While the history isn't loaded it is `file.ask`, only for EPUB: the menu never waits for it. A tap opens the book's details, or for a new one a message with `file.evenings` or `file.days`.
+- **The time:** the pace in that book if it is settled, else in the last book in its language, by the same rule as the finish day. Neither: a first guess by the same books, which the message after a tap says (`file.guess`), without evenings or a finish day; and while the pace is still being learned no time.
+- **The button:** `file.done`, `file.left`, `file.new`, or `file.known` for a book with a history and no time; none if there is nothing to say, for a folder, or while recording is off or `files` is unticked. While the history isn't loaded, or an EPUB only waits for the pace, it is `file.ask`: the menu never waits, and a tap says what is missing. SimpleUI's menu hands over its own way to close. A tap opens the book's details, or for a new one a message with `file.evenings` or `file.days`.
 - **On SimpleUI's home screen** (`readingprofile_simpleui.lua`) four modules, all off until they are added: today's line, the book (open, or opened last), the week, today.
 
 ## Tonight
@@ -1062,14 +1062,15 @@ Made by `luajit tools/phrase_table.lua` from the module; the tests compare the t
 | `action.book` |  | Reading profile: this book |  | 0 |
 | `action.sittings` |  | Reading profile: my last sittings |  | 0 |
 | `action.save` |  | Reading profile: save a copy of my history |  | 0 |
-| `file.new` |  | About {left_s:rough} for you |  | 0 |
-| `file.left` |  | About {left_s:rough} left for you |  | 0 |
+| `file.new` |  | About {left_s:rough} to read at your pace |  | 0 |
+| `file.left` |  | About {left_s:rough} left at your pace |  | 0 |
 | `file.done` |  | You finished it on {day:date} |  | 0 |
-| `file.known` |  | Your reading of this book |  | 0 |
+| `file.known` |  | Your history with this book |  | 0 |
 | `file.ask` |  | How long will it take me? |  | 0 |
 | `file.evenings` |  | That is about {days} evenings of your reading. / *days = 1:* That is about one evening of your reading. |  | 0 |
 | `file.days` |  | That is about {days} days of your reading. / *days = 1:* That is about one day of your reading. |  | 0 |
 | `file.rough` |  | Estimated from the text in the file and your reading speed. |  | 0 |
+| `file.guess` |  | This is a first guess. It gets closer as you read on. |  | 0 |
 | `file.unknown` |  | It isn’t known yet how long this book will take you. Read on for a few days. |  | 0 |
 | `bar.on` |  | Time left in the chapter: shown |  | 0 |
 | `bar.off` |  | Time left in the chapter: hidden |  | 0 |
