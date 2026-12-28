@@ -286,7 +286,7 @@ fit.told(more) -> nil | "longer" | "rarer"
 - **What is left:** the length times what isn't read, by the furthest place we or KOReader (`percent_finished`) know. From 97 % on, or marked as finished: no time.
 - **The time:** the pace in that book if it is settled, else in the last book in its language, by the same rule as the finish day. Neither: a first guess by the same books, which the message after a tap says (`file.guess`), without evenings or a finish day; and while the pace is still being learned no time.
 - **The button:** `file.done`, `file.left`, `file.new`, or `file.known` for a book with a history and no time; none if there is nothing to say, for a folder, or while recording is off or `files` is unticked. While the history isn't loaded, or an EPUB only waits for the pace, it is `file.ask`: the menu never waits, and a tap says what is missing. SimpleUI's menu hands over its own way to close. A tap opens the book's details, or for a new one a message with `file.evenings` or `file.days`.
-- **On SimpleUI's home screen** (`readingprofile_simpleui.lua`) four modules, all off until they are added: today's line, the book (open, or opened last), the week, today.
+- **On SimpleUI's home screen** (`readingprofile_simpleui.lua`) four modules, all off until they are added: today's line, the book (open, or opened last; a first guess says that it is one), the week, today.
 
 ## Tonight
 
@@ -1094,12 +1094,13 @@ Made by `luajit tools/phrase_table.lua` from the module; the tests compare the t
 | `home.book_label` |  | Your book |  | 0 |
 | `home.your_week` |  | Reading profile: your week |  | 0 |
 | `home.day` |  | Reading profile: today |  | 0 |
-| `home.today` |  | {read_s:short} read today |  | 0 |
+| `home.today` |  | {read_s:length} read today |  | 0 |
 | `home.today_none` |  | Nothing read yet today |  | 0 |
-| `home.seven` |  | {read_s:short} in the seven days before. |  | 0 |
-| `home.eight` |  | That is your reading of today and the seven days before. |  | 0 |
-| `home.no_book` |  | No book to say anything about |  | 0 |
-| `home.no_book_s` |  | Read a few days in one, and the time left will be here. |  | 0 |
+| `home.seven` |  | {read_s:length} in the seven days before. |  | 0 |
+| `home.eight` |  | Today and the seven days before. |  | 0 |
+| `home.guess` |  | This is a first guess. |  | 0 |
+| `home.no_book` |  | The time left will be here |  | 0 |
+| `home.no_book_s` |  | Once you have read a little in an EPUB. |  | 0 |
 | `home.headline` |  | Headline |  | 0 |
 | `home.sentence` |  | Sentence |  | 0 |
 | `ask.cancel` |  | Cancel |  | 0 |

@@ -67,10 +67,11 @@ local ORDER = { "done", "tell", "type", "best", "week" }
 -- The book that is open, or the last one, in the words the page has for a book.
 local function last_book(data, words)
     local id, left, day, live = data.book_id, data.parts.left, data.parts.day, data.live
+    local is_guess
     if not live then
         local _file, found = require("readingprofile_other").last(data.history)
-        if not found or not found.id or not found.left_s or found.is_guess then return nil end
-        id, left, day = found.id, found, found.day
+        if not found or not found.id or not found.left_s then return nil end
+        id, left, day, is_guess = found.id, found, found.day, found.is_guess
         -- Where it was left. Its chapters aren't known while it is closed.
         live = { book_id = id, page = math.floor(found.share * WHOLE) + 1, page_count = WHOLE, chapter_pages = {},
             chapter_no = 0, chapter_share = 0, pages_left = math.ceil((1 - found.share) * WHOLE) }
@@ -80,7 +81,7 @@ local function last_book(data, words)
     if not item then return nil end
     local text, title = words(item), data.snap.books[id].title
     return { left_s = left.left_s, around_day = day and day.around_day, title = title ~= "" and title or nil,
-        big = text.big, say = text.say }
+        is_guess = is_guess, big = text.big, say = text.say }
 end
 
 local function gather(data)

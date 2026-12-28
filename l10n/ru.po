@@ -3260,8 +3260,8 @@ msgstr "Читательский профиль: сегодня"
 #. {read_s}: a length of time read.
 #. Example: 1 h 48 min read today
 #: home.today
-msgid "{read_s:short} read today"
-msgstr "Чтение сегодня: {read_s:short}"
+msgid "{read_s:length} read today"
+msgstr "Чтение сегодня: {read_s:length}"
 
 #. On a home screen.
 #: home.today_none
@@ -3272,23 +3272,28 @@ msgstr "Сегодня ещё не читали"
 #. {read_s}: a length of time read.
 #. Example: 1 h 48 min in the seven days before.
 #: home.seven
-msgid "{read_s:short} in the seven days before."
-msgstr "{read_s:short} за семь дней до этого."
+msgid "{read_s:length} in the seven days before."
+msgstr "{read_s:length} за семь дней до этого."
 
 #. On a home screen.
 #: home.eight
-msgid "That is your reading of today and the seven days before."
-msgstr "Это ваше чтение за сегодня и за семь дней до этого."
+msgid "Today and the seven days before."
+msgstr "Сегодня и семь дней до этого."
+
+#. On a home screen.
+#: home.guess
+msgid "This is a first guess."
+msgstr "Это первая оценка."
 
 #. On a home screen.
 #: home.no_book
-msgid "No book to say anything about"
-msgstr "Пока нет книги, о которой можно что-то сказать"
+msgid "The time left will be here"
+msgstr "Здесь появится оставшееся время"
 
 #. On a home screen.
 #: home.no_book_s
-msgid "Read a few days in one, and the time left will be here."
-msgstr "Почитайте книгу несколько дней, и здесь появится оставшееся время."
+msgid "Once you have read a little in an EPUB."
+msgstr "Когда вы немного почитаете книгу EPUB."
 
 #. On a home screen.
 #: home.headline

@@ -3070,8 +3070,8 @@ msgstr "阅读档案：今天"
 #. {read_s}: a length of time read.
 #. Example: 1 h 48 min read today
 #: home.today
-msgid "{read_s:short} read today"
-msgstr "今天读了 {read_s:short}"
+msgid "{read_s:length} read today"
+msgstr "今天读了 {read_s:length}"
 
 #. On a home screen.
 #: home.today_none
@@ -3082,23 +3082,28 @@ msgstr "今天还没有阅读"
 #. {read_s}: a length of time read.
 #. Example: 1 h 48 min in the seven days before.
 #: home.seven
-msgid "{read_s:short} in the seven days before."
-msgstr "之前七天共 {read_s:short}。"
+msgid "{read_s:length} in the seven days before."
+msgstr "之前七天共 {read_s:length}。"
 
 #. On a home screen.
 #: home.eight
-msgid "That is your reading of today and the seven days before."
-msgstr "这是你今天和之前七天的阅读时间。"
+msgid "Today and the seven days before."
+msgstr "今天和之前七天。"
+
+#. On a home screen.
+#: home.guess
+msgid "This is a first guess."
+msgstr "这是初步估计。"
 
 #. On a home screen.
 #: home.no_book
-msgid "No book to say anything about"
-msgstr "还没有可以介绍的书"
+msgid "The time left will be here"
+msgstr "剩余时间会显示在这里"
 
 #. On a home screen.
 #: home.no_book_s
-msgid "Read a few days in one, and the time left will be here."
-msgstr "读一本书几天后，这里会显示剩余时间。"
+msgid "Once you have read a little in an EPUB."
+msgstr "在 EPUB 中读一点之后就会出现。"
 
 #. On a home screen.
 #: home.headline

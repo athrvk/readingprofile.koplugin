@@ -176,8 +176,18 @@ return {
                     local words = assert(home.modules["readingprofile" .. id], id).build(600, ctx).rp_words
                     return plain(words.big), plain(words.say or "")
                 end
-                assert_eq({ says("_book") }, { "No book to say anything about",
-                    "Read a few days in one, and the time left will be here." })
+                assert_eq({ says("_book") }, { "The time left will be here",
+                    "Once you have read a little in an EPUB." })
+                -- The book opened last, before the pace in it is settled.
+                local other, id = require("readingprofile_other"), next(f.snap.books)
+                local was = other.last
+                other.last = function() return "book", { id = id, left_s = 7200, units_left = 9000, share = 0.4, is_guess = true } end
+                api.clear()
+                local ok, facts = pcall(facts_of, api)
+                other.last = was
+                assert_eq({ ok, facts.last_book and facts.last_book.is_guess }, { true, true })
+                assert_eq(says("_book"), "About 2 hours left")
+                assert_eq(select(2, says("_book")):match("40%% is behind you%. This is a first guess%.$") ~= nil, true, (select(2, says("_book"))))
                 local today = f.snap.days[f.snap.today]
                 assert_eq(says("_today"), today and today.read_s >= 60 and says("_today"):match(".*" .. case.today)
                     or "Nothing read yet today")

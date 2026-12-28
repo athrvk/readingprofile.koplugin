@@ -3179,9 +3179,9 @@ msgstr ""
 
 #. On a home screen.
 #. {read_s}: a length of time read.
-#. Example: 1 h 48 min read today
+#. Example: 1 hour 48 minutes read today
 #: home.today
-msgid "{read_s:short} read today"
+msgid "{read_s:length} read today"
 msgstr ""
 
 #. On a home screen.
@@ -3191,24 +3191,29 @@ msgstr ""
 
 #. On a home screen.
 #. {read_s}: a length of time read.
-#. Example: 1 h 48 min in the seven days before.
+#. Example: 1 hour 48 minutes in the seven days before.
 #: home.seven
-msgid "{read_s:short} in the seven days before."
+msgid "{read_s:length} in the seven days before."
 msgstr ""
 
 #. On a home screen.
 #: home.eight
-msgid "That is your reading of today and the seven days before."
+msgid "Today and the seven days before."
+msgstr ""
+
+#. On a home screen.
+#: home.guess
+msgid "This is a first guess."
 msgstr ""
 
 #. On a home screen.
 #: home.no_book
-msgid "No book to say anything about"
+msgid "The time left will be here"
 msgstr ""
 
 #. On a home screen.
 #: home.no_book_s
-msgid "Read a few days in one, and the time left will be here."
+msgid "Once you have read a little in an EPUB."
 msgstr ""
 
 #. On a home screen.

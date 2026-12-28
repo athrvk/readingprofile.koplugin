@@ -3070,8 +3070,8 @@ msgstr "読書プロフィール：今日"
 #. {read_s}: a length of time read.
 #. Example: 1 h 48 min read today
 #: home.today
-msgid "{read_s:short} read today"
-msgstr "今日の読書：{read_s:short}"
+msgid "{read_s:length} read today"
+msgstr "今日の読書：{read_s:length}"
 
 #. On a home screen.
 #: home.today_none
@@ -3082,23 +3082,28 @@ msgstr "今日はまだ読んでいません"
 #. {read_s}: a length of time read.
 #. Example: 1 h 48 min in the seven days before.
 #: home.seven
-msgid "{read_s:short} in the seven days before."
-msgstr "その前の7日間は{read_s:short}。"
+msgid "{read_s:length} in the seven days before."
+msgstr "その前の7日間は{read_s:length}。"
 
 #. On a home screen.
 #: home.eight
-msgid "That is your reading of today and the seven days before."
-msgstr "今日とその前の7日間の読書時間です。"
+msgid "Today and the seven days before."
+msgstr "今日とその前の7日間。"
+
+#. On a home screen.
+#: home.guess
+msgid "This is a first guess."
+msgstr "これは最初の目安です。"
 
 #. On a home screen.
 #: home.no_book
-msgid "No book to say anything about"
-msgstr "お伝えできる本がまだありません"
+msgid "The time left will be here"
+msgstr "残り時間がここに表示されます"
 
 #. On a home screen.
 #: home.no_book_s
-msgid "Read a few days in one, and the time left will be here."
-msgstr "数日読み進めると、ここに残り時間が出ます。"
+msgid "Once you have read a little in an EPUB."
+msgstr "EPUBを少し読むと表示されます。"
 
 #. On a home screen.
 #: home.headline

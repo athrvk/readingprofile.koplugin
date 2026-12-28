@@ -3165,8 +3165,8 @@ msgstr "Leseprofil: heute"
 #. {read_s}: a length of time read.
 #. Example: 1 h 48 min read today
 #: home.today
-msgid "{read_s:short} read today"
-msgstr "Heute {read_s:short} gelesen"
+msgid "{read_s:length} read today"
+msgstr "Heute {read_s:length} gelesen"
 
 #. On a home screen.
 #: home.today_none
@@ -3177,23 +3177,28 @@ msgstr "Heute noch nichts gelesen"
 #. {read_s}: a length of time read.
 #. Example: 1 h 48 min in the seven days before.
 #: home.seven
-msgid "{read_s:short} in the seven days before."
-msgstr "{read_s:short} in den sieben Tagen davor."
+msgid "{read_s:length} in the seven days before."
+msgstr "{read_s:length} in den sieben Tagen davor."
 
 #. On a home screen.
 #: home.eight
-msgid "That is your reading of today and the seven days before."
-msgstr "So viel haben Sie heute und in den sieben Tagen davor gelesen."
+msgid "Today and the seven days before."
+msgstr "Heute und die sieben Tage davor."
+
+#. On a home screen.
+#: home.guess
+msgid "This is a first guess."
+msgstr "Das ist eine erste Schätzung."
 
 #. On a home screen.
 #: home.no_book
-msgid "No book to say anything about"
-msgstr "Noch kein Buch, über das es etwas zu sagen gibt"
+msgid "The time left will be here"
+msgstr "Hier steht bald die Restzeit"
 
 #. On a home screen.
 #: home.no_book_s
-msgid "Read a few days in one, and the time left will be here."
-msgstr "Lesen Sie ein paar Tage in einem Buch, dann steht hier die Restzeit."
+msgid "Once you have read a little in an EPUB."
+msgstr "Sobald Sie ein wenig in einem EPUB gelesen haben."
 
 #. On a home screen.
 #: home.headline

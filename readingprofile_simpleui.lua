@@ -81,7 +81,8 @@ local MODULES = {
     { id = ID .. "_book", name = "home.book", label = "home.book_label", learning = { "home.no_book", "home.no_book_s" },
         event = "onShowReadingBook",
         words = function(facts)
-            return facts.last_book and { big = facts.last_book.big, say = facts.last_book.say }
+            local book = facts.last_book
+            return book and { big = book.big, say = book.is_guess and book.say .. " " .. say("home.guess") or book.say }
         end },
     { id = ID .. "_week", name = "home.your_week", label = "label.week", learning = { "home.learning", "home.learning_s" },
         event = "onShowReadingProfile",
@@ -89,7 +90,7 @@ local MODULES = {
             if facts.week then return { big = facts.week.big, say = facts.week.say } end
             -- In the first weeks there is no number yet.
             local read_s = (facts.last_7_days_s or 0) + (facts.today_s or 0)
-            return read_s >= 60 and { big = say("details.time", { read_s = read_s }), say = say("home.eight") } or nil
+            return read_s >= 60 and { big = say("sofar.big", { read_s = read_s }), say = say("home.eight") } or nil
         end },
     { id = ID .. "_today", name = "home.day", label = "details.today", learning = { "home.learning", "home.learning_s" },
         event = "onShowReadingSittings",
