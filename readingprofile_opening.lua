@@ -22,8 +22,8 @@ The line when a book is opened: "Done around 9 January", for four seconds.
         data = profile.read(ui); kept is what recorder.keep has to remember
 
 It lies above the status bar like KOReader's notifications: any touch or key closes
-it and still reaches the book. At most once per book and day, and not when the
-reader has only looked elsewhere for a moment. While the end of the book isn't known, it says
+it and still reaches the book. It comes at every opening, unless the book was closed less
+than a minute ago. While the end of the book isn't known, it says
 when the chapter will be finished. A book that is new here has a line of its own on its first
 day: how many evenings it will take this reader. Before the first real line it says, once
 a day, that it is too early. If anything else is unknown or fails there is no line, and nobody notices.
@@ -51,8 +51,10 @@ local MOST_WAITS = 4
 -- In a book that is new here, which begins with a title and a list of contents, and is counted first.
 local MOST_NEW_TURNS, NEW_SHARE = 15, 0.02
 -- A chapter that is over sooner than this isn't worth a time, and nobody reads on for longer than this.
-local SHORT_S, LONG_S = 300, 3 * 3600
--- The day of the open days in `kept`: { day = 20800, [book_id as text] = true }.
+local SHORT_S, LONG_S = 60, 3 * 3600
+-- Closed for less than this, the book was only left for a moment.
+local MOMENT_S = 60
+-- The day of the last real line: { day = 20800 }.
 local SEEN = "opened"
 -- The last day on which it said that nothing is known yet.
 local EARLY = "early"
@@ -144,55 +146,47 @@ local function usual_sitting(snap)
     return lengths[math.floor((#lengths + 1) / 2)]
 end
 
--- Said today, or the book was only closed for a moment. Second result: what was said today.
-local function is_said(data, is_asked)
-    local snap, name = data.snap, tostring(data.book_id)
-    local seen = data.kept[SEEN]
-    if type(seen) ~= "table" or seen.day ~= snap.today then seen = { day = snap.today } end
-    local last = snap.sittings[#snap.sittings]
-    return not is_asked and (seen[name] or last and last.book_id == data.book_id
-        and data.now_ts - last.end_ts < C.SITTING_GAP_S), seen
+-- The book was only closed for a moment.
+local function was_open(data, is_asked)
+    local last = data.snap.sittings[#data.snap.sittings]
+    return not is_asked and last ~= nil and last.book_id == data.book_id and data.now_ts - last.end_ts < MOMENT_S
 end
 
-local function keep_said(data, seen, is_asked)
-    local now_kept, now_seen = {}, { [tostring(data.book_id)] = true }
+local function keep_said(data, is_asked)
+    local now_kept = {}
     for key, value in pairs(data.kept) do now_kept[key] = value end
-    for key, value in pairs(seen) do now_seen[key] = value end
-    -- Asked for, it doesn't take the place of the one that comes by itself.
-    if not is_asked then now_kept[SEEN] = now_seen end
+    if not is_asked then now_kept[SEEN] = { day = data.snap.today } end
     return now_kept
 end
 
--- Whether the end of the chapter may be said: what was said today, or nil.
+-- Whether the end of the chapter may be said.
 local function may_say_chapter(data, is_asked)
     local book = data.snap.books[data.book_id]
-    if data.parts.left or not data.book_id or book and book.finished_day then return nil end
-    local is_over, seen = is_said(data, is_asked)
-    return not is_over and seen or nil
+    if data.parts.left or not data.book_id or book and book.finished_day then return false end
+    return not was_open(data, is_asked)
 end
 
 -- While too little is known for the end of the book: the end of the chapter.
 local function chapter_words(data, is_asked)
-    local chapter, seen = data.chapter, may_say_chapter(data, is_asked)
-    if not seen or type(chapter) ~= "table" or chapter.left_s < SHORT_S or chapter.left_s > LONG_S then return nil end
+    local chapter = data.chapter
+    if not may_say_chapter(data, is_asked) or type(chapter) ~= "table" or chapter.left_s < SHORT_S
+            or chapter.left_s > LONG_S then return nil end
     local profile = require("readingprofile_profile")
     return { big = profile.headline({ chapter.is_book and "road.finish_book" or "road.finish",
             { at = profile.at(chapter.left_s) } }, data.env),
         say = profile.text({ "open.s1", { left_s = math.max(60, chapter.left_s) }, 1 }, data.env) },
-        keep_said(data, seen, is_asked)
+        keep_said(data, is_asked)
 end
 
 -- A book that is new here: how long it will take, and how it compares with the last ones.
 local function new_words(data, is_asked)
     local new = data.parts.fit
-    if not new then return nil end
-    local is_over, seen = is_said(data, is_asked)
-    if is_over then return nil end
+    if not new or was_open(data, is_asked) then return nil end
     local profile = require("readingprofile_profile")
     local told = require("readingprofile_fit").told(new)
     return { big = profile.headline({ new.is_evening and "open.evenings" or "open.days", { days = new.days } }, data.env),
         say = told and profile.text({ "open.s_" .. told, new[told] }, data.env) or nil },
-        keep_said(data, seen, is_asked)
+        keep_said(data, is_asked)
 end
 
 -- For a reader about whom too little is known. Once a day, and never after a real line.
@@ -225,8 +219,7 @@ function opening.words(data, is_asked)
     end
     if not book or book.finished_day and not is_asked then return nil end
 
-    local is_over, seen = is_said(data, is_asked)
-    if is_over then return nil end
+    if was_open(data, is_asked) then return nil end
 
     local line = finish.opening(live, snap, left, data.parts.day, { ts = data.now_ts, utc_offset_min = data.offset })
     if not line then return nil end
@@ -245,7 +238,7 @@ function opening.words(data, is_asked)
     if not big then return nil end
     local second = say(line.key == "left" and "open.where" or "open.s1")
 
-    local kept = keep_said(data, seen, is_asked)
+    local kept = keep_said(data, is_asked)
     kept.said = said
     return { big = big, say = second }, kept
 end

@@ -112,7 +112,7 @@ return {
         none("finished", { finished_day = 20800 })
         none("closed a moment ago", { snap = function(snap)
             local last = snap.sittings[#snap.sittings]
-            last.end_ts = reader.wall - 300
+            last.end_ts = reader.wall - 50
         end })
         none("busy", { profile = function() return nil, "busy" end })
         assert_eq(none("a failing model", { profile = function()
@@ -148,7 +148,7 @@ return {
         reader.stop_plugin()
     end,
 
-    ["until the end of the book is known, the end of the chapter, once a day"] = function()
+    ["until the end of the book is known, the end of the chapter, each time"] = function()
         start()
         local class = getmetatable(open({ unknown = true }).readingprofile.display).__index
         reader.close()
@@ -177,7 +177,7 @@ return {
         each_case({
             { "a chapter", { mid_s = 35 * 60 }, "^You’ll finish this chapter around 21:35.*\nAbout 35 minutes left%.$" },
             { "a book without chapters", { mid_s = 35 * 60, is_book = true }, "^You’ll reach the end around 21:35" },
-            { "nearly over", { mid_s = 299 }, "^Getting to know you" },
+            { "nearly over", { mid_s = 59 }, "^Getting to know you" },
             { "longer than anyone reads on", { mid_s = 9 * 3600, is_book = true }, "^Getting to know you" },
             { "too unsure for the line on the page", { low_s = 900, mid_s = 2100, high_s = 3000 }, "^Getting to know you" },
             { "not known", nil, "^Getting to know you" },
@@ -187,9 +187,7 @@ return {
         end)
         local _, kept = said({ mid_s = 2100 })
         assert_eq(reads, 1, "the history is read once, also after waiting")
-        assert_eq({ said({ mid_s = 2100 }, kept), asked }, { "nil", 1 }, "again on the same day, without waiting")
-        kept.opened.day = kept.opened.day - 1
-        assert_eq(said({ mid_s = 2100 }, kept) ~= "nil", true, "the next day")
+        assert_eq(said({ mid_s = 2100 }, kept) ~= "nil", true, "again on the same day")
         said(true, nil, 9)
         assert_eq(asked, 5, "it doesn't wait for ever")
         reader.stop_plugin()
@@ -227,7 +225,7 @@ return {
             { "new", { new_book = true, unknown = true, snap = new },
                 "^About %S+ of your usual evenings\nLonger sentences than in your last books: about %d+ words, not 2%.$" },
             { "read before", { new_book = true, unknown = true, snap = plain }, "^Getting to know you" },
-            { "said today", { new_book = true, unknown = true, snap = new, again = true }, "^nil$" },
+            { "again on that day", { new_book = true, unknown = true, snap = new, again = true }, "^About %S+ of your usual evenings\n" },
         }, function(row)
             row[2].at_first = count_pages
             row[2].rests = 3
@@ -287,15 +285,16 @@ return {
         reader.stop_plugin()
     end,
 
-    ["once per book and day, with new words the next day"] = function()
+    ["at every opening, also minutes after it was closed, with new words the next day"] = function()
         start()
         local _, first, kept = open({ left_s = 5 * 3600 })
         assert_eq(first ~= nil, true)
         reader.close()
-        local _, again = open({ left_s = 5 * 3600, kept = kept })
-        assert_eq(again, nil)
+        local _, again = open({ left_s = 5 * 3600, kept = kept, snap = function(snap)
+            snap.sittings[#snap.sittings].end_ts = reader.wall - 275
+        end })
+        assert_eq(again ~= nil, true)
         reader.close()
-        kept.opened.day = kept.opened.day - 1
         for _, item in pairs(kept.said) do item[1] = item[1] - 1 end
         local _, later = open({ left_s = 5 * 3600, kept = kept })
         assert_eq(later ~= nil and later ~= first, true, tostring(later))
@@ -315,7 +314,7 @@ return {
         reader.stop_plugin()
     end,
 
-    ["asked for: as often as wanted, and the one of the day still comes"] = function()
+    ["asked for: as often as wanted, also right after the book was closed"] = function()
         start(false)
         local ui = open({})
         assert_eq(band(), nil, "switched off")
