@@ -2716,7 +2716,8 @@ end
 
 -- The reader's own switch stays as it is: ticked again, all is as it was.
 function recorder.switch_off()
-    recorder.stop()
+    protect("stop", recorder.stop)
+    history.stopped = true -- also after an error
     history.is_switched_off, history.is_wanted = true, false
     UIManager:unschedule(load_step)
     UIManager:unschedule(relearn_step)
