@@ -3254,7 +3254,7 @@ msgid "Nothing read in the last 7 days"
 msgstr ""
 
 #. On a home screen.
-#: home.seven
+#: home.seven, home.shelf_say
 msgid "In the last 7 days."
 msgstr ""
 
@@ -3265,6 +3265,37 @@ msgstr ""
 #: home.seven
 msgid "In the last 7 days, {today_s:length} of it today."
 msgstr ""
+
+#. On a home screen.
+#: home.your_shelf
+msgid "Reading profile: your shelf"
+msgstr ""
+
+#. Small text over the headline.
+#. Over a drawing of the books read in the last 7 days, standing on a shelf.
+#: label.shelf
+msgid "Your shelf"
+msgstr ""
+
+#. On a home screen.
+#. {from}: a time of the day, or a place in the book, 0 to 100. {to}: a time of the day, or a place in the book, 0 to 100.
+#. Example: From 21% to 23%
+#. Large letters, under a book's title: how far the reader got in it in the last 7 days.
+#: home.shelf_book
+msgid "From {from}% to {to}%"
+msgstr ""
+
+#. On a home screen.
+#. {books}: a number of books.
+#. Example: 3 books
+#. Message while a saved copy is brought back.
+#. {books}: a number of books.
+#. Example: 1 book
+#: home.shelf_books, import.books
+msgid "{books} book"
+msgid_plural "{books} books"
+msgstr[0] ""
+msgstr[1] ""
 
 #. On a home screen.
 #: home.know
@@ -3483,15 +3514,6 @@ msgstr ""
 #: import.kept
 msgid "What was here before is kept in this file:"
 msgstr ""
-
-#. Message while a saved copy is brought back.
-#. {books}: a number of books.
-#. Example: 1 book
-#: import.books
-msgid "{books} book"
-msgid_plural "{books} books"
-msgstr[0] ""
-msgstr[1] ""
 
 #. Message while a saved copy is brought back.
 #. {days}: a number of days.

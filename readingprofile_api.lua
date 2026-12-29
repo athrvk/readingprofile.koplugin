@@ -160,6 +160,8 @@ local function gather(data)
     local is_fine, chapter = pcall(last_chapter, data)
     if is_fine then facts.last_chapter = chapter else profile.report("the last chapter", chapter) end
     facts.days = last_days(snap)
+    local has_shelf, shelf = pcall(require("readingprofile_shelf").of, snap)
+    if has_shelf then facts.shelf = shelf else profile.report("the shelf", shelf) end
     local function read_s(day) return snap.days[day] and snap.days[day].read_s or 0 end
     facts.today_s, facts.last_7_days_s = read_s(snap.today), 0
     for day = snap.today - 7, snap.today - 1 do facts.last_7_days_s = facts.last_7_days_s + read_s(day) end

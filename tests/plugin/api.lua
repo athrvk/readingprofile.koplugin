@@ -79,6 +79,8 @@ local function with_simpleui(parts, fn)
     if not ok then error(err, 0) end
 end
 
+local BLACK, WHITE = require("ffi/blitbuffer").COLOR_BLACK, require("ffi/blitbuffer").COLOR_WHITE
+
 -- SimpleUI's side: its settings and styles as far as our module asks for them, and a
 -- home screen that builds the module when it is redrawn.
 local function stand_in()
@@ -101,7 +103,7 @@ local function stand_in()
         ["infra/sui_store"] = { readSetting = function() end },
         ["features/sui_style"] = { FS_TITLE = 24, FS_DETAIL = 16, textColor = function(_, _, color) return color end,
             getTextFace = function(_, size) return require("ui/font"):getFace("cfont", size), false end },
-        ["features/sui_module_chrome"] = { PLAIN_INK = {} },
+        ["features/sui_module_chrome"] = { PLAIN_INK = { blk = BLACK, sub = BLACK } },
         ["screens/sui_homescreen"] = home,
     }
 end
@@ -177,6 +179,17 @@ return {
             local api, f = start(case[2])
             local other, id = require("readingprofile_other"), next(f.snap.books)
             f.snap.books[id].finished_day = nil
+            -- On the shelf: a full day, a finished book, one that is half read.
+            local many = {}
+            for i = 1, 40 do
+                many[i], f.snap.books[1000 + i] = { read_s = 60 * i, place = i / 40 }, { title = "Made-up Book " .. i }
+            end
+            f.snap.books[1040].finished_day = f.snap.today - 1
+            for ago, books in pairs({ [0] = { [1001] = { read_s = 1800, place = 0.5 } }, [1] = { [1040] = { read_s = 3000 } } }) do
+                f.snap.days[f.snap.today - ago].books = books
+            end
+            f.snap.days[f.snap.today - 2].books = {}
+            for i, book in ipairs(many) do f.snap.days[f.snap.today - 2].books[1000 + i] = book end
             reader.wall = f.snap.today * 86400 + case.at * 3600
             local profile = reader.recorder.profile
             reader.recorder.profile = function()
@@ -206,8 +219,19 @@ return {
                 assert_eq(opened, "book.epub")
 
                 local week, sum = build("_week").rp_words, 0
+                assert_eq(#build("_shelf").rp_words.days, 7)
+                for _, name in ipairs({ "_week", "_shelf" }) do
+                    local screen = require("ffi/blitbuffer").new(600, 600)
+                    build(name):paintTo(screen, 0, 0)
+                    -- On a dark tile the ink is white.
+                    ctx.ink = { blk = WHITE, sub = WHITE }
+                    screen:fill(BLACK)
+                    build(name):paintTo(screen, 0, 0)
+                    ctx.ink = nil
+                    screen:free()
+                end
                 assert_eq({ #week.days, week.days[7].day }, { 7, f.snap.today })
-                for _, day in ipairs(week.days) do for _, read_s in ipairs(day) do sum = sum + read_s end end
+                for _, day in ipairs(week.days) do sum = sum + day.read_s end
                 local want = 0
                 for day = f.snap.today - 6, f.snap.today do want = want + (f.snap.days[day] and f.snap.days[day].read_s or 0) end
                 assert_eq(math.abs(sum - want) < 1, true, "the days add up")
@@ -368,7 +392,7 @@ return {
                 ["features/sui_style"] = {}, ["features/sui_module_chrome"] = {} }, function()
                 simpleui.register({})
                 simpleui.register({})
-                assert_eq({ times, got.id, got.default_on, got.enabled_key }, { 3, "readingprofile_book", false, "readingprofile_book_enabled" })
+                assert_eq({ times, got.id, got.default_on, got.enabled_key }, { 4, "readingprofile_book", false, "readingprofile_book_enabled" })
                 local lines = with_warnings(function()
                     assert_eq({ got.build(500, { pfx = "x_" }), got.getHeight({ pfx = "x_" }) }, { nil, 0 })
                 end)

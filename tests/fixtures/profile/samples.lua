@@ -46,6 +46,7 @@ return {
         ["open.weekend"] = { [2] = { is_likely = true } },
         ["home.finish"] = { [2] = { soon = true }, [3] = { weekend = "could" }, [4] = { weekend = "likely" } },
         ["home.seven"] = { [2] = { read_s = 6000, today_s = 1500 } },
+        ["home.shelf_books"] = { [1] = { books = 3 } },
         ["import.gone"] = { [2] = { days = 0, read_s = 100 }, [3] = { days = 0, read_s = 20 } },
         ["import.dates"] = { [2] = { last_day = DAY - 12 } },
         ["ask.delete_book"] = { [2] = { days = 0 } },

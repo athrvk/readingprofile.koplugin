@@ -1,7 +1,7 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 --[[
 Modules for the home screen of the plugin SimpleUI: the book to go on with, the last
-seven days as a picture, and one discovery a day. A tap opens the book, or the page
+seven days as bars and as books on a shelf, and one discovery a day. A tap opens the book, or the page
 behind it.
 
     simpleui.register(plugin)    plugin: ours. Call it whenever KOReader makes it
@@ -12,6 +12,7 @@ until then it is off. Without SimpleUI, or if its contract has changed, nothing
 happens. Fonts, sizes and colours are SimpleUI's, so that it looks like its neighbours.
 ]]
 
+local Blitbuffer = require("ffi/blitbuffer")
 local GestureRange = require("ui/gesturerange")
 local Geom = require("ui/geometry")
 local HorizontalGroup = require("ui/widget/horizontalgroup")
@@ -22,16 +23,22 @@ local TextWidget = require("ui/widget/textwidget")
 local UIManager = require("ui/uimanager")
 local VerticalGroup = require("ui/widget/verticalgroup")
 local VerticalSpan = require("ui/widget/verticalspan")
+local Widget = require("ui/widget/widget")
 local logger = require("logger")
 local _ = require("readingprofile_l10n")
 local api = require("readingprofile_api")
 local phrases = require("readingprofile_phrases")
+local shelf = require("readingprofile_shelf")
 
 local ID = "readingprofile"
 local HEADLINE_LINES, SENTENCE_LINES = 2, 3
 local ELEMENTS = { "headline", "sentence" }
 -- A full bar of the week is the longest day, but never less than this.
 local FULL_S = 1800
+-- The parts of the day, from light to dark. On a dark tile the other way round.
+local BAND_GREYS = { m = 0xCC, d = 0x99, e = 0x55, n = 0x00 }
+-- The shelf: how tall the highest book is, in lines of text.
+local BOOK_LINES = 4
 
 local simpleui = {}
 
@@ -61,7 +68,11 @@ local function look(words)
     local parts = { words.top or "", words.big, words.say or "" }
     for _i, day in ipairs(words.days or {}) do
         parts[#parts + 1] = day.day
-        for _j, read_s in ipairs(day) do parts[#parts + 1] = "+" .. math.floor(read_s / 60) end
+        parts[#parts + 1] = math.floor(day.read_s / 60)
+        for _j, band in ipairs(shelf.BANDS) do parts[#parts + 1] = math.floor(day.band_s[band] / 60) end
+        for _j, book in ipairs(day.books) do
+            parts[#parts + 1] = ("%d %d %d"):format(book.id, book.read_s / 60, (book.is_finished and 1 or book.place or 0) * 100)
+        end
     end
     return table.concat(parts, "\n")
 end
@@ -111,17 +122,19 @@ local function continue_words(facts)
 end
 
 local function week_words(facts)
-    if not facts.days then return nil end
-    local sum, today = 0, 0
-    for i, day in ipairs(facts.days) do
-        for _j, read_s in ipairs(day) do
-            sum = sum + read_s
-            if i == #facts.days then today = today + read_s end
-        end
-    end
-    local values = { read_s = sum, today_s = today }
-    return { big = sum >= 60 and say("sofar.big", values) or say("home.week_none"), days = facts.days,
-        say = sum >= 60 and say("home.seven", values) or nil }
+    if not facts.shelf then return nil end
+    local days, sum = facts.shelf.days, 0
+    for _i, day in ipairs(days) do sum = sum + day.read_s end
+    if sum < 60 then return { big = say("home.week_none"), days = days } end
+    local values = { read_s = sum, today_s = days[#days].read_s }
+    return { big = say("sofar.big", values), say = say("home.seven", values), days = days }
+end
+
+local function shelf_words(facts)
+    if not facts.shelf then return nil end
+    local days, line = facts.shelf.days, facts.shelf.line
+    if not line then return { big = say("home.week_none"), days = days, is_shelf = true } end
+    return { top = line.title, big = say(line.key, line.values), say = say("home.shelf_say"), days = days, is_shelf = true }
 end
 
 -- What each module says of the facts: { top, big, say, days }, false for no place at all, or nil if
@@ -131,6 +144,8 @@ local MODULES = {
         before = { "home.open_book" }, opens_book = true, event = "onShowReadingBook", words = continue_words },
     { id = ID .. "_week", name = "home.your_week", label = "label.week", learning = { "home.learning", "home.learning_s" },
         event = "onShowReadingProfile", rows = 7, words = week_words },
+    { id = ID .. "_shelf", name = "home.your_shelf", label = "label.shelf", learning = { "home.learning", "home.learning_s" },
+        event = "onShowReadingProfile", rows = 7, words = shelf_words },
     { id = ID, name = "home.know", label = "home.know_label", learning = { "home.learning", "home.learning_s" },
         event = "onShowReadingProfile",
         words = function(facts) return facts.discovery or facts.line and false end },
@@ -173,6 +188,78 @@ local function open_page(event)
     end
     if plugin then plugin[event](plugin) end
     return true
+end
+
+-- The shelf -----------------------------------------------------------------------------
+
+-- Black, or white on a dark tile, and what goes with it.
+local function shades(ink)
+    local is_dark = ink:getColor8().a < 0x80
+    return { read = is_dark and Blitbuffer.COLOR_GRAY_2 or Blitbuffer.COLOR_WHITE,
+        left = is_dark and Blitbuffer.COLOR_GRAY_D or Blitbuffer.COLOR_GRAY_5,
+        band = is_dark and Blitbuffer.COLOR_WHITE or Blitbuffer.COLOR_BLACK }
+end
+
+local Bookshelf = Widget:extend{}
+
+function Bookshelf:getSize()
+    local line = self.line_h
+    -- Above the books there is room for the mark of a finished one.
+    self.book_h, self.board_h = math.floor(line * BOOK_LINES), math.max(2, math.floor(line * 0.16))
+    return Geom:new{ w = self.width, h = line + self.book_h + self.board_h }
+end
+
+function Bookshelf:paint_text(bb, words, middle, bottom)
+    local widget = TextWidget:new{ text = words, face = self.face, bold = true, fgcolor = self.ink }
+    local size = widget:getSize()
+    widget:paintTo(bb, math.floor(middle - size.w / 2), math.floor(bottom - size.h))
+    widget:free()
+end
+
+-- One book: dark up to where the reader is in it, with the bands of a spine.
+function Bookshelf:paint_book(bb, x, bottom, w, h, place, color)
+    local round, thin = math.min(4, math.floor(w / 4)), math.max(1, math.floor(self.line_h / 14))
+    local read_h = math.floor(h * place + 0.5)
+    bb:paintRoundedRect(x, bottom - h, w, h, read_h >= h and color.read or color.left, round)
+    if read_h > 0 and read_h < h then
+        bb:paintRect(x, bottom - read_h, w, math.max(0, read_h - round), color.read)
+        bb:paintRoundedRect(x, bottom - math.min(read_h, 2 * round + 1), w, math.min(read_h, 2 * round + 1), color.read, round)
+    end
+    for _i, part in ipairs({ 0.1, 0.15, 0.85, 0.9 }) do
+        bb:paintRect(x, bottom - h + math.floor(h * part), w, thin, color.band)
+    end
+    bb:paintBorder(x, bottom - h, w, h, thin, color.read, round)
+end
+
+function Bookshelf:paintTo(bb, x, y)
+    local size, color = self:getSize(), shades(self.ink)
+    self.dimen = Geom:new{ x = x, y = y, w = size.w, h = size.h }
+    local bottom, gap = y + size.h - self.board_h, math.max(1, math.floor(self.column * 0.02))
+    local least, pile_w = math.max(6, math.floor(self.room * 0.07)), math.floor(self.room * 0.25)
+    for i, day in ipairs(self.days) do
+        local widths, in_pile = shelf.widths(day.books, self.room, least, gap, pile_w)
+        local sum = gap * math.max(0, #widths - 1) + (in_pile > 0 and pile_w + gap or 0)
+        for _j, width in ipairs(widths) do sum = sum + width end
+        local at = x + math.floor(self.column * (i - 0.5) - sum / 2)
+        for j, width in ipairs(widths) do
+            local book = day.books[j]
+            local h = math.floor(self.book_h * shelf.height(book.id))
+            self:paint_book(bb, at, bottom, width, h, book.is_finished and 1 or book.place or 0, color)
+            if book.is_finished then self:paint_text(bb, "✓", at + width / 2, bottom - h) end
+            at = at + width + gap
+        end
+        if in_pile > 0 then
+            local h = math.max(4, math.floor(self.line_h * 0.3))
+            local count = math.min(in_pile, 4)
+            for j = 1, count do
+                local inset = j % 2 * math.floor(pile_w * 0.1)
+                bb:paintRect(at + inset, bottom - j * h, pile_w - 2 * inset, h - 1, color.left)
+                bb:paintBorder(at + inset, bottom - j * h, pile_w - 2 * inset, h - 1, 1, color.read)
+            end
+            self:paint_text(bb, "+" .. in_pile, at + pile_w / 2, bottom - count * h)
+        end
+    end
+    bb:paintRect(x, bottom, size.w, self.board_h, color.read)
 end
 
 -- The module ----------------------------------------------------------------------------
@@ -222,9 +309,10 @@ local function make_module(kind)
         local function face_of(element, size)
             return Style.getTextFace(styles[element], math.max(7, math.floor(size * scale * styles[element].scale)))
         end
-        local function text(string_, element, size, color, lines, width)
+        local function text(string_, element, size, color, lines, width, alignment, is_bold)
             local face, bold = face_of(element, size)
-            local options = { text = string_, face = face, bold = bold, width = width or w, alignment = width and "left" or align,
+            bold = is_bold or bold
+            local options = { text = string_, face = face, bold = bold, width = width or w, alignment = alignment or align,
                 fgcolor = Style.textColor(styles[element], ctx.palette, color) }
             local box = UI.makeTextBox(options, ctx.text_alpha)
             local inner = box._inner or box
@@ -238,36 +326,108 @@ local function make_module(kind)
         end
         local gap = math.max(1, math.floor(UI.PAD2 / 2 * scale))
 
-        -- A row for each day, a mark for each sitting, as in the profile.
-        local function rows(days)
+        -- The largest size up to that of the sentence at which each of them fits into `room`.
+        local function size_for(list, room)
             local face, bold = face_of("sentence", Style.FS_DETAIL)
-            local labels, label_w, full = {}, 0, FULL_S
-            for i, day in ipairs(days) do
-                labels[i] = i == #days and say("label.today") or phrases.weekday_short(day.day, _.env())
-                local one = TextWidget:new{ text = labels[i], face = face, bold = bold }
-                label_w = math.max(label_w, one:getSize().w)
-                one:free()
-                local sum = 0
-                for _j, read_s in ipairs(day) do sum = sum + read_s end
-                full = math.max(full, sum)
+            local widest = 1
+            for _i, one in ipairs(list) do
+                local widget = TextWidget:new{ text = one, face = face, bold = bold or true }
+                widest = math.max(widest, widget:getSize().w)
+                widget:free()
             end
-            label_w = math.ceil(label_w) + 2
-            local list = VerticalGroup:new{ align = "left" }
+            return Style.FS_DETAIL * math.min(1, room / widest)
+        end
+
+        local function short_time(read_s)
+            local minutes = math.floor(read_s / 60 + 0.5)
+            return minutes < 1 and "–" or phrases.short(minutes * 60, _.env()), minutes
+        end
+
+        -- A bar for each day: its times of the day from light to dark, and what they add up to.
+        local function rows_of(days)
+            local names, times, full, seen = {}, {}, FULL_S, {}
             for i, day in ipairs(days) do
-                local row = HorizontalGroup:new{ align = "center",
-                    text(labels[i], "sentence", Style.FS_DETAIL, ink.sub, 1, label_w), HorizontalSpan:new{ width = UI.PAD2 } }
-                local bar_h = math.max(2, math.floor(row[1]:getSize().h * 0.42))
-                local space = math.max(2, math.floor(bar_h / 4))
-                local room = w - label_w - UI.PAD2 - space * math.max(0, #day - 1)
-                for j, read_s in ipairs(day) do
-                    if j > 1 then row[#row + 1] = HorizontalSpan:new{ width = space } end
-                    row[#row + 1] = LineWidget:new{ background = ink.blk,
-                        dimen = Geom:new{ w = math.max(2, math.floor(room * read_s / full)), h = bar_h } }
+                names[i] = i == #days and say("label.today") or phrases.weekday_short(day.day, _.env())
+                times[i] = short_time(day.read_s)
+                full = math.max(full, day.read_s)
+                for _j, band in ipairs(shelf.BANDS) do seen[band] = seen[band] or day.band_s[band] >= 60 end
+            end
+            local function column(list)
+                local widest = 0
+                for i, one in ipairs(list) do
+                    local face, bold = face_of("sentence", Style.FS_DETAIL)
+                    local widget = TextWidget:new{ text = one, face = face, bold = i == #list or bold }
+                    widest = math.max(widest, widget:getSize().w)
+                    widget:free()
                 end
+                return math.ceil(widest) + 2
+            end
+            local names_w, times_w = column(names), column(times)
+            local room = w - names_w - times_w - 2 * UI.PAD2
+            local on_dark = ink.blk:getColor8().a >= 0x80
+            local function grey(band) return Blitbuffer.Color8(on_dark and 0xFF - BAND_GREYS[band] or BAND_GREYS[band]) end
+            local list, bar_h = VerticalGroup:new{ align = "left" }, nil
+            for i, day in ipairs(days) do
+                local is_today = i == #days
+                local color = is_today and ink.blk or ink.sub
+                local name = text(names[i], "sentence", Style.FS_DETAIL, color, 1, names_w, "left", is_today)
+                bar_h = bar_h or math.max(2, math.floor(name:getSize().h * 0.5))
+                local row, used = HorizontalGroup:new{ align = "center", name, HorizontalSpan:new{ width = UI.PAD2 } }, 0
+                for _j, band in ipairs(shelf.BANDS) do
+                    local bar_w = math.floor(room * day.band_s[band] / full)
+                    if day.band_s[band] >= 60 then
+                        bar_w = math.min(math.max(2, bar_w), room - used)
+                        row[#row + 1] = LineWidget:new{ background = grey(band), dimen = Geom:new{ w = bar_w, h = bar_h } }
+                        used = used + bar_w
+                    end
+                end
+                row[#row + 1] = HorizontalSpan:new{ width = room - used + UI.PAD2 }
+                row[#row + 1] = text(times[i], "sentence", Style.FS_DETAIL, color, 1, times_w, "right", is_today)
                 list[i] = row
             end
-            -- As wide as the others, whatever was read.
-            return HorizontalGroup:new{ list, HorizontalSpan:new{ width = math.max(0, w - list:getSize().w) } }
+            -- What the greys mean, for those that are there.
+            local legend = HorizontalGroup:new{ align = "center" }
+            for _i, band in ipairs(shelf.BANDS) do
+                if seen[band] then
+                    local face, bold = face_of("sentence", Style.FS_DETAIL * 0.85)
+                    legend[#legend + 1] = HorizontalSpan:new{ width = #legend > 0 and 2 * UI.PAD2 or 0 }
+                    legend[#legend + 1] = LineWidget:new{ background = grey(band), dimen = Geom:new{ w = bar_h, h = bar_h } }
+                    legend[#legend + 1] = HorizontalSpan:new{ width = math.floor(UI.PAD2 / 2) }
+                    legend[#legend + 1] = TextWidget:new{ text = say("band." .. band), face = face, bold = bold, fgcolor = ink.sub }
+                end
+            end
+            if #legend > 0 then
+                list[#list + 1] = VerticalSpan:new{ width = gap }
+                list[#list + 1] = HorizontalGroup:new{ HorizontalSpan:new{ width = names_w + UI.PAD2 }, legend }
+            end
+            return list
+        end
+
+        -- A shelf with the books of each day, and the time under it.
+        local function shelf_of(days)
+            local column = math.floor(w / #days)
+            local names, times, clocks = {}, {}, {}
+            for i, day in ipairs(days) do
+                names[i] = i == #days and say("label.today") or phrases.weekday_short(day.day, _.env())
+                local minutes
+                times[i], minutes = short_time(day.read_s)
+                -- Hours and minutes in words are long in some languages.
+                clocks[i] = minutes < 60 and times[i] or ("%d:%02d"):format(minutes / 60, minutes % 60)
+            end
+            local room = column - 2 * math.max(1, math.floor(column * 0.03))
+            if size_for(times, room) < Style.FS_DETAIL then times = clocks end
+            local function row(list, size)
+                local group = HorizontalGroup:new{ align = "top" }
+                for i, one in ipairs(list) do
+                    group[i] = text(one, "sentence", size, i == #list and ink.blk or ink.sub, 1, column, "center", i == #list)
+                end
+                return group
+            end
+            local row1, row2 = row(names, size_for(names, room)), row(times, size_for(times, room))
+            local face = face_of("sentence", Style.FS_DETAIL * 0.8)
+            local books = Bookshelf:new{ width = w, column = column, room = room, line_h = row1:getSize().h, days = days,
+                face = face, ink = ink.blk }
+            return VerticalGroup:new{ align = "left", books, VerticalSpan:new{ width = gap }, row1, row2 }
         end
 
         local group = VerticalGroup:new{ align = "center", VerticalSpan:new{ width = UI.PAD2 } }
@@ -280,7 +440,7 @@ local function make_module(kind)
         if words.say then add(text(words.say, "sentence", Style.FS_DETAIL, ink.sub, SENTENCE_LINES)) end
         if words.days then
             add(VerticalSpan:new{ width = gap })
-            add(rows(words.days))
+            add(words.is_shelf and shelf_of(words.days) or rows_of(words.days))
         end
         group[#group + 1] = VerticalSpan:new{ width = UI.PAD2 }
         return group

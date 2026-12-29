@@ -293,6 +293,10 @@ local function slow(data, now, offset)
             d.books[v.book] = b
             b.read_s = b.read_s + v.read_s
             if v.is_read then b.pages, b.units = b.pages + 1, b.units + v.units end
+            local progress, pages = v.row.progress, v.row.page_count
+            if progress and (v.is_read or not b.place) then
+                b.place = math.floor(math.min(1, progress + (v.is_read and pages and (v.row.page_share or 1) / pages or 0)) * 1000 + 0.5) / 1000
+            end
         end
         if day >= first_day or by_day[day] then out.days[day] = d end
     end

@@ -907,6 +907,11 @@ add("home.seven", 0,
     { "In the last 7 days." },
     { "In the last 7 days, {today_s:length} of it today.", when = "read today, and before",
         test = function(v) return v.today_s >= 60 and v.read_s - v.today_s >= 60 end })
+add("home.your_shelf", 0, { "Reading profile: your shelf" })
+add("label.shelf", 0, { "Your shelf", note = "Over a drawing of the books read in the last 7 days, standing on a shelf." })
+add("home.shelf_book", 0, { "From {from}% to {to}%", note = "Large letters, under a book's title: how far the reader got in it in the last 7 days." })
+add("home.shelf_books", 0, { "{books} books", one = "{books} book", count = "books" })
+add("home.shelf_say", 0, { "In the last 7 days." })
 add("home.know", 0, { "Reading profile: did you know" })
 add("home.know_label", 0, { "Did you know", note = "Above one new line about the reader each day." })
 add("home.guess", 0, { "This is a first guess." })

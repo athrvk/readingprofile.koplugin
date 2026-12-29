@@ -115,7 +115,7 @@ spec["one evening, every figure"] = function()
     assert_eq(snap.days, { [MONDAY_NO] = { read_s = 465, pages = 3, units = 550, sittings = 1, reading = true,
         recorded = true, weekday = 1, band_s = { m = 0, d = 0, e = 360, n = 105 }, hour_s = { [20] = 360,
             [21] = 105 },
-        books = { [1] = { read_s = 465, pages = 3, units = 550 } }, again = 0, slept = 0, text_pages = 3,
+        books = { [1] = { read_s = 465, pages = 3, units = 550, place = 0.03 } }, again = 0, slept = 0, text_pages = 3,
         end_pages = 1 } })
     assert_eq(snap.months, { ["2024-01"] = { read_s = 465, pages = 3, reading_days = 1 } })
     assert_eq(snap.sittings, { { start_ts = MONDAY + 20 * HOUR_S + 58 * 60, utc_offset_min = 0, day = MONDAY_NO,

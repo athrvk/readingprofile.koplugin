@@ -3156,6 +3156,25 @@ msgid "In the last 7 days, {today_s:length} of it today."
 msgstr "최근 7일 동안, 그중 오늘 {today_s:length}."
 
 #. On a home screen.
+#: home.your_shelf
+msgid "Reading profile: your shelf"
+msgstr "독서 프로필: 내 책장"
+
+#. Small text over the headline.
+#. Over a drawing of the books read in the last 7 days, standing on a shelf.
+#: label.shelf
+msgid "Your shelf"
+msgstr "내 책장"
+
+#. On a home screen.
+#. {from}: a time of the day, or a place in the book, 0 to 100. {to}: a time of the day, or a place in the book, 0 to 100.
+#. Example: From 21% to 23%
+#. Large letters, under a book's title: how far the reader got in it in the last 7 days.
+#: home.shelf_book
+msgid "From {from}% to {to}%"
+msgstr "{from}%에서 {to}%까지"
+
+#. On a home screen.
 #: home.know
 msgid "Reading profile: did you know"
 msgstr "독서 프로필: 알고 계셨나요"

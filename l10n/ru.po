@@ -3346,6 +3346,25 @@ msgid "In the last 7 days, {today_s:length} of it today."
 msgstr "За последние 7 дней, из них сегодня {today_s:length}."
 
 #. On a home screen.
+#: home.your_shelf
+msgid "Reading profile: your shelf"
+msgstr "Читательский профиль: ваша полка"
+
+#. Small text over the headline.
+#. Over a drawing of the books read in the last 7 days, standing on a shelf.
+#: label.shelf
+msgid "Your shelf"
+msgstr "Ваша полка"
+
+#. On a home screen.
+#. {from}: a time of the day, or a place in the book, 0 to 100. {to}: a time of the day, or a place in the book, 0 to 100.
+#. Example: From 21% to 23%
+#. Large letters, under a book's title: how far the reader got in it in the last 7 days.
+#: home.shelf_book
+msgid "From {from}% to {to}%"
+msgstr "От {from}% до {to}%"
+
+#. On a home screen.
 #: home.know
 msgid "Reading profile: did you know"
 msgstr "Читательский профиль: знаете ли вы"

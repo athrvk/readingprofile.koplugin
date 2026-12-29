@@ -49,7 +49,7 @@ local compare = require("readingprofile_compare")
 local constants = require("readingprofile_constants")
 local heartbeat = require("readingprofile_heartbeat")
 
-local tally = { NAME = "profile", VERSION = "profile-8" }
+local tally = { NAME = "profile", VERSION = "profile-9" }
 
 local Tally = {}
 Tally.__index = Tally
@@ -817,6 +817,10 @@ function rows.page_view(self, row, id)
     local in_day = entry.books[key] or { 0, 0, 0 }
     entry.books[key] = in_day
     in_day[1] = in_day[1] + ms
+    -- Where the reader is in it: behind the last page read, or where it was only opened.
+    if progress and (is_read or not in_day[4]) then
+        in_day[4] = math.floor(math.min(1, progress + (is_read and page and page * (share or 1) or 0)) * 1000 + 0.5) / 1000
+    end
     for _, sums in ipairs({ s.totals, entry, book, sitting }) do plus(sums, "ms", ms) end
     plus(entry.hours, tostring(hour), ms)
     plus(s.hours, hour + 1, ms)
@@ -1095,7 +1099,7 @@ function Tally:day_out(day, entry, first_day)
     end
     for band, ms in pairs(bands) do out.band_s[band] = ms / 1000 end
     for key, sums in pairs(entry.books) do
-        out.books[tonumber(key)] = { read_s = sums[1] / 1000, pages = sums[2], units = sums[3] }
+        out.books[tonumber(key)] = { read_s = sums[1] / 1000, pages = sums[2], units = sums[3], place = sums[4] }
     end
     return out
 end
