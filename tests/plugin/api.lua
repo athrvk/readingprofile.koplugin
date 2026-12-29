@@ -109,7 +109,7 @@ local function stand_in()
 end
 
 return {
-    ["a real history: said without a book, redrawn only for new words, gone after deleting"] = function()
+    ["a real history: said without a book, redrawn only for new words, gone after deleting or when we are switched off"] = function()
         reader.start_plugin()
         G_reader_settings:saveSetting("readingprofile", { line_hint = true, installed = true, opening = false })
         for _ = 1, 3 do
@@ -159,6 +159,10 @@ return {
             facts = assert(api.facts())
             assert_eq({ facts.line, facts.telling, facts.book }, {})
             assert_eq({ home.text():match("^[^\n]*"), home.redraws }, { "Learning how you read", 3 })
+
+            require("readingprofile_recorder").switch_off()
+            simpleui.refresh()
+            assert_eq({ home.content, home.redraws }, { nil, 4 }, "switched off in Plugin management: no block")
         end)
         reader.stop_plugin()
     end,

@@ -5,6 +5,7 @@ seven days as bars and as books on a shelf, and one question a day about the own
 opens the book, or the page behind it; on an answer it shows the right one.
 
     simpleui.register(plugin)    plugin: ours. Call it whenever KOReader makes it
+    simpleui.refresh()           draws the home screen again if it would say something else now
 
 The contract is SimpleUI's, "ADDING AN EXTERNAL MODULE" in its
 modules/sui_moduleregistry.lua. The reader adds a module in SimpleUI's own menu;
@@ -31,6 +32,7 @@ local _ = require("readingprofile_l10n")
 local api = require("readingprofile_api")
 local phrases = require("readingprofile_phrases")
 local quiz = require("readingprofile_quiz")
+local recorder = require("readingprofile_recorder")
 local shelf = require("readingprofile_shelf")
 
 local ID = "readingprofile"
@@ -107,6 +109,8 @@ local function refresh_if_new()
         end
     end
 end
+
+simpleui.refresh = refresh_if_new
 
 local function sentences(...)
     local list = {}
@@ -348,6 +352,7 @@ local function make_module(kind)
     end
 
     local function words_of(ctx)
+        if recorder.is_switched_off() then return { is_empty = true } end
         if kind.replaced_by and Settings:readSetting((ctx.pfx or "") .. kind.replaced_by .. "_enabled") == true then
             return { is_empty = true }
         end

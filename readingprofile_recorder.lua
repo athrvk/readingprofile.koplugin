@@ -7,6 +7,8 @@ KOReader's documents, windows and events; main.lua forwards the events.
     r = recorder.new(ui)               one per open document
     r:handle("PageUpdate", ...)        any event in recorder.events
     recorder.is_on(), recorder.set_on(on, r)
+    recorder.switch_off(), recorder.is_switched_off()    in KOReader's Plugin management:
+                                       nothing more until KOReader restarts
     recorder.is_running() -> running, file problem
     recorder.export(path, share_safe) -> ok, err, rows
     recorder.profile(is_all) -> what the profile page is made from | nil, "busy" | "error"
@@ -298,6 +300,7 @@ closed and opened again.
     paused       a saved copy is being brought back: the file belongs to it alone. The
                  recorder of the open book, or true
     stopped      KOReader is on its way out: nothing is written any more
+    is_switched_off  in KOReader's Plugin management. `stopped`, but KOReader goes on
     sitting_s    awake time of the finished views in this sitting
     left_at      boot clock when the last view ended
 ]]
@@ -2671,6 +2674,7 @@ end
 -- The app --------------------------------------------------------------------------------------------------------
 
 function recorder.is_on()
+    if history.is_switched_off then return false end
     local settings = G_reader_settings:readSetting(SETTINGS_KEY)
     return type(settings) ~= "table" or settings.recording ~= false
 end
@@ -2709,6 +2713,18 @@ function recorder.stop()
     end
     history.stopped = true
 end
+
+-- The reader's own switch stays as it is: ticked again, all is as it was.
+function recorder.switch_off()
+    recorder.stop()
+    history.is_switched_off, history.is_wanted = true, false
+    UIManager:unschedule(load_step)
+    UIManager:unschedule(relearn_step)
+    UIManager:unschedule(flush_states)
+    unwrap(UIManager, "quit")
+end
+
+function recorder.is_switched_off() return history.is_switched_off == true end
 
 -- version: the plugin's own, which KOReader takes from _meta.lua.
 function recorder.start(version)

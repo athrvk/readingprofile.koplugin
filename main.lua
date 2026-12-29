@@ -85,7 +85,34 @@ local function show_problem()
     })
 end
 
+-- KOReader calls this when we are switched off or deleted in its Plugin management. It goes on
+-- making us for every book and list of files until it is restarted.
+function ReadingProfile:stopPlugin()
+    if self.opening then safely("the opening line", self.opening.close, self.opening) end
+    recorder.switch_off()
+    self:giveBarsBack()
+    -- Not by require: the files may be gone already.
+    local simpleui = package.loaded["readingprofile_simpleui"]
+    if simpleui then safely("the home screen", simpleui.refresh) end
+end
+
+-- Also if there was nobody whom KOReader could tell.
+function ReadingProfile:isSwitchedOff()
+    local disabled = G_reader_settings:readSetting("plugins_disabled")
+    if type(disabled) == "table" and disabled[ReadingProfile.name] and not recorder.is_switched_off() then
+        self:stopPlugin()
+    end
+    return recorder.is_switched_off()
+end
+
+-- All that KOReader tells us, and the actions, come through here.
+function ReadingProfile:handleEvent(event)
+    if self:isSwitchedOff() then return end
+    return WidgetContainer.handleEvent(self, event)
+end
+
 function ReadingProfile:init()
+    if self:isSwitchedOff() then return end
     -- Nothing saved yet: it has just been installed. false: it had to wait, see introduce.
     local is_new = G_reader_settings:hasNot(SETTINGS_KEY) or settings().installed == false
     local ok, err = pcall(function()
@@ -695,7 +722,8 @@ function ReadingProfile:addToMainMenu(menu_items)
     -- Only a book has time left.
     if not self.ui.document then table.remove(items, 2) end
     items[self.ui.document and 2 or 1].separator = true
-    menu_items[MENU_ID] = { text = say("menu.title"), sorting_hint = "tools", sub_item_table = items }
+    menu_items[MENU_ID] = { text = say("menu.title"), sorting_hint = "tools", sub_item_table = items,
+        enabled_func = function() return not self:isSwitchedOff() end }
 end
 
 return ReadingProfile

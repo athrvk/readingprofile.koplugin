@@ -741,6 +741,7 @@ For `readingprofile_recorder.lua`, from KOReader's source:
 - **A lock screen by another plugin,** such as a clock, may take the button without a `Suspend`. If the device's `intoScreenSaver` returns without one and a new window covers the screen, that counts as suspend; when the window is gone, as resume.
 - **A window that covers the page for longer than `SITTING_GAP_S` without any input,** such as a clock that opened by itself, ends the sitting like a long sleep does: the time in the sitting starts again when the page is back. The row stays as it is, with the time in `covered_s`.
 - **Errors switch off as little as possible:** the part for this document (counting, contents, light and so on), then recording until the next book is opened, never longer. The menu shows whether recording really runs.
+- **Switched off or deleted in KOReader's Plugin management:** KOReader calls `stopPlugin()`, and goes on making the plugin for every view until it is restarted. What was measured is saved as at the end of KOReader, with an `app_stop`; after that nothing is written or shown. The switch for recording keeps its value. No `plugin_off`: nobody would write the `plugin_on` after it.
 - `expected_s = nil` means "no estimate". Never pass 0 for that.
 - An update for the same page and layout is not a turn.
 - Suspend: `pv:suspend`, add the `sleep` row, then a durable flush **after the next paint**, because on some devices the sleep picture isn't on screen yet; on Resume if it didn't come to that. Resume: `pv:resume`, add the `wake` row.
