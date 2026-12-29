@@ -3365,17 +3365,6 @@ msgid "From {from}% to {to}%"
 msgstr "От {from}% до {to}%"
 
 #. On a home screen.
-#: home.know
-msgid "Reading profile: did you know"
-msgstr "Читательский профиль: знаете ли вы"
-
-#. On a home screen.
-#. Above one new line about the reader each day.
-#: home.know_label
-msgid "Did you know"
-msgstr "Знаете ли вы"
-
-#. On a home screen.
 #: home.guess
 msgid "This is a first guess."
 msgstr "Это первая оценка."
@@ -3593,6 +3582,98 @@ msgid_plural "{books} books"
 msgstr[0] "{books} книга"
 msgstr[1] "{books} книги"
 msgstr[2] "{books} книг"
+
+#. On a home screen.
+#: home.quiz
+msgid "Reading profile: can you guess?"
+msgstr "Читательский профиль: угадаете?"
+
+#. On a home screen.
+#. Above one question a day about the reader's own reading, with three answers to choose from.
+#: home.quiz_label
+msgid "Can you guess?"
+msgstr "Угадаете?"
+
+#. On a home screen.
+#: home.quiz_tap
+msgid "Tap your guess."
+msgstr "Коснитесь своего ответа."
+
+#. On a home screen.
+#: home.quiz_month
+msgid "In the last 4 weeks."
+msgstr "За последние 4 недели."
+
+#. On a home screen.
+#: home.quiz_quarter
+msgid "In the last 3 months."
+msgstr "За последние 3 месяца."
+
+#. Headline on a home screen: a question to the reader about their own reading, with answers to choose from.
+#. The answers are days of the week.
+#: quiz.weekday
+msgid "Which day do you read the most?"
+msgstr "В какой день недели вы читаете больше всего?"
+
+#. Headline on a home screen: a question to the reader about their own reading, with answers to choose from.
+#. The answers are parts of the day.
+#: quiz.band
+msgid "When do you read the most?"
+msgstr "Когда вы читаете больше всего?"
+
+#. Headline on a home screen: a question to the reader about their own reading, with answers to choose from.
+#. The answers are dates.
+#: quiz.longest_day
+msgid "When was your longest day of reading?"
+msgstr "В какой день вы читали дольше всего?"
+
+#. Headline on a home screen: a question to the reader about their own reading, with answers to choose from.
+#: quiz.most_book
+msgid "Which book got the most of your time?"
+msgstr "Какой книге досталось больше всего времени?"
+
+#. Headline on a home screen: a question to the reader about their own reading, with answers to choose from.
+#: quiz.most_days
+msgid "Which book did you pick up on the most days?"
+msgstr "Какую книгу вы читали больше всего дней?"
+
+#. Headline on a home screen: a question to the reader about their own reading, with answers to choose from.
+#: quiz.fastest
+msgid "Which book do you read the fastest?"
+msgstr "Какую книгу вы читаете быстрее всего?"
+
+#. Headline on a home screen: a question to the reader about their own reading, with answers to choose from.
+#: quiz.lookups
+msgid "In which book did you look up the most words?"
+msgstr "В какой книге вы искали больше всего слов?"
+
+#. Headline on a home screen: a question to the reader about their own reading, with answers to choose from.
+#: quiz.sitting
+msgid "How long do you usually read in one go?"
+msgstr "Сколько вы обычно читаете за один раз?"
+
+#. Headline on a home screen: a question to the reader about their own reading, with answers to choose from.
+#: quiz.longest_sitting
+msgid "How long was your longest sitting?"
+msgstr "Сколько длилось самое долгое чтение?"
+
+#. Headline on a home screen: a question to the reader about their own reading, with answers to choose from.
+#. The title of the book stands below.
+#: quiz.book_time
+msgid "How long have you spent with this book?"
+msgstr "Сколько времени вы провели с этой книгой?"
+
+#. Headline on a home screen: a question to the reader about their own reading, with answers to choose from.
+#. The answers are numbers.
+#: quiz.reading_days
+msgid "On how many days did you read?"
+msgstr "Сколько дней вы читали?"
+
+#. Headline on a home screen: a question to the reader about their own reading, with answers to choose from.
+#. The answers are numbers.
+#: quiz.pages_hour
+msgid "How many pages do you read in an hour?"
+msgstr "Сколько страниц вы читаете за час?"
 
 #. Message while a saved copy is brought back.
 #. {days}: a number of days.

@@ -34,6 +34,7 @@ Ask in your plugin's `init` or later, not while its `main.lua` is loaded: KORead
 | `last_chapter` | With no book open: `{ left_s, title, fits_before }`, the time left in the chapter when the last book was closed. `fits_before`, in minutes after midnight, is when the reader usually stops in the evening; it is only there if that time still fits before it now |
 | `days` | Today and the six days before, the oldest first: `{ day, ... }`, the day as above and then the seconds of each sitting |
 | `shelf` | The same days as books on a shelf: `{ days, line }`. A day is `{ day, read_s, band_s, books }`: `band_s` has the seconds in the morning (`m`), at midday (`d`), in the evening (`e`) and at night (`n`). A book is `{ id, title, read_s, place, is_finished }`, the one read longest first. `place`, from 0 to 1, is where the reader was in it at the end of that day, `nil` if that isn’t known. `line` belongs to our own block |
+| `questions` | Questions about the reader's own reading, with answers to choose from: `{ id, options, answer, exact, period, title }`, see `readingprofile_quiz.lua` |
 | `discovery` | `{ big, say }`: as `line`, but never about the week. `nil` if there is nothing new |
 | `chapter` | With a book open that has chapters: `{ left_s }`, the time left in the chapter, rounded like the line and given in seconds, from when the page was turned, or when it came to rest after scrolling. Only while the reader has that line switched on |
 

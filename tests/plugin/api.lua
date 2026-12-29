@@ -163,7 +163,7 @@ return {
         reader.stop_plugin()
     end,
 
-    ["the home screen: what to go on with, the last seven days, and a discovery or nothing"] = function()
+    ["the home screen: what to go on with, the last seven days, and a question or nothing"] = function()
         local NO_BOOK = { "The time left will be here", "Once you have read a little in an EPUB." }
         local LEFT = "About 2 hours left in the book."
         local CHAPTER = "12 minutes to the end of the chapter"
@@ -220,7 +220,7 @@ return {
 
                 local week, sum = build("_week").rp_words, 0
                 assert_eq(#build("_shelf").rp_words.days, 7)
-                for _, name in ipairs({ "_week", "_shelf" }) do
+                for _, name in ipairs({ "_week", "_shelf", "" }) do
                     local screen = require("ffi/blitbuffer").new(600, 600)
                     build(name):paintTo(screen, 0, 0)
                     -- On a dark tile the ink is white.
@@ -236,9 +236,23 @@ return {
                 for day = f.snap.today - 6, f.snap.today do want = want + (f.snap.days[day] and f.snap.days[day].read_s or 0) end
                 assert_eq(math.abs(sum - want) < 1, true, "the days add up")
 
-                local know = build("")
-                assert_eq(know == nil, case.is_quiet == true, "nothing new takes no place")
-                if know then assert_eq(know.rp_words.big, api.facts().discovery.big) end
+                local seen = {}
+                for name in pairs(require("readingprofile_quiz").KINDS) do seen[name] = f.snap.today - 1 end
+                G_reader_settings:readSetting("readingprofile").quiz = case.is_quiet and { seen = seen } or nil
+                local asked = build("")
+                assert_eq(asked == nil, case.is_quiet == true, "no question takes no place")
+                if asked then
+                    local question, buttons = asked.rp_words, asked[1].rp_buttons
+                    assert_eq({ question.guess, #buttons, build("").rp_words.big }, { nil, #question.answers, question.big })
+                    buttons[2]:onTapAnswer()
+                    local told = build("")
+                    assert_eq({ told.rp_words.guess, #told[1].rp_buttons }, { 2, 0 }, "answered once")
+                    assert_eq(told.rp_words.big ~= question.big, true, "the answer instead of the question")
+                    assert_eq(told[1]:getSize().h, asked[1]:getSize().h, "nothing below it moves")
+                    api.on_clear()
+                    local kept = G_reader_settings:readSetting("readingprofile").quiz
+                    assert_eq(kept and kept.guess, nil, "forgotten with the history")
+                end
                 for name, module in pairs(home.modules) do assert_eq(module.default_on, false, name) end
             end)
             other.last, require("readhistory").hist = was, hist

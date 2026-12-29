@@ -1,8 +1,8 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 --[[
 Modules for the home screen of the plugin SimpleUI: the book to go on with, the last
-seven days as bars and as books on a shelf, and one discovery a day. A tap opens the book, or the page
-behind it.
+seven days as bars and as books on a shelf, and one question a day about the own reading. A tap
+opens the book, or the page behind it; on an answer it shows the right one.
 
     simpleui.register(plugin)    plugin: ours. Call it whenever KOReader makes it
 
@@ -13,6 +13,8 @@ happens. Fonts, sizes and colours are SimpleUI's, so that it looks like its neig
 ]]
 
 local Blitbuffer = require("ffi/blitbuffer")
+local CenterContainer = require("ui/widget/container/centercontainer")
+local FrameContainer = require("ui/widget/container/framecontainer")
 local GestureRange = require("ui/gesturerange")
 local Geom = require("ui/geometry")
 local HorizontalGroup = require("ui/widget/horizontalgroup")
@@ -28,6 +30,7 @@ local logger = require("logger")
 local _ = require("readingprofile_l10n")
 local api = require("readingprofile_api")
 local phrases = require("readingprofile_phrases")
+local quiz = require("readingprofile_quiz")
 local shelf = require("readingprofile_shelf")
 
 local ID = "readingprofile"
@@ -39,6 +42,8 @@ local FULL_S = 1800
 local BAND_GREYS = { m = 0xCC, d = 0x99, e = 0x55, n = 0x00 }
 -- The shelf: how tall the highest book is, in lines of text.
 local BOOK_LINES = 4
+-- An answer to choose, in lines of text; its bar, and the grey of those that are wrong.
+local ANSWER_LINES, WRONG_GREY = 1.7, 0xBB
 
 local simpleui = {}
 
@@ -46,7 +51,7 @@ local simpleui = {}
 local registry
 -- Our plugin, if neither the book nor the file browser has it.
 local plugin
--- By module id, what it says: { day, top, big, say, days }, or { day, is_empty }: it takes no
+-- By module id, what it says: { day, top, big, say, days, answers }, or { day, is_empty }: it takes no
 -- place. It stays while something new is worked out, but only on its day.
 local shown = {}
 -- By module id, what was drawn last: { words, now() }. now() gives the words it would get now.
@@ -74,6 +79,11 @@ local function look(words)
             parts[#parts + 1] = ("%d %d %d"):format(book.id, book.read_s / 60, (book.is_finished and 1 or book.place or 0) * 100)
         end
     end
+    for _i, one in ipairs(words.answers or {}) do
+        parts[#parts + 1] = one.text
+        parts[#parts + 1] = one.note or ""
+    end
+    parts[#parts + 1] = tostring(words.guess)
     return table.concat(parts, "\n")
 end
 
@@ -137,6 +147,53 @@ local function shelf_words(facts)
     return { top = line.title, big = say(line.key, line.values), say = say("home.shelf_say"), days = days, is_shelf = true }
 end
 
+local function kept_quiz()
+    local settings = G_reader_settings:readSetting("readingprofile")
+    return type(settings) == "table" and settings.quiz or nil
+end
+
+local function keep_quiz(kept)
+    local settings = G_reader_settings:readSetting("readingprofile")
+    settings = type(settings) == "table" and settings or {}
+    settings.quiz = kept
+    G_reader_settings:saveSetting("readingprofile", settings)
+end
+
+-- One answer in words.
+local function answer_text(id, value, title, is_exact)
+    local kind, env = quiz.KINDS[id], _.env()
+    if kind == "title" then return phrases.as("label", title, env) end
+    if kind == "band" then return say("band." .. value) end
+    if kind == "weekday" then return phrases.as("weekday_start", value, env) end
+    if kind == "time" then return phrases.as(is_exact and "length" or "short", value, env) end
+    return phrases.as(kind, value, env)
+end
+
+local function quiz_words(facts)
+    if not facts.questions then return nil end
+    if not facts.days then return false end
+    local kept = kept_quiz()
+    local question, now = quiz.pick(facts.questions, kept, facts.days[#facts.days].day)
+    if not question then return false end
+    if now ~= kept then keep_quiz(now) end
+    local id, answers, guess = question.id, {}, nil
+    for i, option in ipairs(question.options) do
+        local note = option.note and (quiz.NOTES[id] == "time" and phrases.short(option.note, _.env())
+            or phrases.number(option.note, _.env())) or nil
+        answers[i] = { text = answer_text(id, option.value, option.title), value = option.value, amount = option.amount,
+            note = note, is_right = i == question.answer }
+        if option.value == now.guess then guess = i end
+    end
+    local asked = say("quiz." .. id)
+    if now.guess == nil then
+        return { big = asked, answers = answers,
+            say = question.title or say(question.period and "home.quiz_" .. question.period or "home.quiz_tap") }
+    end
+    local right = question.options[question.answer]
+    return { big = answer_text(id, question.exact, right.title, true), say = question.title or asked, answers = answers,
+        guess = guess or 0 }
+end
+
 -- What each module says of the facts: { top, big, say, days }, false for no place at all, or nil if
 -- there is nothing yet. learning: what stands there until then.
 local MODULES = {
@@ -146,9 +203,8 @@ local MODULES = {
         event = "onShowReadingProfile", rows = 7, words = week_words },
     { id = ID .. "_shelf", name = "home.your_shelf", label = "label.shelf", learning = { "home.learning", "home.learning_s" },
         event = "onShowReadingProfile", rows = 7, words = shelf_words },
-    { id = ID, name = "home.know", label = "home.know_label", learning = { "home.learning", "home.learning_s" },
-        event = "onShowReadingProfile",
-        words = function(facts) return facts.discovery or facts.line and false end },
+    { id = ID, name = "home.quiz", label = "home.quiz_label", learning = { "home.learning", "home.learning_s" },
+        event = "onShowReadingProfile", rows = 6, has_answers = true, words = quiz_words },
 }
 -- Until 0.8.1 there was a module for today. Today is part of the week now: where that isn't shown,
 -- the week takes its place.
@@ -174,6 +230,7 @@ end
 -- Something was deleted: what is shown may name it. It goes at once, the new words follow.
 api.on_clear = function()
     shown = {}
+    if kept_quiz() then keep_quiz(nil) end
     refresh_if_new()
 end
 
@@ -430,6 +487,76 @@ local function make_module(kind)
             return VerticalGroup:new{ align = "left", books, VerticalSpan:new{ width = gap }, row1, row2 }
         end
 
+        -- The answers: to choose from, and then in the same places how they compare. The one that
+        -- was chosen keeps its frame.
+        local function answers_of(answers, guess)
+            local list, buttons = VerticalGroup:new{ align = "left" }, {}
+            local line, pad = math.max(1, math.floor(UI.PAD2 / 8)), UI.PAD2
+            local room = w - 2 * (pad + line)
+            local on_dark = ink.blk:getColor8().a >= 0x80
+            local wrong = Blitbuffer.Color8(on_dark and 0xFF - WRONG_GREY or WRONG_GREY)
+            local most, notes_w, names_w, row_h = 0, 0, 0, nil
+            local function width_of(string_, is_bold)
+                local face, bold = face_of("sentence", Style.FS_DETAIL)
+                local widget = TextWidget:new{ text = string_, face = face, bold = is_bold or bold }
+                local width = widget:getSize().w
+                widget:free()
+                return math.ceil(width) + 2
+            end
+            for _i, one in ipairs(answers) do
+                most = math.max(most, one.amount)
+                names_w = math.max(names_w, width_of(one.text, true))
+                notes_w = math.max(notes_w, one.note and width_of(one.note, true) or 0)
+            end
+            names_w = math.min(names_w, math.floor(room * 0.5))
+            for i, one in ipairs(answers) do
+                local content
+                if guess then
+                    local bold, color = one.is_right, one.is_right and ink.blk or ink.sub
+                    local name = text(one.text, "sentence", Style.FS_DETAIL, color, 1, names_w, "left", bold)
+                    local line_h = name:getSize().h
+                    row_h = row_h or math.floor(line_h * ANSWER_LINES)
+                    local bar_room = room - names_w - pad - (notes_w > 0 and notes_w + pad or 0)
+                    local bar_w = math.max(2, math.floor(bar_room * one.amount / most))
+                    content = HorizontalGroup:new{ align = "center", name, HorizontalSpan:new{ width = pad },
+                        LineWidget:new{ background = one.is_right and ink.blk or wrong,
+                            dimen = Geom:new{ w = bar_w, h = math.max(2, math.floor(line_h * 0.6)) } },
+                        HorizontalSpan:new{ width = bar_room - bar_w } }
+                    if notes_w > 0 then
+                        content[#content + 1] = HorizontalSpan:new{ width = pad }
+                        content[#content + 1] = text(one.note or "", "sentence", Style.FS_DETAIL, color, 1, notes_w, "right", bold)
+                    end
+                else
+                    content = text(one.text, "sentence", Style.FS_DETAIL, ink.blk, 1, room, "center")
+                    row_h = row_h or math.floor(content:getSize().h * ANSWER_LINES)
+                end
+                local has_frame = not guess or guess == i
+                local frame = FrameContainer:new{ bordersize = has_frame and line or 0, color = ink.blk, margin = has_frame and 0 or line,
+                    padding = 0, radius = math.floor(row_h / 5),
+                    CenterContainer:new{ dimen = Geom:new{ w = w - 2 * line, h = row_h }, content } }
+                local row = frame
+                if not guess then
+                    row = InputContainer:new{ frame }
+                    local size = frame:getSize()
+                    row.dimen = Geom:new{ x = 0, y = 0, w = size.w, h = size.h }
+                    row.ges_events = { TapAnswer = { GestureRange:new{ ges = "tap", range = function() return row.dimen end } } }
+                    row.onTapAnswer = function()
+                        local kept = kept_quiz()
+                        if not kept then return true end
+                        kept.guess = one.value
+                        keep_quiz(kept)
+                        refresh_home()
+                        return true
+                    end
+                    if ctx.kbStops then UI.makeFocusable(row, row.onTapAnswer) end
+                    buttons[i] = row
+                end
+                if i > 1 then list[#list + 1] = VerticalSpan:new{ width = gap } end
+                list[#list + 1] = row
+            end
+            return list, buttons
+        end
+
         local group = VerticalGroup:new{ align = "center", VerticalSpan:new{ width = UI.PAD2 } }
         local function add(widget)
             if #group > 1 then group[#group + 1] = VerticalSpan:new{ width = gap } end
@@ -442,12 +569,24 @@ local function make_module(kind)
             add(VerticalSpan:new{ width = gap })
             add(words.is_shelf and shelf_of(words.days) or rows_of(words.days))
         end
+        if words.answers then
+            local list
+            list, group.rp_buttons = answers_of(words.answers, words.guess)
+            add(VerticalSpan:new{ width = gap })
+            add(list)
+        end
         group[#group + 1] = VerticalSpan:new{ width = UI.PAD2 }
         return group
     end
 
     local function put_stop(content, ctx)
-        if ctx.kbStops then ctx.kbStops(ID, { { id = ID, widget = content } }) end
+        if not ctx.kbStops then return end
+        ctx.kbStops(ID, { { id = ID, widget = content } })
+        if not kind.has_answers then return end
+        for i = 1, 3 do
+            local button = content[1].rp_buttons and content[1].rp_buttons[i]
+            ctx.kbStops(ID .. ":" .. i, button and { { id = ID .. ":" .. i, widget = button } } or {})
+        end
     end
 
     function M.build(w, ctx)

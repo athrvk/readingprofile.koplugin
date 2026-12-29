@@ -3270,17 +3270,6 @@ msgid "From {from}% to {to}%"
 msgstr "%{from} → %{to}"
 
 #. On a home screen.
-#: home.know
-msgid "Reading profile: did you know"
-msgstr "Okuma profili: biliyor muydunuz"
-
-#. On a home screen.
-#. Above one new line about the reader each day.
-#: home.know_label
-msgid "Did you know"
-msgstr "Biliyor muydunuz"
-
-#. On a home screen.
 #: home.guess
 msgid "This is a first guess."
 msgstr "Bu bir ilk tahmin."
@@ -3495,6 +3484,98 @@ msgid "{books} book"
 msgid_plural "{books} books"
 msgstr[0] "{books} kitap"
 msgstr[1] "{books} kitap"
+
+#. On a home screen.
+#: home.quiz
+msgid "Reading profile: can you guess?"
+msgstr "Okuma profili: tahmin edin"
+
+#. On a home screen.
+#. Above one question a day about the reader's own reading, with three answers to choose from.
+#: home.quiz_label
+msgid "Can you guess?"
+msgstr "Tahmin edin"
+
+#. On a home screen.
+#: home.quiz_tap
+msgid "Tap your guess."
+msgstr "Tahmininize dokunun."
+
+#. On a home screen.
+#: home.quiz_month
+msgid "In the last 4 weeks."
+msgstr "Son 4 haftada."
+
+#. On a home screen.
+#: home.quiz_quarter
+msgid "In the last 3 months."
+msgstr "Son 3 ayda."
+
+#. Headline on a home screen: a question to the reader about their own reading, with answers to choose from.
+#. The answers are days of the week.
+#: quiz.weekday
+msgid "Which day do you read the most?"
+msgstr "En çok hangi gün okuyorsunuz?"
+
+#. Headline on a home screen: a question to the reader about their own reading, with answers to choose from.
+#. The answers are parts of the day.
+#: quiz.band
+msgid "When do you read the most?"
+msgstr "En çok ne zaman okuyorsunuz?"
+
+#. Headline on a home screen: a question to the reader about their own reading, with answers to choose from.
+#. The answers are dates.
+#: quiz.longest_day
+msgid "When was your longest day of reading?"
+msgstr "En uzun süre hangi gün okudunuz?"
+
+#. Headline on a home screen: a question to the reader about their own reading, with answers to choose from.
+#: quiz.most_book
+msgid "Which book got the most of your time?"
+msgstr "En çok zamanı hangi kitaba ayırdınız?"
+
+#. Headline on a home screen: a question to the reader about their own reading, with answers to choose from.
+#: quiz.most_days
+msgid "Which book did you pick up on the most days?"
+msgstr "En çok gün hangi kitabı elinize aldınız?"
+
+#. Headline on a home screen: a question to the reader about their own reading, with answers to choose from.
+#: quiz.fastest
+msgid "Which book do you read the fastest?"
+msgstr "En hızlı hangi kitabı okuyorsunuz?"
+
+#. Headline on a home screen: a question to the reader about their own reading, with answers to choose from.
+#: quiz.lookups
+msgid "In which book did you look up the most words?"
+msgstr "En çok kelimeye hangi kitapta baktınız?"
+
+#. Headline on a home screen: a question to the reader about their own reading, with answers to choose from.
+#: quiz.sitting
+msgid "How long do you usually read in one go?"
+msgstr "Genellikle bir oturuşta ne kadar okuyorsunuz?"
+
+#. Headline on a home screen: a question to the reader about their own reading, with answers to choose from.
+#: quiz.longest_sitting
+msgid "How long was your longest sitting?"
+msgstr "En uzun oturuşunuz ne kadar sürdü?"
+
+#. Headline on a home screen: a question to the reader about their own reading, with answers to choose from.
+#. The title of the book stands below.
+#: quiz.book_time
+msgid "How long have you spent with this book?"
+msgstr "Bu kitapla ne kadar zaman geçirdiniz?"
+
+#. Headline on a home screen: a question to the reader about their own reading, with answers to choose from.
+#. The answers are numbers.
+#: quiz.reading_days
+msgid "On how many days did you read?"
+msgstr "Kaç gün okudunuz?"
+
+#. Headline on a home screen: a question to the reader about their own reading, with answers to choose from.
+#. The answers are numbers.
+#: quiz.pages_hour
+msgid "How many pages do you read in an hour?"
+msgstr "Bir saatte kaç sayfa okuyorsunuz?"
 
 #. Message while a saved copy is brought back.
 #. {days}: a number of days.

@@ -3365,17 +3365,6 @@ msgid "From {from}% to {to}%"
 msgstr "Od {from}% do {to}%"
 
 #. On a home screen.
-#: home.know
-msgid "Reading profile: did you know"
-msgstr "Profil czytelniczy: czy wiesz, że"
-
-#. On a home screen.
-#. Above one new line about the reader each day.
-#: home.know_label
-msgid "Did you know"
-msgstr "Czy wiesz, że"
-
-#. On a home screen.
 #: home.guess
 msgid "This is a first guess."
 msgstr "To pierwszy szacunek."
@@ -3593,6 +3582,98 @@ msgid_plural "{books} books"
 msgstr[0] "{books} książka"
 msgstr[1] "{books} książki"
 msgstr[2] "{books} książek"
+
+#. On a home screen.
+#: home.quiz
+msgid "Reading profile: can you guess?"
+msgstr "Profil czytelniczy: zgadniesz?"
+
+#. On a home screen.
+#. Above one question a day about the reader's own reading, with three answers to choose from.
+#: home.quiz_label
+msgid "Can you guess?"
+msgstr "Zgadniesz?"
+
+#. On a home screen.
+#: home.quiz_tap
+msgid "Tap your guess."
+msgstr "Dotknij swojej odpowiedzi."
+
+#. On a home screen.
+#: home.quiz_month
+msgid "In the last 4 weeks."
+msgstr "W ciągu ostatnich 4 tygodni."
+
+#. On a home screen.
+#: home.quiz_quarter
+msgid "In the last 3 months."
+msgstr "W ciągu ostatnich 3 miesięcy."
+
+#. Headline on a home screen: a question to the reader about their own reading, with answers to choose from.
+#. The answers are days of the week.
+#: quiz.weekday
+msgid "Which day do you read the most?"
+msgstr "W który dzień tygodnia czytasz najwięcej?"
+
+#. Headline on a home screen: a question to the reader about their own reading, with answers to choose from.
+#. The answers are parts of the day.
+#: quiz.band
+msgid "When do you read the most?"
+msgstr "O jakiej porze czytasz najwięcej?"
+
+#. Headline on a home screen: a question to the reader about their own reading, with answers to choose from.
+#. The answers are dates.
+#: quiz.longest_day
+msgid "When was your longest day of reading?"
+msgstr "Którego dnia czytanie trwało najdłużej?"
+
+#. Headline on a home screen: a question to the reader about their own reading, with answers to choose from.
+#: quiz.most_book
+msgid "Which book got the most of your time?"
+msgstr "Która książka zajęła ci najwięcej czasu?"
+
+#. Headline on a home screen: a question to the reader about their own reading, with answers to choose from.
+#: quiz.most_days
+msgid "Which book did you pick up on the most days?"
+msgstr "Która książka towarzyszyła ci przez najwięcej dni?"
+
+#. Headline on a home screen: a question to the reader about their own reading, with answers to choose from.
+#: quiz.fastest
+msgid "Which book do you read the fastest?"
+msgstr "Którą książkę czytasz najszybciej?"
+
+#. Headline on a home screen: a question to the reader about their own reading, with answers to choose from.
+#: quiz.lookups
+msgid "In which book did you look up the most words?"
+msgstr "W której książce sprawdzasz najwięcej słów?"
+
+#. Headline on a home screen: a question to the reader about their own reading, with answers to choose from.
+#: quiz.sitting
+msgid "How long do you usually read in one go?"
+msgstr "Jak długo zwykle czytasz bez przerwy?"
+
+#. Headline on a home screen: a question to the reader about their own reading, with answers to choose from.
+#: quiz.longest_sitting
+msgid "How long was your longest sitting?"
+msgstr "Jak długo trwało twoje najdłuższe czytanie bez przerwy?"
+
+#. Headline on a home screen: a question to the reader about their own reading, with answers to choose from.
+#. The title of the book stands below.
+#: quiz.book_time
+msgid "How long have you spent with this book?"
+msgstr "Ile czasu zajęła ci dotąd ta książka?"
+
+#. Headline on a home screen: a question to the reader about their own reading, with answers to choose from.
+#. The answers are numbers.
+#: quiz.reading_days
+msgid "On how many days did you read?"
+msgstr "Ile było dni z czytaniem?"
+
+#. Headline on a home screen: a question to the reader about their own reading, with answers to choose from.
+#. The answers are numbers.
+#: quiz.pages_hour
+msgid "How many pages do you read in an hour?"
+msgstr "Ile stron czytasz w godzinę?"
 
 #. Message while a saved copy is brought back.
 #. {days}: a number of days.

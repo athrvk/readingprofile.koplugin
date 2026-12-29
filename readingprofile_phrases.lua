@@ -16,6 +16,7 @@ Pure: no KOReader imports, no clock. The rules: docs/contracts-profile.md.
     phrases.list             the entries, in order
 
     phrases.number(n, env)   "48,000"
+    phrases.as(kind, value, env)   a value alone, as {name:kind} would say it
     phrases.pieces           the words that values are made of, for make_pot
     phrases.kinds_problem(text, translation) -> nil | what is wrong with its {name:kind}s
 
@@ -912,8 +913,23 @@ add("label.shelf", 0, { "Your shelf", note = "Over a drawing of the books read i
 add("home.shelf_book", 0, { "From {from}% to {to}%", note = "Large letters, under a book's title: how far the reader got in it in the last 7 days." })
 add("home.shelf_books", 0, { "{books} books", one = "{books} book", count = "books" })
 add("home.shelf_say", 0, { "In the last 7 days." })
-add("home.know", 0, { "Reading profile: did you know" })
-add("home.know_label", 0, { "Did you know", note = "Above one new line about the reader each day." })
+add("home.quiz", 0, { "Reading profile: can you guess?" })
+add("home.quiz_label", 0, { "Can you guess?", note = "Above one question a day about the reader's own reading, with three answers to choose from." })
+add("home.quiz_tap", 0, { "Tap your guess." })
+add("home.quiz_month", 0, { "In the last 4 weeks." })
+add("home.quiz_quarter", 0, { "In the last 3 months." })
+add("quiz.weekday", 0, { "Which day do you read the most?", note = "The answers are days of the week." })
+add("quiz.band", 0, { "When do you read the most?", note = "The answers are parts of the day." })
+add("quiz.longest_day", 0, { "When was your longest day of reading?", note = "The answers are dates." })
+add("quiz.most_book", 0, { "Which book got the most of your time?" })
+add("quiz.most_days", 0, { "Which book did you pick up on the most days?" })
+add("quiz.fastest", 0, { "Which book do you read the fastest?" })
+add("quiz.lookups", 0, { "In which book did you look up the most words?" })
+add("quiz.sitting", 0, { "How long do you usually read in one go?" })
+add("quiz.longest_sitting", 0, { "How long was your longest sitting?" })
+add("quiz.book_time", 0, { "How long have you spent with this book?", note = "The title of the book stands below." })
+add("quiz.reading_days", 0, { "On how many days did you read?", note = "The answers are numbers." })
+add("quiz.pages_hour", 0, { "How many pages do you read in an hour?", note = "The answers are numbers." })
 add("home.guess", 0, { "This is a first guess." })
 add("home.no_book", 0, { "The time left will be here" })
 add("home.no_book_s", 0, { "Once you have read a little in an EPUB." })
@@ -1328,6 +1344,8 @@ local FORMAT = {
     more_weeks = function(n, env) return halves(env, "more_weeks", "half_more_weeks", n) end,
     days = counted_as("days"), chapters = counted_as("chapters"), hours = counted_as("hours"),
 }
+
+function phrases.as(kind, value, env) return FORMAT[kind](value, env) end
 
 -- Kinds of one family say the same value in other words.
 local FAMILY = { plain = "number", number = "number", days = "number", chapters = "number", hours = "number",

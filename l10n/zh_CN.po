@@ -3175,17 +3175,6 @@ msgid "From {from}% to {to}%"
 msgstr "从 {from}% 到 {to}%"
 
 #. On a home screen.
-#: home.know
-msgid "Reading profile: did you know"
-msgstr "阅读档案：你知道吗"
-
-#. On a home screen.
-#. Above one new line about the reader each day.
-#: home.know_label
-msgid "Did you know"
-msgstr "你知道吗"
-
-#. On a home screen.
 #: home.guess
 msgid "This is a first guess."
 msgstr "这是初步估计。"
@@ -3397,6 +3386,98 @@ msgstr "原先的记录保存在这个文件中："
 msgid "{books} book"
 msgid_plural "{books} books"
 msgstr[0] "{books} 本书"
+
+#. On a home screen.
+#: home.quiz
+msgid "Reading profile: can you guess?"
+msgstr "阅读档案：猜猜看"
+
+#. On a home screen.
+#. Above one question a day about the reader's own reading, with three answers to choose from.
+#: home.quiz_label
+msgid "Can you guess?"
+msgstr "猜猜看"
+
+#. On a home screen.
+#: home.quiz_tap
+msgid "Tap your guess."
+msgstr "点选你的答案。"
+
+#. On a home screen.
+#: home.quiz_month
+msgid "In the last 4 weeks."
+msgstr "最近 4 周。"
+
+#. On a home screen.
+#: home.quiz_quarter
+msgid "In the last 3 months."
+msgstr "最近 3 个月。"
+
+#. Headline on a home screen: a question to the reader about their own reading, with answers to choose from.
+#. The answers are days of the week.
+#: quiz.weekday
+msgid "Which day do you read the most?"
+msgstr "你在星期几|读得最多？"
+
+#. Headline on a home screen: a question to the reader about their own reading, with answers to choose from.
+#. The answers are parts of the day.
+#: quiz.band
+msgid "When do you read the most?"
+msgstr "你在什么时候|读得最多？"
+
+#. Headline on a home screen: a question to the reader about their own reading, with answers to choose from.
+#. The answers are dates.
+#: quiz.longest_day
+msgid "When was your longest day of reading?"
+msgstr "你哪一天|读得最久？"
+
+#. Headline on a home screen: a question to the reader about their own reading, with answers to choose from.
+#: quiz.most_book
+msgid "Which book got the most of your time?"
+msgstr "哪本书花了你|最多时间？"
+
+#. Headline on a home screen: a question to the reader about their own reading, with answers to choose from.
+#: quiz.most_days
+msgid "Which book did you pick up on the most days?"
+msgstr "哪本书你在最多的日子里|打开过？"
+
+#. Headline on a home screen: a question to the reader about their own reading, with answers to choose from.
+#: quiz.fastest
+msgid "Which book do you read the fastest?"
+msgstr "哪本书你|读得最快？"
+
+#. Headline on a home screen: a question to the reader about their own reading, with answers to choose from.
+#: quiz.lookups
+msgid "In which book did you look up the most words?"
+msgstr "你在哪本书里|查词最多？"
+
+#. Headline on a home screen: a question to the reader about their own reading, with answers to choose from.
+#: quiz.sitting
+msgid "How long do you usually read in one go?"
+msgstr "你通常一次|读多久？"
+
+#. Headline on a home screen: a question to the reader about their own reading, with answers to choose from.
+#: quiz.longest_sitting
+msgid "How long was your longest sitting?"
+msgstr "你最长的一次|读了多久？"
+
+#. Headline on a home screen: a question to the reader about their own reading, with answers to choose from.
+#. The title of the book stands below.
+#: quiz.book_time
+msgid "How long have you spent with this book?"
+msgstr "你在这本书上|花了多少时间？"
+
+#. Headline on a home screen: a question to the reader about their own reading, with answers to choose from.
+#. The answers are numbers.
+#: quiz.reading_days
+msgid "On how many days did you read?"
+msgstr "你有多少天|读了书？"
+
+#. Headline on a home screen: a question to the reader about their own reading, with answers to choose from.
+#. The answers are numbers.
+#: quiz.pages_hour
+msgid "How many pages do you read in an hour?"
+msgstr "你一小时|读多少页？"
 
 #. Message while a saved copy is brought back.
 #. {days}: a number of days.

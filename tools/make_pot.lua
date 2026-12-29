@@ -95,7 +95,7 @@ local PLACES = {
     { "^menu%.", "Entry of a menu: short" }, { "^action%.", "Name of an action, in KOReader's list for gestures" },
     { "^file%.new$", "Button in the menu of a book: short" }, { "^file%.left$", "Button in the menu of a book: short" },
     { "^file%.done$", "Button in the menu of a book: short" }, { "^file%.known$", "Button in the menu of a book: short" },
-    { "^file%.ask$", "Button in the menu of a book: short" }, { "^file%.", "Message about a book" }, { "^home%.", "On a home screen" }, { "^bar%.", "Short message" }, { "^left%.", "Message" }, { "^ask%.installed", "Message" },
+    { "^file%.ask$", "Button in the menu of a book: short" }, { "^file%.", "Message about a book" }, { "^home%.", "On a home screen" }, { "^quiz%.", "Headline on a home screen: a question to the reader about their own reading, with answers to choose from" }, { "^bar%.", "Short message" }, { "^left%.", "Message" }, { "^ask%.installed", "Message" },
     { "^ask%.delete_", "Question before deleting" }, { "^ask%.no_", "Message" }, { "^ask%.stop_", "Question" },
     { "^ask%..*bar", "Question or its button" }, { "^ask%.", "Button: one or two words" },
     { "^import%.o?k?c?a?n?c?e?l?$", "Button: one or two words" }, { "^import%.replace_ok", "Button: one word" },

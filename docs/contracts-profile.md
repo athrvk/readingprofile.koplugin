@@ -286,7 +286,7 @@ fit.told(more) -> nil | "longer" | "rarer"
 - **What is left:** the length times what isn't read, by the furthest place we or KOReader (`percent_finished`) know. From 97 % on, or marked as finished: no time.
 - **The time:** the pace in that book if it is settled, else in the last book in its language, by the same rule as the finish day. Neither: a first guess by the same books, which the message after a tap says (`file.guess`), without evenings or a finish day; and while the pace is still being learned no time.
 - **The button:** `file.done`, `file.left`, `file.new`, or `file.known` for a book with a history and no time; none if there is nothing to say, for a folder, or while recording is off or `files` is unticked. While the history isn't loaded, or an EPUB only waits for the pace, it is `file.ask`: the menu never waits, and a tap says what is missing. SimpleUI's menu hands over its own way to close. A tap opens the book's details, or for a new one a message with `file.evenings` or `file.days`.
-- **On SimpleUI's home screen** (`readingprofile_simpleui.lua`) four modules, all off until they are added. **Continue:** the book opened last, with the time to the end of its chapter as the line had it when the book was closed (`last_chapter` in the settings; not if the line was off or still learning), whether that fits before the usual end of the evening (the rule of "Tonight"), and the rest of the book; a first guess says that it is one. A tap opens the book. **Your week:** today and the six days before, a row each; its bar goes from light to dark by the time of the day (the bands of the tally), a full one is the longest of these days, at least 30 minutes. A legend names the greys that are there. On a dark tile they are turned round. **Your shelf:** the same days as books on a shelf (`readingprofile_shelf.lua`). A book stands once on each day it was read for a minute or more. It is dark up to where the reader was at the end of that day: behind the last page read, or where it was only opened; read on another device, where it was last known. Its height belongs to the book. Its thickness is the time, on the same scale every day, up to 100 minutes; a day too full for its column is squeezed, and what still has no room lies in a pile with its number. A mark stands above a book on the day it was finished. The headline: the book finished last in these days; else, with one book, from where to where it was read; else how many books. **Did you know:** the most interesting screen of the day but the week; without one it takes no place. The module "today" of 0.8.1 and before is only made for who has it, and shows the week where that isn't shown already.
+- **On SimpleUI's home screen** (`readingprofile_simpleui.lua`) four modules, all off until they are added. **Continue:** the book opened last, with the time to the end of its chapter as the line had it when the book was closed (`last_chapter` in the settings; not if the line was off or still learning), whether that fits before the usual end of the evening (the rule of "Tonight"), and the rest of the book; a first guess says that it is one. A tap opens the book. **Your week:** today and the six days before, a row each; its bar goes from light to dark by the time of the day (the bands of the tally), a full one is the longest of these days, at least 30 minutes. A legend names the greys that are there. On a dark tile they are turned round. **Your shelf:** the same days as books on a shelf (`readingprofile_shelf.lua`). A book stands once on each day it was read for a minute or more. It is dark up to where the reader was at the end of that day: behind the last page read, or where it was only opened; read on another device, where it was last known. Its height belongs to the book. Its thickness is the time, on the same scale every day, up to 100 minutes; a day too full for its column is squeezed, and what still has no room lies in a pile with its number. A mark stands above a book on the day it was finished. The headline: the book finished last in these days; else, with one book, from where to where it was read; else how many books. **Can you guess?:** one question a day about the own reading, with two or three answers (`readingprofile_quiz.lua`). Only days that are over count, so nothing read today changes it. It is asked only if the right answer is clearly ahead of the next one, and again after two weeks at the earliest; without a question it takes no place. After a tap the answers become bars in the same places, the right one black, and the chosen one keeps its frame. The day, the question, the guess and when each was asked are in `quiz` in the settings; no score is kept. A forecast of the next evening was tried and left out: on 355 made-up readers it missed by 93 % of a mean day, and the median of the last 28 days by 95 %. The module "today" of 0.8.1 and before is only made for who has it, and shows the week where that isn't shown already.
 
 ## Tonight
 
@@ -1124,8 +1124,23 @@ Made by `luajit tools/phrase_table.lua` from the module; the tests compare the t
 | `home.shelf_book` |  | From {from}% to {to}% |  | 0 |
 | `home.shelf_books` |  | {books} books / *books = 1:* {books} book |  | 0 |
 | `home.shelf_say` |  | In the last 7 days. |  | 0 |
-| `home.know` |  | Reading profile: did you know |  | 0 |
-| `home.know_label` |  | Did you know |  | 0 |
+| `home.quiz` |  | Reading profile: can you guess? |  | 0 |
+| `home.quiz_label` |  | Can you guess? |  | 0 |
+| `home.quiz_tap` |  | Tap your guess. |  | 0 |
+| `home.quiz_month` |  | In the last 4 weeks. |  | 0 |
+| `home.quiz_quarter` |  | In the last 3 months. |  | 0 |
+| `quiz.weekday` |  | Which day do you read the most? |  | 0 |
+| `quiz.band` |  | When do you read the most? |  | 0 |
+| `quiz.longest_day` |  | When was your longest day of reading? |  | 0 |
+| `quiz.most_book` |  | Which book got the most of your time? |  | 0 |
+| `quiz.most_days` |  | Which book did you pick up on the most days? |  | 0 |
+| `quiz.fastest` |  | Which book do you read the fastest? |  | 0 |
+| `quiz.lookups` |  | In which book did you look up the most words? |  | 0 |
+| `quiz.sitting` |  | How long do you usually read in one go? |  | 0 |
+| `quiz.longest_sitting` |  | How long was your longest sitting? |  | 0 |
+| `quiz.book_time` |  | How long have you spent with this book? |  | 0 |
+| `quiz.reading_days` |  | On how many days did you read? |  | 0 |
+| `quiz.pages_hour` |  | How many pages do you read in an hour? |  | 0 |
 | `home.guess` |  | This is a first guess. |  | 0 |
 | `home.no_book` |  | The time left will be here |  | 0 |
 | `home.no_book_s` |  | Once you have read a little in an EPUB. |  | 0 |
