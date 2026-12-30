@@ -1,5 +1,7 @@
 # Reading profile for KOReader
 
+[![Downloads](https://img.shields.io/github/downloads/athrvk/readingprofile.koplugin/readingprofile.koplugin.zip?displayAssetName=false&label=downloads&color=black)](https://github.com/athrvk/readingprofile.koplugin/releases)
+
 **Know how long the chapter will take you, and what kind of reader you are.**
 
 ![Ten minutes left in the chapter, "The Steady Night Owl", and about four and a half hours left in the book](https://raw.githubusercontent.com/athrvk/readingprofile.koplugin/main/docs/screenshots/hero.png)
