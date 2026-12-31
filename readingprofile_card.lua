@@ -143,11 +143,11 @@ local function road(d, ui, now, facts, left)
     local write = writer()
     local say, at = write.say, write.at
     local found = goal.ahead(d, now, facts)
-    local spec = { rows = {}, big = say(left.is_book and "road.finish_book" or "road.finish",
+    local spec = { rows = {}, big = say(left.is_book and "road.finish_book" or d.is_part and "road.finish_part" or "road.finish",
         { at = at(facts.mid_s) }) }
     if not left.is_book then
         spec.ribbon = ribbon(d, now, found, write)
-        if found.next then
+        if found.next and not d.is_part then
             local length_s = math.max(60, found.next.s - facts.mid_s)
             spec.rows[1] = { say("road.next"), say("details.about", { left_s = length_s }) }
         end
@@ -157,7 +157,7 @@ local function road(d, ui, now, facts, left)
         if not data then return end
         local text = book_end(data, write)
         if text then spec.rows[#spec.rows + 1] = { say("details.book"), text } end
-        add_tonight(spec, data, not left.is_book and facts.mid_s or nil, write)
+        add_tonight(spec, data, not left.is_book and not d.is_part and facts.mid_s or nil, write)
     end)
     if not ok then write.profile.report("the card", err) end
     return spec
@@ -172,10 +172,11 @@ local function until_where(d, now, facts, left)
     local spec, places = { big = say("until.title"), rows = {} }, {}
     for _i, kind in ipairs(ORDER) do
         local place = found[kind]
-        if place then
+        if place and not (kind == "next" and d.is_part) then
             local value = write.clock(place.s)
             if kind ~= "minutes" then value = write.short(place) .. " · " .. value end
-            local key = kind == "chapter" and left.is_book and "until.book" or "until." .. kind
+            local key = kind == "chapter" and left.is_book and "until.book"
+                or kind == "chapter" and d.is_part and "until.part" or "until." .. kind
             spec.rows[#spec.rows + 1] = { say(key), value, is_on = d.goal ~= nil and d.goal.kind == kind }
             places[#places + 1] = place
         end
@@ -189,7 +190,7 @@ function card.show(d, name)
     if not now or not now.model or now.is_scrolling or not d.page_line then return false end
     local place = d.page_line:where()
     local facts, left, learning = d:estimate(now)
-    if not place or not facts or learning then return false end
+    if not place or not facts or learning or d.line.key == "front" then return false end
     local spec, choose
     if name == "until" then spec, choose = until_where(d, now, facts, left) else spec = road(d, d.ui, now, facts, left) end
     spec.bottom = Screen:getHeight() - place.top

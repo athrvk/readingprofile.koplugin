@@ -38,6 +38,7 @@ local logger = require("logger")
 local md5 = require("ffi/sha2").md5
 local time = require("ui/time")
 local classify = require("readingprofile_classify")
+local backmatter = require("readingprofile_backmatter")
 local constants = require("readingprofile_constants")
 local elsewhere = require("readingprofile_elsewhere")
 local finish = require("readingprofile_finish")
@@ -1883,6 +1884,8 @@ function Recorder:note_chapter()
             page = right
         end
     end
+    -- A title page or a preface ends no chapter.
+    if backmatter.here(self.ui, page) ~= "chapter" then return end
     self.view.patch.chapter_pages_left = toc:getChapterPagesLeft(page, true)
 end
 

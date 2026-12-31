@@ -23,6 +23,7 @@ books read before. Works on a snapshot of the tally. Pure: no KOReader imports, 
 Every doubt gives nil. The rules: docs/contracts-profile.md, "A book that is new here".
 ]]
 
+local backmatter = require("readingprofile_backmatter")
 local constants = require("readingprofile_constants")
 
 local fit = {}
@@ -48,10 +49,10 @@ local function middle(list)
 end
 
 function fit.start(items, page_count)
-    local pages = {}
+    local pages, from = {}, backmatter.parts(items, page_count).story or 1
     for _, item in ipairs(type(items) == "table" and items or {}) do
         local page = type(item) == "table" and tonumber(item.page)
-        if page then pages[#pages + 1] = page end
+        if page and page >= from then pages[#pages + 1] = page end
     end
     table.sort(pages)
     local least = math.max(LEAST_PART_PAGES, page_count * PART)
@@ -59,7 +60,7 @@ function fit.start(items, page_count)
         if page > page_count * LATEST_START then break end
         if (pages[i + 1] or page_count + 1) - page >= least then return math.max(1, page) end
     end
-    return 1
+    return from
 end
 
 function fit.is_new(snap, book_id, at)

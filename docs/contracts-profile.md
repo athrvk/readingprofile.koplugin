@@ -42,7 +42,7 @@ In `readingprofile_constants.lua`, all *(tune)*. The `ramp` limits of the types 
 
 ### `page_view`
 
-`chapter_pages_left`, INTEGER, the last column. Pages between this page and the end of its chapter: 0 means that the chapter ends on this page. From `ReaderToc:getChapterPagesLeft(page, true)` when the page appears. With two pages on screen, the value of the right-hand page if it belongs to the same chapter, so that 0 always means "the chapter ends in view". NULL in the last chapter, without chapters, in scroll mode and after any error. Share-safe rule: `drop`.
+`chapter_pages_left`, INTEGER, the last column. Pages between this page and the end of its chapter: 0 means that the chapter ends on this page. NULL on a page that is in no chapter, such as a title page or a preface (`backmatter.here`). From `ReaderToc:getChapterPagesLeft(page, true)` when the page appears. With two pages on screen, the value of the right-hand page if it belongs to the same chapter, so that 0 always means "the chapter ends in view". NULL in the last chapter, without chapters, in scroll mode and after any error. Share-safe rule: `drop`.
 
 Schema version 2. `schema.migrations[1]` is one `ALTER TABLE ... ADD COLUMN`. Rows from before have NULL. The export format stays 1.
 
@@ -980,6 +980,7 @@ Made by `luajit tools/phrase_table.lua` from the module; the tests compare the t
 | `open.s_longer` |  | Longer sentences than in your last books: about {this} words, not {others}. / *this = 1:* Longer sentences than in your last books: about {this} word, not {others}. |  | 15 |
 | `open.s_rarer` |  | More uncommon words than in your last books: about {this} in 100, not {others}. |  | 15 |
 | `road.finish` |  | You’ll finish this chapter around {at:clock} |  | 2 |
+| `road.finish_part` |  | You’ll finish this part around {at:clock} |  | 2 |
 | `road.finish_book` |  | You’ll reach the end around {at:clock} |  | 2 |
 | `road.next` |  | Next chapter |  | 2 |
 | `road.today` |  | today |  | 2 |
@@ -990,6 +991,7 @@ Made by `luajit tools/phrase_table.lua` from the module; the tests compare the t
 | `until.title` |  | Read until… |  | 0 |
 | `until.stop` |  | The next good place to stop |  | 0 |
 | `until.chapter` |  | The end of this chapter |  | 0 |
+| `until.part` |  | The end of this part |  | 0 |
 | `until.book` |  | The end |  | 0 |
 | `until.next` |  | The end of the next chapter |  | 0 |
 | `until.minutes` |  | About 20 minutes from now |  | 0 |

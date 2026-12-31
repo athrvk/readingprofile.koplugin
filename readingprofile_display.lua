@@ -36,6 +36,7 @@ local InfoMessage = require("ui/widget/infomessage")
 local UIManager = require("ui/uimanager")
 local _ = require("readingprofile_l10n")
 local T = require("ffi/util").template
+local backmatter = require("readingprofile_backmatter")
 local constants = require("readingprofile_constants")
 local eta = require("readingprofile_eta")
 local goal = require("readingprofile_goal")
@@ -108,7 +109,7 @@ end
 
 -- With a file of translations that isn't finished: all of the line or nothing.
 local PARTS = { "%1 min", "%1 h", "%1 h %2 min", "%1 left in chapter", "%1 left in book", "About %1 left in chapter",
-    "About %1 left in book", "%1 to your stop", "About %1 to your stop" }
+    "About %1 left in book", "%1 left in this part", "About %1 left in this part", "%1 to your stop", "About %1 to your stop" }
 
 local function duration(minutes)
     local _ = _.whole(PARTS)
@@ -119,11 +120,21 @@ local function duration(minutes)
 end
 
 -- Whole sentences, because other languages put the parts in another order.
-local function words_for(line, is_book)
+local function words_for(line, is_book, is_part)
     if line.key == "learning" then return _("Learning your reading speed") end
+    if line.key == "front" then
+        -- @translators On the title page, the list of contents and the like: so many pages until the preface or first chapter.
+        return T(_.ngettext("The book begins in %1 page", "The book begins in %1 pages", line.pages), line.pages)
+    end
+    -- @translators A part of the book that is no chapter: a preface, a foreword, the acknowledgements, the notes.
+    if line.key == "last_page" and is_part then return _("Last page of this part") end
     if line.key == "last_page" then return _("Last page of the chapter") end
     if line.key ~= "left" then return nil end
     local _ = _.whole(PARTS)
+    if is_part and not is_book then
+        -- @translators A part of the book that is no chapter, such as a preface. %1 is a time such as "13 min".
+        return T(line.about and _("About %1 left in this part") or _("%1 left in this part"), duration(line.minutes))
+    end
     if line.about then
         -- @translators A rough time. %1 is one such as "45 min" or "1 h 30 min".
         return T(is_book and _("About %1 left in book") or _("About %1 left in chapter"), duration(line.minutes))
@@ -166,6 +177,7 @@ end
     text      what the line says, nil for nothing
     line      what eta said: { key, minutes }
     is_book   it is about the end of the book: there are no chapters
+    is_part   it is about something that is no chapter, such as a preface
     page_line the one on the page
     is_first  the page the book opened on is still there, and may have a line soon
     kept      what that page was drawn with, from when the book was closed on it
@@ -205,7 +217,7 @@ end
 -- is left of the chapter.
 function Display:keep()
     local r, line = self.recorder, self.line
-    local minutes = r.checksum and line and line.key == "left" and not self.is_book and line.minutes or nil
+    local minutes = r.checksum and line and line.key == "left" and not self.is_book and not self.is_part and line.minutes or nil
     if minutes or settings().last_chapter then
         save("last_chapter", minutes and { book = r.checksum, left_s = 60 * minutes } or nil)
     end
@@ -263,7 +275,7 @@ end
 -- Sets text and line. True if the text is another one. to_goal: what is said instead of the
 -- chapter's time, which goes into the log all the same, as one that nobody saw.
 function Display:show(line, is_book, facts, to_goal)
-    local chapter_text = words_for(line, is_book)
+    local chapter_text = words_for(line, is_book, self.is_part)
     local text = to_goal and words_for_goal(to_goal) or chapter_text
     self.line, self.is_book = line, is_book
     if text == self.text then return false end
@@ -369,7 +381,7 @@ end
 -- known yet but will be in a moment. No time where the line on the page wouldn't say one either.
 function Display:chapter_left()
     local now = not self:is_off() and self.recorder:now()
-    if not now or not now.model or is_lost(now) then return nil end
+    if not now or not now.model or is_lost(now) or backmatter.here(self.ui, now.page) ~= "chapter" then return nil end
     local facts, left, learning = self:estimate(now)
     if facts and not learning then
         local line = eta.chapter_line({ mid_s = facts.mid_s, low_s = facts.low_s, high_s = facts.high_s })
@@ -433,6 +445,17 @@ function Display:work_out(why)
     return is_new or more
 end
 
+-- On the title page, the list of contents and the like. Not on the last of them.
+function Display:show_front(now, stop)
+    local doc = self.ui.document
+    local pages = doc:getTotalPagesLeft(now.page) - doc:getTotalPagesLeft(stop)
+    pages = math.ceil(pages / (self.ui.rolling and doc:getVisiblePageNumberCount() or 1))
+    local is_new = self:show(pages > 1 and { key = "front", pages = pages } or { key = "none" })
+    -- No estimate, so nothing for the log.
+    self.unlogged = nil
+    return is_new
+end
+
 function Display:work_out_chapter(why)
     local now = self.recorder:now()
     if self:is_off() or not now or not now.model or is_lost(now) then
@@ -440,6 +463,9 @@ function Display:work_out_chapter(why)
     end
     self.predictor:layout(now.signature)
     goal.settle(self, now, why == "forward")
+    local kind, stop = backmatter.here(self.ui, now.page)
+    self.is_part = kind == "part"
+    if kind == "skip" and not self.goal then return self:show_front(now, stop) end
     local facts, left, learning = self:estimate(now)
     if facts then
         local line = eta.chapter_line({ mid_s = facts.mid_s, low_s = facts.low_s, high_s = facts.high_s,

@@ -28,6 +28,7 @@ For single questions:
     flowing       three chapters that begin in the middle of a page
     many          eight chapters: a short one, a long one, one of a page
     unsaid        the novel, but the file doesn't say its language
+    front         six pages to leaf through, a note from the author, an opening, two chapters, thanks
     scenes        one long chapter, then a short one. In its middle a scene ends (fixtures/scenes/story.txt)
     printed       the same with a row of stars there
     printed_de    the same, stated as German
@@ -421,6 +422,16 @@ function make.textbook(path)
     items[#items + 1] = { id = "notes", title = "Notes", no_toc = true, hidden = true, html = "<h1>Notes</h1>" .. paragraphs(1700, 8) }
     write_epub(path, { title = "Statics for Beginners", author = "C. Muster", language = "en", items = items,
         css = ".f { text-align: center; page-break-inside: avoid } pre { font-size: 80% }" })
+end
+
+function make.front(path)
+    local items = {}
+    for i, one in ipairs({ { "Cover", 1 }, { "Praise for The Lower Harbour", 4 }, { "Copyright", 1 }, { "Contents", 1 },
+        { "Acknowledgements", 2 }, { "The Harbour Cycle", 1 }, { "Note from the author", 24 }, { "Before the Tide", 12 },
+        { "CHAPTER 1: Ropes", 60 }, { "CHAPTER 2: Nets", 60 }, { "Acknowledgments", 14 } }) do
+        items[i] = { id = "f" .. i, title = one[1], html = "<h1>" .. one[1] .. "</h1>" .. paragraphs(i * 500, one[2]) }
+    end
+    write_epub(path, { title = "The Lower Harbour", author = "Ada Example", language = "en", items = items })
 end
 
 function make.poems(path)

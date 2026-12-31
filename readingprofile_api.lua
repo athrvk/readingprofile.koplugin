@@ -208,7 +208,7 @@ end
 -- What the line says about the end of the chapter.
 local function chapter(ui)
     local display = ui and ui.readingprofile and ui.readingprofile.display
-    local line = display and display.text and not display.is_book and display.line
+    local line = display and display.text and not display.is_book and not display.is_part and display.line
     if not line then return nil end
     return line.minutes and { left_s = 60 * line.minutes } or nil
 end

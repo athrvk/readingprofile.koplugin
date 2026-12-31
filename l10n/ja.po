@@ -2415,6 +2415,14 @@ msgstr "この章は{at:clock}ごろに読み終わります"
 
 #. Headline of a small card.
 #. {at}: a time of the day.
+#. Example: You’ll finish this part around 1:12 am
+#. A part of the book that is no chapter, such as a preface.
+#: road.finish_part
+msgid "You’ll finish this part around {at:clock}"
+msgstr "この部分は{at:clock}ごろに読み終わります"
+
+#. Headline of a small card.
+#. {at}: a time of the day.
 #. Example: You’ll reach the end around 1:12 am
 #: road.finish_book
 msgid "You’ll reach the end around {at:clock}"
@@ -2468,6 +2476,11 @@ msgstr "次の区切りのよい所"
 #: until.chapter
 msgid "The end of this chapter"
 msgstr "この章の終わり"
+
+#. Under the headline “Read until…”: a line to tap, short.
+#: until.part
+msgid "The end of this part"
+msgstr "この部分の終わり"
 
 #. Under the headline “Read until…”: a line to tap, short.
 #: until.book
@@ -4626,10 +4639,31 @@ msgstr "%1時間%2分"
 msgid "Learning your reading speed"
 msgstr "読む速さを学習中"
 
+#. On the title page, the list of contents and the like: so many pages until the preface or first chapter.
+#: readingprofile_display.lua
+msgid "The book begins in %1 page"
+msgid_plural "The book begins in %1 pages"
+msgstr[0] "本文まであと%1ページ"
+
+#. A part of the book that is no chapter: a preface, a foreword, the acknowledgements, the notes.
+#: readingprofile_display.lua
+msgid "Last page of this part"
+msgstr "この部分の最後のページ"
+
 #. Message or help text.
 #: readingprofile_display.lua
 msgid "Last page of the chapter"
 msgstr "章の最後のページ"
+
+#. A part of the book that is no chapter, such as a preface. %1 is a time such as "13 min".
+#: readingprofile_display.lua
+msgid "About %1 left in this part"
+msgstr "この部分は残り約%1"
+
+#. A part of the book that is no chapter, such as a preface. %1 is a time such as "13 min".
+#: readingprofile_display.lua
+msgid "%1 left in this part"
+msgstr "この部分は残り%1"
 
 #. A rough time. %1 is one such as "45 min" or "1 h 30 min".
 #: readingprofile_display.lua

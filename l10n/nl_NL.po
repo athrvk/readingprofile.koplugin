@@ -2501,6 +2501,14 @@ msgstr "Je hebt dit hoofdstuk uit rond {at:clock}"
 
 #. Headline of a small card.
 #. {at}: a time of the day.
+#. Example: You’ll finish this part around 1:12 am
+#. A part of the book that is no chapter, such as a preface.
+#: road.finish_part
+msgid "You’ll finish this part around {at:clock}"
+msgstr "Je hebt dit deel uit rond {at:clock}"
+
+#. Headline of a small card.
+#. {at}: a time of the day.
 #. Example: You’ll reach the end around 1:12 am
 #: road.finish_book
 msgid "You’ll reach the end around {at:clock}"
@@ -2554,6 +2562,11 @@ msgstr "De volgende goede plek om te stoppen"
 #: until.chapter
 msgid "The end of this chapter"
 msgstr "Het einde van dit hoofdstuk"
+
+#. Under the headline “Read until…”: a line to tap, short.
+#: until.part
+msgid "The end of this part"
+msgstr "Het einde van dit deel"
 
 #. Under the headline “Read until…”: a line to tap, short.
 #: until.book
@@ -4739,10 +4752,32 @@ msgstr "%1 u %2 min"
 msgid "Learning your reading speed"
 msgstr "Leert je leestempo kennen"
 
+#. On the title page, the list of contents and the like: so many pages until the preface or first chapter.
+#: readingprofile_display.lua
+msgid "The book begins in %1 page"
+msgid_plural "The book begins in %1 pages"
+msgstr[0] "Het boek begint over %1 pagina"
+msgstr[1] "Het boek begint over %1 pagina’s"
+
+#. A part of the book that is no chapter: a preface, a foreword, the acknowledgements, the notes.
+#: readingprofile_display.lua
+msgid "Last page of this part"
+msgstr "Laatste pagina van dit deel"
+
 #. Message or help text.
 #: readingprofile_display.lua
 msgid "Last page of the chapter"
 msgstr "Laatste pagina van het hoofdstuk"
+
+#. A part of the book that is no chapter, such as a preface. %1 is a time such as "13 min".
+#: readingprofile_display.lua
+msgid "About %1 left in this part"
+msgstr "Nog zo’n %1 in dit deel"
+
+#. A part of the book that is no chapter, such as a preface. %1 is a time such as "13 min".
+#: readingprofile_display.lua
+msgid "%1 left in this part"
+msgstr "Nog %1 in dit deel"
 
 #. A rough time. %1 is one such as "45 min" or "1 h 30 min".
 #: readingprofile_display.lua

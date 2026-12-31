@@ -2587,6 +2587,14 @@ msgstr "Конец этой главы — около {at:clock}"
 
 #. Headline of a small card.
 #. {at}: a time of the day.
+#. Example: You’ll finish this part around 1:12 am
+#. A part of the book that is no chapter, such as a preface.
+#: road.finish_part
+msgid "You’ll finish this part around {at:clock}"
+msgstr "Конец этой части — около {at:clock}"
+
+#. Headline of a small card.
+#. {at}: a time of the day.
 #. Example: You’ll reach the end around 1:12 am
 #: road.finish_book
 msgid "You’ll reach the end around {at:clock}"
@@ -2640,6 +2648,11 @@ msgstr "Следующее удобное место для остановки"
 #: until.chapter
 msgid "The end of this chapter"
 msgstr "Конец этой главы"
+
+#. Under the headline “Read until…”: a line to tap, short.
+#: until.part
+msgid "The end of this part"
+msgstr "Конец этой части"
 
 #. Under the headline “Read until…”: a line to tap, short.
 #: until.book
@@ -4852,10 +4865,33 @@ msgstr "%1 ч %2 мин"
 msgid "Learning your reading speed"
 msgstr "Определяем скорость чтения"
 
+#. On the title page, the list of contents and the like: so many pages until the preface or first chapter.
+#: readingprofile_display.lua
+msgid "The book begins in %1 page"
+msgid_plural "The book begins in %1 pages"
+msgstr[0] "Книга начнётся через %1 страницу"
+msgstr[1] "Книга начнётся через %1 страницы"
+msgstr[2] "Книга начнётся через %1 страниц"
+
+#. A part of the book that is no chapter: a preface, a foreword, the acknowledgements, the notes.
+#: readingprofile_display.lua
+msgid "Last page of this part"
+msgstr "Последняя страница этой части"
+
 #. Message or help text.
 #: readingprofile_display.lua
 msgid "Last page of the chapter"
 msgstr "Последняя страница главы"
+
+#. A part of the book that is no chapter, such as a preface. %1 is a time such as "13 min".
+#: readingprofile_display.lua
+msgid "About %1 left in this part"
+msgstr "До конца этой части около %1"
+
+#. A part of the book that is no chapter, such as a preface. %1 is a time such as "13 min".
+#: readingprofile_display.lua
+msgid "%1 left in this part"
+msgstr "До конца этой части %1"
 
 #. A rough time. %1 is one such as "45 min" or "1 h 30 min".
 #: readingprofile_display.lua

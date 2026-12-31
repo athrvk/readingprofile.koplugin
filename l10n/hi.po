@@ -2501,6 +2501,14 @@ msgstr "यह अध्याय लगभग {at:clock} तक पूरा �
 
 #. Headline of a small card.
 #. {at}: a time of the day.
+#. Example: You’ll finish this part around 1:12 am
+#. A part of the book that is no chapter, such as a preface.
+#: road.finish_part
+msgid "You’ll finish this part around {at:clock}"
+msgstr "यह हिस्सा लगभग {at:clock} तक पूरा होगा"
+
+#. Headline of a small card.
+#. {at}: a time of the day.
 #. Example: You’ll reach the end around 1:12 am
 #: road.finish_book
 msgid "You’ll reach the end around {at:clock}"
@@ -2554,6 +2562,11 @@ msgstr "रुकने की अगली अच्छी जगह"
 #: until.chapter
 msgid "The end of this chapter"
 msgstr "इस अध्याय का अंत"
+
+#. Under the headline “Read until…”: a line to tap, short.
+#: until.part
+msgid "The end of this part"
+msgstr "इस हिस्से का अंत"
 
 #. Under the headline “Read until…”: a line to tap, short.
 #: until.book
@@ -4739,10 +4752,32 @@ msgstr "%1 घं॰ %2 मि॰"
 msgid "Learning your reading speed"
 msgstr "पढ़ने की रफ़्तार समझी जा रही है"
 
+#. On the title page, the list of contents and the like: so many pages until the preface or first chapter.
+#: readingprofile_display.lua
+msgid "The book begins in %1 page"
+msgid_plural "The book begins in %1 pages"
+msgstr[0] "किताब %1 पेज बाद शुरू होगी"
+msgstr[1] "किताब %1 पेज बाद शुरू होगी"
+
+#. A part of the book that is no chapter: a preface, a foreword, the acknowledgements, the notes.
+#: readingprofile_display.lua
+msgid "Last page of this part"
+msgstr "इस हिस्से का आख़िरी पेज"
+
 #. Message or help text.
 #: readingprofile_display.lua
 msgid "Last page of the chapter"
 msgstr "अध्याय का आख़िरी पेज"
+
+#. A part of the book that is no chapter, such as a preface. %1 is a time such as "13 min".
+#: readingprofile_display.lua
+msgid "About %1 left in this part"
+msgstr "इस हिस्से में लगभग %1 बाकी"
+
+#. A part of the book that is no chapter, such as a preface. %1 is a time such as "13 min".
+#: readingprofile_display.lua
+msgid "%1 left in this part"
+msgstr "इस हिस्से में %1 बाकी"
 
 #. A rough time. %1 is one such as "45 min" or "1 h 30 min".
 #: readingprofile_display.lua

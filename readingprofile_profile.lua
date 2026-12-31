@@ -124,9 +124,9 @@ function profile.live(ui, book_id)
     -- them there is no such end any more.
     live.is_scrolling = scroll.is_on(ui)
     local in_view = live.is_scrolling and scroll.screen(ui)
-    local back = backmatter.page(toc and toc.toc)
-    local has_end = backmatter.share(back, page_count) < 1
-    if not has_end or back <= (in_view and in_view.top + 1 or page) then back = nil end
+    local parts_of = backmatter.parts(toc and toc.toc, page_count)
+    local back, story = parts_of.back, parts_of.story or 1
+    if not back or back <= (in_view and in_view.top + 1 or page) then back = nil end
     if back then live.pages_left = live.pages_left - doc:getTotalPagesLeft(back) - 1 end
     if not in_view then live.pages_left = math.max(1, live.pages_left) end
     -- Two pages side by side mostly have one number.
@@ -145,7 +145,7 @@ function profile.live(ui, book_id)
     end
     local starts = {}
     for _i, start in ipairs(toc and toc:getTocTicksFlattened(true) or {}) do
-        if start < (back or math.huge) then starts[#starts + 1] = start end
+        if start >= story and start < (back or math.huge) then starts[#starts + 1] = start end
     end
     if #starts >= 2 then
         live.chapter_pages, live.chapter_no = sizes(starts, back and back - 1 or page_count), number_at(starts, page)
@@ -154,7 +154,9 @@ function profile.live(ui, book_id)
         local parts = toc:getTocTicks(1)
         -- Without entries at this depth KOReader gives nothing, or all depths.
         if type(parts) == "table" and type(parts[1]) == "number" then
-            live.part_pages, live.part_no = sizes(parts, page_count), number_at(parts, page)
+            local own = {}
+            for _i, start in ipairs(parts) do if start >= story then own[#own + 1] = start end end
+            live.part_pages, live.part_no = sizes(own, page_count), number_at(own, page)
         end
     end
     return live

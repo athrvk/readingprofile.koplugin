@@ -38,7 +38,9 @@ local SHELF = {
     { "stories", title = "Nine Small Harbours", author = "Several Hands", lang = "en", chapters = 9,
         line = "chapter", opens = true, columns = 2 },
     { "textbook", title = "Statics for Beginners", author = "C. Muster", lang = "en", chapters = 4,
-        line = "chapter", opens = true, secret = "2 Arches" },
+        line = "chapter", opens = true, secret = "2 Arches",
+        -- The page of rights, then the preface.
+        before = { [2] = "^$", [3] = "left in this part$", [4] = "left in this part$", [5] = "^Last page of this part$" } },
     { "poems", title = "Tide Tables", author = "Dee Przykład", lang = "en", chapters = 24, line = "chapter",
         opens = false, is_brief = true }, -- pages of a few words are no reading time to go by
     { "nested", title = "A History of Ropes", author = "Ada Example", lang = "en", chapters = 48,
@@ -233,8 +235,10 @@ return {
                             line.at.x > 0, line.at.x + line.at.w < right }, { true, true, true, true }, what)
                     end
                     if round == (b.in_bar and 1 or ROUNDS) and line.page < all[name][round].pages then
-                        assert_eq(line.text:find("left in " .. b.line, 1, true) ~= nil
-                            or b.line == "chapter" and line.text == "Last page of the chapter", true, what)
+                        local before = b.before and b.before[line.page]
+                        assert_eq(before ~= nil and (line.text or ""):find(before) ~= nil
+                            or before == nil and line.text:find("left in " .. b.line, 1, true) ~= nil
+                            or before == nil and b.line == "chapter" and line.text == "Last page of the chapter", true, what)
                     end
                 end
             end

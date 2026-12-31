@@ -741,6 +741,7 @@ add("open.s_rarer", 15, { "More uncommon words than in your last books: about {t
 -- The cards that the line under the text opens -------------------------------------------------
 
 add("road.finish", 2, { "You’ll finish this chapter around {at:clock}" })
+add("road.finish_part", 2, { "You’ll finish this part around {at:clock}", note = "A part of the book that is no chapter, such as a preface." })
 add("road.finish_book", 2, { "You’ll reach the end around {at:clock}" })
 add("road.next", 2, { "Next chapter" })
 add("road.today", 2, { "today" })
@@ -751,6 +752,7 @@ add("road.fits", 15, { "fits before that", note = "Beside “This chapter”, un
 add("until.title", 0, { "Read until…" })
 add("until.stop", 0, { "The next good place to stop" })
 add("until.chapter", 0, { "The end of this chapter" })
+add("until.part", 0, { "The end of this part" })
 add("until.book", 0, { "The end" })
 add("until.next", 0, { "The end of the next chapter" })
 add("until.minutes", 0, { "About 20 minutes from now" })
