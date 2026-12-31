@@ -79,6 +79,12 @@ local function expect(changes, pattern)
     reader.close()
 end
 
+-- As a finger does it.
+local function touch(x, y)
+    reader.gesture({ ges = "touch", pos = { x = x, y = y } })
+    reader.tap(x, y)
+end
+
 return {
     ["each of its five sentences"] = function()
         start()
@@ -301,16 +307,21 @@ return {
         reader.stop_plugin()
     end,
 
-    ["a tap, a swipe or a key closes it, and turns the page as well"] = function()
+    ["a tap on it only closes it; a tap elsewhere, a swipe or a key turns the page as well"] = function()
         start()
-        for _, act in ipairs({ function() reader.tap(500, 400) end, function() reader.swipe("west") end,
-            function() reader.input(Event:new("KeyPress", Key:new("RPgFwd", {}))) end }) do
+        each_case({
+            -- There KOReader would turn the page, and further down open its menu.
+            { "a tap on its upper edge", 1, function(place) touch(place.x + place.w * 0.9, place.y + 5) end },
+            { "a tap on it", 1, function(place) touch(place.x + place.w * 0.9, place.y + place.h - 5) end },
+            { "a tap above it", 2, function(place) reader.tap(place.x + place.w * 0.8, place.y - 20) end },
+            { "a swipe", 2, function() reader.swipe("west") end },
+            { "a key", 2, function() reader.input(Event:new("KeyPress", Key:new("RPgFwd", {}))) end },
+        }, function(case)
             local ui = open({})
-            assert_eq(band() ~= nil, true)
-            act()
-            assert_eq({ band(), ui:getCurrentPage() }, { nil, 2 })
+            case[3](band().dimen)
+            assert_eq({ band() == nil, ui:getCurrentPage(), UIManager:getTopmostVisibleWidget() == ui }, { true, case[2], true })
             reader.close()
-        end
+        end)
         reader.stop_plugin()
     end,
 

@@ -22,7 +22,7 @@ The line when a book is opened: "Done around 9 January", for four seconds.
         data = profile.read(ui); kept is what recorder.keep has to remember
 
 It lies above the status bar like KOReader's notifications: any touch or key closes
-it and still reaches the book. It comes at every opening, unless the book was closed less
+it and still reaches the book, except for a tap on the line itself, which only closes it. It comes at every opening, unless the book was closed less
 than five minutes ago. While the end of the book isn't known, it says
 when the chapter will be finished. A book that is new here has a line of its own on its first
 day: how many evenings it will take this reader. Before the first real line it says, once
@@ -104,18 +104,18 @@ function Band:onCloseWidget()
 end
 
 --[[
-With on_tap a tap on the band is ours alone. KOReader gives every event to the window
+A tap on the band is ours alone: it closes it, and then does on_tap, if there is one. KOReader gives every event to the window
 below a toast, whatever we return, so this one gets a name that nobody listens to.
 A finger is first a "touch" and then the "tap": the first must not close the band.
 ]]
 function Band:handleEvent(event)
-    local ges = self.on_tap and self.sheet and event.handler == "onGesture" and event.args[1]
+    local ges = self.sheet and event.handler == "onGesture" and event.args[1]
     if ges and ges.pos and ges.pos:intersectWith(self.dimen) then
         if ges.ges == "touch" then return end
         if ges.ges == "tap" then
             event.handler = "onReadingProfileBandTapped"
             self:leave()
-            UIManager:nextTick(self.on_tap)
+            if self.on_tap then UIManager:nextTick(self.on_tap) end
             return
         end
     end
