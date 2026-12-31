@@ -6,13 +6,14 @@ KOReader imports.
 
     backmatter.page(items) -> page|nil        items: { { depth, title, page } ... }, as KOReader has them
     backmatter.share(page, page_count) -> the end of the story as a part of the book, 0 to 1; 1: no such part
-    backmatter.parts(items, page_count) -> { front = { { page, is_read } ... }, story = page|nil, back = page|nil }
+    backmatter.parts(items, page_count, book_title|nil) -> { front = { { page, is_read } ... }, story = page|nil, back = page|nil }
     backmatter.at(parts, page) -> "chapter" | "part" | "skip", page where the skipped ones end
-    backmatter.here(ui, page) -> the same for the open book, with its parts kept
+    backmatter.of(ui), backmatter.here(ui, page) -> both for the open book, whose parts are kept
 
 "skip" is what nobody reads for long, such as a title page; "part" is read, such as a preface
 or the notes. What comes first in the book is told by the last entry near its start that is
-named below. A short one with another name before that is a series page or the like.
+named below. A short one with another name before that is a series page or the like, and one
+with the book's own name is its title page. The few pages before the first entry are front, too.
 
 Only the last entries of the first level count, as many in a row as are named below. A
 title has to be one of these as a whole, or begin with one of a few fixed phrases: a
@@ -137,6 +138,11 @@ local PREFACES = {
 -- "Introduction to" would be the first chapter of a textbook.
 local PREFACE_BEGINNINGS = "foreword by|introduction by|preface by|preface to|vorwort von|vorwort zu|préface de|prefazione di"
 
+-- A title page may be called after what stands on it.
+local TITLE_PAGE_BEGINNINGS = "translated by|illustrated by|edited by|the project gutenberg ebook of"
+-- A book's name of fewer bytes says nothing at the beginning of a longer one.
+local LEAST_NAME = 4
+
 -- The last of them begins on one of the first pages, or in this first part of the book.
 local FRONT_PAGES, FRONT_SHARE = 12, 0.1
 -- One with another name is no chapter if it is this short: pages, or a part of the book.
@@ -205,7 +211,7 @@ local function plainly(title)
 end
 
 local is_title, beginnings, licences = {}, {}, {}
-local is_leafed, is_preface, preface_beginnings = {}, {}, {}
+local is_leafed, is_preface, preface_beginnings, title_page_beginnings = {}, {}, {}, {}
 for lists, known in pairs({ [LEAFED] = is_leafed, [PREFACES] = is_preface }) do
     for _, list in ipairs(lists) do
         for title in list:gmatch("[^|]+") do known[plainly(title)] = true end
@@ -250,6 +256,23 @@ local function front_kind(title)
     return is_back(title, preface_beginnings) or nil
 end
 
+for phrase in TITLE_PAGE_BEGINNINGS:gmatch("[^|]+") do title_page_beginnings[#title_page_beginnings + 1] = plainly(phrase) end
+
+local function name_of(title)
+    local text = plainly(title):gsub("[%s%p]+", " "):gsub("^the ", ""):gsub("^an? ", "")
+    return text
+end
+
+-- "Metamorphosis" in "The Metamorphosis (Legend Classics)", and the other way round.
+local function is_title_page(title, book_title)
+    if type(title) ~= "string" or #title > LONGEST_TITLE then return false end
+    if is_back(title, title_page_beginnings) then return true end
+    if type(book_title) ~= "string" or #book_title > LONGEST_TITLE then return false end
+    local one, other = name_of(title), name_of(book_title)
+    if #one > #other then one, other = other, one end
+    return one == other and one ~= "" or #one >= LEAST_NAME and other:sub(1, #one + 1) == one .. " "
+end
+
 -- The answers -----------------------------------------------------------------------------
 
 function backmatter.page(items)
@@ -280,7 +303,7 @@ function backmatter.share(page, page_count)
     return share >= LEAST_STORY and share < 1 and share or 1
 end
 
-function backmatter.parts(items, page_count)
+function backmatter.parts(items, page_count, book_title)
     local back = backmatter.page(items)
     local parts = { front = {}, back = backmatter.share(back, page_count) < 1 and back or nil }
     local top, first = math.huge, {}
@@ -299,12 +322,14 @@ function backmatter.parts(items, page_count)
         if page > latest then break end
         local length = first[i + 1].page - page
         kinds[i] = front_kind(first[i].title)
+        -- A longer one is a story that gave the book its name.
+        if kinds[i] == nil and length <= short and is_title_page(first[i].title, book_title) then kinds[i] = false end
         -- With chapters below it, as under "Contents" in some files.
         if kinds[i] == false and length > latest then break end
         if kinds[i] ~= nil then last = i elseif length > short or is_number(first[i].title) then break end
     end
-    if last == 0 then return parts end
-    local story = tonumber(first[last + 1].page)
+    local story = first[last + 1] and tonumber(first[last + 1].page)
+    if not story or last == 0 and (story == 1 or story > FRONT_PAGES) then return parts end
     if story > (parts.back or page_count + 1) or story - 1 > (1 - LEAST_STORY) * page_count then return parts end
     parts.story = story
     for i = 1, last do parts.front[i] = { page = tonumber(first[i].page), is_read = kinds[i] == true } end
@@ -330,15 +355,17 @@ end
 -- By KOReader's list, which is another table once the book is laid out again.
 local kept = setmetatable({}, { __mode = "k" })
 
-function backmatter.here(ui, page)
+function backmatter.of(ui)
     local items, count = ui.toc and ui.toc.toc, ui.document:getPageCount()
-    if type(items) ~= "table" then return "chapter" end
+    if type(items) ~= "table" then return { front = {} } end
     local known = kept[items]
     if not known or known.count ~= count then
-        known = { count = count, parts = backmatter.parts(items, count) }
+        known = { count = count, parts = backmatter.parts(items, count, (ui.doc_props or {}).title) }
         kept[items] = known
     end
-    return backmatter.at(known.parts, page)
+    return known.parts
 end
+
+function backmatter.here(ui, page) return backmatter.at(backmatter.of(ui), page) end
 
 return backmatter

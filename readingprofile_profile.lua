@@ -124,7 +124,7 @@ function profile.live(ui, book_id)
     -- them there is no such end any more.
     live.is_scrolling = scroll.is_on(ui)
     local in_view = live.is_scrolling and scroll.screen(ui)
-    local parts_of = backmatter.parts(toc and toc.toc, page_count)
+    local parts_of = backmatter.of(ui)
     local back, story = parts_of.back, parts_of.story or 1
     if not back or back <= (in_view and in_view.top + 1 or page) then back = nil end
     if back then live.pages_left = live.pages_left - doc:getTotalPagesLeft(back) - 1 end
