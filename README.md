@@ -30,6 +30,21 @@ No goals, no streaks, no account. Your history stays on your device.
 
 No goals, no streaks, no reminders. It only says what it can show.
 
+## On your home screen
+
+With [SimpleUI](https://github.com/doctorhetfield-cmd/simpleui.koplugin) you can also put it on your home screen. There are four modules to add when you arrange them:
+
+- **Can you guess?** asks one question a day about your own reading, such as which day you read the most. Tap an answer to see the right one.
+- **Your week** draws the last seven days, lighter for the morning and darker for the evening.
+- **Continue** says how long it is to the end of the chapter you stopped in, and in the evening whether that fits before you usually stop. A tap opens the book.
+- **Your shelf** puts the books of these days on a shelf: each fills up as you read it, and is thicker the longer you read that day.
+
+![Can you guess? asks which day you read the most. After a tap, bars show that it is Sunday. Below it, Your week](https://raw.githubusercontent.com/athrvk/readingprofile.koplugin/main/docs/screenshots/home-guess.png)
+
+![Continue says 12 minutes to the end of the chapter. Below it, Your shelf with a book that fills up day by day](https://raw.githubusercontent.com/athrvk/readingprofile.koplugin/main/docs/screenshots/home-shelf.png)
+
+The pictures show made-up reading. Other plugins can show these things too, see [docs/api.md](https://github.com/athrvk/readingprofile.koplugin/blob/main/docs/api.md).
+
 ## When you see what
 
 It needs some reading before it can say something true.
@@ -59,8 +74,6 @@ Open it from **Tools**, **Reading profile**, right below Reading statistics.
 **Books you haven't opened:** a long press on a book in the file browser, the history, a collection or a search shows `About 6 hours to read at your pace`, or how much is left of one you began. A tap opens your history with that book, or says how many of your evenings a new one is. It works with EPUB and never leaves the device. In the first days it is a first guess, and a tap says so.
 
 There are six actions for gestures, hotkeys, KOReader's profiles and buttons: open my profile, this book, my last sittings, save a copy of my history, and in a book time left in this book, and time left in the chapter, on or off.
-
-With [SimpleUI](https://github.com/doctorhetfield-cmd/simpleui.koplugin) you can also put it on your home screen: there are four modules to add when you arrange them. **Continue** says how long it is to the end of the chapter you stopped in, and in the evening whether that fits before you usually stop; a tap opens the book. **Your week** draws the last seven days, lighter for the morning and darker for the evening. **Your shelf** puts the books of these days on a shelf: each fills up as you read it, and is thicker the longer you read that day. **Can you guess?** asks one question a day about your own reading, such as which day you read the most. Tap an answer to see the right one. Other plugins can show it too, see [docs/api.md](https://github.com/athrvk/readingprofile.koplugin/blob/main/docs/api.md).
 
 ## Privacy
 
