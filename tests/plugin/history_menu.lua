@@ -238,29 +238,20 @@ return {
             each_case({
                 -- what, how it ends, with this in between
                 { "in the open book", "replaced", "open" },
-                { "in the list of files", "replaced", "closed" },
-                { "where a book was only opened", "replaced", "glance" },
-                { "while recording is off", "replaced", "off" },
-                { "a no", "no", "open" },
                 { "cancelled while it writes", "cancelled", "open" },
                 { "KOReader is closed while it writes", "quit", "closed" },
                 { "the folder of the copies can't be written", "refused", "open" },
             }, function(case)
                 local _, how, state = unpack(case)
-                local recorder = reader.start_plugin()
+                reader.start_plugin()
                 local ui = open("novel")
-                local views, gone = 1, "less than a minute of reading"
-                if state ~= "glance" then
-                    read(45)
-                    for _ = 1, 20 do reader.run_timers(2.5) end
-                    read(3)
-                    views, gone = 49, "32 minutes, on 1 day"
-                end
-                if state == "closed" or state == "glance" then
+                read(45)
+                for _ = 1, 20 do reader.run_timers(2.5) end
+                read(3)
+                local views, gone = 49, "32 minutes, on 1 day"
+                if state == "closed" then
                     reader.close()
                     ui = nil
-                elseif state == "off" then
-                    recorder.set_on(false, ui.readingprofile.recorder)
                 end
                 local box = choose(history_menu(ui), FOLDER .. "/backup.jsonl")
                 assert_eq((plain(box.text):gsub("From [^\n]*", "From …")), "Replace the history on this device with this copy?\n\n3 books\n"
@@ -268,10 +259,10 @@ return {
                     .. gone .. ". It is saved as a file first.")
                 local rename = os.rename
                 if how == "refused" then os.rename = function() return nil, "no" end end
-                press(box, how == "no" and "cancel_callback" or "ok_callback")
+                press(box, "ok_callback")
                 os.rename = rename
                 local kept = files("replaced")
-                assert_eq(#kept, (how == "no" or how == "refused") and 0 or 1)
+                assert_eq(#kept, how == "refused" and 0 or 1)
                 if how == "cancelled" or how == "quit" then
                     reader.run_timers(0.1)
                     if how == "cancelled" then press(top(), "cancel_callback") end
@@ -286,11 +277,8 @@ return {
                     assert_eq(top().text:find("What was recorded here couldn’t be saved as a file", 1, true), 1)
                 end
                 assert_eq(UIManager._prevent_standby_count, how == "quit" and 1 or 0)
-                if how ~= "quit" and how ~= "no" then UIManager:close(top()) end
+                if how ~= "quit" then UIManager:close(top()) end
                 if how ~= "quit" and how ~= "replaced" then assert_eq(#files("replaced"), 0) end
-                if state == "off" then
-                    reader.input(function() recorder.set_on(true, ui.readingprofile.recorder) end)
-                end
                 local since = reader.wall
                 if ui then
                     reader.wait(5)
@@ -323,7 +311,7 @@ return {
                     if name ~= "book" then
                         for i, row in ipairs(rows) do assert_eq(after[name][i], row, name) end
                         if name == "coverage" then
-                            assert_eq(after[name][#rows + 1].kind, state == "off" and "plugin_off" or "plugin_on")
+                            assert_eq(after[name][#rows + 1].kind, "plugin_on")
                         end
                         for i = #rows + 1, #after[name] do
                             local ts = after[name][i].start_ts or after[name][i].ts

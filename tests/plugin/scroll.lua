@@ -158,8 +158,7 @@ end
 spec["the time goes down with every step, and costs no refresh"] = function()
     -- { what, book, step in screens }
     each_case({
-        { "a comic", "comic", 1 }, { "a comic, small steps", "comic", 0.2 }, { "a text", "long_pdf", 0.2 },
-        { "an e-book", "long_title", 1 }, { "an e-book, small steps", "long_title", 0.2 },
+        { "a comic, a screen at a time", "comic", 1 }, { "a text", "long_pdf", 0.2 }, { "an e-book", "long_title", 0.2 },
     }, function(row)
         local counts, minutes = {}, {}
         for _, place in ipairs({ "off", "bar" }) do

@@ -11,6 +11,10 @@ The suite was cut in half once, from 1,061 to about 500 tests, because it had gr
 5. **Use a book that is hard for the rule.** Take one from the shelf in `fixtures/books/make.lua`. What must hold for every book belongs into `shelf.lua`, where a new kind of book is one more row. Whole novels are read by `long/`, before a release.
 6. **No real time, no chance.** The clock is moved by the test, random numbers have a seed. Compare exact words only in the spec that owns them.
 7. **It has to be able to fail.** Break the code once on purpose and see it fail before you keep it.
+8. **One test for each of our own tools** in `tools/`: that it gives the right answer. No reader runs them.
+9. **A row must be able to find something the others can't.** If every row reads a whole book, three or four are plenty.
+
+While you work, run the specs of what you change: `luajit tests/test_logic.lua finish`, or `tests/test_plugin.lua opening`. Run everything once before a commit.
 
 ## The limit
 

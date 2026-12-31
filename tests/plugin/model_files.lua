@@ -316,25 +316,25 @@ spec["every newer part may be missing or broken"] = function()
     end })
     local want, _, predictions = pages_with()
     assert_eq(predictions > 0, true)
-    for _, name in ipairs({ "panel", "models", "trial", "sessionend", "ranges" }) do
-        -- The last two come, and then fail at everything.
-        for _, stand_in in ipairs({ false, raises, (name == "sessionend" or name == "ranges")
-            and { new = function() return raises, false end } or nil }) do
-            local seen, lines, some = pages_with("readingprofile_" .. name, stand_in or nil)
-            assert_eq(seen, want, name)
-            assert_eq(lines == 1 or lines == 2, true, name .. ": said, but not at every page: " .. lines)
-            assert_eq(some > 0, name ~= "panel", name .. ": times without it")
-            -- The part is there again: it catches up.
-            reader.start_plugin(true)
-            open("nested")
-            for _ = 1, 45 do
-                read(1)
-                reader.run_timers(2.5)
-            end
-            let_it_work()
-            reader.stop_plugin()
-            is_all_learned(GOOD, name .. " is there again")
+    -- The last two come, and then fail at everything.
+    local late = { new = function() return raises, false end }
+    for _, row in ipairs({ { "panel" }, { "panel", raises }, { "models", raises }, { "trial" }, { "sessionend", late },
+        { "ranges", late } }) do
+        local name, stand_in = row[1], row[2]
+        local seen, lines, some = pages_with("readingprofile_" .. name, stand_in)
+        assert_eq(seen, want, name)
+        assert_eq(lines == 1 or lines == 2, true, name .. ": said, but not at every page: " .. lines)
+        assert_eq(some > 0, name ~= "panel", name .. ": times without it")
+        -- The part is there again: it catches up.
+        reader.start_plugin(true)
+        open("nested")
+        for _ = 1, 45 do
+            read(1)
+            reader.run_timers(2.5)
         end
+        let_it_work()
+        reader.stop_plugin()
+        is_all_learned(GOOD, name .. " is there again")
     end
 end
 

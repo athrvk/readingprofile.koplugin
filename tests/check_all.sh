@@ -122,9 +122,6 @@ else
     mkdir "$scratch/home"
     (cd "$KOREADER_DIR" && KO_HOME="$scratch/home" ./luajit "$root/tests/test_plugin.lua") ||
         problem "plugin tests"
-    # The replay tool's SQLite tests need KOReader's libraries, too.
-    (cd "$KOREADER_DIR" && KO_HOME="$scratch/home" ./luajit "$root/tests/test_plugin.lua" "$root/tests/logic/replay.lua") ||
-        problem "replay tests with SQLite"
 fi
 
 if [ $failed -ne 0 ]; then

@@ -5,8 +5,6 @@ return {
 
     -- Older specs. These numbers may go down, never up; at 12 the line goes.
     ["logic/pageview"] = 13,
-    ["logic/peoplesim"] = 14,
-    ["logic/replay"] = 20,
     ["logic/speedmodel"] = 17,
     ["logic/story"] = 13,
     ["logic/tally"] = 16,
@@ -15,7 +13,6 @@ return {
     ["plugin/profile"] = 19,
     ["plugin/profile_feed"] = 13,
     ["plugin/recorder"] = 17,
-    ["plugin/replay"] = 22, -- logic/replay.lua with KOReader's database
     ["plugin/recorder_failures"] = 14,
     ["plugin/screen"] = 14,
     ["plugin/store"] = 13,

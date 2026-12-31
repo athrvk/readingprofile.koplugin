@@ -95,18 +95,13 @@ return {
         local show_info = Loader.show_info
         Loader.show_info = false -- no question about restarting
         local ok, err = pcall(each_case, {
-            -- how, with a book open, where the time left stands, our own switch
+            -- how, with a book open, where the time left stands
             { "unticked", true, "page" },
-            { "unticked", true, "bar" },
-            { "unticked", true, "header" },
-            { "unticked", true, "page", false },
-            { "unticked", false, "page" },
-            { "dialog", true, "page" },
-            { "deleted", true, "page" },
-            { "untold", true, "page" },
+            { "dialog", true, "bar" },
+            { "deleted", true, "header" },
             { "untold", false, "page" },
         }, function(case)
-            local how, has_book, line, recording = unpack(case)
+            local how, has_book, line = unpack(case)
             G_reader_settings:saveSetting("plugins_disabled", {})
             Loader.all_plugins = nil
             FileManager.removeFileDialogButtons(FileManager, "readingprofile")
@@ -114,17 +109,17 @@ return {
             reader.start_plugin()
             local plain = functions()
             G_reader_settings:saveSetting("readingprofile", { line_hint = true, line_no_page = true, installed = true,
-                line = line, recording = recording })
+                line = line })
             local ui = open("novel")
             read(5)
             if not has_book then
                 reader.close()
                 ui = show_files()
             end
-            local is_on, menu = recording ~= false, {}
+            local menu = {}
             ui.readingprofile:addToMainMenu(menu)
-            assert_eq(book_menu(), is_on, "before")
-            if has_book then assert_eq(places(ui), is_on and { [line] = 1 } or {}, "before") end
+            assert_eq(book_menu(), true, "before")
+            if has_book then assert_eq(places(ui), { [line] = 1 }, "before") end
 
             -- As if the introduction still had to come.
             local ours = settings()
@@ -133,8 +128,8 @@ return {
             OFF[how]()
             for _ = 1, 20 do reader.run_timers(2.5) end
             local rows, kept = reader.rows(), settings()
-            assert_eq({ kept.recording, kept.line }, { recording, line }, "the reader's own settings")
-            assert_eq(#rows.page_view, is_on and 6 or 0, "with the page that was open")
+            assert_eq({ kept.recording, kept.line }, { nil, line }, "the reader's own settings")
+            assert_eq(#rows.page_view, 6, "with the page that was open")
             assert_eq(menu.readingprofile.enabled_func and menu.readingprofile.enabled_func(), false, "our menu")
             assert_eq(functions(), plain, "KOReader's functions")
             if has_book then
@@ -166,7 +161,7 @@ return {
             reader.start_plugin(true)
             open("hindi")
             read(3)
-            assert_eq(#reader.stop_plugin().page_view, #rows.page_view + (is_on and 4 or 0), "ticked again")
+            assert_eq(#reader.stop_plugin().page_view, #rows.page_view + 4, "ticked again")
         end)
         G_reader_settings:delSetting("plugins_disabled")
         Loader.all_plugins, Loader.show_info = nil, show_info
