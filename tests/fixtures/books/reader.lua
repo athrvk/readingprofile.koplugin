@@ -48,6 +48,21 @@ local PluginLoader = require("pluginloader")
 local ReaderUI = require("apps/reader/readerui")
 local UIManager = require("ui/uimanager")
 
+-- Two things that take a fifth of the time, and that no test needs: pages are drawn into memory,
+-- but not sent on to a window that nobody sees; and KOReader cleans up all its memory twice before
+-- it opens a book. Here it does so for every tenth.
+Device.screen._render = function() end
+local DocumentRegistry = require("document/documentregistry")
+local open_document, clean_up, opened = DocumentRegistry.openDocument, collectgarbage, 0
+function DocumentRegistry:openDocument(...)
+    opened = opened + 1
+    if opened % 10 ~= 0 then rawset(_G, "collectgarbage", function() return 0 end) end
+    local ok, doc = pcall(open_document, self, ...)
+    rawset(_G, "collectgarbage", clean_up)
+    if not ok then error(doc, 0) end
+    return doc
+end
+
 local reader = { boot = 5000, wall = 1767225600, utc_offset_min = 330 }
 
 -- The plugins to load; KOReader's own ones stay out.
